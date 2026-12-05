@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import hashlib
+import gzip
 import json
 import re
 import ssl
+import subprocess
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -131,6 +134,23 @@ def registro_archivo(ruta: Path, formato: str, validacion: dict, papel: str,
 
 def derivados(fuente: dict, original: Path) -> list[dict]:
     salida = []
+    if fuente["formato"] == "RAR":
+        permitidos=validar(original,"RAR")["miembros"]
+        for nombre in fuente.get("miembros_extraer",[]):
+            if nombre not in permitidos or not nombre.lower().endswith('.dta'):
+                raise ArchivoInvalido("Miembro RAR no aprobado; nunca se ejecuta código del archivo")
+            r=subprocess.run(['tar','-xOf',str(original),nombre],capture_output=True,timeout=90)
+            if r.returncode or len(r.stdout)>256*1024**2:
+                raise ArchivoInvalido("Miembro RAR corrupto o fuera de límite")
+            destino=ruta_segura(original.parent/'extraidos',nombre)
+            destino.parent.mkdir(parents=True,exist_ok=True);destino.write_bytes(r.stdout)
+            salida.append(registro_archivo(destino,"DTA",validar(destino,"DTA"),"miembro_original_extraido",huella(original)))
+    if fuente["formato"] == "GZ":
+        destino = original.with_suffix("")
+        with gzip.open(original,"rb") as f:
+            destino.write_bytes(f.read(256*1024**2))
+        salida.append(registro_archivo(destino,"CSV",validar(destino,"CSV"),
+                      "miembro_original_extraido",huella(original)))
     if fuente["formato"] == "ZIP":
         carpeta = original.parent / "extraidos"
         carpeta.mkdir(exist_ok=True)
@@ -160,7 +180,7 @@ def adquirir(fuente: dict, catalogo: dict, anterior: dict | None,
              client: httpx.Client, actualizar: bool = False) -> dict:
     """Caché verificable, versiones inmutables y errores sin cabeceras/credenciales."""
     if anterior and anterior.get("estado") == "descargada" and not actualizar:
-        claves_contenido = ("url", "formato", "perfil", "archivo", "extraer_txt", "terminos_control")
+        claves_contenido = ("url", "formato", "perfil", "archivo", "extraer_txt", "terminos_control", "miembros_extraer")
         if all(anterior["contrato"].get(k) == fuente.get(k) for k in claves_contenido):
             archivos = anterior["archivos"]
             if all(ruta_segura(RAIZ, x["ruta_local"]).is_file() and
@@ -182,6 +202,8 @@ def adquirir(fuente: dict, catalogo: dict, anterior: dict | None,
                                 tipo_http=response.headers.get("content-type", "").split(";")[0])
                 # No reintentar restricciones, rutas ausentes ni errores de cliente.
                 response.raise_for_status()
+                if response.headers.get("content-length") and int(response.headers["content-length"])>MAX_BYTES:
+                    raise ArchivoInvalido("Tamaño declarado supera límite: no se descarga el archivo")
                 tipo = response.headers.get("content-type", "").split(";")[0]
                 if fuente["formato"] not in {"HTML"} and tipo == "text/html":
                     raise ArchivoInvalido("Respuesta HTML inesperada; no se guarda como datos")
@@ -237,7 +259,21 @@ def adquirir(fuente: dict, catalogo: dict, anterior: dict | None,
     raise RuntimeError("Estado de descarga inesperado")
 
 
-def ejecutar(catalogo_path: Path, ids: set[str] | None = None, actualizar: bool = False) -> dict:
+def cliente_publico() -> httpx.Client:
+    return httpx.Client(timeout=httpx.Timeout(90, connect=20), follow_redirects=True,
+                        verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
+                        headers={"User-Agent": "MemoriaEconomicaUAX/0.2 (adquisicion academica; sin LLM)",
+                                 "Accept-Encoding": "identity"})
+
+
+def adquirir_aislado(fuente: dict, licencias: dict, anterior: dict | None, actualizar: bool) -> dict:
+    """Proceso aislado: parsers y registros PDF no comparten estado entre descargas."""
+    with cliente_publico() as client:
+        return adquirir(fuente, {"licencias": licencias}, anterior, client, actualizar)
+
+
+def ejecutar(catalogo_path: Path, ids: set[str] | None = None, actualizar: bool = False,
+             procesos: int = 1, lote: str | None = None) -> dict:
     catalogo = json.loads(catalogo_path.read_text(encoding="utf-8"))
     validar_catalogo(catalogo)
     manifiesto_path = RAIZ / "data/manifests/fuentes.json"
@@ -247,25 +283,46 @@ def ejecutar(catalogo_path: Path, ids: set[str] | None = None, actualizar: bool 
     retiradas = anterior.get("retiradas_del_catalogo", []) + [
         r for r in registros.values() if r["id"] not in ids_catalogo]
     registros = {k: v for k, v in registros.items() if k in ids_catalogo}
-    seleccion = [f for f in catalogo["fuentes"] if ids is None or f["id"] in ids]
+    if procesos not in {1, 2, 3}:
+        raise ValueError("Usar de uno a tres procesos; no saturar fuentes ni memoria")
+    seleccion = [f for f in catalogo["fuentes"] if (ids is None or f["id"] in ids)
+                 and (lote is None or f.get("lote") == lote)]
     if ids and ids - {f["id"] for f in seleccion}:
         raise ValueError("Identificador no incluido en el catálogo")
-    # Sin API keys, sin importación del cliente Groq, sin proxies con secretos en registros.
-    with httpx.Client(timeout=httpx.Timeout(90, connect=20), follow_redirects=True,
-                      verify=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT),
-                      headers={"User-Agent": "MemoriaEconomicaUAX/0.1 (adquisicion academica; sin LLM)",
-                               "Accept-Encoding": "identity"}) as client:
-        for fuente in seleccion:
-            registro = adquirir(fuente, catalogo, registros.get(fuente["id"]), client, actualizar)
-            previo = registros.get(fuente["id"])
-            if previo and registro.get("resultado_ejecucion") != "cache_verificada":
-                registro["historial_intentos"] = previo.get("historial_intentos", []) + [{
-                    k: previo.get(k) for k in ("url_original", "intento_utc", "estado", "tipo_error", "estado_http", "motivo")}]
-            registros[fuente["id"]] = registro
-            informe = {"version": 1, "generado_utc": ahora(), "fase": "adquisicion_previa_sin_RAG",
-                       "catalogo_sha256": huella(catalogo_path), "fuentes": sorted(registros.values(), key=lambda r: r["id"]),
-                       "retiradas_del_catalogo": retiradas}
-            guardar_json(manifiesto_path, informe)
-            print(f"{fuente['id']}: {registro['estado']} ({registro['resultado_ejecucion'] if 'resultado_ejecucion' in registro else registro.get('tipo_error')})", flush=True)
-            time.sleep(0.25)
-    return informe
+    def registrar(fuente, registro):
+        previo = registros.get(fuente["id"])
+        if previo and registro.get("resultado_ejecucion") != "cache_verificada":
+            registro["historial_intentos"] = previo.get("historial_intentos", []) + [{
+                k: previo.get(k) for k in ("url_original", "intento_utc", "estado", "tipo_error", "estado_http", "motivo")}]
+        registros[fuente["id"]] = registro
+        informe = {"version": 2, "generado_utc": ahora(), "fase": "adquisicion_previa_sin_RAG",
+                   "catalogo_sha256": huella(catalogo_path), "fuentes": sorted(registros.values(), key=lambda r: r["id"]),
+                   "retiradas_del_catalogo": retiradas}
+        guardar_json(manifiesto_path, informe)
+        print(f"{fuente['id']}: {registro['estado']} ({registro.get('resultado_ejecucion', registro.get('tipo_error'))})", flush=True)
+        return informe
+    if procesos == 1:
+        with cliente_publico() as client:
+            for fuente in seleccion:
+                registrar(fuente, adquirir(fuente, catalogo, registros.get(fuente["id"]), client, actualizar))
+                time.sleep(0.5)
+    else:
+        # Lotes pequeños con checkpoint por recurso; los originales ya válidos no se descargan otra vez.
+        with ProcessPoolExecutor(max_workers=procesos) as pool:
+            pendientes = {}
+            for fuente in seleccion:
+                fut = pool.submit(adquirir_aislado, fuente, catalogo["licencias"], registros.get(fuente["id"]), actualizar)
+                pendientes[fut] = fuente
+                time.sleep(0.5)
+            for fut in as_completed(pendientes):
+                fuente = pendientes[fut]
+                try:
+                    registro = fut.result()
+                except Exception as error:
+                    registro = {**fuente, "contrato": fuente, "url_original": fuente["url"],
+                                "licencia": catalogo["licencias"][fuente["licencia_id"]],
+                                "publicar_datos_github": False, "archivos": [], "estado": "fallida",
+                                "tipo_error": type(error).__name__, "intento_utc": ahora(),
+                                "motivo": "Error del procesador aislado; revisar formato local, sin volcar datos privados"}
+                registrar(fuente, registro)
+    return {"fuentes": sorted(registros.values(), key=lambda r: r["id"])}

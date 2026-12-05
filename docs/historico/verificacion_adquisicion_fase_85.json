@@ -1,0 +1,20 @@
+{
+  "fecha_utc": "2026-12-05T15:46:20.118280+00:00",
+  "pruebas": 24,
+  "fallos": 0,
+  "errores": 0,
+  "segundos": 1.456,
+  "cache_fuentes_verificadas": 85,
+  "solicitudes_cache": 0,
+  "red_en_pruebas": false,
+  "datos_historicos_simulados_en_corpus": false,
+  "esquema_solo_memoria": true,
+  "credenciales_reales_usadas": false,
+  "incidencias_resueltas": [
+    "Certificados INE validados mediante truststore y almacén TLS nativo, sin verify=False.",
+    "pypdf necesita fonttools para fuentes PDF reales; versión fijada.",
+    "API v2 FMI devuelve además una clave vacía nula: no se cuenta como observación.",
+    "Una caché alterada no se reutiliza como una descarga correcta.",
+    "Temporales de tests dentro de .cache/tmp por restricciones de la sesión Windows."
+  ]
+}

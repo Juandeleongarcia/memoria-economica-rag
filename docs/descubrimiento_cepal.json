@@ -1,0 +1,337 @@
+{
+  "fecha_utc": "2026-12-05T17:28:28.347037+00:00",
+  "peticiones": [
+    {
+      "url": "https://repositorio.cepal.org/server/api/pid/find?id=https://hdl.handle.net/11362/1003",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:23.335826+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/pid/find?id=https://hdl.handle.net/11362/1014",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:24.774776+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/dc78086c-d5cb-4d05-bd60-5bd8504fbc93",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:25.797309+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/dc78086c-d5cb-4d05-bd60-5bd8504fbc93/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:26.817232+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/90083f72-a50c-43de-84a0-931b0c1d04a6/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:27.811758+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/790a5340-75b1-49a7-ad36-55dc76f5babc",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:28.993906+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/790a5340-75b1-49a7-ad36-55dc76f5babc/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:29.953169+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/3a0fe251-7b70-4ec5-af10-432c3ee6c9a0/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:31.766953+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/014d8619-eb23-4a5f-afaa-85706a5ffa80",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:32.869207+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/014d8619-eb23-4a5f-afaa-85706a5ffa80/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:33.853755+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/2f83b6cf-a143-406a-87f1-a512266bfc9f/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:34.855159+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/664d182d-c266-4b58-bef2-e695005069c3",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:35.848118+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/664d182d-c266-4b58-bef2-e695005069c3/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:36.866409+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/d633f8f2-38d1-481a-8000-883a7e70717e/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:37.836983+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/a84e8d95-4359-4553-bd9d-b4bbf54e56b2",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:38.820525+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/a84e8d95-4359-4553-bd9d-b4bbf54e56b2/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:39.937873+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/ad591bdd-3fd5-461c-87bb-af0fa2cb0ff8/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:40.946013+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/6c14ff6b-e038-491d-98d9-dca92299d746",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:42.120133+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/6c14ff6b-e038-491d-98d9-dca92299d746/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:43.227062+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/a7288fab-f0cf-48ea-ae4c-737be35c6f5b/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:44.626969+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/68bfc732-eb15-4937-ac28-f934258e8b94",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:45.665816+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/68bfc732-eb15-4937-ac28-f934258e8b94/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:46.695656+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/f2d8e5d6-38cb-4eb6-964a-28a88bedcdee/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:47.722187+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/33201994-ed80-492e-b61e-ccf7a4a240f7",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:48.908700+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/33201994-ed80-492e-b61e-ccf7a4a240f7/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:49.963635+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/4f64565d-3e9b-46b9-a83f-29a56235f85c/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:50.937973+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/16dffd5d-61f8-422f-82b1-b7a5157c2cdc",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:52.116375+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/16dffd5d-61f8-422f-82b1-b7a5157c2cdc/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:53.076727+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/04f54bdb-50d3-408e-8a50-6bc7a775c628/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:54.050720+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/9d411cff-7444-44e2-9beb-78eadac6c633",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:55.228949+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/9d411cff-7444-44e2-9beb-78eadac6c633/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:56.193444+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/b95e5759-6210-4166-8b6a-fb188f4883eb/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:57.187843+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/07c88de1-adf6-4de8-80a1-054eb4c44f1a",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:58.390104+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/07c88de1-adf6-4de8-80a1-054eb4c44f1a/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:27:59.347902+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/218681c2-05bf-464b-9d5d-cf4f859f0298/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:00.331853+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/61652648-a144-413a-bab4-1eae639b3ecf",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:01.541544+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/61652648-a144-413a-bab4-1eae639b3ecf/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:02.628617+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/59778b35-4ae7-47c8-883c-a5629c37476a/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:03.615314+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/02b15e43-607b-489f-bdb0-d835623985d9",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:04.577855+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/02b15e43-607b-489f-bdb0-d835623985d9/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:05.540187+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/5bf797d4-4414-4bda-b91b-9c1f32dd766f/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:06.494347+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/b3e149b0-3d81-4899-847a-1eccd5e23d6f",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:07.466963+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/b3e149b0-3d81-4899-847a-1eccd5e23d6f/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:08.423916+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/a08ebbd3-b58e-49bf-96f2-86303c74a090/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:09.430075+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/dba84ced-f86d-493b-aa7d-8ff5d62b49bb",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:10.397373+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/dba84ced-f86d-493b-aa7d-8ff5d62b49bb/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:11.356150+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/95404608-6295-4f2e-9a0b-1e042bd3d857/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:12.329779+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/e553f566-9451-4ece-9894-3a7b0cef717a",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:13.351189+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/e553f566-9451-4ece-9894-3a7b0cef717a/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:14.446840+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/c9172f20-a6e1-4ede-a040-d8ea98502765/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:15.466140+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/ddc21aa1-59dd-46ae-813d-962157664087",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:16.476089+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/ddc21aa1-59dd-46ae-813d-962157664087/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:17.517177+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/713dc9e8-1be4-496f-9c3a-84dfcf747413/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:18.533165+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/e2e594df-8b3e-4756-8cf7-2e5bb81df860",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:19.565949+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/e2e594df-8b3e-4756-8cf7-2e5bb81df860/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:20.532203+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/2f62ed3f-5112-4090-a2e5-82b49dc906f1/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:21.612246+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/5c77aa26-a1a7-41c0-8c04-10c650589459",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:22.776257+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/5c77aa26-a1a7-41c0-8c04-10c650589459/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:23.866337+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/6a418926-056f-42cb-a77c-81d27f8b3e06/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:24.850718+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/5114d4bd-b81d-4614-a329-d5e983182226",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:26.020877+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/items/5114d4bd-b81d-4614-a329-d5e983182226/bundles?size=30",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:27.033317+00:00"
+    },
+    {
+      "url": "https://repositorio.cepal.org/server/api/core/bundles/34ce95ec-6009-47d1-b6bb-4884eaf7a6af/bitstreams?size=100",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:28.319221+00:00"
+    }
+  ],
+  "seleccionados": [
+    "cepal_dc78086c",
+    "cepal_790a5340",
+    "cepal_014d8619",
+    "cepal_664d182d",
+    "cepal_a84e8d95",
+    "cepal_6c14ff6b",
+    "cepal_68bfc732",
+    "cepal_33201994",
+    "cepal_16dffd5d",
+    "cepal_9d411cff",
+    "cepal_07c88de1",
+    "cepal_61652648",
+    "cepal_02b15e43",
+    "cepal_b3e149b0",
+    "cepal_dba84ced",
+    "cepal_e553f566",
+    "cepal_ddc21aa1",
+    "cepal_e2e594df",
+    "cepal_5c77aa26",
+    "cepal_5114d4bd"
+  ]
+}

@@ -14,6 +14,7 @@ from openpyxl import load_workbook
 
 from .adquisicion import RAIZ, ahora, guardar_json, huella, ruta_segura
 from .validacion import texto_bytes, validar
+from .series_ampliadas import seleccionar, filas_csv, NOTAS
 
 
 def numero(valor) -> bool:
@@ -142,8 +143,23 @@ def inspeccionar_serie(fuente: dict, tipos: dict) -> dict | None:
                       int(fila["Periodo"][:4]), "paro|sexo="+fila["Sexo"]+"|edad="+fila["Edad"],
                       fila["Total"].replace(",", "."), fila["Periodo"]) for fila in filas)
     else:
-        return None
+        registros = seleccionar(fuente, RAIZ)
+        if registros is None:
+            return None
     resultado = contar_celdas(registros, fuente["indicadores"], tipos)
+    nota = NOTAS.get(fuente.get('perfil')) or NOTAS.get(id)
+    if nota:
+        resultado['nota_clave'] = nota
+    if fuente.get('perfil') == 'gmd':
+        flags = Counter()
+        for fila in filas_csv(original):
+            if int(fila['year']) < 1900:
+                continue
+            for variable in resultado['codigos_indicadores']:
+                if numero(fila.get(variable)):
+                    flags[str(fila.get('forecast_'+variable,'sin_columna'))] += 1
+        resultado['celdas_por_flag_forecast_original'] = dict(flags)
+        resultado['advertencia_forecast'] = 'Flags originales sin reinterpretación: mantenerlos en futura carga. El año por sí solo no distingue observación, estimación y previsión.'
     if fuente.get("perfil") == "fred" or id == "ine_paro":
         resultado["nota_clave"] = "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas."
     if fuente.get("perfil") == "imf_serie":
@@ -204,8 +220,9 @@ def auditar(revalidar: bool = False) -> dict:
         grupo["conjuntos"] += 1
         grupo["codigos"].update(s["codigos_territorios"])
         grupo["variables"].update(s["codigos_indicadores"])
-        grupo["desde"] = min(grupo["desde"], s["desde"])
-        grupo["hasta"] = max(grupo["hasta"], s["hasta"])
+        if s['desde'] is not None:
+            grupo["desde"] = min(grupo["desde"], s["desde"])
+            grupo["hasta"] = max(grupo["hasta"], s["hasta"])
         grupo["celdas"] += s["celdas_numericas_no_nulas"]
     for grupo in por_proveedor.values():
         grupo["territorios_o_agregados"] = len(grupo["codigos"])

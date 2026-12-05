@@ -3,10 +3,14 @@ from __future__ import annotations
 
 import csv
 import io
+import gzip
+import hashlib
+import heapq
 import json
 import logging
 import math
 import re
+import subprocess
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
@@ -18,6 +22,25 @@ from pypdf.errors import LimitReachedError, PdfReadError
 
 class ArchivoInvalido(ValueError):
     """El contenido no coincide con el contrato declarado."""
+
+
+def caracterizar_texto(texto: str) -> dict:
+    """Huellas de auditoría documental, sin embeddings ni recuperación RAG."""
+    palabras = re.findall(r"\w+", texto.casefold())
+    normalizado = " ".join(palabras)
+    terminos = ("econom", "monetar", "fiscal", "inflation", "inflación", "debt", "deuda",
+                "trade", "comercio", "growth", "crecimiento", "employment", "desempleo",
+                "bank", "banc", "wage", "salario", "poverty", "pobreza", "inequal", "desigual",
+                "productiv", "investment", "inversión", "energy", "energía", "crisis")
+    encontrados = [t for t in terminos if t in normalizado]
+    # Bottom-k de shingles de 8 palabras; solo para proponer revisión de similitud.
+    muestras = (int.from_bytes(hashlib.blake2b(" ".join(palabras[i:i+8]).encode(), digest_size=8).digest(), "big")
+                for i in range(max(0,len(palabras)-7)))
+    sketch = heapq.nsmallest(128, set(muestras))
+    return {"palabras": len(palabras), "sha256_texto_normalizado": hashlib.sha256(normalizado.encode()).hexdigest(),
+            "sketch_shingles8": [f"{v:016x}" for v in sketch], "terminos_economicos_detectados": encontrados,
+            "relevancia_lexica": len(encontrados)>=3,
+            "nota_relevancia": "Indicio lexical, no verificación factual ni sustituto de selección editorial"}
 
 
 def texto_bytes(datos: bytes) -> str:
@@ -75,12 +98,16 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
         finally:
             logger.handlers, logger.propagate = handlers_anteriores, propagaba
         caracteres = sum(map(len, textos))
-        if caracteres < 300:
-            raise ArchivoInvalido("PDF sin texto útil; posible necesidad de OCR")
+        caracterizacion = caracterizar_texto("\n".join(textos))
         return {"paginas": len(reader.pages), "caracteres_extraibles": caracteres,
                 "paginas_sin_texto": sum(len(t.strip()) < 50 for t in textos),
+                "caracteres_por_pagina": [len(t.strip()) for t in textos],
+                "paginas_texto_aprovechable": sum(len(t.strip())>=150 for t in textos),
+                "requiere_ocr": caracteres<300 or sum(len(t.strip())>=150 for t in textos)<len(textos)*0.25,
+                "texto_util": caracteres>=300,
                 "paginas_error_extraccion": errores_paginas,
                 "avisos_extraccion": avisos,
+                "contenido": caracterizacion,
                 "limite": "Texto extraíble no garantiza orden de lectura, tablas correctas ni ausencia de páginas escaneadas"}
     if formato == "XLSX":
         with ZipFile(ruta) as z:
@@ -95,6 +122,25 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
             return {"hojas": hojas}
         finally:
             book.close()
+    if formato == "DTA":
+        import pandas as pd
+        frame=pd.read_stata(ruta,convert_categoricals=False)
+        if frame.empty:
+            raise ArchivoInvalido("Stata sin registros")
+        return {"filas":len(frame),"columnas":list(frame.columns)}
+    if formato == "RAR":
+        if not datos.startswith(b"Rar!"):
+            raise ArchivoInvalido("Cabecera RAR ausente")
+        r=subprocess.run(['tar','-tf',str(ruta)],capture_output=True,timeout=60)
+        if r.returncode:
+            raise ArchivoInvalido("Se requiere bsdtar con soporte RAR; no se instala automáticamente")
+        miembros=[x.strip() for x in r.stdout.decode('utf-8').splitlines() if x.strip()]
+        if len(miembros)>100:
+            raise ArchivoInvalido("RAR fuera de límite de miembros")
+        for n in miembros:
+            if n.startswith(('/', '\\')) or '..' in n.replace('\\','/').split('/') or ':' in n:
+                raise ArchivoInvalido("Nombre RAR inseguro")
+        return {"miembros":miembros,"lector":"bsdtar local; solo se extraen a stdout miembros aprobados"}
     if formato == "ZIP":
         with ZipFile(ruta) as z:
             if len(z.infolist()) > 100 or sum(x.file_size for x in z.infolist()) > 256 * 1024**2:
@@ -114,14 +160,27 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
             return {"miembros": z.namelist()}
     if formato == "CSV":
         delimiter = ";" if texto.splitlines()[0].count(";") > texto.splitlines()[0].count(",") else ","
-        filas = list(csv.reader(io.StringIO(texto), delimiter=delimiter))
-        if len(filas) < 2 or max(map(len, filas)) < 2:
+        lector = csv.reader(io.StringIO(texto), delimiter=delimiter)
+        cabecera = next(lector, [])
+        cantidad, columnas = 1, len(cabecera)
+        for fila in lector:
+            cantidad += 1
+            columnas = max(columnas,len(fila))
+        if cantidad < 2 or columnas < (1 if perfil=='csv_lista' else 2):
             raise ArchivoInvalido("CSV sin tabla útil")
-        if perfil == "fred" and (filas[0][0] != "observation_date" or len(filas[0]) != 2):
+        if perfil == "fred" and (cabecera[0] != "observation_date" or len(cabecera) != 2):
             raise ArchivoInvalido("Contrato de FRED inesperado")
-        if perfil == "ocde" and not {"REF_AREA", "TIME_PERIOD", "OBS_VALUE"}.issubset(filas[0]):
+        if perfil == "ocde" and not {"REF_AREA", "TIME_PERIOD", "OBS_VALUE"}.issubset(cabecera):
             raise ArchivoInvalido("Contrato SDMX CSV inesperado")
-        return {"filas_fisicas": len(filas), "columnas_maximas": max(map(len, filas)), "separador": delimiter}
+        if perfil == "gmd" and not {"countryname","ISO3","year","nGDP","rGDP"}.issubset(cabecera):
+            raise ArchivoInvalido("Contrato GMD inesperado")
+        contratos={"wid":{"country","variable","percentile","year","value"},
+                   "owid":{"Entity","Code","Year"},
+                   "ilostat":{"ref_area","indicator","time","obs_value"},
+                   "ecb_csv":{"TIME_PERIOD","OBS_VALUE"}}
+        if perfil in contratos and not contratos[perfil].issubset(cabecera):
+            raise ArchivoInvalido("Contrato de columnas inesperado para la fuente")
+        return {"filas_fisicas": cantidad, "columnas_maximas": columnas, "separador": delimiter}
     if formato == "JSON":
         obj = json.loads(texto)
         if not isinstance(obj, (dict, list)) or not obj:
@@ -138,7 +197,14 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
     if formato == "TXT":
         if len(texto.strip()) < 300 or "\0" in texto:
             raise ArchivoInvalido("TXT sin texto útil")
-        return {"caracteres": len(texto), "lineas": len(texto.splitlines())}
+        return {"caracteres": len(texto), "lineas": len(texto.splitlines()), "contenido": caracterizar_texto(texto)}
+    if formato == "GZ":
+        with gzip.open(ruta,"rb") as f:
+            contenido=f.read(256*1024**2+1)
+        if len(contenido)>256*1024**2:
+            raise ArchivoInvalido("GZIP excede límite descomprimido")
+        texto_bytes(contenido)
+        return {"bytes_descomprimidos":len(contenido),"sha256_descomprimido":hashlib.sha256(contenido).hexdigest()}
     if formato == "HTML":
         texto = texto_bytes(datos)
         if not re.search(r"<(?:html|!doctype)", texto, re.I):

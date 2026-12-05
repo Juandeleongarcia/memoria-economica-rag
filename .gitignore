@@ -86,6 +86,9 @@ logs/
 *.onnx
 *.zip
 *.7z
+*.rar
+*.dta
+*.gz
 
 # Materiales docentes: el directorio real es hermano del repositorio.
 # Estas reglas evitan además incorporar copias accidentales.

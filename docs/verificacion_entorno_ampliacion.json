@@ -1,0 +1,69 @@
+{
+  "fecha_utc": "2026-12-05T18:02:36.757431+00:00",
+  "python": "3.13.7",
+  "plataforma": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.50.4",
+  "versiones": {
+    "faiss-cpu": "1.16.0",
+    "fastapi": "0.165.1",
+    "fonttools": "4.69.1",
+    "groq": "1.7.0",
+    "httpx": "0.28.1",
+    "numpy": "2.5.5",
+    "openpyxl": "3.1.5",
+    "pandas": "3.1.1",
+    "pypdf": "7.1.1",
+    "pydantic": "2.14.4",
+    "python-dotenv": "1.2.4",
+    "sentence-transformers": "6.3.0",
+    "starlette": "1.10.0",
+    "torch": "2.15.0+cpu",
+    "uvicorn": "0.54.0",
+    "transformers": "5.24.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "pip": "25.2",
+    "setuptools": "78.1.0",
+    "truststore": "0.10.5"
+  },
+  "comprobaciones": [
+    {
+      "nombre": "sqlite_fts5",
+      "correcto": true,
+      "detalle": "SQLite 3.50.4: SQL parametrizado y FTS5 con MATCH/bm25 correctos"
+    },
+    {
+      "nombre": "faiss",
+      "correcto": true,
+      "detalle": "FAISS: vecino esperado y serialización en memoria correctos"
+    },
+    {
+      "nombre": "sentence_transformers",
+      "correcto": true,
+      "detalle": "Sentence Transformers/PyTorch CPU: inferencia sintética correcta; E5-small no descargado ni probado"
+    },
+    {
+      "nombre": "fastapi",
+      "correcto": true,
+      "detalle": "FastAPI TestClient: salud JSON 200, errores 404/405 y OpenAPI correctos; Streamlit ausente; RAG no disponible"
+    },
+    {
+      "nombre": "groq_sdk_simulado",
+      "correcto": true,
+      "detalle": "Cliente modular Groq: respuesta simulada correcta; sin red ni credenciales reales; modelo único GPT-OSS 120B"
+    },
+    {
+      "nombre": "formatos_y_dotenv",
+      "correcto": true,
+      "detalle": "PDF, Excel, pandas y dotenv: operaciones sintéticas en memoria correctas"
+    }
+  ],
+  "limites": [
+    "Esta comprobación no lee .env ni utiliza una clave real.",
+    "Esta prueba no descarga fuentes ni modelos; el corpus real se audita por separado.",
+    "E5-small no se comprueba; la API real de Groq tiene un informe separado.",
+    "El RAG está pendiente; GPT-OSS 120B es el único LLM seleccionado.",
+    "Frontend HTML/CSS/JavaScript y Plotly.js pendientes; no hay prueba de navegador.",
+    "TestClient valida la API local; el arranque HTTP real se verifica por separado."
+  ]
+}

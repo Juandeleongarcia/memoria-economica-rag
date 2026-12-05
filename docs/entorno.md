@@ -182,3 +182,12 @@ usan `.cache/tmp` cuando los temporales de Windows no son escribibles en la sesi
 Referencias: [pruebas de FastAPI](https://fastapi.tiangolo.com/tutorial/testing/),
 [servidor ASGI](https://fastapi.tiangolo.com/deployment/manually/) y
 [paquete FastAPI](https://pypi.org/project/fastapi/).
+
+## Ampliación del corpus: punto de control
+
+Sin nuevas bibliotecas en esta ampliación. Se reutilizan openpyxl, pandas, pypdf,
+httpx, truststore y bsdtar de Windows para el DTA de ETD. Las 34 regresiones pasan
+con temporales en `.cache/tmp`; `pip check` no detecta conflictos. Las seis pruebas
+de infraestructura pasan en `verificacion_entorno_ampliacion.json`. El sandbox
+bloqueó los sockets internos de TestClient; se interrumpió esa ejecución y se
+repitió autorizadamente con localhost. No se descargó E5 ni se llamó a Groq.

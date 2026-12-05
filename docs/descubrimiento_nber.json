@@ -1,0 +1,6 @@
+{
+  "fecha_utc": "2026-12-05",
+  "url": "https://www.nber.org/research/data/nber-macrohistory-i-production-commodities",
+  "http": 403,
+  "decision": "No eludir acceso. Se conserva la serie histórica NBER ya adquirida a través del distribuidor FRED; no se afirma descarga de la base NBER completa."
+}

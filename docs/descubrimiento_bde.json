@@ -1,0 +1,128 @@
+{
+  "fecha_utc": "2026-12-05T17:10:38.000031+00:00",
+  "seleccion": "Colección institucional curada, no búsqueda sistemática exhaustiva",
+  "peticiones": [
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-1998.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:19.565430+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-1999.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:20.609523+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2000.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:21.453956+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2002.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:22.326818+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2005.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:23.198947+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2007.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:23.956297+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2008.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:24.723823+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2009.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:25.748159+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2010.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:26.790171+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2011.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:27.931533+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2012.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:28.668375+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2013.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:29.766760+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2014.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:31.006682+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2015.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:32.663458+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2017.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:33.402079+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2019.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:34.591117+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2021.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:35.762651+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2022.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:36.501750+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2023.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:37.207478+00:00"
+    },
+    {
+      "url": "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2025.html",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:37.955223+00:00"
+    }
+  ],
+  "recursos_incorporados": [
+    "bde_anual_1998",
+    "bde_anual_1999",
+    "bde_anual_2000",
+    "bde_anual_2002",
+    "bde_anual_2005",
+    "bde_anual_2007",
+    "bde_anual_2008",
+    "bde_anual_2009",
+    "bde_anual_2010",
+    "bde_anual_2011",
+    "bde_anual_2012",
+    "bde_anual_2013",
+    "bde_anual_2014",
+    "bde_anual_2015",
+    "bde_anual_2017",
+    "bde_anual_2019",
+    "bde_anual_2021",
+    "bde_anual_2022",
+    "bde_anual_2023",
+    "bde_anual_2025"
+  ]
+}

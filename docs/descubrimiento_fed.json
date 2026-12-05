@@ -1,0 +1,88 @@
+{
+  "fecha_utc": "2026-12-05T17:10:12.176658+00:00",
+  "seleccion": "Colección institucional curada, no búsqueda sistemática exhaustiva",
+  "peticiones": [
+    {
+      "url": "https://www.federalreservehistory.org/time-period/feds-formative-years",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:06.226435+00:00"
+    },
+    {
+      "url": "https://www.federalreservehistory.org/time-period/great-depression",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:07.513158+00:00"
+    },
+    {
+      "url": "https://www.federalreservehistory.org/time-period/wwii-and-after",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:08.487879+00:00"
+    },
+    {
+      "url": "https://www.federalreservehistory.org/time-period/after-the-accord",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:09.424995+00:00"
+    },
+    {
+      "url": "https://www.federalreservehistory.org/time-period/great-inflation",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:10.301720+00:00"
+    },
+    {
+      "url": "https://www.federalreservehistory.org/time-period/great-moderation",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:11.257635+00:00"
+    },
+    {
+      "url": "https://www.federalreservehistory.org/time-period/great-recession-and-after",
+      "http": 200,
+      "fecha": "2026-12-05T17:10:12.157418+00:00"
+    }
+  ],
+  "recursos_incorporados": [
+    "fed_feds_formative_years",
+    "fed_mcfadden_act",
+    "fed_liberty_bonds",
+    "fed_reserve_banks_open",
+    "fed_reserve_bank_organization_committee",
+    "fed_federal_reserve_act_signed",
+    "fed_recession_of_1937_38",
+    "fed_banking_act_of_1935",
+    "fed_gold_reserve_act",
+    "fed_glass_steagall_act",
+    "fed_emergency_banking_act_of_1933",
+    "fed_bank_holiday_of_1933",
+    "fed_emergency_lending_13_3",
+    "fed_banking_act_of_1932",
+    "fed_reconstruction_finance_corporation",
+    "fed_banking_panics_1931_33",
+    "fed_wwii_to_the_treasury_fed_accord",
+    "fed_employment_act_of_1946",
+    "fed_japanese_during_wwii",
+    "fed_feds_role_during_wwii",
+    "fed_treas_fed_accord_to_mid1960s",
+    "fed_bank_holding_company_act_of_1956",
+    "fed_treasury_fed_accord",
+    "fed_garn_st_germain_act",
+    "fed_recession_of_1981_82",
+    "fed_monetary_control_act_of_1980",
+    "fed_savings_and_loan_crisis",
+    "fed_anti_inflation_measures",
+    "fed_humphrey_hawkins_act",
+    "fed_fed_reform_act_of_1977",
+    "fed_community_reinvestment_act",
+    "fed_smithsonian_agreement",
+    "fed_great_moderation",
+    "fed_september_11",
+    "fed_gramm_leach_bliley_act",
+    "fed_ltcm_near_failure",
+    "fed_hoepa",
+    "fed_riegle_neal_act_of_1994",
+    "fed_fdicia",
+    "fed_stock_market_crash_of_1987",
+    "fed_continental_illinois",
+    "fed_great_recession_and_its_aftermath",
+    "fed_dodd_frank_act",
+    "fed_support_for_specific_institutions",
+    "fed_fed_credit_programs"
+  ]
+}

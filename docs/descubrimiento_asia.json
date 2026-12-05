@@ -1,0 +1,41 @@
+{
+  "fecha_utc": "2026-12-05T17:28:38.925066+00:00",
+  "peticiones": [
+    {
+      "url": "https://www.adb.org/publications/asian-development-outlook-1997-1998",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:35.732073+00:00"
+    },
+    {
+      "url": "https://www.adb.org/publications/asian-development-outlook-2015-financing-asias-future-growth",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:36.475974+00:00"
+    },
+    {
+      "url": "https://www.adb.org/publications/asian-development-outlook-2020-innovation-asia",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:37.389015+00:00"
+    },
+    {
+      "url": "https://www.adb.org/publications/asian-development-outlook-april-2025",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:38.151369+00:00"
+    },
+    {
+      "url": "https://www.adb.org/publications/asian-development-outlook-april-2026",
+      "http": 200,
+      "fecha": "2026-12-05T17:28:38.892290+00:00"
+    }
+  ],
+  "seleccionados": [
+    "adb_ado_1998",
+    "adb_ado_2015",
+    "adb_ado_2020",
+    "adb_ado_2025",
+    "adb_ado_2026",
+    "boj_entreguerras",
+    "boj_politica_entreguerras",
+    "wb_china_pobreza",
+    "wb_china_reformas"
+  ]
+}
