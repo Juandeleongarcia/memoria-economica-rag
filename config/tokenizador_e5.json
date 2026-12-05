@@ -1,0 +1,15 @@
+{
+  "modelo": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "ruta_local": "models/tokenizers/multilingual-e5-small/tokenizer.json",
+  "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+  "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json",
+  "licencia": "MIT según ficha del modelo",
+  "solo_tokenizador": true,
+  "limite_modelo": 512,
+  "max_tokens_fragmento": 448,
+  "objetivo_tokens_cuerpo": 360,
+  "solapamiento_tokens": 48,
+  "contexto_max_tokens": 64,
+  "min_tokens_fragmento": 64
+}

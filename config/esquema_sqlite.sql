@@ -1,4 +1,5 @@
--- Diseño v1, validado en memoria. No carga datos ni crea una base persistente.
+-- Esquema base compatible con las pruebas originales. La migración 002 añade
+-- procesamiento persistente, revisiones y trazabilidad incremental.
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE fuentes (
@@ -17,7 +18,7 @@ CREATE TABLE archivos (
     fuente_id TEXT NOT NULL REFERENCES fuentes,
     sha256 TEXT NOT NULL UNIQUE CHECK(length(sha256)=64),
     ruta_local TEXT NOT NULL UNIQUE,
-    formato TEXT NOT NULL CHECK(formato IN ('PDF','TXT','CSV','XLSX','JSON','HTML','ZIP')),
+    formato TEXT NOT NULL CHECK(formato IN ('PDF','TXT','CSV','XLSX','XLS','JSON','HTML','ZIP','DTA','RAR','GZ')),
     bytes INTEGER NOT NULL CHECK(bytes>0),
     descargado_utc TEXT NOT NULL,
     url_descarga TEXT NOT NULL,
