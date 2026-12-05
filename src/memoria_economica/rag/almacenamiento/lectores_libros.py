@@ -38,26 +38,29 @@ def tabla_simple(f):
             dims={};flags={};estado='no_clasificado';nombre=codigo
             if fid=='mpd_2023':
                 etiqueta='Real GDP per capita, PPP 2011 international $' if codigo=='gdppc' else 'Population, thousands of persons'
-                estado='reconstruccion_historica' if int(p)<1960 else 'no_clasificado';dims={};nombre='PIB real por habitante' if codigo=='gdppc' else 'Población'
+                # MPD combina reconstrucciones y estadísticas modernas; no existe
+                # flag por celda. La antigüedad no prueba cómo se estimó un valor.
+                estado='no_clasificado';dims={};nombre='PIB real por habitante' if codigo=='gdppc' else 'Población'
             elif fid=='jst_r6':
                 etiqueta=JST_UNIDADES.get(codigo,'Nominal millions of local currency (consult country notes)' if codigo in JST_DINERO else 'Nominal return as fraction (ratio)' if codigo in JST_RETORNOS else 'Binary event / flag' if codigo in {'peg','peg_strict','crisisJST','crisisJST_old'} or codigo.endswith(('_ipolated','_interp')) else 'No suministrada; JST documentation pages 6–7 and country notes')
                 flags={k:r.get(k) for k in ['peg_type','peg_base','rent_ipolated','housing_capgain_ipolated','eq_capgain_interp','eq_tr_interp','eq_dp_interp']};dims={'metodo_fronteras':'Consultar notas específicas del país; sin homogeneización propia'}
                 if codigo in JST_RETORNOS and any(r.get(k)=='1' for k in ['housing_capgain_ipolated' if codigo.startswith('housing') else 'eq_tr_interp' if codigo.startswith('eq') else '_']):estado='estimado'
             else:
-                variable=r['var'];dims={'sector':codigo,'War flag':r.get('War flag')};nombre=variable+' | '+codigo
-                etiqueta={'VA':'Value added, millions of current local currency','VAK':'Value added, millions of constant 2015 local currency','EMP':'Employment, thousands of persons'}.get(variable,'No suministrada: '+variable)
+                variable=r['var'];dims={'sector':codigo};flags={'War flag':r.get('War flag')};nombre=variable+' | '+codigo
+                etiqueta={'VA':'Value added, millions of current local currency','VA_Q15':'Value added, millions of constant 2015 local currency','EMP':'Employment, thousands of persons'}.get(variable,'No suministrada: '+variable)
                 codigo=variable;estado='no_clasificado'
             valor=r.get(nombre.split(' | ')[-1] if fid=='etd_2023' else codigo)
             u=interpretar_unidad(etiqueta)
             if fid=='mpd_2023' and codigo=='gdppc':u.update(precios='constantes',anio_base=2011,anio_ppa=2011)
-            yield Registro(t,p,codigo,valor,a['ruta_local'],{'hoja':hoja,'fila':n,'columna':nombre.split(' | ')[-1] if fid=='etd_2023' else codigo},nombre=nombre,nombre_territorio=r.get('country',''),unidad=u,dimensiones=dims,flags=flags,estado=estado,metadatos={'referencia_metodologia':'mpd_metadatos' if fid=='mpd_2023' else 'jst_documentacion; páginas 6–7 y notas por país' if fid=='jst_r6' else 'ETD Introduction; native values, no conversion'})
+            etiqueta_nativa={'VA':'Gross value added at current basic prices','VA_Q15':'Gross value added at constant 2015 prices','EMP':'Number of persons engaged'}.get(codigo,nombre)
+            yield Registro(t,p,codigo,valor,a['ruta_local'],{'hoja':hoja,'fila':n,'columna':nombre.split(' | ')[-1] if fid=='etd_2023' else codigo},nombre=etiqueta_nativa if fid=='etd_2023' else nombre,nombre_territorio=r.get('country',''),unidad=u,dimensiones=dims,flags=flags,estado=estado,metadatos={'referencia_metodologia':'mpd_metadatos' if fid=='mpd_2023' else 'jst_documentacion; páginas 6–7 y notas por país' if fid=='jst_r6' else 'ETD Notes, metadata rows 19–21; native values, no conversion'})
     if fid=='mpd_2023':
         it=filas(RAIZ/a['ruta_local'],'Regional data');next(it);_,cab=next(it)
         u=interpretar_unidad('Real GDP per capita, PPP 2011 international $',precios='constantes',anio_base=2011,anio_ppa=2011)
         for n,row in it:
             if not row or not row[0] or not re.fullmatch(r'\d{4}',row[0]):continue
             for c in range(1,min(len(cab),len(row))):
-                if cab[c] and row[c] is not None:yield Registro('MPD_REGION:'+cab[c],row[0],'gdppc',row[c],a['ruta_local'],{'hoja':'Regional data','fila':n,'columna':c+1},nombre='PIB real por habitante',nombre_territorio=cab[c],unidad=u,dimensiones={'agregacion':'Regional GDPpc based on all available estimates, native MPD'},estado='reconstruccion_historica' if int(row[0])<1960 else 'no_clasificado')
+                if cab[c] and row[c] is not None:yield Registro('MPD_REGION:'+cab[c],row[0],'gdppc',row[c],a['ruta_local'],{'hoja':'Regional data','fila':n,'columna':c+1},nombre='PIB real por habitante',nombre_territorio=cab[c],unidad=u,dimensiones={'agregacion':'Regional GDPpc based on all available estimates, native MPD'},estado='no_clasificado')
 
 
 def hfs(f):
@@ -90,7 +93,7 @@ def etd_dta(f):
                 n+=1;r=dict(zip(frame.columns,row));var=r['Variable']
                 for col in frame.columns[3:]:
                     valor=r[col]
-                    etiqueta={'VA':'Millions of current local currency','VAK':'Millions of constant 2015 local currency','EMP':'Thousands of persons employed'}.get(var,'No suministrada: '+var)
+                    etiqueta={'VA':'Millions of current local currency','VA_Q15':'Millions of constant 2015 local currency','EMP':'Thousands of persons employed'}.get(var,'No suministrada: '+var)
                     yield Registro(str(r['Country']),str(int(r['Year'])),var,repr(valor) if isinstance(valor,float) else valor,a['ruta_local'],{'fila_stata':n,'variable':col},nombre=var,unidad=interpretar_unidad(etiqueta),dimensiones={'sector':col},metadatos={'precision':'repr binario Stata; no redondeo adicional'})
 
 
@@ -127,6 +130,11 @@ def periodo_boe(row,freq,anio):
         for c in (0,1):
             if v(c) and re.fullmatch(r'\d{4}',v(c)) and 1000<=int(v(c))<=2100:return v(c),int(v(c)),c
     elif freq in {'Q','M'}:
+        if v(0) and re.fullmatch(r'\d{5}(?:\.0)?',v(0)):
+            from openpyxl.utils.datetime import from_excel
+            fecha=from_excel(float(v(0)))
+            return (f'{fecha.year}Q{(fecha.month-1)//3+1}' if freq=='Q' else f'{fecha.year}-{fecha.month:02}'),fecha.year,0
+        if v(0) and re.fullmatch(r'\d{4}[- ]?Q[1-4]',v(0)):return v(0),int(v(0)[:4]),0
         if v(0) and re.fullmatch(r'\d{4}',v(0)):anio=int(v(0))
         sub=v(1)
         if anio and sub:
@@ -148,12 +156,17 @@ def boe(f):
     a=f['archivos'][0];p=RAIZ/a['ruta_local']
     for hoja in hojas(p):
         if not re.match(r'^[AQMWD]\d',hoja):continue
-        freq=hoja[0];encabezados=[];anio=None;inicio=None;columnas={};ultimo_texto={}
+        freq=hoja[0];encabezados=[];anio=None;inicio=None;columnas={};atributos={};ultimo_periodo=None;bloque=1;intermedio=[]
         for n,row in filas(p,hoja):
             periodo,anio,yc=periodo_boe(row,freq,anio)
             if periodo is None:
                 if inicio is None:encabezados.append((n,row))
+                else:intermedio.append((n,row));intermedio=intermedio[-20:]
                 continue
+            if ultimo_periodo and periodo<=ultimo_periodo:
+                bloque+=1
+                if intermedio:encabezados=intermedio;columnas={};atributos={};inicio=None
+            ultimo_periodo=periodo;intermedio=[]
             if inicio is None:
                 inicio=n
                 # Solo cabeceras antes de los datos. Se conservan filas completas para revisión.
@@ -165,17 +178,18 @@ def boe(f):
                 if c<=yc or valor is None:continue
                 # D1 incluye códigos de mes/año/día auxiliares, que no son tipos de interés.
                 if hoja.startswith('D1.') and c!=2:continue
-                cab=columnas.get(c,[]);nombre=' | '.join(cab) or hoja+f' columna {c+1}'
-                if len(nombre)>2500:nombre=nombre[-2500:]
-                utexto=' | '.join(v for _,hr in encabezados for i,v in enumerate(hr) if v and (i==c or i==0 and any(x in v.lower() for x in ('£','units','million'))))
-                if hoja.startswith('D1.'):utexto='Percent per year; Bank Rate definition in sheet D1'
-                u=interpretar_unidad(utexto or 'Unidad sin desambiguar; consultar hoja y cabeceras')
-                # Contexto geográfico nativo; no atribuir Inglaterra histórica al Reino Unido actual.
-                texto=nombre.lower();t='BOE:geografia_segun_cabeceras'
-                if 'england' in texto and 'uk' not in texto:t='BOE:England'
-                elif 'great britain' in texto and 'uk' not in texto:t='BOE:Great Britain'
-                elif any(x in texto for x in ('uk','sterling','bank rate')) or hoja.startswith(('Q','M','D','W')):t='GBR'
-                yield Registro(t,periodo,hoja+f'|col_{c+1}',valor,a['ruta_local'],{'hoja':hoja,'fila':n,'columna':c+1},nombre=nombre,frecuencia='D' if freq in {'W','D'} else freq,unidad=u,dimensiones={'hoja':hoja,'columna':c+1,'frecuencia_nativa':freq,'calendario':'fecha observada; sin rellenar fines de semana' if freq in {'W','D'} else 'periodo de la hoja; revisar notas fiscales'},metadatos={'cabeceras':encabezados,'fronteras':'Ver cabeceras; no homogeneizadas','unidad_desambiguada':False},estado='no_clasificado')
+                if c not in atributos:
+                    cab=columnas.get(c,[]);nombre=(' | '.join(cab) or hoja+f' columna {c+1}')[-2500:]
+                    utexto=' | '.join(v for _,hr in encabezados for i,v in enumerate(hr) if v and (i==c or i==0 and any(x in v.lower() for x in ('£','units','million'))))
+                    if hoja.startswith('D1.'):utexto='Percent per year; Bank Rate definition in sheet D1'
+                    u=interpretar_unidad(utexto or 'Unidad sin desambiguar; consultar hoja y cabeceras');texto=nombre.lower();t='BOE:geografia_segun_cabeceras'
+                    if 'england' in texto and 'uk' not in texto:t='BOE:England'
+                    elif 'great britain' in texto and 'uk' not in texto:t='BOE:Great Britain'
+                    elif any(x in texto for x in ('uk','sterling','bank rate')) or hoja.startswith(('Q','M','D','W')):t='GBR'
+                    md={'cabeceras_columna':[(hn,hr[c]) for hn,hr in encabezados if c<len(hr) and hr[c]],'contexto_hoja':[(hn,hr[:2]) for hn,hr in encabezados[:3]],'fronteras':'Ver cabeceras; no homogeneizadas','unidad_desambiguada':False}
+                    atributos[c]=(nombre,u,t,md)
+                nombre,u,t,md=atributos[c]
+                yield Registro(t,periodo,hoja+f'|col_{c+1}',valor,a['ruta_local'],{'hoja':hoja,'fila':n,'columna':c+1},nombre=nombre,frecuencia='D' if freq in {'W','D'} else freq,unidad=u,dimensiones={'hoja':hoja,'columna':c+1,'bloque_nativo':bloque,'frecuencia_nativa':freq,'calendario':'fecha observada; sin rellenar fines de semana' if freq in {'W','D'} else 'periodo de la hoja; revisar notas fiscales'},metadatos=md,estado='no_clasificado')
 
 
 def leer_libro(f,fuentes):

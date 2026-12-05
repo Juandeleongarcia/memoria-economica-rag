@@ -41,39 +41,49 @@ def leer(f,fuentes):
         a=next(x for x in f['archivos'] if x['formato']=='CSV' and Path(x['ruta_local']).name.startswith('API_'))
         meta=next((x for x in f['archivos'] if x['formato']=='CSV' and Path(x['ruta_local']).name.startswith('Metadata_Indicator')),None)
         md=next(iter(csv_filas(meta)),(0,{}))[1] if meta else {}
+        unidades={}
         for n,r in csv_filas(a,saltar_wb=True):
+            codigo=r['Indicator Code']
+            if codigo not in unidades:unidades[codigo]=interpretar_unidad('persons' if codigo=='SP.POP.TOTL' else r['Indicator Name'])
             for periodo,valor in r.items():
                 if re.fullmatch(r'\d{4}',periodo):
-                    u=interpretar_unidad('persons' if r['Indicator Code']=='SP.POP.TOTL' else r['Indicator Name'])
+                    u=unidades[codigo]
                     yield Registro(r['Country Code'],periodo,r['Indicator Code'],valor,a['ruta_local'],{'fila_csv':n,'columna':periodo},nombre=r['Indicator Name'],nombre_territorio=r['Country Name'],unidad=u,definicion=md.get('Indicator Description',''),metadatos=md,estado='estimado' if 'modeled ILO estimate' in r['Indicator Name'] or 'modelled ILO estimate' in r['Indicator Name'] else 'no_clasificado')
     elif perfil=='gmd':
         meta={r['variables']:r for _,r in csv_filas(auxiliar(fuentes,'gmd_variables'))}
-        excluidos={'countryname','ISO3','id','year','income_group'}
+        excluidos={'countryname','ISO3','id','year','income_group'};unidades={}
         for n,r in csv_filas(a):
             for codigo,valor in r.items():
                 if codigo in excluidos or codigo.startswith('forecast_'):continue
                 md=meta.get(codigo,{})
                 flag=r.get('forecast_'+codigo)
-                u=interpretar_unidad(md.get('units','Indicador binario de crisis' if 'Crisis' in codigo else 'No suministrada'))
-                if codigo=='pop':u.update(magnitud='personas',precios='no_aplica',ajuste_ppa='no')
-                if codigo.startswith(('nGDP','rGDP')):
-                    u.update(magnitud='moneda_por_persona' if '_pc' in codigo else 'moneda',precios='constantes' if codigo.startswith('rGDP') else 'corrientes',ajuste_ppa='no')
-                    u['base_no_suministrada']='No se presupone año base común de las series reales'
+                if codigo not in unidades:
+                    u=interpretar_unidad(md.get('units','Indicador binario de crisis' if 'Crisis' in codigo else 'No suministrada'))
+                    if codigo=='pop':u.update(magnitud='personas',precios='no_aplica',ajuste_ppa='no')
+                    if codigo.startswith(('nGDP','rGDP')):
+                        u.update(magnitud='moneda_por_persona' if '_pc' in codigo else 'moneda',precios='constantes' if codigo.startswith('rGDP') else 'corrientes',ajuste_ppa='no')
+                        u['base_no_suministrada']='No se presupone año base común de las series reales'
+                    unidades[codigo]=u
+                u=unidades[codigo]
                 yield Registro(r['ISO3'],r['year'],codigo,valor,a['ruta_local'],{'fila_csv':n,'columna':codigo},nombre=md.get('definition',codigo),nombre_territorio=r['countryname'],unidad=u,estado='prevision' if flag in {'1','1.0'} else 'no_clasificado',flags={'forecast':flag,'income_group':r.get('income_group')},definicion=md.get('definition',''),metadatos=md)
     elif perfil=='wid':
         ma=auxiliar(fuentes,fid+'_meta');meta={}
         if ma:
             for _,r in csv_filas(ma,';'):meta[(r['variable'],r.get('age'),r.get('pop'))]=r
+        unidades={}
         for n,r in csv_filas(a,';'):
-            md=meta.get((r['variable'],r.get('age'),r.get('pop')),{})
-            yield Registro(r['country'],r['year'],r['variable'],r['value'],a['ruta_local'],{'fila_csv':n,'columna':'value'},nombre=md.get('shortname',r['variable']),unidad=interpretar_unidad(md.get('unit','No suministrada')),dimensiones={k:r.get(k) for k in ('percentile','age','pop')},flags={'data_quality':r.get('data_quality')},definicion=md.get('technicaldes',''),metadatos=md)
+            clave=(r['variable'],r.get('age'),r.get('pop'));md=meta.get(clave,{})
+            if clave not in unidades:unidades[clave]=interpretar_unidad(md.get('unit','No suministrada'))
+            yield Registro(r['country'],r['year'],r['variable'],r['value'],a['ruta_local'],{'fila_csv':n,'columna':'value'},nombre=md.get('shortname',r['variable']),unidad=unidades[clave],dimensiones={k:r.get(k) for k in ('percentile','age','pop')},flags={'data_quality':r.get('data_quality')},definicion=md.get('technicaldes',''),metadatos=md)
     elif perfil=='owid':
         ma=auxiliar(fuentes,fid+'_meta');meta=objeto(ma) if ma else {}
+        unidades={}
         for n,r in csv_filas(a):
             for codigo,valor in r.items():
                 if codigo in {'Entity','Code','Year'}:continue
                 md=meta.get('columns',{}).get(codigo,{})
-                yield Registro(r.get('Code') or 'OWID:'+r['Entity'],r['Year'],codigo,valor,a['ruta_local'],{'fila_csv':n,'columna':codigo},nombre=codigo,nombre_territorio=r['Entity'],unidad=interpretar_unidad(md.get('unit','No suministrada')),definicion=str(md.get('descriptionShort','')),metadatos=md)
+                if codigo not in unidades:unidades[codigo]=interpretar_unidad(md.get('unit','No suministrada'))
+                yield Registro(r.get('Code') or 'OWID:'+r['Entity'],r['Year'],codigo,valor,a['ruta_local'],{'fila_csv':n,'columna':codigo},nombre=codigo,nombre_territorio=r['Entity'],unidad=unidades[codigo],definicion=str(md.get('descriptionShort','')),metadatos=md)
     elif perfil in {'ilostat','ocde','ecb_csv','fred'} or fid=='ine_paro':
         for n,r in csv_filas(a,';' if fid=='ine_paro' else ','):
             flags={};estado='no_clasificado';ajuste='DESCONOCIDO';dims={};md={}

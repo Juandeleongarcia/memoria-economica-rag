@@ -23,7 +23,7 @@ def conectar(ruta: Path = BASE_PREDETERMINADA,solo_lectura: bool = False):
         db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA synchronous=NORMAL')
     db.row_factory=sqlite3.Row
     db.execute('PRAGMA foreign_keys=ON');db.execute('PRAGMA busy_timeout=10000')
-    db.execute('PRAGMA cache_size=-65536');db.execute('PRAGMA temp_store=FILE')
+    db.execute('PRAGMA cache_size=-262144');db.execute('PRAGMA temp_store=FILE')
     return db
 
 
@@ -35,7 +35,19 @@ def inicializar(db):
         base=(RAIZ/'config/esquema_sqlite.sql').read_text(encoding='utf-8')
         migracion=(RAIZ/'config/migraciones/002_procesamiento.sql').read_text(encoding='utf-8')
         db.executescript('BEGIN IMMEDIATE;\n'+base+'\n'+migracion+'\nCOMMIT;')
-    elif version!=2:raise ValueError('Versión SQLite del proyecto no soportada')
+        version=2
+    if version==2:
+        migracion=(RAIZ/'config/migraciones/003_metadatos_series.sql').read_text(encoding='utf-8')
+        db.executescript('BEGIN IMMEDIATE;\n'+migracion+'\nCOMMIT;')
+        version=3
+    if version==3:
+        migracion=(RAIZ/'config/migraciones/004_metadatos_compartidos.sql').read_text(encoding='utf-8')
+        db.executescript('BEGIN IMMEDIATE;\n'+migracion+'\nCOMMIT;')
+        version=4
+    if version==4:
+        migracion=(RAIZ/'config/migraciones/005_indices.sql').read_text(encoding='utf-8')
+        db.executescript('BEGIN IMMEDIATE;\n'+migracion+'\nCOMMIT;')
+    elif version!=5:raise ValueError('Versión SQLite del proyecto no soportada')
 
 
 @contextlib.contextmanager

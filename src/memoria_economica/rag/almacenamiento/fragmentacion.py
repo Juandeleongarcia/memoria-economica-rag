@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from functools import lru_cache
 
 from tokenizers import Tokenizer
 
@@ -11,12 +12,18 @@ from ..ingesta.adquisicion import RAIZ,huella
 from .tipos import identidad
 
 
+@lru_cache(maxsize=1)
+def fragmentador_local(configuracion_json):
+    """Una sola copia del vocabulario por configuración y proceso."""
+    return Fragmentador(json.loads(configuracion_json))
+
+
 class Fragmentador:
     def __init__(self,config=None):
         self.config=config or json.loads((RAIZ/'config/tokenizador_e5.json').read_text(encoding='utf-8'))
         ruta=RAIZ/self.config['ruta_local']
         if not ruta.is_file() or huella(ruta)!=self.config['sha256']:raise ValueError('Tokenizador E5 ausente o hash incorrecto; preparar explícitamente solo vocabulario')
-        self.t=Tokenizer.from_file(str(ruta));self.t.no_truncation();self.t.no_padding();self.huella=identidad('fragmentador-1',self.config)
+        self.t=Tokenizer.from_file(str(ruta));self.t.no_truncation();self.t.no_padding();self.huella=identidad('fragmentador-2',self.config)
 
     def contar(self,texto):return len(self.t.encode(texto).ids)
 
@@ -57,12 +64,14 @@ class Fragmentador:
                 if x>=b:break
                 if y>a:refs.append({'pagina':p['numero'],'inicio':max(0,a-x),'fin':min(y,b)-x,'metodo':p['metodo']})
             sha=hashlib.sha256(cuerpo.encode()).hexdigest()
+            clave_deduplicacion=identidad(sha,prefijo)
             # Deduplicación exacta dentro del documento sin perder páginas de procedencia.
-            if sha in vistos:
-                vistos[sha]['referencias_adicionales'].extend(refs)
+            # Un contexto de sección distinto puede cambiar el significado.
+            if clave_deduplicacion in vistos:
+                vistos[clave_deduplicacion]['referencias_adicionales'].extend(refs)
             else:
                 frag={'ordinal':ordinal,'texto':cuerpo,'sha256':sha,'inicio':a,'fin':b,'seccion':ultima,'tokens':self.contar(entrada),'entrada_e5':entrada,'referencias':refs,'referencias_adicionales':[]}
-                vistos[sha]=frag;ordinal+=1
+                vistos[clave_deduplicacion]=frag;ordinal+=1
             if fin==n:break
             inicio=max(inicio+1,fin-self.config['solapamiento_tokens'])
         yield from vistos.values()

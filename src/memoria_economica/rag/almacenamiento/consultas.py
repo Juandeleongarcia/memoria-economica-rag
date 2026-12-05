@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from contextlib import AbstractContextManager
 
 from .base import BASE_PREDETERMINADA,conectar
@@ -11,7 +12,8 @@ ABSTENCION='No dispongo de evidencia suficiente para responder'
 
 
 class EvidenciaInsuficiente(ValueError):
-    def __init__(self,detalle):super().__init__(ABSTENCION+': '+detalle)
+    def __init__(self,detalle):
+        super().__init__(ABSTENCION);self.detalle=detalle
 
 
 class SeleccionAmbigua(ValueError):pass
@@ -25,6 +27,11 @@ class Consultas(AbstractContextManager):
         r=self._db.execute('SELECT territorio_id FROM territorios WHERE territorio_id=?',(texto,)).fetchone()
         if r:return r[0]
         opciones={r[0] for r in self._db.execute('SELECT territorio_id FROM alias_globales_territorios WHERE alias=?',(normalizar_nombre(texto),))}
+        if not opciones:
+            for r in self._db.execute('SELECT territorio_id,nombre,tipo FROM territorios'):
+                nombre=normalizar_nombre(r['nombre'])
+                if r['tipo']=='region':nombre=re.sub(r'^\d+\s*','',nombre)
+                if nombre==normalizar_nombre(texto):opciones.add(r['territorio_id'])
         if len(opciones)>1:raise SeleccionAmbigua('Alias territorial ambiguo: '+', '.join(sorted(opciones)))
         if not opciones:raise EvidenciaInsuficiente('territorio sin equivalencia revisada')
         return opciones.pop()
@@ -57,12 +64,13 @@ class Consultas(AbstractContextManager):
         return opciones[0]
 
     def serie(self,serie_id,desde=None,hasta=None,incluir_previsiones=False):
-        sql='''SELECT o.*,a.sha256 AS archivo_sha256,a.ruta_local,f.url_original,f.nombre AS fuente_nombre,s.fuente_id,s.codigo_original,s.territorio_id,s.indicador_id,s.unidad_id,s.frecuencia,s.ajuste_estacional,s.dimensiones_json,s.metodologia,u.etiqueta AS unidad,u.magnitud,u.escala_decimal,e.etiqueta AS edicion
+        sql='''SELECT o.*,a.sha256 AS archivo_sha256,a.ruta_local,f.url_original,f.nombre AS fuente_nombre,s.fuente_id,s.codigo_original,s.territorio_id,s.indicador_id,i.normalizado AS indicador_normalizado,s.unidad_id,s.frecuencia,s.ajuste_estacional,s.dimensiones_json,s.metodologia,u.etiqueta AS unidad,u.magnitud,u.escala_decimal,e.etiqueta AS edicion
          FROM observaciones_vigentes o JOIN series s USING(serie_id) JOIN unidades u USING(unidad_id)
+         JOIN indicadores i USING(indicador_id)
          JOIN ediciones e USING(edicion_id) JOIN archivos a USING(archivo_id) JOIN fuentes f ON f.fuente_id=s.fuente_id
          WHERE o.serie_id=?''';params=[int(serie_id)]
-        if desde:sql+=' AND o.periodo_inicio>=?';params.append(periodo_original(desde)[1] if len(str(desde))<=4 else str(desde))
-        if hasta:sql+=' AND o.periodo_inicio<=?';params.append(periodo_original(hasta)[2] if len(str(hasta))<=4 else str(hasta))
+        if desde:sql+=' AND o.periodo_inicio>=?';params.append(periodo_original(desde)[1])
+        if hasta:sql+=' AND o.periodo_inicio<=?';params.append(periodo_original(hasta)[2])
         if not incluir_previsiones:sql+=" AND o.estado<>'prevision'"
         filas=[dict(r) for r in self._db.execute(sql+' ORDER BY o.periodo_inicio,o.periodo_original',params)]
         for r in filas:r['localizador']=json.loads(r.pop('localizador_json'));r['flags']=json.loads(r.pop('flags_originales') or '{}')
@@ -83,10 +91,16 @@ class Consultas(AbstractContextManager):
         for p in puntos[1:]:compatibles(puntos[0],p,entre_territorios=True)
         return {'operacion':'comparacion','periodo':str(periodo),'filas':puntos,'politica':'Misma fuente, concepto, código, unidad, frecuencia, ajuste y dimensiones; sin conversión automática'}
 
+    def metadatos_serie(self,serie_id):
+        r=self._db.execute('''SELECT m.metadatos_json,c.contenido_json FROM metadatos_series m LEFT JOIN contenidos_metadatos c ON c.sha256=m.contenido_sha256 WHERE m.serie_id=?''',(int(serie_id),)).fetchone()
+        if r:return json.loads(r['contenido_json'] or r['metadatos_json'])
+        r=self._db.execute('''SELECT c.metadatos_json FROM codigos_indicadores c JOIN series s ON s.fuente_id=c.fuente_id AND s.codigo_original=c.codigo_original WHERE s.serie_id=?''',(int(serie_id),)).fetchone()
+        return json.loads(r[0]) if r else {}
+
     def texto_lexico(self,terminos,limite=5):
         # Términos escapados como literales FTS; no se aceptan operadores del usuario.
         palabras=str(terminos).split()[:16]
         if not palabras:return []
         consulta=' AND '.join('"'+p.replace('"','""')+'"' for p in palabras)
-        return [dict(r) for r in self._db.execute('''SELECT f.fragmento_id,f.texto,f.pagina_inicio,f.pagina_fin,f.tokens,f.seccion,d.titulo,d.autor,d.idioma,d.fecha_publicacion,d.fuente_id,s.url_original,bm25(fragmentos_fts) AS puntuacion
+        return [dict(r) for r in self._db.execute('''SELECT f.fragmento_id,f.texto,f.pagina_inicio,f.pagina_fin,f.linea_inicio,f.linea_fin,f.metodo_extraccion,f.tokens,f.seccion,json_extract(f.metadatos_json,'$.referencia_tipo') AS referencia_tipo,d.titulo,d.autor,d.idioma,d.fecha_publicacion,d.fuente_id,s.url_original,bm25(fragmentos_fts) AS puntuacion
         FROM fragmentos_fts JOIN fragmentos_vigentes f ON f.fragmento_id=fragmentos_fts.rowid JOIN documentos d USING(documento_id) JOIN fuentes s ON s.fuente_id=d.fuente_id WHERE fragmentos_fts MATCH ? ORDER BY puntuacion LIMIT ?''',(consulta,max(1,min(int(limite),50))))]

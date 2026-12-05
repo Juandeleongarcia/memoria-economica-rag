@@ -10,6 +10,7 @@ from memoria_economica.rag.almacenamiento.base import conectar,inicializar,regis
 from memoria_economica.rag.almacenamiento.economia import cargar
 from memoria_economica.rag.almacenamiento.normalizacion import Normalizador
 from memoria_economica.rag.almacenamiento.tipos import Registro,decimal_original,identidad,periodo_original
+from memoria_economica.rag.almacenamiento.consultas import Consultas
 
 
 class Persistencia(unittest.TestCase):
@@ -39,6 +40,7 @@ class Persistencia(unittest.TestCase):
         with patch('memoria_economica.rag.almacenamiento.economia.LOTE',2):
             with self.assertRaises(InterruptedError):self.ejecutar([r(1900,'1.00000000000000001'),r(1901,'2'),r(1902,'3')],limite_lotes=1)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observaciones_vigentes').fetchone()[0],0)
+
         self.ejecutar([r(1900,'1.00000000000000001'),r(1901,'2'),r(1902,'3')]);ids=[x[0] for x in self.db.execute('SELECT observacion_id FROM observaciones ORDER BY observacion_id')]
         self.assertEqual(self.ejecutar([])['estado'],'sin_cambios')
         self.assertEqual(ids,[x[0] for x in self.db.execute('SELECT observacion_id FROM observaciones ORDER BY observacion_id')])
@@ -49,6 +51,13 @@ class Persistencia(unittest.TestCase):
         self.assertEqual(self.db.execute('PRAGMA integrity_check').fetchone()[0],'ok');self.assertEqual(list(self.db.execute('PRAGMA foreign_key_check')),[])
         registrar_catalogo(self.db,{'fuentes':[]})
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observaciones_vigentes').fetchone()[0],0)
+
+    def test_limites_trimestrales_parametrizados(self):
+        self.ejecutar([Registro('ESP',f'2020Q{q}','PIB_PRUEBA',str(q),'prueba.csv',{'fila':q},frecuencia='Q') for q in range(1,5)])
+        sid=self.db.execute('SELECT serie_id FROM series').fetchone()[0]
+        with Consultas(Path(self.tmp.name)/'test.sqlite3') as c:
+            self.assertEqual([r['periodo_original'] for r in c.serie(sid,'2020Q2','2020Q3')],['2020Q2','2020Q3'])
+            self.assertEqual(c.punto(sid,'2020Q2')['valor_decimal'],'2')
 
 
 if __name__=='__main__':unittest.main()

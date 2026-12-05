@@ -26,6 +26,7 @@ class Fragmentos(unittest.TestCase):
 
     def test_persistencia_documental_cambio_baja_y_fts(self):
         with tempfile.TemporaryDirectory(dir=RAIZ/'.cache') as t:
+            parche=patch('memoria_economica.rag.almacenamiento.documentos.DIRECTORIO_CACHE_DOCUMENTOS',Path(t)/'cache');parche.start();self.addCleanup(parche.stop)
             dbpath=Path(t)/'doc.sqlite3';db=conectar(dbpath);inicializar(db)
             f={'id':'doc_test','institucion_id':'test','institucion':'Prueba','nombre':'Documento de prueba','url':'https://example.org','licencia_id':'test','estado':'descargada','archivos':[{'papel':'original_descargado','formato':'TXT','ruta_local':'fixture.txt','sha256':'a'*64,'validacion':{'texto_util':True}}],'tipo':'documental','metodologia':'Prueba','unidades':'No aplica','cobertura_temporal_declarada':'1900–1910','cobertura_geografica_declarada':'España'}
             registrar_catalogo(db,{'fuentes':[f]});db.execute('INSERT INTO ejecuciones_procesamiento VALUES(?,?,NULL,?,?)',('t',ahora(),'en_curso','{}'))
@@ -41,6 +42,12 @@ class Fragmentos(unittest.TestCase):
                 with self.assertRaises(Exception):c._db.execute('DELETE FROM documentos')
             self.assertEqual(db.execute('SELECT SUM(cuantitativo_validado) FROM paginas').fetchone()[0],0)
             registrar_catalogo(db,{'fuentes':[]});self.assertEqual(db.execute('SELECT COUNT(*) FROM fragmentos_vigentes').fetchone()[0],0)
+            registrar_catalogo(db,{'fuentes':[f]})
+            with patch('memoria_economica.rag.almacenamiento.documentos.registrar_archivos',return_value={'fixture.txt':1}),patch('memoria_economica.rag.almacenamiento.documentos.extraer',side_effect=pages):procesar(db,f,'t')
+            self.assertGreater(db.execute('SELECT COUNT(*) FROM fragmentos_vigentes').fetchone()[0],0)
+            f['control_calidad']={'excluir_texto':True}
+            with patch('memoria_economica.rag.almacenamiento.documentos.registrar_archivos',return_value={'fixture.txt':1}),patch('memoria_economica.rag.almacenamiento.documentos.extraer',return_value=([],{},f['archivos'][0])):procesar(db,f,'t')
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM fragmentos_vigentes').fetchone()[0],0)
             self.assertEqual(list(db.execute('PRAGMA foreign_key_check')),[]);db.close()
 
 
@@ -58,9 +65,11 @@ class Calculos(unittest.TestCase):
 
     def test_huecos_estadisticas_y_capitalizacion(self):
         ps=[punto(1900,10),punto(1901,20)]
+        for p in ps:p['indicador_id']='inflacion'
         self.assertEqual(resumen(ps)['media_decimal'],'15');self.assertEqual(capitalizar_tasas(ps)['resultado_decimal'],'32.00')
         self.assertEqual(periodos_ausentes(ps,1900,1903,'A'),['1902','1903'])
-        with self.assertRaises(EvidenciaInsuficiente):capitalizar_tasas([ps[0],punto(1902,20)])
+        tercero=punto(1902,20);tercero['indicador_id']='inflacion'
+        with self.assertRaises(EvidenciaInsuficiente):capitalizar_tasas([ps[0],tercero])
 
     def test_ceros_unidades_y_previsiones(self):
         with self.assertRaises(EvidenciaInsuficiente):variacion(punto(1900,0),punto(1901,1))

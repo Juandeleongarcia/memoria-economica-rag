@@ -41,7 +41,7 @@ def filas(ruta,hoja):
                     v=c.find(NS+'v');s=v.text if v is not None else None
                     if c.attrib.get('t')=='s' and s is not None:s=shared[int(s)]
                     elif c.attrib.get('t')=='inlineStr':s=''.join(t.text or '' for t in c.iter(NS+'t'))
-                    elif c.attrib.get('t')=='e':s=None
+                    # Los errores Excel son incidencias, no ausencias ni ceros.
                     row[i]=s
                 yield int(e.attrib['r']),row
                 e.clear()

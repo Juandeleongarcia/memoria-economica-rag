@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from decimal import Decimal,localcontext,ROUND_HALF_EVEN
+import json
 from .consultas import EvidenciaInsuficiente
 from .tipos import periodo_original
 
@@ -10,9 +11,13 @@ class SeriesIncompatibles(ValueError):pass
 
 
 def compatibles(a,b,entre_territorios=False):
-    campos=['fuente_id','codigo_original','indicador_id','unidad_id','frecuencia','ajuste_estacional','dimensiones_json','metodologia']
+    campos=['fuente_id','indicador_id','unidad_id','frecuencia','ajuste_estacional','metodologia','edicion_id']
+    if not (entre_territorios and a.get('indicador_normalizado')==b.get('indicador_normalizado')==1):campos.append('codigo_original')
     if not entre_territorios:campos.append('territorio_id')
     diferentes=[k for k in campos if a[k]!=b[k]]
+    no_semanticas={'DECIMALS','Decimals','TIME_FORMAT','Time Format'}
+    dims=lambda o:{k:v for k,v in json.loads(o['dimensiones_json']).items() if k not in no_semanticas}
+    if dims(a)!=dims(b):diferentes.append('dimensiones_json')
     if diferentes:raise SeriesIncompatibles('Series incompatibles en: '+', '.join(diferentes))
     if (a['estado']=='prevision')!=(b['estado']=='prevision'):raise SeriesIncompatibles('Mezcla de previsión y dato no marcado como previsión: requiere resultados separados')
     return True
@@ -24,6 +29,7 @@ def referencia(o):
 
 def _valor(o):
     if o['valor_decimal'] is None:raise EvidenciaInsuficiente('valor ausente')
+    if o.get('magnitud')=='otra':raise SeriesIncompatibles('Unidad sin interpretar: consultar y validar el descriptor original antes de calcular')
     return Decimal(o['valor_decimal'])
 
 
@@ -54,7 +60,7 @@ def variacion(inicial,final,operacion='porcentual'):
 
 def resumen(observaciones):
     if not observaciones:raise EvidenciaInsuficiente('serie vacía')
-    datos=[o for o in observaciones if o['valor_decimal'] is not None]
+    datos=sorted((o for o in observaciones if o['valor_decimal'] is not None),key=lambda o:o['periodo_inicio'])
     if not datos:raise EvidenciaInsuficiente('no hay valores numéricos')
     for o in datos[1:]:compatibles(datos[0],o)
     with localcontext() as ctx:
@@ -78,8 +84,11 @@ def periodos_ausentes(observaciones,desde,hasta,frecuencia):
 def capitalizar_tasas(observaciones):
     """Componer tasas de periodos consecutivos, no sumar porcentajes."""
     if not observaciones:raise EvidenciaInsuficiente('sin tasas')
+    observaciones=sorted(observaciones,key=lambda o:o['periodo_inicio'])
+    if len({o['periodo_inicio'] for o in observaciones})!=len(observaciones):raise SeriesIncompatibles('Periodos duplicados')
     for o in observaciones[1:]:compatibles(observaciones[0],o)
     if observaciones[0]['magnitud']!='porcentaje':raise SeriesIncompatibles('Se requieren tasas en porcentaje y su definición de intervalo')
+    if observaciones[0]['indicador_id'] not in {'pib_crecimiento','inflacion'}:raise SeriesIncompatibles('Solo variaciones anuales de PIB o IPC con equivalencia explícita; no capitalizar niveles porcentuales')
     f=observaciones[0]['frecuencia']
     if f!='A':raise SeriesIncompatibles('Composición inicial restringida a tasas anuales; no capitalizar variaciones interanuales mensuales')
     if periodos_ausentes(observaciones,observaciones[0]['periodo_original'],observaciones[-1]['periodo_original'],f):raise EvidenciaInsuficiente('faltan tasas intermedias')

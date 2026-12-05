@@ -51,3 +51,15 @@ Pendiente ejecutar el corpus completo, contrastar muestras, medir y cerrar infor
 Incidencia del entorno de pruebas: Windows denegaba escrituras bajo el temporal
 del sandbox. Ejecutar unittest con TMP/TEMP dentro de `.cache` resuelve el problema;
 no requirió instalar paquetes ni alterar la integración de Groq.
+
+Tercer bloque: 48 pruebas locales superadas; prueba documental real aislada con
+594 páginas y 1.698 fragmentos (cuatro recursos, no corpus completo). Se añadieron
+controles de reactivación/revocación de fuentes, líneas para HTML/TXT, datos
+editoriales explícitos, metadatos compartidos e índices ajustados. El vocabulario
+del tokenizador continúa siendo el único artefacto de E5 descargado.
+
+Carga principal en curso: BoE 1.259.942 observaciones y GMD 1.163.694. Son cifras
+medidas por recurso, todavía no el cierre global. La caché de páginas llegó al
+último PDF; la preparación de fragmentos se ejecuta en paralelo con datos, sin
+segundo escritor SQLite. El motor reanuda los lotes confirmados después de los
+ajustes del lector. La activación de ediciones es atómica.
