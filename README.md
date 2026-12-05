@@ -10,9 +10,11 @@ solo existe un endpoint de salud local; el asistente RAG y la interfaz definitiv
 no están implementados. Ya existe un corpus real descargado localmente y auditado:
 series internacionales e históricas, documentos PDF y TXT, CSV y XLSX. El catálogo,
 manifiesto y cobertura están en [adquisición](docs/adquisicion.md).
-La ampliación internacional llega al punto de control de 403 descargas; continúa
-un refuerzo específico de España y de los huecos internacionales. Véanse la
-[matriz de cobertura](docs/matriz_cobertura.md) y [criterios de ampliación](docs/ampliacion_corpus.md).
+La adquisición ampliada reúne 443 recursos descargados y 236 obras independientes
+con texto utilizable según los controles actuales. Las alternativas OCR están
+revisadas por muestras; una tabla en cuarentena permanece excluida del uso.
+Véanse el [cierre del refuerzo histórico](docs/refuerzo_historico.md) y la
+[matriz de cobertura](docs/matriz_cobertura.md).
 No se ha cargado aún SQLite ni creado índices o descargado modelos de embeddings.
 El cliente Groq utiliza un único GPT-OSS 120B y está probado con cuatro consultas
 reales; las cuotas observadas y las publicadas se distinguen en `docs/groq.md`.

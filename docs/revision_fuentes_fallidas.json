@@ -1,0 +1,508 @@
+{
+  "fecha_utc": "2026-12-05T21:16:38.871684+00:00",
+  "punto_control": "1dcefed",
+  "fallidas_revisadas": 47,
+  "recuperadas": 8,
+  "registros": [
+    {
+      "id": "bde_cuentas",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "Ruta antigua devuelve HTML. Los conjuntos históricos españoles y GMD cubren otros indicadores, sin sustituir automáticamente estas cuentas."
+    },
+    {
+      "id": "bis_japon",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Revisión del motivo y alternativa editorial; conservar pendiente cuando no haya ruta pública verificada."
+    },
+    {
+      "id": "bis_ws_cbpol",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "bis_ws_dsr",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "bis_ws_long_cpi",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "boj_politica_entreguerras",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "PDF cifrado: requiere revisión manual",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "cepal_b3e149b0",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Tamaño declarado supera límite: no se descarga el archivo",
+      "estado_actual": "fallida",
+      "motivo_actual": "Tamaño declarado supera límite: no se descarga el archivo",
+      "decision": "Supera el límite de 100 MiB. No volver a descargar por volumen; hay estudios sobre industrialización latinoamericana.",
+      "alternativas_parciales": [
+        "cepal_ddc21aa1",
+        "cepal_02b15e43",
+        "cepal_deuda_perspectiva"
+      ]
+    },
+    {
+      "id": "ecb_anual_2000",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "PDF cifrado: requiere revisión manual",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "ilo_chn_sdg_0831_sex_eco_rt",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "CSV sin tabla útil",
+      "estado_actual": "fallida",
+      "motivo_actual": "CSV sin tabla útil",
+      "decision": "La respuesta solo tiene cabecera: ausencia de observaciones para esa selección, no dato cero. No insistir sin otra selección documentada."
+    },
+    {
+      "id": "ilo_chn_sdg_0851_sex_ocu_nb",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "CSV sin tabla útil",
+      "estado_actual": "fallida",
+      "motivo_actual": "CSV sin tabla útil",
+      "decision": "La respuesta solo tiene cabecera: ausencia de observaciones para esa selección, no dato cero. No insistir sin otra selección documentada."
+    },
+    {
+      "id": "ilo_ind_sdg_0831_sex_eco_rt",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Cuota de origen: detener y reintentar en otra ejecución",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "ilo_ind_sdg_0851_sex_ocu_nb",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Cuota de origen: detener y reintentar en otra ejecución",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "ilo_jpn_sdg_0831_sex_eco_rt",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "CSV sin tabla útil",
+      "estado_actual": "fallida",
+      "motivo_actual": "CSV sin tabla útil",
+      "decision": "La respuesta solo tiene cabecera: ausencia de observaciones para esa selección, no dato cero. No insistir sin otra selección documentada."
+    },
+    {
+      "id": "ilo_jpn_sdg_0851_sex_ocu_nb",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "CSV sin tabla útil",
+      "estado_actual": "fallida",
+      "motivo_actual": "CSV sin tabla útil",
+      "decision": "La respuesta solo tiene cabecera: ausencia de observaciones para esa selección, no dato cero. No insistir sin otra selección documentada."
+    },
+    {
+      "id": "ilo_usa_sdg_0831_sex_eco_rt",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "CSV sin tabla útil",
+      "estado_actual": "fallida",
+      "motivo_actual": "CSV sin tabla útil",
+      "decision": "La respuesta solo tiene cabecera: ausencia de observaciones para esa selección, no dato cero. No insistir sin otra selección documentada."
+    },
+    {
+      "id": "imf_china_2018",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Restricción 403/404 documentada. No eludirla; documentos de China, Japón, BCE o GEP ofrecen contexto parcial, no el mismo informe."
+    },
+    {
+      "id": "imf_weo_2026",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Restricción 403/404 documentada. No eludirla; documentos de China, Japón, BCE o GEP ofrecen contexto parcial, no el mismo informe."
+    },
+    {
+      "id": "jhu_china_inflacion",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Restricción 403/404 documentada. No eludirla; documentos de China, Japón, BCE o GEP ofrecen contexto parcial, no el mismo informe."
+    },
+    {
+      "id": "owid_gini_coefficient",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Slug retirado/404. Cubrir desigualdad con WDI y WID ya adquiridos, sin afirmar equivalencia metodológica.",
+      "alternativas_parciales": [
+        "wb_si_pov_gini",
+        "wid_es"
+      ]
+    },
+    {
+      "id": "owid_gini_coefficient_meta",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Slug retirado/404. Cubrir desigualdad con WDI y WID ya adquiridos, sin afirmar equivalencia metodológica.",
+      "alternativas_parciales": [
+        "wb_si_pov_gini",
+        "wid_es"
+      ]
+    },
+    {
+      "id": "owid_natural_gas_prices",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Contrato de columnas inesperado para la fuente",
+      "estado_actual": "descargada",
+      "motivo_actual": null,
+      "decision": "Recuperado: contrato/formato/ruta/permiso contrastado; hash y validación registrados."
+    },
+    {
+      "id": "parlamento_euro25",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Restricción 403/404 documentada. No eludirla; documentos de China, Japón, BCE o GEP ofrecen contexto parcial, no el mismo informe."
+    },
+    {
+      "id": "rbi_historia_vol1_cap01",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap02",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap03",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap04",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap05",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap06",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap07",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap08",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap10",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap11",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap12",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap13",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap14",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap15",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap16",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap17",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap18",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap19",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap20",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap21",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap22",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "rbi_historia_vol1_cap23",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Respuesta HTML inesperada; no se guarda como datos",
+      "estado_actual": "fallida",
+      "motivo_actual": "Respuesta HTML inesperada; no se guarda como datos",
+      "decision": "No repetir 22 enlaces que devolvieron HTML. No se dispone del volumen completo; fuentes equivalentes solo parciales.",
+      "alternativas_parciales": [
+        "rbi_evolucion_monetaria",
+        "lse_india_capacidad_fiscal",
+        "lse_india_tecnologia"
+      ]
+    },
+    {
+      "id": "waseda_historia_boj",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "estado_actual": "fallida",
+      "motivo_actual": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones",
+      "decision": "Restricción 403/404 documentada. No eludirla; documentos de China, Japón, BCE o GEP ofrecen contexto parcial, no el mismo informe."
+    },
+    {
+      "id": "wb_en_atm_co2e_pc",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Estructura corrupta o incompleta",
+      "estado_actual": "fallida",
+      "motivo_actual": "Estructura corrupta o incompleta",
+      "decision": "Paquete del indicador retirado o inválido. Otras definiciones de saldo fiscal y emisiones ya están presentes; no imputar equivalencia."
+    },
+    {
+      "id": "wb_gc_bal_cash_gd_zs",
+      "estado_anterior": "fallida",
+      "motivo_anterior": "Estructura corrupta o incompleta",
+      "estado_actual": "fallida",
+      "motivo_actual": "Estructura corrupta o incompleta",
+      "decision": "Paquete del indicador retirado o inválido. Otras definiciones de saldo fiscal y emisiones ya están presentes; no imputar equivalencia."
+    }
+  ],
+  "limite": "Una alternativa parcial no cambia un fallo a descargado ni implica igualdad de edición/definición."
+}

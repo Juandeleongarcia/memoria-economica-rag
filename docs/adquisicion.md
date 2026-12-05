@@ -1,23 +1,24 @@
 # Adquisición real: estado verificado
 
-Estado calculado el 2026-12-05T18:05:07.401605+00:00. Adquisición previa exclusivamente: sin carga SQLite, embeddings, FAISS, motor RAG ni interfaz.
+Estado calculado el 2026-12-05T21:21:39.205256+00:00. Adquisición previa exclusivamente: sin carga SQLite, embeddings, FAISS, motor RAG ni interfaz.
 
 ## Magnitudes y disponibilidad
 
 | Medida | Resultado |
 |---|---:|
 | Recursos iniciales | 85 |
-| Nuevos respecto a esa fase | 318 |
-| Descargas HTTP válidas acumuladas | 403 |
-| Candidatos / fallidos | 450 / 47 |
-| Obras históricas independientes conservadas | 205 |
-| Obras con texto utilizable según controles actuales | 197 |
+| Nuevos respecto a esa fase | 358 |
+| Descargas HTTP válidas acumuladas | 443 |
+| Candidatos / fallidos | 487 / 44 |
+| Obras históricas independientes conservadas | 236 |
+| Obras con texto utilizable según controles actuales | 236 |
+| Partes no contadas como obras independientes | 1 |
 | Documentos metodológicos adicionales | 5 |
-| Páginas PDF totales, incluidos métodos y escaneos | 28946 |
-| Páginas PDF de obras históricas | 28339 |
-| Páginas con ≥150 caracteres en obras aptas | 25565 |
-| Archivos físicos / SHA-256 distintos | 745 / 655 |
-| Bytes activos | 1,328,133,989 |
+| Páginas PDF totales, incluidos métodos y escaneos | 31528 |
+| Páginas PDF de obras históricas | 30859 |
+| Páginas con ≥150 caracteres en obras aptas | 29596 |
+| Archivos físicos / SHA-256 distintos | 809 / 719 |
+| Bytes activos | 1,399,498,777 |
 
 Una descarga es un recurso HTTP: puede ser una tabla, metadatos, un artículo HTML o un libro completo. Sus miembros ZIP, TXT derivados y capítulos no son recursos ni obras independientes adicionales. Una descarga conservada tampoco es automáticamente evidencia disponible para RAG.
 
@@ -25,24 +26,27 @@ Las páginas aprovechables se estiman por extracción de texto y controles manua
 
 ## Tipos y formatos
 
-{'documental': 205, 'cuantitativa': 164, 'documental_metodologica': 5, 'metadatos': 29}
+{'documental': 237, 'cuantitativa': 172, 'documental_metodologica': 5, 'metadatos': 29}
 
 | Formato | Archivos físicos |
 |---|---:|
-| CSV | 333 |
+| CSV | 339 |
 | DTA | 1 |
 | HTML | 68 |
-| JSON | 36 |
-| PDF | 141 |
+| JSON | 44 |
+| PDF | 173 |
 | RAR | 1 |
-| TXT | 69 |
-| XLSX | 5 |
-| ZIP | 91 |
+| TXT | 77 |
+| XLS | 5 |
+| XLSX | 6 |
+| ZIP | 95 |
 
 ## Cobertura cuantitativa realmente medida
 
 | Proveedor | Conjuntos | Territorios/códigos | Variables nativas | Rango |
 |---|---:|---:|---:|---|
+| bde | 1 | 1 | 52 | 1900–1997 |
+| bis | 3 | 63 | 9 | 1900–2026 |
 | boe | 1 | 1 | 82 | 1900–2016 |
 | ecb | 8 | 1 | 8 | 1999–2026 |
 | etd | 2 | 51 | 75 | 1950–2018 |
@@ -50,13 +54,13 @@ Las páginas aprovechables se estiman por extracción de texto y controles manua
 | fred | 6 | 1 | 6 | 1929–2026 |
 | gmd | 1 | 239 | 77 | 1900–2031 |
 | hfs | 1 | 162 | 2932 | 1900–2014 |
-| ilo | 14 | 7 | 3 | 1947–2025 |
+| ilo | 16 | 7 | 3 | 1947–2025 |
 | imf | 11 | 229 | 11 | 1900–2031 |
 | ine | 1 | 20 | 21 | 2002–2026 |
 | jst | 1 | 18 | 53 | 1900–2020 |
 | mpd | 1 | 169 | 2 | 1900–2022 |
 | ocde | 1 | 5 | 1 | 1956–2025 |
-| owid | 13 | 326 | 13 | 1900–2025 |
+| owid | 14 | 330 | 14 | 1900–2025 |
 | wb | 91 | 265 | 91 | 1960–2025 |
 | wid | 7 | 7 | 4 | 1900–2025 |
 
@@ -68,7 +72,11 @@ OWID incluye una serie de pobreza con umbral histórico de 1,90 dólares: no es 
 
 ## Calidad documental y deduplicación
 
-Obras sin texto suficiente o excluidas manualmente: `adb_ado_1998`, `aehn_aehn_wp_67ii`, `cepal_014d8619`, `cepal_664d182d`, `cepal_68bfc732`, `cepal_a84e8d95`, `cepal_e553f566`, `hfs_hiperinflacion`.
+Obras sin texto suficiente o excluidas manualmente: ninguna con los controles actuales.
+
+Los ocho problemas iniciales se han abordado con alternativas por página: siete OCR locales de Windows y una extracción pdfminer. La revisión es por muestras; no valida todas las cifras ni el orden de cada tabla. La página PDF 592 de CEPAL 1990 está excluida por OCR defectuoso. Véanse recuperacion_ocr.json y las validaciones alternativas del manifiesto.
+
+Tablas en cuarentena, excluidas del resumen de indicadores disponibles: wb_materias_primas_anual.
 
 Duplicados documentales exactos: 0; por texto normalizado: 0; alertas de similitud con umbral actual: 0.
 
@@ -82,25 +90,21 @@ WDR 2020 conserva un error de extracción en su página PDF 77 (límite de pypdf
 |---|---:|---|
 | `bde_cuentas` | — | Respuesta HTML inesperada; no se guarda como datos |
 | `bis_japon` | 404 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
-| `bis_ws_cbpol` | 404 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
-| `bis_ws_dsr` | 404 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
-| `bis_ws_long_cpi` | 404 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
-| `boj_politica_entreguerras` | — | PDF cifrado: requiere revisión manual |
 | `cepal_b3e149b0` | — | Tamaño declarado supera límite: no se descarga el archivo |
-| `ecb_anual_2000` | — | PDF cifrado: requiere revisión manual |
+| `hitotsubashi_japon_industria` | — | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
 | `ilo_chn_sdg_0831_sex_eco_rt` | — | CSV sin tabla útil |
 | `ilo_chn_sdg_0851_sex_ocu_nb` | — | CSV sin tabla útil |
-| `ilo_ind_sdg_0831_sex_eco_rt` | 429 | Cuota de origen: detener y reintentar en otra ejecución |
-| `ilo_ind_sdg_0851_sex_ocu_nb` | 429 | Cuota de origen: detener y reintentar en otra ejecución |
 | `ilo_jpn_sdg_0831_sex_eco_rt` | — | CSV sin tabla útil |
 | `ilo_jpn_sdg_0851_sex_ocu_nb` | — | CSV sin tabla útil |
 | `ilo_usa_sdg_0831_sex_eco_rt` | — | CSV sin tabla útil |
 | `imf_china_2018` | 403 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
+| `imf_crisis_bancarias2026` | 403 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
 | `imf_weo_2026` | 403 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
 | `jhu_china_inflacion` | 403 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
+| `moncloa_textos` | — | Respuesta HTML inesperada; no se guarda como datos |
+| `nber_urss_transformacion` | 403 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
 | `owid_gini_coefficient` | 404 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
 | `owid_gini_coefficient_meta` | 404 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
-| `owid_natural_gas_prices` | — | Contrato de columnas inesperado para la fuente |
 | `parlamento_euro25` | 403 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
 | `rbi_historia_vol1_cap01` | — | Respuesta HTML inesperada; no se guarda como datos |
 | `rbi_historia_vol1_cap02` | — | Respuesta HTML inesperada; no se guarda como datos |
@@ -124,11 +128,12 @@ WDR 2020 conserva un error de extracción en su página PDF 77 (límite de pypdf
 | `rbi_historia_vol1_cap21` | — | Respuesta HTML inesperada; no se guarda como datos |
 | `rbi_historia_vol1_cap22` | — | Respuesta HTML inesperada; no se guarda como datos |
 | `rbi_historia_vol1_cap23` | — | Respuesta HTML inesperada; no se guarda como datos |
+| `ulpgc_historia_economica` | — | Respuesta HTML inesperada; no se guarda como datos |
 | `waseda_historia_boj` | 403 | Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones |
 | `wb_en_atm_co2e_pc` | — | Estructura corrupta o incompleta |
 | `wb_gc_bal_cash_gd_zs` | — | Estructura corrupta o incompleta |
 
-No se eluden 403, controles de acceso o cifrado, ni se reintentan inmediatamente los 429. Una ruta alternativa tiene que ser una versión pública legítima del editor. NBER directo devolvió 403; sigue disponible una serie histórica NBER distribuida por FRED, no la base completa. AfDB estuvo bloqueado en la primera investigación; los informes africanos incorporados pertenecen a AEHN, UNCTAD y otras instituciones, no se atribuyen a AfDB.
+No se eluden 403 ni permisos de copia. Solo se aceptan PDF cifrados que el lector abre sin clave y permiten extracción; no se prueban contraseñas. No se reintentan inmediatamente los 429: los dos de India se recuperaron en otro lote, horas después. Una ruta alternativa tiene que ser una versión pública legítima del editor. NBER directo devolvió 403; sigue disponible una serie histórica NBER distribuida por FRED, no la base completa. AfDB estuvo bloqueado en la primera investigación; los informes africanos incorporados pertenecen a AEHN, UNCTAD y otras instituciones, no se atribuyen a AfDB.
 
 ## Reproducir la adquisición y las auditorías
 

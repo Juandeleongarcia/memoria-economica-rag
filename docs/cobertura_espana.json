@@ -1,0 +1,5484 @@
+{
+  "fecha_utc": "2026-12-05T21:25:23.801002+00:00",
+  "manifiesto_sha256": "b65aeb2e30728f0583821538a1508e82f1f067bf4ebb9bd779b3bf1b8b7c4062",
+  "series": {
+    "bde_money_spain_anexo": {
+      "celdas_numericas_no_nulas": 1587,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 1081,
+      "despues_anio_actual": 0,
+      "anios_distintos": 93,
+      "desde": 1900,
+      "hasta": 1997,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 52,
+      "codigos_indicadores": [
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_2",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_3",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_4",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_5",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_6",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_2",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_3",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_4",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_5",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_6",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_2",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_3",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_4",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_5",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_2",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_3",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_4",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_5",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_6",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_7",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_2",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_3",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_4",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_5",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_6",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_7",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_8",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_9",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_10",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_11",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_12",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_13",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_9",
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_2",
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_3",
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_4",
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_2",
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_3",
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_4",
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_3",
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_4",
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_5",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_5",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_6",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_7",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_8",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_9",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_10",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_11",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_12",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_8",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_9"
+      ],
+      "por_indicador": {
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_7": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_9": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_10": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_11": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_12": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_13": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_2": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_3": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_4": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_5": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_6": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_7": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_8": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_9": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_2": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_3": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_4": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_2": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_3": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_4": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_7": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_8": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_9": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_8": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_9": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_10": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_11": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_12": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        }
+      },
+      "indicadores_catalogados": [],
+      "cuarentena_datos": false,
+      "nota_clave": "Columnas originales por libro/hoja. No combina ediciones ni armoniza unidades. Años identificados por cabecera Years que cambia de posición entre hojas; verificar notas y unidades del anexo.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "bis_ws_cbpol": {
+      "celdas_numericas_no_nulas": 20371,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 5658,
+      "despues_anio_actual": 0,
+      "anios_distintos": 54,
+      "desde": 1945,
+      "hasta": 1998,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 2,
+      "codigos_indicadores": [
+        "bis_ws_cbpol|FREQ=D",
+        "bis_ws_cbpol|FREQ=M"
+      ],
+      "por_indicador": {
+        "bis_ws_cbpol|FREQ=M": {
+          "celdas_no_nulas": 648,
+          "desde": 1945,
+          "hasta": 1998
+        },
+        "bis_ws_cbpol|FREQ=D": {
+          "celdas_no_nulas": 19723,
+          "desde": 1945,
+          "hasta": 1998
+        }
+      },
+      "indicadores_catalogados": [
+        "WS_CBPOL"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva frecuencia, medida, sector y Series nativos. No suma frecuencias, tasas o países. Los códigos REF_AREA no están armonizados a ISO3.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "bis_ws_dsr": {
+      "celdas_numericas_no_nulas": 327,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 28,
+      "desde": 1999,
+      "hasta": 2026,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 3,
+      "codigos_indicadores": [
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=H",
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=N",
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=P"
+      ],
+      "por_indicador": {
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=H": {
+          "celdas_no_nulas": 109,
+          "desde": 1999,
+          "hasta": 2026
+        },
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=N": {
+          "celdas_no_nulas": 109,
+          "desde": 1999,
+          "hasta": 2026
+        },
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=P": {
+          "celdas_no_nulas": 109,
+          "desde": 1999,
+          "hasta": 2026
+        }
+      },
+      "indicadores_catalogados": [
+        "WS_DSR"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva frecuencia, medida, sector y Series nativos. No suma frecuencias, tasas o países. Los códigos REF_AREA no están armonizados a ISO3.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "bis_ws_long_cpi": {
+      "celdas_numericas_no_nulas": 1875,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 139,
+      "despues_anio_actual": 0,
+      "anios_distintos": 73,
+      "desde": 1954,
+      "hasta": 2026,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 4,
+      "codigos_indicadores": [
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=628",
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=771",
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=628",
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=771"
+      ],
+      "por_indicador": {
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=628": {
+          "celdas_no_nulas": 872,
+          "desde": 1954,
+          "hasta": 2026
+        },
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=628": {
+          "celdas_no_nulas": 72,
+          "desde": 1954,
+          "hasta": 2025
+        },
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=771": {
+          "celdas_no_nulas": 860,
+          "desde": 1955,
+          "hasta": 2026
+        },
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=771": {
+          "celdas_no_nulas": 71,
+          "desde": 1955,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "WS_LONG_CPI"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva frecuencia, medida, sector y Series nativos. No suma frecuencias, tasas o países. Los códigos REF_AREA no están armonizados a ISO3.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "eurostat_deuda": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "eurostat_deuda"
+      ],
+      "por_indicador": {
+        "eurostat_deuda": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "gov_10dd_edpt1"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "eurostat_ipc": {
+      "celdas_numericas_no_nulas": 30,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 30,
+      "desde": 1996,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "eurostat_ipc"
+      ],
+      "por_indicador": {
+        "eurostat_ipc": {
+          "celdas_no_nulas": 30,
+          "desde": 1996,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "prc_hicp_aind"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "eurostat_paro": {
+      "celdas_numericas_no_nulas": 17,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 17,
+      "desde": 2009,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "eurostat_paro"
+      ],
+      "por_indicador": {
+        "eurostat_paro": {
+          "celdas_no_nulas": 17,
+          "desde": 2009,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "une_rt_a"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "eurostat_pib": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "eurostat_pib"
+      ],
+      "por_indicador": {
+        "eurostat_pib": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "nama_10_gdp"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "eurostat_pib_pc": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "eurostat_pib_pc"
+      ],
+      "por_indicador": {
+        "eurostat_pib_pc": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "nama_10_pc"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "gmd_2026_09": {
+      "celdas_numericas_no_nulas": 9228,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 4076,
+      "despues_anio_actual": 220,
+      "anios_distintos": 132,
+      "desde": 1900,
+      "hasta": 2031,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 76,
+      "codigos_indicadores": [
+        "CA",
+        "CA_GDP",
+        "CA_USD",
+        "CPI",
+        "HPI",
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "REER",
+        "USDfx",
+        "cbrate",
+        "cgovdebt",
+        "cgovdebt_GDP",
+        "cgovdef",
+        "cgovdef_GDP",
+        "cgovexp",
+        "cgovexp_GDP",
+        "cgovrev",
+        "cgovrev_GDP",
+        "cgovtax",
+        "cgovtax_GDP",
+        "cons",
+        "cons_GDP",
+        "cons_USD",
+        "deflator",
+        "exports",
+        "exports_GDP",
+        "exports_USD",
+        "finv",
+        "finv_GDP",
+        "finv_USD",
+        "gcons",
+        "gcons_GDP",
+        "gcons_USD",
+        "gen_govdebt",
+        "gen_govdebt_GDP",
+        "gen_govdef",
+        "gen_govdef_GDP",
+        "gen_govexp",
+        "gen_govexp_GDP",
+        "gen_govrev",
+        "gen_govrev_GDP",
+        "gen_govtax",
+        "gen_govtax_GDP",
+        "govdebt",
+        "govdebt_GDP",
+        "govdef",
+        "govdef_GDP",
+        "govexp",
+        "govexp_GDP",
+        "govrev",
+        "govrev_GDP",
+        "govtax",
+        "govtax_GDP",
+        "hcons",
+        "hcons_GDP",
+        "hcons_USD",
+        "imports",
+        "imports_GDP",
+        "imports_USD",
+        "infl",
+        "inv",
+        "inv_GDP",
+        "inv_USD",
+        "ltrate",
+        "nGDP",
+        "nGDP_USD",
+        "pop",
+        "rGDP",
+        "rGDP_USD",
+        "rGDP_pc",
+        "rGDP_pc_USD",
+        "rHPI",
+        "strate",
+        "unemp"
+      ],
+      "por_indicador": {
+        "nGDP": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "nGDP_USD": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "rGDP": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "rGDP_pc": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "rGDP_USD": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "deflator": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "cons": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "cons_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "cons_USD": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "hcons": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "hcons_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "hcons_USD": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "gcons": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "gcons_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "gcons_USD": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "inv": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "inv_GDP": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "inv_USD": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "finv": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "finv_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "finv_USD": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "exports": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "exports_GDP": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "exports_USD": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "imports": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "imports_GDP": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "imports_USD": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "CA": {
+          "celdas_no_nulas": 110,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "CA_GDP": {
+          "celdas_no_nulas": 110,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "USDfx": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "REER": {
+          "celdas_no_nulas": 125,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "govexp": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "gen_govexp": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "gen_govexp_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "cgovexp": {
+          "celdas_no_nulas": 122,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "cgovexp_GDP": {
+          "celdas_no_nulas": 122,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "govrev": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "gen_govrev": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "cgovrev": {
+          "celdas_no_nulas": 122,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "gen_govrev_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "cgovrev_GDP": {
+          "celdas_no_nulas": 122,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "govdef_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "gen_govdef_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "gen_govdef": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "cgovdef_GDP": {
+          "celdas_no_nulas": 115,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "cgovdef": {
+          "celdas_no_nulas": 115,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "govdebt_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "gen_govdebt_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "gen_govdebt": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "cgovdebt_GDP": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2024
+        },
+        "cgovdebt": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2024
+        },
+        "CPI": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "infl": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "pop": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "strate": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "ltrate": {
+          "celdas_no_nulas": 125,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "cbrate": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2027
+        },
+        "M0": {
+          "celdas_no_nulas": 106,
+          "desde": 1900,
+          "hasta": 2010
+        },
+        "M1": {
+          "celdas_no_nulas": 116,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "M2": {
+          "celdas_no_nulas": 96,
+          "desde": 1900,
+          "hasta": 2000
+        },
+        "M3": {
+          "celdas_no_nulas": 116,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "CA_USD": {
+          "celdas_no_nulas": 110,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "govdebt": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "govdef": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "govexp_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "govrev_GDP": {
+          "celdas_no_nulas": 128,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "rGDP_pc_USD": {
+          "celdas_no_nulas": 132,
+          "desde": 1900,
+          "hasta": 2031
+        },
+        "govtax": {
+          "celdas_no_nulas": 123,
+          "desde": 1901,
+          "hasta": 2027
+        },
+        "cgovtax": {
+          "celdas_no_nulas": 113,
+          "desde": 1901,
+          "hasta": 2024
+        },
+        "cgovtax_GDP": {
+          "celdas_no_nulas": 113,
+          "desde": 1901,
+          "hasta": 2024
+        },
+        "govtax_GDP": {
+          "celdas_no_nulas": 123,
+          "desde": 1901,
+          "hasta": 2027
+        },
+        "unemp": {
+          "celdas_no_nulas": 96,
+          "desde": 1933,
+          "hasta": 2031
+        },
+        "HPI": {
+          "celdas_no_nulas": 55,
+          "desde": 1971,
+          "hasta": 2025
+        },
+        "rHPI": {
+          "celdas_no_nulas": 55,
+          "desde": 1971,
+          "hasta": 2025
+        },
+        "gen_govtax": {
+          "celdas_no_nulas": 48,
+          "desde": 1980,
+          "hasta": 2027
+        },
+        "gen_govtax_GDP": {
+          "celdas_no_nulas": 48,
+          "desde": 1980,
+          "hasta": 2027
+        }
+      },
+      "indicadores_catalogados": [
+        "CA",
+        "CA_USD",
+        "CA_GDP",
+        "cbrate",
+        "cons_USD",
+        "cons",
+        "cons_GDP",
+        "hcons",
+        "hcons_GDP",
+        "hcons_USD",
+        "gcons",
+        "gcons_GDP",
+        "gcons_USD",
+        "CPI",
+        "deflator",
+        "exports",
+        "exports_GDP",
+        "exports_USD",
+        "finv_USD",
+        "finv",
+        "finv_GDP",
+        "HPI",
+        "rHPI",
+        "imports_GDP",
+        "imports",
+        "imports_USD",
+        "infl",
+        "inv_GDP",
+        "inv",
+        "inv_USD",
+        "ltrate",
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "nGDP_USD",
+        "nGDP",
+        "pop",
+        "REER",
+        "rGDP",
+        "rGDP_pc_USD",
+        "rGDP_pc",
+        "rGDP_USD",
+        "strate",
+        "unemp",
+        "USDfx",
+        "cgovdebt",
+        "cgovdebt_GDP",
+        "cgovdef",
+        "cgovdef_GDP",
+        "cgovexp",
+        "cgovexp_GDP",
+        "cgovrev",
+        "cgovrev_GDP",
+        "cgovtax",
+        "cgovtax_GDP",
+        "gen_govdebt",
+        "gen_govdebt_GDP",
+        "gen_govdef",
+        "gen_govdef_GDP",
+        "gen_govexp",
+        "gen_govexp_GDP",
+        "gen_govrev",
+        "gen_govrev_GDP",
+        "gen_govtax",
+        "gen_govtax_GDP",
+        "govrev_GDP",
+        "govexp_GDP",
+        "govtax_GDP",
+        "govdef_GDP",
+        "govdebt_GDP",
+        "govrev",
+        "govexp",
+        "govtax",
+        "govdef",
+        "govdebt"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Excluye identificadores, forecast_* y tres dummies de crisis. Valores históricos pueden ser reconstrucciones o previsiones: consultar flags nativos antes de usarlos.",
+      "celdas_por_flag_forecast_original": {
+        "0": 8948,
+        "1": 280
+      },
+      "advertencia_forecast": "Flags originales sin reinterpretación: mantenerlos en futura carga. El año por sí solo no distingue observación, estimación y previsión.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "hfs_general": {
+      "celdas_numericas_no_nulas": 2630,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 1630,
+      "despues_anio_actual": 0,
+      "anios_distintos": 102,
+      "desde": 1900,
+      "hasta": 2001,
+      "territorios": 1,
+      "codigos_territorios": [
+        "Spain"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 56,
+      "codigos_indicadores": [
+        "Deposit money banks: assets|Investments|Spanish pesetas|Millions|End of period",
+        "Deposit money banks: assets|Loans and credits|Spanish pesetas|Millions|End of period",
+        "Deposit money banks: liabilities|Current accounts|Spanish pesetas|Millions|End of period",
+        "Deposit money banks: liabilities|Time deposits|Spanish pesetas|Millions|End of period",
+        "Deposit money banks: liabilities|Total liabilities|Spanish pesetas|Millions|End of period",
+        "Exchange rate|Main official exchange rate, US dollar|Spanish pesetas per foreign unit(s)|Units|End of period",
+        "Exchange rate|Main official exchange rate, US dollar|Spanish pesetas per foreign unit(s)|Units|Period average?",
+        "Exchange rate|Main official exchange rate, pound sterling|Spanish pesetas per foreign unit(s)|Units|End of period",
+        "Exchange rate|Main official exchange rate, pound sterling|Spanish pesetas per foreign unit(s)|Units|Period average?",
+        "Exchange rate|Market exchange rate, US dollar|Spanish pesetas per foreign unit(s)|Units|Period average?",
+        "Exchange rate|Market exchange rate, pound sterling|Spanish pesetas per foreign unit(s)|Units|Period average?",
+        "Exchange rate|Nominal effective exchange rate|Index, 1950 = 100|Units|End of period",
+        "Exchange rate|Nominal effective exchange rate|Index, 1950 = 100|Units|Period average?",
+        "Exchange rate|Purchasing power parity exchange rate, pound sterling|Spanish pesetas per pound sterling|Units|End of period",
+        "Exchange rate|Purchasing power parity exchange rate, pound sterling|Spanish pesetas per pound sterling|Units|Period average?",
+        "Exchange rate|Real exchange rate, pound sterling|Index, 1868 = 100|Units|End of period",
+        "Exchange rate|Real exchange rate, pound sterling|Index, 1868 = 100|Units|Period average?",
+        "Government finance|\"Virtual\" government debt service|Local currency|Millions|Period total",
+        "Government finance|Government budget balance|Local currency|Millions|Period total",
+        "Government finance|Government debt serviced in gold|Percent of total debt service|Units|Period total",
+        "Government finance|Government debt|Local currency|Millions|Period total",
+        "Government finance|Government revenue|Local currency|Millions|Period total",
+        "Government finance|Government spending|Local currency|Millions|Period total",
+        "Government finance|Interest on government debt|Local currency|Millions|Period total",
+        "Interest rates|Bank deposits of more than one year|Percent|Units|End of period",
+        "Interest rates|Bank loans of more than three years|Percent|Units|End of period",
+        "Interest rates|Central bank discount rate|Percent|Units|End of period",
+        "Interest rates|Central bank rediscount rate|Percent|Units|End of period",
+        "Interest rates|Short-term interest rate|Percent|Units|Period average",
+        "Interest rates|Yield on government bonds|Percent|Units|Period average",
+        "International transactions|Exports|Local currency|Millions|Period total",
+        "International transactions|Exports|US dollars|Millions|Period total",
+        "International transactions|Imports|US dollars|Millions|Period total",
+        "Monetary aggregates|M1|Spanish pesetas|Millions|End of period",
+        "Monetary aggregates|M2|Spanish pesetas|Millions|End of period",
+        "Monetary aggregates|M3|Spanish pesetas|Millions|End of period",
+        "Monetary aggregates|Monetary base|Spanish pesetas|Millions|End of period",
+        "Monetary authority: assets|Domestic assets: private sector|Spanish pesetas|Millions|End of period",
+        "Monetary authority: assets|Domestic assets: public sector, alternate series|Spanish pesetas|Millions|End of period",
+        "Monetary authority: assets|Domestic assets: public sector, main series|Spanish pesetas|Millions|End of period",
+        "Monetary authority: assets|Foreign assets|Spanish pesetas|Millions|End of period",
+        "Monetary authority: general government: liabilities|Coins in circulation: silver|Spanish pesetas|Millions|End of period",
+        "Monetary authority: general government: liabilities|Coins in circulation: total|Spanish pesetas|Millions|End of period",
+        "Monetary authority: liabilities|Deposits of banks|Spanish pesetas|Millions|End of period",
+        "Monetary authority: liabilities|Notes in circulation|Spanish pesetas|Millions|End of period",
+        "Monetary authority: liabilities|Other bank balances|Spanish pesetas|Millions|End of period",
+        "National accounts|Gross domestic product (GDP)|Local currency|Millions|Period total",
+        "Other banking institutions--savings banks (cajas): assets|Loans and credits of savings banks--series 1|Spanish pesetas|Millions|End of period",
+        "Other banking institutions--savings banks (cajas): assets|Loans and credits of savings banks--series 2|Spanish pesetas|Millions|End of period",
+        "Other banking institutions--savings banks (cajas): liabilties|Deposits of savings banks--series 1|Spanish pesetas|Millions|End of period",
+        "Other banking institutions--savings banks (cajas): liabilties|Deposits of savings banks--series 2|Spanish pesetas|Millions|End of period",
+        "Population|Population|Persons|Thousands|Unspecified point in period",
+        "Prices, production, and labor|Foodstuffs--retail prices|Index, 1929 = 100|Units|Period average",
+        "Prices, production, and labor|Prices|Index, 1913=100|Units|Period average",
+        "Prices, production, and labor|Retail prices (cost of living)|Index, 1929 = 100|Units|Period average",
+        "Prices, production, and labor|Wholesale prices|Index, 1929 = 100|Units|Period average"
+      ],
+      "por_indicador": {
+        "Exchange rate|Main official exchange rate, pound sterling|Spanish pesetas per foreign unit(s)|Units|Period average?": {
+          "celdas_no_nulas": 62,
+          "desde": 1900,
+          "hasta": 1961
+        },
+        "Exchange rate|Main official exchange rate, pound sterling|Spanish pesetas per foreign unit(s)|Units|End of period": {
+          "celdas_no_nulas": 39,
+          "desde": 1962,
+          "hasta": 2000
+        },
+        "Exchange rate|Market exchange rate, pound sterling|Spanish pesetas per foreign unit(s)|Units|Period average?": {
+          "celdas_no_nulas": 19,
+          "desde": 1941,
+          "hasta": 1959
+        },
+        "Exchange rate|Main official exchange rate, US dollar|Spanish pesetas per foreign unit(s)|Units|Period average?": {
+          "celdas_no_nulas": 57,
+          "desde": 1901,
+          "hasta": 1961
+        },
+        "Exchange rate|Main official exchange rate, US dollar|Spanish pesetas per foreign unit(s)|Units|End of period": {
+          "celdas_no_nulas": 39,
+          "desde": 1962,
+          "hasta": 2000
+        },
+        "Exchange rate|Market exchange rate, US dollar|Spanish pesetas per foreign unit(s)|Units|Period average?": {
+          "celdas_no_nulas": 43,
+          "desde": 1915,
+          "hasta": 1959
+        },
+        "Exchange rate|Real exchange rate, pound sterling|Index, 1868 = 100|Units|Period average?": {
+          "celdas_no_nulas": 62,
+          "desde": 1900,
+          "hasta": 1961
+        },
+        "Exchange rate|Real exchange rate, pound sterling|Index, 1868 = 100|Units|End of period": {
+          "celdas_no_nulas": 34,
+          "desde": 1962,
+          "hasta": 1995
+        },
+        "Exchange rate|Purchasing power parity exchange rate, pound sterling|Spanish pesetas per pound sterling|Units|Period average?": {
+          "celdas_no_nulas": 62,
+          "desde": 1900,
+          "hasta": 1961
+        },
+        "Exchange rate|Purchasing power parity exchange rate, pound sterling|Spanish pesetas per pound sterling|Units|End of period": {
+          "celdas_no_nulas": 34,
+          "desde": 1962,
+          "hasta": 1995
+        },
+        "Exchange rate|Nominal effective exchange rate|Index, 1950 = 100|Units|Period average?": {
+          "celdas_no_nulas": 59,
+          "desde": 1900,
+          "hasta": 1961
+        },
+        "Exchange rate|Nominal effective exchange rate|Index, 1950 = 100|Units|End of period": {
+          "celdas_no_nulas": 37,
+          "desde": 1962,
+          "hasta": 1998
+        },
+        "Monetary authority: assets|Foreign assets|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 89,
+          "desde": 1900,
+          "hasta": 2000
+        },
+        "Monetary authority: assets|Domestic assets: private sector|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 89,
+          "desde": 1900,
+          "hasta": 2000
+        },
+        "Monetary authority: assets|Domestic assets: public sector, main series|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 89,
+          "desde": 1900,
+          "hasta": 2000
+        },
+        "Monetary authority: assets|Domestic assets: public sector, alternate series|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 3,
+          "desde": 1990,
+          "hasta": 1992
+        },
+        "Monetary authority: liabilities|Notes in circulation|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 96,
+          "desde": 1900,
+          "hasta": 2000
+        },
+        "Monetary authority: liabilities|Deposits of banks|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 68,
+          "desde": 1900,
+          "hasta": 1972
+        },
+        "Monetary authority: liabilities|Other bank balances|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 76,
+          "desde": 1900,
+          "hasta": 1980
+        },
+        "Monetary authority: general government: liabilities|Coins in circulation: silver|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 37,
+          "desde": 1900,
+          "hasta": 1936
+        },
+        "Monetary authority: general government: liabilities|Coins in circulation: total|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 97,
+          "desde": 1900,
+          "hasta": 2001
+        },
+        "Deposit money banks: assets|Loans and credits|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 96,
+          "desde": 1900,
+          "hasta": 2001
+        },
+        "Deposit money banks: assets|Investments|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 96,
+          "desde": 1900,
+          "hasta": 2001
+        },
+        "Deposit money banks: liabilities|Total liabilities|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 80,
+          "desde": 1915,
+          "hasta": 2001
+        },
+        "Deposit money banks: liabilities|Current accounts|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 96,
+          "desde": 1900,
+          "hasta": 2001
+        },
+        "Deposit money banks: liabilities|Time deposits|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 96,
+          "desde": 1900,
+          "hasta": 2001
+        },
+        "Other banking institutions--savings banks (cajas): assets|Loans and credits of savings banks--series 1|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 92,
+          "desde": 1900,
+          "hasta": 2000
+        },
+        "Other banking institutions--savings banks (cajas): assets|Loans and credits of savings banks--series 2|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 16,
+          "desde": 1985,
+          "hasta": 2000
+        },
+        "Other banking institutions--savings banks (cajas): liabilties|Deposits of savings banks--series 1|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 98,
+          "desde": 1900,
+          "hasta": 2000
+        },
+        "Other banking institutions--savings banks (cajas): liabilties|Deposits of savings banks--series 2|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 15,
+          "desde": 1986,
+          "hasta": 2000
+        },
+        "Monetary aggregates|Monetary base|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 93,
+          "desde": 1900,
+          "hasta": 1997
+        },
+        "Monetary aggregates|M1|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 94,
+          "desde": 1900,
+          "hasta": 1998
+        },
+        "Monetary aggregates|M2|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 93,
+          "desde": 1900,
+          "hasta": 1997
+        },
+        "Monetary aggregates|M3|Spanish pesetas|Millions|End of period": {
+          "celdas_no_nulas": 20,
+          "desde": 1979,
+          "hasta": 1998
+        },
+        "Interest rates|Central bank discount rate|Percent|Units|End of period": {
+          "celdas_no_nulas": 75,
+          "desde": 1900,
+          "hasta": 1985
+        },
+        "Interest rates|Central bank rediscount rate|Percent|Units|End of period": {
+          "celdas_no_nulas": 56,
+          "desde": 1942,
+          "hasta": 1997
+        },
+        "Interest rates|Short-term interest rate|Percent|Units|Period average": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Interest rates|Yield on government bonds|Percent|Units|Period average": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Interest rates|Bank deposits of more than one year|Percent|Units|End of period": {
+          "celdas_no_nulas": 22,
+          "desde": 1979,
+          "hasta": 2000
+        },
+        "Interest rates|Bank loans of more than three years|Percent|Units|End of period": {
+          "celdas_no_nulas": 20,
+          "desde": 1981,
+          "hasta": 2000
+        },
+        "Prices, production, and labor|Prices|Index, 1913=100|Units|Period average": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Prices, production, and labor|Wholesale prices|Index, 1929 = 100|Units|Period average": {
+          "celdas_no_nulas": 32,
+          "desde": 1913,
+          "hasta": 1944
+        },
+        "Prices, production, and labor|Retail prices (cost of living)|Index, 1929 = 100|Units|Period average": {
+          "celdas_no_nulas": 24,
+          "desde": 1914,
+          "hasta": 1944
+        },
+        "Prices, production, and labor|Foodstuffs--retail prices|Index, 1929 = 100|Units|Period average": {
+          "celdas_no_nulas": 19,
+          "desde": 1914,
+          "hasta": 1932
+        },
+        "International transactions|Exports|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "International transactions|Exports|US dollars|Millions|Period total": {
+          "celdas_no_nulas": 12,
+          "desde": 1936,
+          "hasta": 1947
+        },
+        "International transactions|Imports|US dollars|Millions|Period total": {
+          "celdas_no_nulas": 12,
+          "desde": 1936,
+          "hasta": 1947
+        },
+        "Government finance|Government revenue|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Government finance|Government spending|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Government finance|Government budget balance|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Government finance|Government debt|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Government finance|Interest on government debt|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Government finance|\"Virtual\" government debt service|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Government finance|Government debt serviced in gold|Percent of total debt service|Units|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "National accounts|Gross domestic product (GDP)|Local currency|Millions|Period total": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        },
+        "Population|Population|Persons|Thousands|Unspecified point in period": {
+          "celdas_no_nulas": 14,
+          "desde": 1900,
+          "hasta": 1913
+        }
+      },
+      "indicadores_catalogados": [
+        "tipos_cambio",
+        "intereses",
+        "dinero",
+        "precios",
+        "comercio",
+        "finanzas_publicas",
+        "cuentas_nacionales"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Solo hoja anual desde 1800; estadísticas desde 1900. Series con variantes de unidad, escala y fuente, no conceptos macro independientes. No se audita hoja mensual.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "ilo_esp_sdg_0831_sex_eco_rt": {
+      "celdas_numericas_no_nulas": 213,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 19,
+      "desde": 2007,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SDG_0831_SEX_ECO_RT"
+      ],
+      "por_indicador": {
+        "SDG_0831_SEX_ECO_RT": {
+          "celdas_no_nulas": 213,
+          "desde": 2007,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SDG_0831_SEX_ECO_RT"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "ilo_esp_sdg_0851_sex_ocu_nb": {
+      "celdas_numericas_no_nulas": 177,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 13,
+      "desde": 2002,
+      "hasta": 2021,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SDG_0851_SEX_OCU_NB"
+      ],
+      "por_indicador": {
+        "SDG_0851_SEX_OCU_NB": {
+          "celdas_no_nulas": 177,
+          "desde": 2002,
+          "hasta": 2021
+        }
+      },
+      "indicadores_catalogados": [
+        "SDG_0851_SEX_OCU_NB"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "ilo_esp_une_deap_sex_age_rt": {
+      "celdas_numericas_no_nulas": 1373,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 53,
+      "desde": 1973,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "UNE_DEAP_SEX_AGE_RT"
+      ],
+      "por_indicador": {
+        "UNE_DEAP_SEX_AGE_RT": {
+          "celdas_no_nulas": 1373,
+          "desde": 1973,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "UNE_DEAP_SEX_AGE_RT"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_d": {
+      "celdas_numericas_no_nulas": 121,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 56,
+      "despues_anio_actual": 0,
+      "anios_distintos": 121,
+      "desde": 1900,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "d"
+      ],
+      "por_indicador": {
+        "d": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "d"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "d": {
+          "label": "Gross public debt, percent of GDP",
+          "source": "Public Finances in Modern History Database (Dec 2025)",
+          "unit": "% of GDP",
+          "dataset": "FPP",
+          "last-modified": "2025-12-12 12:23:48"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_exp": {
+      "celdas_numericas_no_nulas": 121,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 56,
+      "despues_anio_actual": 0,
+      "anios_distintos": 121,
+      "desde": 1900,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "exp"
+      ],
+      "por_indicador": {
+        "exp": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "exp"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "exp": {
+          "label": "Government expenditure, percent of GDP",
+          "source": "Public Finances in Modern History Database (Dec 2025)",
+          "unit": "% of GDP",
+          "dataset": "FPP",
+          "last-modified": "2025-12-12 12:23:47"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_ggxwdg_ngdp": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 5,
+      "anios_distintos": 52,
+      "desde": 1980,
+      "hasta": 2031,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "GGXWDG_NGDP"
+      ],
+      "por_indicador": {
+        "GGXWDG_NGDP": {
+          "celdas_no_nulas": 52,
+          "desde": 1980,
+          "hasta": 2031
+        }
+      },
+      "indicadores_catalogados": [
+        "GGXWDG_NGDP"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "GGXWDG_NGDP": {
+          "label": "General government gross debt",
+          "source": "World Economic Outlook (October 2026)",
+          "unit": "Percent of GDP",
+          "dataset": "WEO",
+          "projection-year": 2026,
+          "last-modified": "2026-10-08 14:43:40"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_lur": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 5,
+      "anios_distintos": 52,
+      "desde": 1980,
+      "hasta": 2031,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "LUR"
+      ],
+      "por_indicador": {
+        "LUR": {
+          "celdas_no_nulas": 52,
+          "desde": 1980,
+          "hasta": 2031
+        }
+      },
+      "indicadores_catalogados": [
+        "LUR"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "LUR": {
+          "label": "Unemployment rate",
+          "source": "World Economic Outlook (October 2026)",
+          "unit": "Percent",
+          "dataset": "WEO",
+          "projection-year": 2026,
+          "last-modified": "2026-10-08 14:43:39"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_ngdp_rpch": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 5,
+      "anios_distintos": 52,
+      "desde": 1980,
+      "hasta": 2031,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NGDP_RPCH"
+      ],
+      "por_indicador": {
+        "NGDP_RPCH": {
+          "celdas_no_nulas": 52,
+          "desde": 1980,
+          "hasta": 2031
+        }
+      },
+      "indicadores_catalogados": [
+        "NGDP_RPCH"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "NGDP_RPCH": {
+          "label": "Real GDP growth",
+          "source": "World Economic Outlook (October 2026)",
+          "unit": "Annual percent change",
+          "dataset": "WEO",
+          "projection-year": 2026,
+          "last-modified": "2026-10-08 14:43:32"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_ngdpd": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 5,
+      "anios_distintos": 52,
+      "desde": 1980,
+      "hasta": 2031,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NGDPD"
+      ],
+      "por_indicador": {
+        "NGDPD": {
+          "celdas_no_nulas": 52,
+          "desde": 1980,
+          "hasta": 2031
+        }
+      },
+      "indicadores_catalogados": [
+        "NGDPD"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "NGDPD": {
+          "label": "GDP, current prices",
+          "source": "World Economic Outlook (October 2026)",
+          "unit": "Billions of U.S. dollars",
+          "dataset": "WEO",
+          "projection-year": 2026,
+          "last-modified": "2026-10-08 14:43:33"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_ngdpdpc": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 5,
+      "anios_distintos": 52,
+      "desde": 1980,
+      "hasta": 2031,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NGDPDPC"
+      ],
+      "por_indicador": {
+        "NGDPDPC": {
+          "celdas_no_nulas": 52,
+          "desde": 1980,
+          "hasta": 2031
+        }
+      },
+      "indicadores_catalogados": [
+        "NGDPDPC"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "NGDPDPC": {
+          "label": "GDP per capita, current prices\n",
+          "source": "World Economic Outlook (October 2026)",
+          "unit": "U.S. dollars per capita",
+          "dataset": "WEO",
+          "projection-year": 2026,
+          "last-modified": "2026-10-08 14:43:33"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_pb": {
+      "celdas_numericas_no_nulas": 121,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 56,
+      "despues_anio_actual": 0,
+      "anios_distintos": 121,
+      "desde": 1900,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "pb"
+      ],
+      "por_indicador": {
+        "pb": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "pb"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "pb": {
+          "label": "Government primary balance, percent of GDP",
+          "source": "Public Finances in Modern History Database (Dec 2025)",
+          "unit": "% of GDP",
+          "dataset": "FPP",
+          "last-modified": "2025-12-12 12:23:48"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_pcpipch": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 5,
+      "anios_distintos": 52,
+      "desde": 1980,
+      "hasta": 2031,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "PCPIPCH"
+      ],
+      "por_indicador": {
+        "PCPIPCH": {
+          "celdas_no_nulas": 52,
+          "desde": 1980,
+          "hasta": 2031
+        }
+      },
+      "indicadores_catalogados": [
+        "PCPIPCH"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "PCPIPCH": {
+          "label": "Inflation rate, average consumer prices",
+          "source": "World Economic Outlook (October 2026)",
+          "unit": "Annual percent change",
+          "dataset": "WEO",
+          "projection-year": 2026,
+          "last-modified": "2026-10-08 14:43:36"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_rev": {
+      "celdas_numericas_no_nulas": 121,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 56,
+      "despues_anio_actual": 0,
+      "anios_distintos": 121,
+      "desde": 1900,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "rev"
+      ],
+      "por_indicador": {
+        "rev": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "rev"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "rev": {
+          "label": "Government revenue, percent of GDP",
+          "source": "Public Finances in Modern History Database (Dec 2025)",
+          "unit": "% of GDP",
+          "dataset": "FPP",
+          "last-modified": "2025-12-12 12:23:47"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "imf_rgc": {
+      "celdas_numericas_no_nulas": 125,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 60,
+      "despues_anio_actual": 0,
+      "anios_distintos": 125,
+      "desde": 1900,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "rgc"
+      ],
+      "por_indicador": {
+        "rgc": {
+          "celdas_no_nulas": 125,
+          "desde": 1900,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "rgc"
+      ],
+      "cuarentena_datos": false,
+      "metadatos_indicador": {
+        "rgc": {
+          "label": "Real GDP growth rate, percent",
+          "source": "Public Finances in Modern History Database (Dec 2025)",
+          "unit": null,
+          "dataset": "FPP",
+          "last-modified": "2025-12-12 12:23:48"
+        }
+      },
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "ine_paro": {
+      "celdas_numericas_no_nulas": 2079,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 25,
+      "desde": 2002,
+      "hasta": 2026,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 21,
+      "codigos_indicadores": [
+        "paro|sexo=Ambos sexos|edad=25 y más años",
+        "paro|sexo=Ambos sexos|edad=De 16 a 19 años",
+        "paro|sexo=Ambos sexos|edad=De 20 a 24 años",
+        "paro|sexo=Ambos sexos|edad=De 25 a 54 años",
+        "paro|sexo=Ambos sexos|edad=De 55 y más años",
+        "paro|sexo=Ambos sexos|edad=Menores de 25 años",
+        "paro|sexo=Ambos sexos|edad=Total",
+        "paro|sexo=Hombres|edad=25 y más años",
+        "paro|sexo=Hombres|edad=De 16 a 19 años",
+        "paro|sexo=Hombres|edad=De 20 a 24 años",
+        "paro|sexo=Hombres|edad=De 25 a 54 años",
+        "paro|sexo=Hombres|edad=De 55 y más años",
+        "paro|sexo=Hombres|edad=Menores de 25 años",
+        "paro|sexo=Hombres|edad=Total",
+        "paro|sexo=Mujeres|edad=25 y más años",
+        "paro|sexo=Mujeres|edad=De 16 a 19 años",
+        "paro|sexo=Mujeres|edad=De 20 a 24 años",
+        "paro|sexo=Mujeres|edad=De 25 a 54 años",
+        "paro|sexo=Mujeres|edad=De 55 y más años",
+        "paro|sexo=Mujeres|edad=Menores de 25 años",
+        "paro|sexo=Mujeres|edad=Total"
+      ],
+      "por_indicador": {
+        "paro|sexo=Ambos sexos|edad=Total": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Ambos sexos|edad=Menores de 25 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Ambos sexos|edad=25 y más años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Ambos sexos|edad=De 16 a 19 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Ambos sexos|edad=De 20 a 24 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Ambos sexos|edad=De 25 a 54 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Ambos sexos|edad=De 55 y más años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Hombres|edad=Total": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Hombres|edad=Menores de 25 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Hombres|edad=25 y más años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Hombres|edad=De 16 a 19 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Hombres|edad=De 20 a 24 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Hombres|edad=De 25 a 54 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Hombres|edad=De 55 y más años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Mujeres|edad=Total": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Mujeres|edad=Menores de 25 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Mujeres|edad=25 y más años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Mujeres|edad=De 16 a 19 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Mujeres|edad=De 20 a 24 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Mujeres|edad=De 25 a 54 años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        },
+        "paro|sexo=Mujeres|edad=De 55 y más años": {
+          "celdas_no_nulas": 99,
+          "desde": 2002,
+          "hasta": 2026
+        }
+      },
+      "indicadores_catalogados": [
+        "tasa_paro_epa"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "jst_r6": {
+      "celdas_numericas_no_nulas": 5460,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 2554,
+      "despues_anio_actual": 0,
+      "anios_distintos": 121,
+      "desde": 1900,
+      "hasta": 2020,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 52,
+      "codigos_indicadores": [
+        "JSTtrilemmaIV",
+        "bdebt",
+        "bill_rate",
+        "bond_rate",
+        "bond_tr",
+        "ca",
+        "capital_tr",
+        "cpi",
+        "crisisJST",
+        "crisisJST_old",
+        "debtgdp",
+        "eq_capgain",
+        "eq_capgain_interp",
+        "eq_div_rtn",
+        "eq_dp",
+        "eq_dp_interp",
+        "eq_tr",
+        "eq_tr_interp",
+        "expenditure",
+        "exports",
+        "gdp",
+        "housing_capgain",
+        "housing_rent_rtn",
+        "housing_rent_yd",
+        "housing_tr",
+        "hpnom",
+        "imports",
+        "iy",
+        "lev",
+        "ltd",
+        "ltrate",
+        "money",
+        "narrowm",
+        "noncore",
+        "peg",
+        "peg_strict",
+        "pop",
+        "rconsbarro",
+        "rent_ipolated",
+        "revenue",
+        "rgdpbarro",
+        "rgdpmad",
+        "risky_tr",
+        "safe_tr",
+        "stir",
+        "tbus",
+        "thh",
+        "tloans",
+        "tmort",
+        "unemp",
+        "wage",
+        "xrusd"
+      ],
+      "por_indicador": {
+        "pop": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "rgdpmad": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "rgdpbarro": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "rconsbarro": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "gdp": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "iy": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "cpi": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "ca": {
+          "celdas_no_nulas": 99,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "imports": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "exports": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "narrowm": {
+          "celdas_no_nulas": 116,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "money": {
+          "celdas_no_nulas": 116,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "stir": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "ltrate": {
+          "celdas_no_nulas": 118,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "wage": {
+          "celdas_no_nulas": 114,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "debtgdp": {
+          "celdas_no_nulas": 117,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "revenue": {
+          "celdas_no_nulas": 117,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "expenditure": {
+          "celdas_no_nulas": 117,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "xrusd": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "tloans": {
+          "celdas_no_nulas": 111,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "lev": {
+          "celdas_no_nulas": 115,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "ltd": {
+          "celdas_no_nulas": 115,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "noncore": {
+          "celdas_no_nulas": 115,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "crisisJST": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "crisisJST_old": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "peg": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "peg_strict": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "JSTtrilemmaIV": {
+          "celdas_no_nulas": 104,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "eq_tr": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "bond_tr": {
+          "celdas_no_nulas": 117,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "bill_rate": {
+          "celdas_no_nulas": 117,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "housing_rent_yd": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "eq_capgain": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "eq_dp": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "bond_rate": {
+          "celdas_no_nulas": 118,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "eq_div_rtn": {
+          "celdas_no_nulas": 121,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "safe_tr": {
+          "celdas_no_nulas": 115,
+          "desde": 1900,
+          "hasta": 2020
+        },
+        "housing_tr": {
+          "celdas_no_nulas": 120,
+          "desde": 1901,
+          "hasta": 2020
+        },
+        "housing_capgain": {
+          "celdas_no_nulas": 120,
+          "desde": 1901,
+          "hasta": 2020
+        },
+        "housing_rent_rtn": {
+          "celdas_no_nulas": 120,
+          "desde": 1901,
+          "hasta": 2020
+        },
+        "capital_tr": {
+          "celdas_no_nulas": 112,
+          "desde": 1901,
+          "hasta": 2017
+        },
+        "risky_tr": {
+          "celdas_no_nulas": 118,
+          "desde": 1901,
+          "hasta": 2018
+        },
+        "tmort": {
+          "celdas_no_nulas": 103,
+          "desde": 1904,
+          "hasta": 2016
+        },
+        "bdebt": {
+          "celdas_no_nulas": 107,
+          "desde": 1904,
+          "hasta": 2020
+        },
+        "unemp": {
+          "celdas_no_nulas": 85,
+          "desde": 1933,
+          "hasta": 2020
+        },
+        "rent_ipolated": {
+          "celdas_no_nulas": 2,
+          "desde": 1937,
+          "hasta": 1938
+        },
+        "eq_capgain_interp": {
+          "celdas_no_nulas": 4,
+          "desde": 1937,
+          "hasta": 1940
+        },
+        "eq_tr_interp": {
+          "celdas_no_nulas": 4,
+          "desde": 1937,
+          "hasta": 1940
+        },
+        "eq_dp_interp": {
+          "celdas_no_nulas": 4,
+          "desde": 1937,
+          "hasta": 1940
+        },
+        "thh": {
+          "celdas_no_nulas": 75,
+          "desde": 1946,
+          "hasta": 2020
+        },
+        "tbus": {
+          "celdas_no_nulas": 75,
+          "desde": 1946,
+          "hasta": 2020
+        },
+        "hpnom": {
+          "celdas_no_nulas": 50,
+          "desde": 1971,
+          "hasta": 2020
+        }
+      },
+      "indicadores_catalogados": [
+        "gdp",
+        "rgdpmad",
+        "rgdpbarro",
+        "pop",
+        "cpi",
+        "unemp",
+        "debtgdp",
+        "imports",
+        "exports",
+        "crisisJST"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "mpd_2023": {
+      "celdas_numericas_no_nulas": 246,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 120,
+      "despues_anio_actual": 0,
+      "anios_distintos": 123,
+      "desde": 1900,
+      "hasta": 2022,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 2,
+      "codigos_indicadores": [
+        "gdppc",
+        "pop"
+      ],
+      "por_indicador": {
+        "gdppc": {
+          "celdas_no_nulas": 123,
+          "desde": 1900,
+          "hasta": 2022
+        },
+        "pop": {
+          "celdas_no_nulas": 123,
+          "desde": 1900,
+          "hasta": 2022
+        }
+      },
+      "indicadores_catalogados": [
+        "gdppc",
+        "pop"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "ocde_ipc": {
+      "celdas_numericas_no_nulas": 70,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 4,
+      "despues_anio_actual": 0,
+      "anios_distintos": 70,
+      "desde": 1956,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "CPI"
+      ],
+      "por_indicador": {
+        "CPI": {
+          "celdas_no_nulas": 70,
+          "desde": 1956,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "CPI"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ag_lnd_arbl_zs": {
+      "celdas_numericas_no_nulas": 64,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 64,
+      "desde": 1961,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "AG.LND.ARBL.ZS"
+      ],
+      "por_indicador": {
+        "AG.LND.ARBL.ZS": {
+          "celdas_no_nulas": 64,
+          "desde": 1961,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "AG.LND.ARBL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_bn_cab_xoka_gd_zs": {
+      "celdas_numericas_no_nulas": 51,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 51,
+      "desde": 1975,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "BN.CAB.XOKA.GD.ZS"
+      ],
+      "por_indicador": {
+        "BN.CAB.XOKA.GD.ZS": {
+          "celdas_no_nulas": 51,
+          "desde": 1975,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "BN.CAB.XOKA.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_bx_klt_dinv_wd_gd_zs": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "BX.KLT.DINV.WD.GD.ZS"
+      ],
+      "por_indicador": {
+        "BX.KLT.DINV.WD.GD.ZS": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "BX.KLT.DINV.WD.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_bx_trf_pwkr_dt_gd_zs": {
+      "celdas_numericas_no_nulas": 51,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 51,
+      "desde": 1975,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "BX.TRF.PWKR.DT.GD.ZS"
+      ],
+      "por_indicador": {
+        "BX.TRF.PWKR.DT.GD.ZS": {
+          "celdas_no_nulas": 51,
+          "desde": 1975,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "BX.TRF.PWKR.DT.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_cm_mkt_lcap_gd_zs": {
+      "celdas_numericas_no_nulas": 50,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 50,
+      "desde": 1975,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "CM.MKT.LCAP.GD.ZS"
+      ],
+      "por_indicador": {
+        "CM.MKT.LCAP.GD.ZS": {
+          "celdas_no_nulas": 50,
+          "desde": 1975,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "CM.MKT.LCAP.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_eg_fec_rnew_zs": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1990,
+      "hasta": 2021,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "EG.FEC.RNEW.ZS"
+      ],
+      "por_indicador": {
+        "EG.FEC.RNEW.ZS": {
+          "celdas_no_nulas": 32,
+          "desde": 1990,
+          "hasta": 2021
+        }
+      },
+      "indicadores_catalogados": [
+        "EG.FEC.RNEW.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_eg_use_elec_kh_pc": {
+      "celdas_numericas_no_nulas": 36,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 36,
+      "desde": 1990,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "EG.USE.ELEC.KH.PC"
+      ],
+      "por_indicador": {
+        "EG.USE.ELEC.KH.PC": {
+          "celdas_no_nulas": 36,
+          "desde": 1990,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "EG.USE.ELEC.KH.PC"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_eg_use_pcap_kg_oe": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1990,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "EG.USE.PCAP.KG.OE"
+      ],
+      "por_indicador": {
+        "EG.USE.PCAP.KG.OE": {
+          "celdas_no_nulas": 35,
+          "desde": 1990,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "EG.USE.PCAP.KG.OE"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_fb_ast_nper_zs": {
+      "celdas_numericas_no_nulas": 14,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 14,
+      "desde": 2012,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "FB.AST.NPER.ZS"
+      ],
+      "por_indicador": {
+        "FB.AST.NPER.ZS": {
+          "celdas_no_nulas": 14,
+          "desde": 2012,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "FB.AST.NPER.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_fb_bnk_capa_zs": {
+      "celdas_numericas_no_nulas": 14,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 14,
+      "desde": 2012,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "FB.BNK.CAPA.ZS"
+      ],
+      "por_indicador": {
+        "FB.BNK.CAPA.ZS": {
+          "celdas_no_nulas": 14,
+          "desde": 2012,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "FB.BNK.CAPA.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_fd_ast_prvt_gd_zs": {
+      "celdas_numericas_no_nulas": 24,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 24,
+      "desde": 2001,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "FD.AST.PRVT.GD.ZS"
+      ],
+      "por_indicador": {
+        "FD.AST.PRVT.GD.ZS": {
+          "celdas_no_nulas": 24,
+          "desde": 2001,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "FD.AST.PRVT.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_fi_res_totl_cd": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "FI.RES.TOTL.CD"
+      ],
+      "por_indicador": {
+        "FI.RES.TOTL.CD": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "FI.RES.TOTL.CD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_fp_cpi_totl": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "FP.CPI.TOTL"
+      ],
+      "por_indicador": {
+        "FP.CPI.TOTL": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "FP.CPI.TOTL"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_fp_cpi_totl_zg": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "FP.CPI.TOTL.ZG"
+      ],
+      "por_indicador": {
+        "FP.CPI.TOTL.ZG": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "FP.CPI.TOTL.ZG"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_fs_ast_prvt_gd_zs": {
+      "celdas_numericas_no_nulas": 24,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 24,
+      "desde": 2001,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "FS.AST.PRVT.GD.ZS"
+      ],
+      "por_indicador": {
+        "FS.AST.PRVT.GD.ZS": {
+          "celdas_no_nulas": 24,
+          "desde": 2001,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "FS.AST.PRVT.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_gc_dod_totl_gd_zs": {
+      "celdas_numericas_no_nulas": 37,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 37,
+      "desde": 1970,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "GC.DOD.TOTL.GD.ZS"
+      ],
+      "por_indicador": {
+        "GC.DOD.TOTL.GD.ZS": {
+          "celdas_no_nulas": 37,
+          "desde": 1970,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "GC.DOD.TOTL.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_gc_rev_xgrt_gd_zs": {
+      "celdas_numericas_no_nulas": 53,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 53,
+      "desde": 1972,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "GC.REV.XGRT.GD.ZS"
+      ],
+      "por_indicador": {
+        "GC.REV.XGRT.GD.ZS": {
+          "celdas_no_nulas": 53,
+          "desde": 1972,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "GC.REV.XGRT.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_gc_tax_totl_gd_zs": {
+      "celdas_numericas_no_nulas": 53,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 53,
+      "desde": 1972,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "GC.TAX.TOTL.GD.ZS"
+      ],
+      "por_indicador": {
+        "GC.TAX.TOTL.GD.ZS": {
+          "celdas_no_nulas": 53,
+          "desde": 1972,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "GC.TAX.TOTL.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_gc_xpn_intp_rv_zs": {
+      "celdas_numericas_no_nulas": 53,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 53,
+      "desde": 1972,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "GC.XPN.INTP.RV.ZS"
+      ],
+      "por_indicador": {
+        "GC.XPN.INTP.RV.ZS": {
+          "celdas_no_nulas": 53,
+          "desde": 1972,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "GC.XPN.INTP.RV.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_gc_xpn_totl_gd_zs": {
+      "celdas_numericas_no_nulas": 43,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 43,
+      "desde": 1972,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "GC.XPN.TOTL.GD.ZS"
+      ],
+      "por_indicador": {
+        "GC.XPN.TOTL.GD.ZS": {
+          "celdas_no_nulas": 43,
+          "desde": 1972,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "GC.XPN.TOTL.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ms_mil_xpnd_gd_zs": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "MS.MIL.XPND.GD.ZS"
+      ],
+      "por_indicador": {
+        "MS.MIL.XPND.GD.ZS": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "MS.MIL.XPND.GD.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_con_govt_kd": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.CON.GOVT.KD"
+      ],
+      "por_indicador": {
+        "NE.CON.GOVT.KD": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.CON.GOVT.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_con_prvt_kd": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.CON.PRVT.KD"
+      ],
+      "por_indicador": {
+        "NE.CON.PRVT.KD": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.CON.PRVT.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_con_totl_cd": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.CON.TOTL.CD"
+      ],
+      "por_indicador": {
+        "NE.CON.TOTL.CD": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.CON.TOTL.CD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_con_totl_kd": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.CON.TOTL.KD"
+      ],
+      "por_indicador": {
+        "NE.CON.TOTL.KD": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.CON.TOTL.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_exp_gnfs_cd": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.EXP.GNFS.CD"
+      ],
+      "por_indicador": {
+        "NE.EXP.GNFS.CD": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.EXP.GNFS.CD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_exp_gnfs_kd_zg": {
+      "celdas_numericas_no_nulas": 55,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 55,
+      "desde": 1971,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.EXP.GNFS.KD.ZG"
+      ],
+      "por_indicador": {
+        "NE.EXP.GNFS.KD.ZG": {
+          "celdas_no_nulas": 55,
+          "desde": 1971,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.EXP.GNFS.KD.ZG"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_gdi_ftot_kd": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.GDI.FTOT.KD"
+      ],
+      "por_indicador": {
+        "NE.GDI.FTOT.KD": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.GDI.FTOT.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_gdi_ftot_zs": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.GDI.FTOT.ZS"
+      ],
+      "por_indicador": {
+        "NE.GDI.FTOT.ZS": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.GDI.FTOT.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_gdi_totl_kd_zg": {
+      "celdas_numericas_no_nulas": 55,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 55,
+      "desde": 1971,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.GDI.TOTL.KD.ZG"
+      ],
+      "por_indicador": {
+        "NE.GDI.TOTL.KD.ZG": {
+          "celdas_no_nulas": 55,
+          "desde": 1971,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.GDI.TOTL.KD.ZG"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_gdi_totl_zs": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.GDI.TOTL.ZS"
+      ],
+      "por_indicador": {
+        "NE.GDI.TOTL.ZS": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.GDI.TOTL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_imp_gnfs_cd": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.IMP.GNFS.CD"
+      ],
+      "por_indicador": {
+        "NE.IMP.GNFS.CD": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.IMP.GNFS.CD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_imp_gnfs_kd_zg": {
+      "celdas_numericas_no_nulas": 55,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 55,
+      "desde": 1971,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.IMP.GNFS.KD.ZG"
+      ],
+      "por_indicador": {
+        "NE.IMP.GNFS.KD.ZG": {
+          "celdas_no_nulas": 55,
+          "desde": 1971,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.IMP.GNFS.KD.ZG"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ne_trd_gnfs_zs": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NE.TRD.GNFS.ZS"
+      ],
+      "por_indicador": {
+        "NE.TRD.GNFS.ZS": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NE.TRD.GNFS.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_agr_empl_kd": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.AGR.EMPL.KD"
+      ],
+      "por_indicador": {
+        "NV.AGR.EMPL.KD": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.AGR.EMPL.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_agr_totl_zs": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.AGR.TOTL.ZS"
+      ],
+      "por_indicador": {
+        "NV.AGR.TOTL.ZS": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.AGR.TOTL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_ind_empl_kd": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.IND.EMPL.KD"
+      ],
+      "por_indicador": {
+        "NV.IND.EMPL.KD": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.IND.EMPL.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_ind_manf_kd_zg": {
+      "celdas_numericas_no_nulas": 30,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 30,
+      "desde": 1996,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.IND.MANF.KD.ZG"
+      ],
+      "por_indicador": {
+        "NV.IND.MANF.KD.ZG": {
+          "celdas_no_nulas": 30,
+          "desde": 1996,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.IND.MANF.KD.ZG"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_ind_manf_zs": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.IND.MANF.ZS"
+      ],
+      "por_indicador": {
+        "NV.IND.MANF.ZS": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.IND.MANF.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_ind_totl_zs": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.IND.TOTL.ZS"
+      ],
+      "por_indicador": {
+        "NV.IND.TOTL.ZS": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.IND.TOTL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_srv_empl_kd": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.SRV.EMPL.KD"
+      ],
+      "por_indicador": {
+        "NV.SRV.EMPL.KD": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.SRV.EMPL.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_nv_srv_totl_zs": {
+      "celdas_numericas_no_nulas": 31,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 31,
+      "desde": 1995,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NV.SRV.TOTL.ZS"
+      ],
+      "por_indicador": {
+        "NV.SRV.TOTL.ZS": {
+          "celdas_no_nulas": 31,
+          "desde": 1995,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NV.SRV.TOTL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_mktp_cd": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.MKTP.CD"
+      ],
+      "por_indicador": {
+        "NY.GDP.MKTP.CD": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.MKTP.CD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_mktp_cn": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.MKTP.CN"
+      ],
+      "por_indicador": {
+        "NY.GDP.MKTP.CN": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.MKTP.CN"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_mktp_kd": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.MKTP.KD"
+      ],
+      "por_indicador": {
+        "NY.GDP.MKTP.KD": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.MKTP.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_mktp_kd_zg": {
+      "celdas_numericas_no_nulas": 65,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 65,
+      "desde": 1961,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.MKTP.KD.ZG"
+      ],
+      "por_indicador": {
+        "NY.GDP.MKTP.KD.ZG": {
+          "celdas_no_nulas": 65,
+          "desde": 1961,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.MKTP.KD.ZG"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_mktp_kn": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.MKTP.KN"
+      ],
+      "por_indicador": {
+        "NY.GDP.MKTP.KN": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.MKTP.KN"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_pcap_cd": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.PCAP.CD"
+      ],
+      "por_indicador": {
+        "NY.GDP.PCAP.CD": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.PCAP.CD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_pcap_kd": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "por_indicador": {
+        "NY.GDP.PCAP.KD": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_pcap_pp_kd": {
+      "celdas_numericas_no_nulas": 36,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 36,
+      "desde": 1990,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.PCAP.PP.KD"
+      ],
+      "por_indicador": {
+        "NY.GDP.PCAP.PP.KD": {
+          "celdas_no_nulas": 36,
+          "desde": 1990,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.PCAP.PP.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_petr_rt_zs": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 52,
+      "desde": 1970,
+      "hasta": 2021,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.PETR.RT.ZS"
+      ],
+      "por_indicador": {
+        "NY.GDP.PETR.RT.ZS": {
+          "celdas_no_nulas": 52,
+          "desde": 1970,
+          "hasta": 2021
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.PETR.RT.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gdp_totl_rt_zs": {
+      "celdas_numericas_no_nulas": 52,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 52,
+      "desde": 1970,
+      "hasta": 2021,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDP.TOTL.RT.ZS"
+      ],
+      "por_indicador": {
+        "NY.GDP.TOTL.RT.ZS": {
+          "celdas_no_nulas": 52,
+          "desde": 1970,
+          "hasta": 2021
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDP.TOTL.RT.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gds_totl_zs": {
+      "celdas_numericas_no_nulas": 56,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 56,
+      "desde": 1970,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GDS.TOTL.ZS"
+      ],
+      "por_indicador": {
+        "NY.GDS.TOTL.ZS": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GDS.TOTL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_ny_gns_ictr_zs": {
+      "celdas_numericas_no_nulas": 51,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 51,
+      "desde": 1975,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "NY.GNS.ICTR.ZS"
+      ],
+      "por_indicador": {
+        "NY.GNS.ICTR.ZS": {
+          "celdas_no_nulas": 51,
+          "desde": 1975,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "NY.GNS.ICTR.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_pa_nus_fcrf": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "PA.NUS.FCRF"
+      ],
+      "por_indicador": {
+        "PA.NUS.FCRF": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "PA.NUS.FCRF"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_pa_nus_ppp": {
+      "celdas_numericas_no_nulas": 36,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 36,
+      "desde": 1990,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "PA.NUS.PPP"
+      ],
+      "por_indicador": {
+        "PA.NUS.PPP": {
+          "celdas_no_nulas": 36,
+          "desde": 1990,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "PA.NUS.PPP"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_px_rex_reer": {
+      "celdas_numericas_no_nulas": 46,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 46,
+      "desde": 1980,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "PX.REX.REER"
+      ],
+      "por_indicador": {
+        "PX.REX.REER": {
+          "celdas_no_nulas": 46,
+          "desde": 1980,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "PX.REX.REER"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_dst_05th_20": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1980,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.DST.05TH.20"
+      ],
+      "por_indicador": {
+        "SI.DST.05TH.20": {
+          "celdas_no_nulas": 32,
+          "desde": 1980,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.DST.05TH.20"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_dst_10th_10": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1980,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.DST.10TH.10"
+      ],
+      "por_indicador": {
+        "SI.DST.10TH.10": {
+          "celdas_no_nulas": 32,
+          "desde": 1980,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.DST.10TH.10"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_dst_frst_10": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1980,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.DST.FRST.10"
+      ],
+      "por_indicador": {
+        "SI.DST.FRST.10": {
+          "celdas_no_nulas": 32,
+          "desde": 1980,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.DST.FRST.10"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_pov_dday": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1980,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.POV.DDAY"
+      ],
+      "por_indicador": {
+        "SI.POV.DDAY": {
+          "celdas_no_nulas": 32,
+          "desde": 1980,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.POV.DDAY"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_pov_gini": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1980,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.POV.GINI"
+      ],
+      "por_indicador": {
+        "SI.POV.GINI": {
+          "celdas_no_nulas": 32,
+          "desde": 1980,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.POV.GINI"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_pov_lmic": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1980,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.POV.LMIC"
+      ],
+      "por_indicador": {
+        "SI.POV.LMIC": {
+          "celdas_no_nulas": 32,
+          "desde": 1980,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.POV.LMIC"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_pov_nahc": {
+      "celdas_numericas_no_nulas": 20,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 20,
+      "desde": 2003,
+      "hasta": 2022,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.POV.NAHC"
+      ],
+      "por_indicador": {
+        "SI.POV.NAHC": {
+          "celdas_no_nulas": 20,
+          "desde": 2003,
+          "hasta": 2022
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.POV.NAHC"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_si_pov_umic": {
+      "celdas_numericas_no_nulas": 32,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 32,
+      "desde": 1980,
+      "hasta": 2023,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SI.POV.UMIC"
+      ],
+      "por_indicador": {
+        "SI.POV.UMIC": {
+          "celdas_no_nulas": 32,
+          "desde": 1980,
+          "hasta": 2023
+        }
+      },
+      "indicadores_catalogados": [
+        "SI.POV.UMIC"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_agr_empl_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.AGR.EMPL.ZS"
+      ],
+      "por_indicador": {
+        "SL.AGR.EMPL.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.AGR.EMPL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_emp_self_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.EMP.SELF.ZS"
+      ],
+      "por_indicador": {
+        "SL.EMP.SELF.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.EMP.SELF.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_emp_totl_sp_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.EMP.TOTL.SP.ZS"
+      ],
+      "por_indicador": {
+        "SL.EMP.TOTL.SP.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.EMP.TOTL.SP.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_emp_work_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.EMP.WORK.ZS"
+      ],
+      "por_indicador": {
+        "SL.EMP.WORK.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.EMP.WORK.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_gdp_pcap_em_kd": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.GDP.PCAP.EM.KD"
+      ],
+      "por_indicador": {
+        "SL.GDP.PCAP.EM.KD": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.GDP.PCAP.EM.KD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_ind_empl_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.IND.EMPL.ZS"
+      ],
+      "por_indicador": {
+        "SL.IND.EMPL.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.IND.EMPL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_srv_empl_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.SRV.EMPL.ZS"
+      ],
+      "por_indicador": {
+        "SL.SRV.EMPL.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.SRV.EMPL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_tlf_cact_fe_zs": {
+      "celdas_numericas_no_nulas": 36,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 36,
+      "desde": 1990,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.TLF.CACT.FE.ZS"
+      ],
+      "por_indicador": {
+        "SL.TLF.CACT.FE.ZS": {
+          "celdas_no_nulas": 36,
+          "desde": 1990,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.TLF.CACT.FE.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_tlf_cact_zs": {
+      "celdas_numericas_no_nulas": 36,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 36,
+      "desde": 1990,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.TLF.CACT.ZS"
+      ],
+      "por_indicador": {
+        "SL.TLF.CACT.ZS": {
+          "celdas_no_nulas": 36,
+          "desde": 1990,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.TLF.CACT.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_uem_1524_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.UEM.1524.ZS"
+      ],
+      "por_indicador": {
+        "SL.UEM.1524.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.UEM.1524.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_uem_totl_ne_zs": {
+      "celdas_numericas_no_nulas": 57,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 57,
+      "desde": 1969,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.UEM.TOTL.NE.ZS"
+      ],
+      "por_indicador": {
+        "SL.UEM.TOTL.NE.ZS": {
+          "celdas_no_nulas": 57,
+          "desde": 1969,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.UEM.TOTL.NE.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sl_uem_totl_zs": {
+      "celdas_numericas_no_nulas": 35,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 35,
+      "desde": 1991,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SL.UEM.TOTL.ZS"
+      ],
+      "por_indicador": {
+        "SL.UEM.TOTL.ZS": {
+          "celdas_no_nulas": 35,
+          "desde": 1991,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SL.UEM.TOTL.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sp_dyn_le00_in": {
+      "celdas_numericas_no_nulas": 65,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 65,
+      "desde": 1960,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SP.DYN.LE00.IN"
+      ],
+      "por_indicador": {
+        "SP.DYN.LE00.IN": {
+          "celdas_no_nulas": 65,
+          "desde": 1960,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "SP.DYN.LE00.IN"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sp_pop_grow": {
+      "celdas_numericas_no_nulas": 65,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 65,
+      "desde": 1961,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SP.POP.GROW"
+      ],
+      "por_indicador": {
+        "SP.POP.GROW": {
+          "celdas_no_nulas": 65,
+          "desde": 1961,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SP.POP.GROW"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sp_pop_totl": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SP.POP.TOTL"
+      ],
+      "por_indicador": {
+        "SP.POP.TOTL": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SP.POP.TOTL"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_sp_urb_totl_in_zs": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SP.URB.TOTL.IN.ZS"
+      ],
+      "por_indicador": {
+        "SP.URB.TOTL.IN.ZS": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SP.URB.TOTL.IN.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_tm_tax_mrch_wm_ar_zs": {
+      "celdas_numericas_no_nulas": 23,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 23,
+      "desde": 2000,
+      "hasta": 2022,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "TM.TAX.MRCH.WM.AR.ZS"
+      ],
+      "por_indicador": {
+        "TM.TAX.MRCH.WM.AR.ZS": {
+          "celdas_no_nulas": 23,
+          "desde": 2000,
+          "hasta": 2022
+        }
+      },
+      "indicadores_catalogados": [
+        "TM.TAX.MRCH.WM.AR.ZS"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_tm_val_mrch_cd_wt": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "TM.VAL.MRCH.CD.WT"
+      ],
+      "por_indicador": {
+        "TM.VAL.MRCH.CD.WT": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "TM.VAL.MRCH.CD.WT"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_tt_pri_mrch_xd_wd": {
+      "celdas_numericas_no_nulas": 20,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 20,
+      "desde": 2005,
+      "hasta": 2024,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "TT.PRI.MRCH.XD.WD"
+      ],
+      "por_indicador": {
+        "TT.PRI.MRCH.XD.WD": {
+          "celdas_no_nulas": 20,
+          "desde": 2005,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "TT.PRI.MRCH.XD.WD"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_tx_val_mrch_cd_wt": {
+      "celdas_numericas_no_nulas": 66,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "TX.VAL.MRCH.CD.WT"
+      ],
+      "por_indicador": {
+        "TX.VAL.MRCH.CD.WT": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "TX.VAL.MRCH.CD.WT"
+      ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wid_es": {
+      "celdas_numericas_no_nulas": 99862,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 24780,
+      "despues_anio_actual": 0,
+      "anios_distintos": 76,
+      "desde": 1900,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ES"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 4,
+      "codigos_indicadores": [
+        "ahweal992j",
+        "aptinc992j",
+        "shweal992j",
+        "sptinc992j"
+      ],
+      "por_indicador": {
+        "aptinc992j": {
+          "celdas_no_nulas": 29412,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "ahweal992j": {
+          "celdas_no_nulas": 20511,
+          "desde": 1900,
+          "hasta": 2024
+        },
+        "sptinc992j": {
+          "celdas_no_nulas": 29420,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "shweal992j": {
+          "celdas_no_nulas": 20519,
+          "desde": 1900,
+          "hasta": 2024
+        }
+      },
+      "indicadores_catalogados": [
+        "sptinc992j",
+        "shweal992j",
+        "aptinc992j",
+        "ahweal992j"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    }
+  },
+  "seleccion_territorial": [
+    "ESP",
+    "ES",
+    "Spain",
+    "España"
+  ],
+  "limites": [
+    "Solo España nacional, sin comunidades de la EPA ni agregados europeos.",
+    "Conserva códigos y unidades originales: no suma ni armoniza series entre fuentes.",
+    "Rangos de valores numéricos no garantizan continuidad ni observación realizada. GMD y WEO incluyen previsiones.",
+    "Documentos con salarios o comercio en tablas PDF no se cuentan como series estructuradas hasta cotejar y extraer sus cifras."
+  ]
+}

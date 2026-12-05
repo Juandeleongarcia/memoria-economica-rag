@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://repositorio.bde.es/handle/123456789/23478",
+    "http": 400,
+    "enlaces": [],
+    "fecha": "2026-12-05T20:19:44.575816+00:00"
+  },
+  {
+    "url": "https://repositorio.bde.es/handle/123456789/35933",
+    "http": 400,
+    "enlaces": [],
+    "fecha": "2026-12-05T20:19:44.660854+00:00"
+  },
+  {
+    "url": "https://e-revistas.uc3m.es/index.php/REVHISTO/es/article/view/4297",
+    "http": 200,
+    "enlaces": [
+      "https://e-revistas.uc3m.es/index.php/REVHISTO/es/article/view/4297/2863",
+      "https://e-revistas.uc3m.es/index.php/REVHISTO/es/citationstylelanguage/download/ris?submissionId=4297&publicationId=2526&issueId=556",
+      "https://e-revistas.uc3m.es/index.php/REVHISTO/es/citationstylelanguage/download/bibtex?submissionId=4297&publicationId=2526&issueId=556"
+    ],
+    "fecha": "2026-12-05T20:19:46.126650+00:00"
+  },
+  {
+    "url": "https://www.bde.es/wbe/es/publicaciones/analisis-economico-investigacion/documentos-ocasionales/proceso-cambio-estructural-economia-espanola-desde-perspectiva-historica.html",
+    "http": 200,
+    "enlaces": [
+      "/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/19/Fich/do1907.pdf"
+    ],
+    "fecha": "2026-12-05T20:19:50.247814+00:00"
+  }
+]

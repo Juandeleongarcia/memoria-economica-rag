@@ -1,10 +1,11 @@
 {
   "fecha": "2026-12-05",
-  "pruebas": 34,
+  "pruebas": 40,
   "fallos": 0,
   "errores": 0,
-  "segundos": 2.169,
+  "segundos": 3.227,
   "correcto": true,
-  "temporales": "Directorio .cache/tmp del proyecto, por restricciones del sandbox de Windows",
-  "alcance": "Contratos sintéticos de adquisición, cobertura, validación, esquema SQLite en memoria y cliente Groq simulado. No evalúa respuestas RAG ni emplea API real."
+  "temporales": ".cache/tmp del proyecto",
+  "dependencias_directas": 17,
+  "alcance": "Contratos sintéticos de adquisición, permisos PDF públicos, formatos, cobertura, selección de alternativas, esquema SQLite en memoria y Groq simulado. No evalúa respuestas RAG ni emplea API real."
 }

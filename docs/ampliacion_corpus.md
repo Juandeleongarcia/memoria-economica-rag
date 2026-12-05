@@ -1,3 +1,5 @@
+> Registro del punto de control de 403 recursos. El cierre vigente está en [refuerzo histórico](refuerzo_historico.md) y [adquisición](adquisicion.md).
+
 # Ampliación del corpus: criterios y seguimiento
 
 ## Punto de control de 403 recursos, 5 de diciembre de 2026

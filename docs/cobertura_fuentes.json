@@ -1,13 +1,14 @@
 {
-  "fecha_utc": "2026-12-05T18:05:07.401605+00:00",
-  "manifiesto_sha256": "cabd7ad59c504cf83057c95073e0b8ba8da2b95f48eec363e63fc767ea1dbc94",
-  "fuentes_registradas": 450,
-  "descargadas": 403,
+  "fecha_utc": "2026-12-05T21:21:39.205256+00:00",
+  "manifiesto_sha256": "b65aeb2e30728f0583821538a1508e82f1f067bf4ebb9bd779b3bf1b8b7c4062",
+  "fuentes_registradas": 487,
+  "descargadas": 443,
   "instituciones_con_descargas": [
     "African Economic History Network / autores de cada estudio",
     "Asian Development Bank",
     "Banco Central Europeo",
     "Banco Mundial",
+    "Banco Mundial / William Easterly y Stanley Fischer",
     "Banco Mundial / autores",
     "Banco de España",
     "Banco de Pagos Internacionales",
@@ -15,8 +16,12 @@
     "Bank of England",
     "Bank of Japan / autores",
     "Board of Governors, Federal Reserve System",
+    "CC BY 4.0 para datos, salvo excepciones de terceros",
     "Center for Financial Stability / Kurt Schuler",
+    "Centro de Estudios Políticos y Constitucionales",
     "Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+    "Condiciones Banco de España y aviso del documento",
+    "European Bank for Reconstruction and Development",
     "Eurostat, Comisión Europea",
     "Federal Reserve Bank of St. Louis / proveedor original",
     "Federal Reserve Board / FRASER, St. Louis Fed",
@@ -32,13 +37,19 @@
     "Jordà, Schularick y Taylor / Macrohistory Lab",
     "London School of Economics",
     "London School of Economics / autores",
+    "London School of Economics, documentos de trabajo",
+    "Naciones Unidas/CEPAL, aviso de cada publicación",
     "OCDE",
     "Organización Internacional del Trabajo",
     "Organización Internacional del Trabajo / ILOSTAT",
     "Our World in Data / proveedor original",
+    "RIETI / Japan SPOTLIGHT / Tetsuji Okazaki",
     "Research Institute of Economy, Trade and Industry / Tetsuji Okazaki",
     "Reserve Bank of India",
     "UN Trade and Development / UNCTAD",
+    "Universidad Carlos III de Madrid",
+    "Universidad de Jaén",
+    "University of Warwick / autores",
     "World Inequality Database / World Inequality Lab"
   ],
   "fallidas": [
@@ -53,34 +64,14 @@
       "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
     },
     {
-      "id": "bis_ws_cbpol",
-      "http": 404,
-      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
-    },
-    {
-      "id": "bis_ws_dsr",
-      "http": 404,
-      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
-    },
-    {
-      "id": "bis_ws_long_cpi",
-      "http": 404,
-      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
-    },
-    {
-      "id": "boj_politica_entreguerras",
-      "http": null,
-      "motivo": "PDF cifrado: requiere revisión manual"
-    },
-    {
       "id": "cepal_b3e149b0",
       "http": null,
       "motivo": "Tamaño declarado supera límite: no se descarga el archivo"
     },
     {
-      "id": "ecb_anual_2000",
+      "id": "hitotsubashi_japon_industria",
       "http": null,
-      "motivo": "PDF cifrado: requiere revisión manual"
+      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
     },
     {
       "id": "ilo_chn_sdg_0831_sex_eco_rt",
@@ -91,16 +82,6 @@
       "id": "ilo_chn_sdg_0851_sex_ocu_nb",
       "http": null,
       "motivo": "CSV sin tabla útil"
-    },
-    {
-      "id": "ilo_ind_sdg_0831_sex_eco_rt",
-      "http": 429,
-      "motivo": "Cuota de origen: detener y reintentar en otra ejecución"
-    },
-    {
-      "id": "ilo_ind_sdg_0851_sex_ocu_nb",
-      "http": 429,
-      "motivo": "Cuota de origen: detener y reintentar en otra ejecución"
     },
     {
       "id": "ilo_jpn_sdg_0831_sex_eco_rt",
@@ -123,12 +104,27 @@
       "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
     },
     {
+      "id": "imf_crisis_bancarias2026",
+      "http": 403,
+      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
+    },
+    {
       "id": "imf_weo_2026",
       "http": 403,
       "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
     },
     {
       "id": "jhu_china_inflacion",
+      "http": 403,
+      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
+    },
+    {
+      "id": "moncloa_textos",
+      "http": null,
+      "motivo": "Respuesta HTML inesperada; no se guarda como datos"
+    },
+    {
+      "id": "nber_urss_transformacion",
       "http": 403,
       "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
     },
@@ -141,11 +137,6 @@
       "id": "owid_gini_coefficient_meta",
       "http": 404,
       "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
-    },
-    {
-      "id": "owid_natural_gas_prices",
-      "http": null,
-      "motivo": "Contrato de columnas inesperado para la fuente"
     },
     {
       "id": "parlamento_euro25",
@@ -263,6 +254,11 @@
       "motivo": "Respuesta HTML inesperada; no se guarda como datos"
     },
     {
+      "id": "ulpgc_historia_economica",
+      "http": null,
+      "motivo": "Respuesta HTML inesperada; no se guarda como datos"
+    },
+    {
       "id": "waseda_historia_boj",
       "http": 403,
       "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
@@ -278,27 +274,29 @@
       "motivo": "Estructura corrupta o incompleta"
     }
   ],
-  "archivos_activos": 745,
+  "archivos_activos": 809,
   "por_formato": {
-    "CSV": 333,
+    "CSV": 339,
     "DTA": 1,
     "HTML": 68,
-    "JSON": 36,
-    "PDF": 141,
+    "JSON": 44,
+    "PDF": 173,
     "RAR": 1,
-    "TXT": 69,
-    "XLSX": 5,
-    "ZIP": 91
+    "TXT": 77,
+    "XLS": 5,
+    "XLSX": 6,
+    "ZIP": 95
   },
-  "bytes_activos": 1328133989,
-  "originales_http": 403,
-  "bytes_originales_http": 1301899082,
-  "bytes_fisicos_disco": 1328133989,
+  "bytes_activos": 1399498777,
+  "originales_http": 443,
+  "bytes_originales_http": 1356249343,
+  "bytes_fisicos_disco": 1399498777,
   "archivos_fuera_manifiesto_activo": [],
-  "sha256_distintos": 655,
-  "paginas_pdf": 28946,
+  "sha256_distintos": 719,
+  "paginas_pdf": 31528,
   "pdf_con_avisos": [
     "data/raw/gmd/documental_metodologica/gmd_apendice/fdada02700e703ac/gmd_apendice.pdf",
+    "data/raw/lse/documental/lse_africa_moneda_comercio/0c2f30e17ee3de8b/lse_africa_moneda_comercio.pdf",
     "data/raw/unctad/documental/unctad_africa_2010/f6548e212c1b9e73/unctad_africa_2010.pdf"
   ],
   "pdf_extraccion_parcial": [
@@ -312,8 +310,11 @@
       ]
     }
   ],
-  "documentos_historicos": 205,
+  "documentos_historicos": 237,
   "documentos_metodologicos": 5,
+  "tablas_en_cuarentena": [
+    "wb_materias_primas_anual"
+  ],
   "eventos_con_documentos": {
     "covid": [
       "bde_informe_2020",
@@ -433,6 +434,766 @@
     ]
   },
   "series": {
+    "bde_money_spain_anexo": {
+      "celdas_numericas_no_nulas": 1587,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 1081,
+      "despues_anio_actual": 0,
+      "anios_distintos": 93,
+      "desde": 1900,
+      "hasta": 1997,
+      "territorios": 1,
+      "codigos_territorios": [
+        "ESP"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 52,
+      "codigos_indicadores": [
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_2",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_3",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_4",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_5",
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_6",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_2",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_3",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_4",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_5",
+        "Monetary-Statistics-1900-1935.xls|Currency|col_6",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_2",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_3",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_4",
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_5",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_2",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_3",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_4",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_5",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_6",
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_7",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_2",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_3",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_4",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_5",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_6",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_7",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_8",
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_9",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_10",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_11",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_12",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_13",
+        "Monetary-Statistics-1940-1961.xls|Currency|col_9",
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_2",
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_3",
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_4",
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_2",
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_3",
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_4",
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_3",
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_4",
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_5",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_5",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_6",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_7",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_8",
+        "Monetary-Statistics-1962-1998.xls|Currency|col_9",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_10",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_11",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_12",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_8",
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_9"
+      ],
+      "por_indicador": {
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Money supply|col_7": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|High-powered mony|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Bank deposits|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_2": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1900-1935.xls|Currency|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1900,
+          "hasta": 1935
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_9": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_10": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_11": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_12": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Currency|col_13": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_2": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_3": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_4": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_5": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_6": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_7": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_8": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Bank deposits|col_9": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_2": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_3": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|Money supply|col_4": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_2": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_3": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1940-1961.xls|High-powered money|col_4": {
+          "celdas_no_nulas": 21,
+          "desde": 1941,
+          "hasta": 1961
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_6": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_7": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_8": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Currency|col_9": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_3": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_4": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|Bank deposits|col_5": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_8": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_9": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_10": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_11": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        },
+        "Monetary-Statistics-1962-1998.xls|High-powered money|col_12": {
+          "celdas_no_nulas": 36,
+          "desde": 1962,
+          "hasta": 1997
+        }
+      },
+      "indicadores_catalogados": [],
+      "cuarentena_datos": false,
+      "nota_clave": "Columnas originales por libro/hoja. No combina ediciones ni armoniza unidades. Años identificados por cabecera Years que cambia de posición entre hojas; verificar notas y unidades del anexo.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "bis_ws_cbpol": {
+      "celdas_numericas_no_nulas": 665485,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 74527,
+      "despues_anio_actual": 0,
+      "anios_distintos": 82,
+      "desde": 1945,
+      "hasta": 2026,
+      "territorios": 49,
+      "codigos_territorios": [
+        "AR",
+        "AT",
+        "AU",
+        "BE",
+        "BR",
+        "CA",
+        "CH",
+        "CL",
+        "CN",
+        "CO",
+        "CZ",
+        "DE",
+        "DK",
+        "ES",
+        "FR",
+        "GB",
+        "GR",
+        "HK",
+        "HR",
+        "HU",
+        "ID",
+        "IL",
+        "IN",
+        "IS",
+        "IT",
+        "JP",
+        "KR",
+        "KW",
+        "MA",
+        "MK",
+        "MX",
+        "MY",
+        "NL",
+        "NO",
+        "NZ",
+        "PE",
+        "PH",
+        "PL",
+        "PT",
+        "RO",
+        "RS",
+        "RU",
+        "SA",
+        "SE",
+        "TH",
+        "TR",
+        "US",
+        "XM",
+        "ZA"
+      ],
+      "paises_o_economias_catalogo_bm": 0,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [
+        "AR",
+        "AT",
+        "AU",
+        "BE",
+        "BR",
+        "CA",
+        "CH",
+        "CL",
+        "CN",
+        "CO",
+        "CZ",
+        "DE",
+        "DK",
+        "ES",
+        "FR",
+        "GB",
+        "GR",
+        "HK",
+        "HR",
+        "HU",
+        "ID",
+        "IL",
+        "IN",
+        "IS",
+        "IT",
+        "JP",
+        "KR",
+        "KW",
+        "MA",
+        "MK",
+        "MX",
+        "MY",
+        "NL",
+        "NO",
+        "NZ",
+        "PE",
+        "PH",
+        "PL",
+        "PT",
+        "RO",
+        "RS",
+        "RU",
+        "SA",
+        "SE",
+        "TH",
+        "TR",
+        "US",
+        "XM",
+        "ZA"
+      ],
+      "indicadores_con_datos": 2,
+      "codigos_indicadores": [
+        "bis_ws_cbpol|FREQ=D",
+        "bis_ws_cbpol|FREQ=M"
+      ],
+      "por_indicador": {
+        "bis_ws_cbpol|FREQ=D": {
+          "celdas_no_nulas": 640339,
+          "desde": 1945,
+          "hasta": 2026
+        },
+        "bis_ws_cbpol|FREQ=M": {
+          "celdas_no_nulas": 25146,
+          "desde": 1945,
+          "hasta": 2026
+        }
+      },
+      "indicadores_catalogados": [
+        "WS_CBPOL"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva frecuencia, medida, sector y Series nativos. No suma frecuencias, tasas o países. Los códigos REF_AREA no están armonizados a ISO3.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "bis_ws_dsr": {
+      "celdas_numericas_no_nulas": 7182,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 28,
+      "desde": 1999,
+      "hasta": 2026,
+      "territorios": 32,
+      "codigos_territorios": [
+        "AU",
+        "BE",
+        "BR",
+        "CA",
+        "CH",
+        "CN",
+        "CZ",
+        "DE",
+        "DK",
+        "ES",
+        "FI",
+        "FR",
+        "GB",
+        "HK",
+        "HU",
+        "ID",
+        "IN",
+        "IT",
+        "JP",
+        "KR",
+        "MX",
+        "MY",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RU",
+        "SE",
+        "TH",
+        "TR",
+        "US",
+        "ZA"
+      ],
+      "paises_o_economias_catalogo_bm": 0,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [
+        "AU",
+        "BE",
+        "BR",
+        "CA",
+        "CH",
+        "CN",
+        "CZ",
+        "DE",
+        "DK",
+        "ES",
+        "FI",
+        "FR",
+        "GB",
+        "HK",
+        "HU",
+        "ID",
+        "IN",
+        "IT",
+        "JP",
+        "KR",
+        "MX",
+        "MY",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RU",
+        "SE",
+        "TH",
+        "TR",
+        "US",
+        "ZA"
+      ],
+      "indicadores_con_datos": 3,
+      "codigos_indicadores": [
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=H",
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=N",
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=P"
+      ],
+      "por_indicador": {
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=H": {
+          "celdas_no_nulas": 1853,
+          "desde": 1999,
+          "hasta": 2026
+        },
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=N": {
+          "celdas_no_nulas": 1853,
+          "desde": 1999,
+          "hasta": 2026
+        },
+        "bis_ws_dsr|FREQ=Q|DSR_BORROWERS=P": {
+          "celdas_no_nulas": 3476,
+          "desde": 1999,
+          "hasta": 2026
+        }
+      },
+      "indicadores_catalogados": [
+        "WS_DSR"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva frecuencia, medida, sector y Series nativos. No suma frecuencias, tasas o países. Los códigos REF_AREA no están armonizados a ISO3.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "bis_ws_long_cpi": {
+      "celdas_numericas_no_nulas": 104526,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 17338,
+      "despues_anio_actual": 0,
+      "anios_distintos": 127,
+      "desde": 1900,
+      "hasta": 2026,
+      "territorios": 63,
+      "codigos_territorios": [
+        "AE",
+        "AR",
+        "AT",
+        "AU",
+        "BE",
+        "BG",
+        "BR",
+        "CA",
+        "CH",
+        "CL",
+        "CN",
+        "CO",
+        "CY",
+        "CZ",
+        "DE",
+        "DK",
+        "DZ",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GB",
+        "GR",
+        "HK",
+        "HR",
+        "HU",
+        "ID",
+        "IE",
+        "IL",
+        "IN",
+        "IS",
+        "IT",
+        "JP",
+        "KR",
+        "KW",
+        "LT",
+        "LU",
+        "LV",
+        "MA",
+        "MK",
+        "MT",
+        "MX",
+        "MY",
+        "NL",
+        "NO",
+        "NZ",
+        "PE",
+        "PH",
+        "PL",
+        "PT",
+        "RO",
+        "RS",
+        "RU",
+        "SA",
+        "SE",
+        "SG",
+        "SI",
+        "SK",
+        "TH",
+        "TR",
+        "US",
+        "XM",
+        "ZA"
+      ],
+      "paises_o_economias_catalogo_bm": 0,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [
+        "AE",
+        "AR",
+        "AT",
+        "AU",
+        "BE",
+        "BG",
+        "BR",
+        "CA",
+        "CH",
+        "CL",
+        "CN",
+        "CO",
+        "CY",
+        "CZ",
+        "DE",
+        "DK",
+        "DZ",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GB",
+        "GR",
+        "HK",
+        "HR",
+        "HU",
+        "ID",
+        "IE",
+        "IL",
+        "IN",
+        "IS",
+        "IT",
+        "JP",
+        "KR",
+        "KW",
+        "LT",
+        "LU",
+        "LV",
+        "MA",
+        "MK",
+        "MT",
+        "MX",
+        "MY",
+        "NL",
+        "NO",
+        "NZ",
+        "PE",
+        "PH",
+        "PL",
+        "PT",
+        "RO",
+        "RS",
+        "RU",
+        "SA",
+        "SE",
+        "SG",
+        "SI",
+        "SK",
+        "TH",
+        "TR",
+        "US",
+        "XM",
+        "ZA"
+      ],
+      "indicadores_con_datos": 4,
+      "codigos_indicadores": [
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=628",
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=771",
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=628",
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=771"
+      ],
+      "por_indicador": {
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=771": {
+          "celdas_no_nulas": 4289,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=628": {
+          "celdas_no_nulas": 48330,
+          "desde": 1913,
+          "hasta": 2026
+        },
+        "bis_ws_long_cpi|FREQ=A|UNIT_MEASURE=628": {
+          "celdas_no_nulas": 4349,
+          "desde": 1900,
+          "hasta": 2025
+        },
+        "bis_ws_long_cpi|FREQ=M|UNIT_MEASURE=771": {
+          "celdas_no_nulas": 47558,
+          "desde": 1914,
+          "hasta": 2026
+        }
+      },
+      "indicadores_catalogados": [
+        "WS_LONG_CPI"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva frecuencia, medida, sector y Series nativos. No suma frecuencias, tasas o países. Los códigos REF_AREA no están armonizados a ISO3.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
     "boe_millennium": {
       "celdas_numericas_no_nulas": 9521,
       "duplicadas_clave_original": 0,
@@ -946,6 +1707,7 @@
         }
       },
       "indicadores_catalogados": [],
+      "cuarentena_datos": false,
       "nota_clave": "Solo hoja A1 anual de síntesis; columnas por posición, unidades y definiciones originales en filas 4–7. No se afirma cobertura auditada del resto del libro.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -980,6 +1742,7 @@
       "indicadores_catalogados": [
         "EXR.BRL.EUR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1014,6 +1777,7 @@
       "indicadores_catalogados": [
         "EXR.CNY.EUR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1048,6 +1812,7 @@
       "indicadores_catalogados": [
         "EXR.GBP.EUR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1082,6 +1847,7 @@
       "indicadores_catalogados": [
         "EXR.INR.EUR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1116,6 +1882,7 @@
       "indicadores_catalogados": [
         "EXR.JPY.EUR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1150,6 +1917,7 @@
       "indicadores_catalogados": [
         "EXR.USD.EUR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1184,6 +1952,7 @@
       "indicadores_catalogados": [
         "EXR.ZAR.EUR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1218,6 +1987,7 @@
       "indicadores_catalogados": [
         "FM.DFR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Fechas originales, cambios de EUR y tipo de depósito; ECB:EA no representa un país.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1531,6 +2301,7 @@
         "valor_anadido_sectorial",
         "empleo_sectorial"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Versión estándar 1990–2018; variables × sectores. Total sectorial no se suma de nuevo.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1826,6 +2597,7 @@
         "valor_anadido_sectorial",
         "empleo_sectorial"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Versión enlazada histórica: variables × sectores. No sumar versiones ETD ni confundir nivel y volumen.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -1920,6 +2692,7 @@
       "indicadores_catalogados": [
         "gov_10dd_edpt1"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "eurostat_ipc": {
@@ -2041,6 +2814,7 @@
       "indicadores_catalogados": [
         "prc_hicp_aind"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "eurostat_paro": {
@@ -2146,6 +2920,7 @@
       "indicadores_catalogados": [
         "une_rt_a"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "eurostat_pib": {
@@ -2267,6 +3042,7 @@
       "indicadores_catalogados": [
         "nama_10_gdp"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "eurostat_pib_pc": {
@@ -2384,6 +3160,7 @@
       "indicadores_catalogados": [
         "nama_10_pc"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "fred_cpiaucsl": {
@@ -2415,6 +3192,7 @@
       "indicadores_catalogados": [
         "CPIAUCSL"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -2447,6 +3225,7 @@
       "indicadores_catalogados": [
         "M0892AUSM156SNBR"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -2479,6 +3258,7 @@
       "indicadores_catalogados": [
         "GDP"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -2511,6 +3291,7 @@
       "indicadores_catalogados": [
         "GDPC1"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -2543,6 +3324,7 @@
       "indicadores_catalogados": [
         "GFDEGDQ188S"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -2575,6 +3357,7 @@
       "indicadores_catalogados": [
         "UNRATE"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -3402,6 +4185,7 @@
         "govdef",
         "govdebt"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Excluye identificadores, forecast_* y tres dummies de crisis. Valores históricos pueden ser reconstrucciones o previsiones: consultar flags nativos antes de usarlos.",
       "celdas_por_flag_forecast_original": {
         "0": 914634,
@@ -21355,6 +22139,7 @@
         "finanzas_publicas",
         "cuentas_nacionales"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo hoja anual desde 1800; estadísticas desde 1900. Series con variantes de unidad, escala y fuente, no conceptos macro independientes. No se audita hoja mensual.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21387,6 +22172,7 @@
       "indicadores_catalogados": [
         "SDG_0831_SEX_ECO_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21419,6 +22205,7 @@
       "indicadores_catalogados": [
         "SDG_0851_SEX_OCU_NB"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21451,6 +22238,7 @@
       "indicadores_catalogados": [
         "UNE_DEAP_SEX_AGE_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21483,6 +22271,7 @@
       "indicadores_catalogados": [
         "UNE_DEAP_SEX_AGE_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21515,6 +22304,7 @@
       "indicadores_catalogados": [
         "SDG_0831_SEX_ECO_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21547,6 +22337,7 @@
       "indicadores_catalogados": [
         "SDG_0851_SEX_OCU_NB"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21579,6 +22370,73 @@
       "indicadores_catalogados": [
         "UNE_DEAP_SEX_AGE_RT"
       ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "ilo_ind_sdg_0831_sex_eco_rt": {
+      "celdas_numericas_no_nulas": 124,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 10,
+      "desde": 2010,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "IND"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SDG_0831_SEX_ECO_RT"
+      ],
+      "por_indicador": {
+        "SDG_0831_SEX_ECO_RT": {
+          "celdas_no_nulas": 124,
+          "desde": 2010,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SDG_0831_SEX_ECO_RT"
+      ],
+      "cuarentena_datos": false,
+      "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "ilo_ind_sdg_0851_sex_ocu_nb": {
+      "celdas_numericas_no_nulas": 108,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 8,
+      "desde": 2018,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "IND"
+      ],
+      "paises_o_economias_catalogo_bm": 1,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "SDG_0851_SEX_OCU_NB"
+      ],
+      "por_indicador": {
+        "SDG_0851_SEX_OCU_NB": {
+          "celdas_no_nulas": 108,
+          "desde": 2018,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "SDG_0851_SEX_OCU_NB"
+      ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21611,6 +22469,7 @@
       "indicadores_catalogados": [
         "UNE_DEAP_SEX_AGE_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21643,6 +22502,7 @@
       "indicadores_catalogados": [
         "UNE_DEAP_SEX_AGE_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21675,6 +22535,7 @@
       "indicadores_catalogados": [
         "SDG_0851_SEX_OCU_NB"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21707,6 +22568,7 @@
       "indicadores_catalogados": [
         "UNE_DEAP_SEX_AGE_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21739,6 +22601,7 @@
       "indicadores_catalogados": [
         "SDG_0831_SEX_ECO_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21771,6 +22634,7 @@
       "indicadores_catalogados": [
         "SDG_0851_SEX_OCU_NB"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21803,6 +22667,7 @@
       "indicadores_catalogados": [
         "UNE_DEAP_SEX_AGE_RT"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Conserva fuente, sexo y clasificaciones en clave; no suma ocupaciones ni promedia remuneraciones.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -21985,6 +22850,7 @@
       "indicadores_catalogados": [
         "d"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "d": {
           "label": "Gross public debt, percent of GDP",
@@ -22175,6 +23041,7 @@
       "indicadores_catalogados": [
         "exp"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "exp": {
           "label": "Government expenditure, percent of GDP",
@@ -22475,6 +23342,7 @@
       "indicadores_catalogados": [
         "GGXWDG_NGDP"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "GGXWDG_NGDP": {
           "label": "General government gross debt",
@@ -22645,6 +23513,7 @@
       "indicadores_catalogados": [
         "LUR"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "LUR": {
           "label": "Unemployment rate",
@@ -22949,6 +23818,7 @@
       "indicadores_catalogados": [
         "NGDP_RPCH"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "NGDP_RPCH": {
           "label": "Real GDP growth",
@@ -23253,6 +24123,7 @@
       "indicadores_catalogados": [
         "NGDPD"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "NGDPD": {
           "label": "GDP, current prices",
@@ -23557,6 +24428,7 @@
       "indicadores_catalogados": [
         "NGDPDPC"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "NGDPDPC": {
           "label": "GDP per capita, current prices\n",
@@ -23748,6 +24620,7 @@
       "indicadores_catalogados": [
         "pb"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "pb": {
           "label": "Government primary balance, percent of GDP",
@@ -24049,6 +24922,7 @@
       "indicadores_catalogados": [
         "PCPIPCH"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "PCPIPCH": {
           "label": "Inflation rate, average consumer prices",
@@ -24240,6 +25114,7 @@
       "indicadores_catalogados": [
         "rev"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "rev": {
           "label": "Government revenue, percent of GDP",
@@ -24430,6 +25305,7 @@
       "indicadores_catalogados": [
         "rgc"
       ],
+      "cuarentena_datos": false,
       "metadatos_indicador": {
         "rgc": {
           "label": "Real GDP growth rate, percent",
@@ -24629,6 +25505,7 @@
       "indicadores_catalogados": [
         "tasa_paro_epa"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "La clave conserva fecha/trimestre original; la cobertura temporal se presenta por años. INE distingue estratos sexo/edad, no indicadores conceptuales diferentes. No se agregan tasas.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -24999,6 +25876,7 @@
         "exports",
         "crisisJST"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "mpd_2023": {
@@ -25210,6 +26088,7 @@
         "gdppc",
         "pop"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "ocde_ipc": {
@@ -25245,6 +26124,7 @@
       "indicadores_catalogados": [
         "CPI"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "owid_annual_co2_emissions_per_country": {
@@ -25576,6 +26456,7 @@
       "indicadores_catalogados": [
         "annual-co2-emissions-per-country"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -25839,6 +26720,7 @@
       "indicadores_catalogados": [
         "child-mortality"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -25881,6 +26763,7 @@
       "indicadores_catalogados": [
         "coal-prices"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -26200,6 +27083,7 @@
       "indicadores_catalogados": [
         "coal-production-by-country"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -26234,6 +27118,7 @@
       "indicadores_catalogados": [
         "crude-oil-prices"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -26550,6 +27435,7 @@
       "indicadores_catalogados": [
         "energy-mix"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -26869,6 +27755,7 @@
       "indicadores_catalogados": [
         "gas-production-by-country"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -27032,6 +27919,7 @@
       "indicadores_catalogados": [
         "labor-productivity-per-hour-pennworldtable"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -27379,6 +28267,48 @@
       "indicadores_catalogados": [
         "life-expectancy"
       ],
+      "cuarentena_datos": false,
+      "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "owid_natural_gas_prices": {
+      "celdas_numericas_no_nulas": 109,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 37,
+      "desde": 1989,
+      "hasta": 2025,
+      "territorios": 4,
+      "codigos_territorios": [
+        "OWID:Netherlands TTF",
+        "OWID:UK NBP",
+        "OWID:US Henry Hub",
+        "OWID:Zeebrugge"
+      ],
+      "paises_o_economias_catalogo_bm": 0,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [
+        "OWID:Netherlands TTF",
+        "OWID:UK NBP",
+        "OWID:US Henry Hub",
+        "OWID:Zeebrugge"
+      ],
+      "indicadores_con_datos": 1,
+      "codigos_indicadores": [
+        "owid_natural_gas_prices|Gas price"
+      ],
+      "por_indicador": {
+        "owid_natural_gas_prices|Gas price": {
+          "celdas_no_nulas": 109,
+          "desde": 1989,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [
+        "natural-gas-prices"
+      ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -27700,6 +28630,7 @@
       "indicadores_catalogados": [
         "oil-production-by-country"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -27998,6 +28929,7 @@
       "indicadores_catalogados": [
         "per-capita-energy-use"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -28320,6 +29252,7 @@
       "indicadores_catalogados": [
         "share-electricity-renewables"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -28370,6 +29303,7 @@
       "indicadores_catalogados": [
         "share-of-population-living-in-extreme-poverty"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Columnas originales de cada gráfico; agregados OWID y países no son intercambiables.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -28655,6 +29589,7 @@
       "indicadores_catalogados": [
         "AG.LND.ARBL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_bn_cab_xoka_gd_zs": {
@@ -28885,6 +29820,7 @@
       "indicadores_catalogados": [
         "BN.CAB.XOKA.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_bx_klt_dinv_wd_gd_zs": {
@@ -29166,6 +30102,7 @@
       "indicadores_catalogados": [
         "BX.KLT.DINV.WD.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_bx_trf_pwkr_dt_gd_zs": {
@@ -29442,6 +30379,7 @@
       "indicadores_catalogados": [
         "BX.TRF.PWKR.DT.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_cm_mkt_lcap_gd_zs": {
@@ -29615,6 +30553,7 @@
       "indicadores_catalogados": [
         "CM.MKT.LCAP.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_dt_dod_dect_gn_zs": {
@@ -29780,6 +30719,7 @@
       "indicadores_catalogados": [
         "DT.DOD.DECT.GN.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_dt_tds_dect_ex_zs": {
@@ -29945,6 +30885,7 @@
       "indicadores_catalogados": [
         "DT.TDS.DECT.EX.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_eg_fec_rnew_zs": {
@@ -30235,6 +31176,7 @@
       "indicadores_catalogados": [
         "EG.FEC.RNEW.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_eg_use_elec_kh_pc": {
@@ -30459,6 +31401,7 @@
       "indicadores_catalogados": [
         "EG.USE.ELEC.KH.PC"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_eg_use_pcap_kg_oe": {
@@ -30716,6 +31659,7 @@
       "indicadores_catalogados": [
         "EG.USE.PCAP.KG.OE"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fb_ast_nper_zs": {
@@ -30900,6 +31844,7 @@
       "indicadores_catalogados": [
         "FB.AST.NPER.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fb_bnk_capa_zs": {
@@ -31082,6 +32027,7 @@
       "indicadores_catalogados": [
         "FB.BNK.CAPA.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fd_ast_prvt_gd_zs": {
@@ -31346,6 +32292,7 @@
       "indicadores_catalogados": [
         "FD.AST.PRVT.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fi_res_totl_cd": {
@@ -31559,6 +32506,7 @@
       "indicadores_catalogados": [
         "FI.RES.TOTL.CD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fm_lbl_bmny_gd_zs": {
@@ -31800,6 +32748,7 @@
       "indicadores_catalogados": [
         "FM.LBL.BMNY.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fp_cpi_totl": {
@@ -32022,6 +32971,7 @@
       "indicadores_catalogados": [
         "FP.CPI.TOTL"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fp_cpi_totl_zg": {
@@ -32293,6 +33243,7 @@
       "indicadores_catalogados": [
         "FP.CPI.TOTL.ZG"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fr_inr_dpst": {
@@ -32475,6 +33426,7 @@
       "indicadores_catalogados": [
         "FR.INR.DPST"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fr_inr_lend": {
@@ -32653,6 +33605,7 @@
       "indicadores_catalogados": [
         "FR.INR.LEND"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fr_inr_rinr": {
@@ -32831,6 +33784,7 @@
       "indicadores_catalogados": [
         "FR.INR.RINR"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_fs_ast_prvt_gd_zs": {
@@ -33095,6 +34049,7 @@
       "indicadores_catalogados": [
         "FS.AST.PRVT.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_gc_dod_totl_gd_zs": {
@@ -33245,6 +34200,7 @@
       "indicadores_catalogados": [
         "GC.DOD.TOTL.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_gc_rev_xgrt_gd_zs": {
@@ -33474,6 +34430,7 @@
       "indicadores_catalogados": [
         "GC.REV.XGRT.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_gc_tax_totl_gd_zs": {
@@ -33702,6 +34659,7 @@
       "indicadores_catalogados": [
         "GC.TAX.TOTL.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_gc_xpn_intp_rv_zs": {
@@ -33937,6 +34895,7 @@
       "indicadores_catalogados": [
         "GC.XPN.INTP.RV.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_gc_xpn_totl_gd_zs": {
@@ -34158,6 +35117,869 @@
       "indicadores_catalogados": [
         "GC.XPN.TOTL.GD.ZS"
       ],
+      "cuarentena_datos": false,
+      "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
+    },
+    "wb_materias_primas_anual": {
+      "celdas_numericas_no_nulas": 8300,
+      "duplicadas_clave_original": 0,
+      "antes_1960": 0,
+      "despues_anio_actual": 0,
+      "anios_distintos": 66,
+      "desde": 1960,
+      "hasta": 2025,
+      "territorios": 1,
+      "codigos_territorios": [
+        "WB:World"
+      ],
+      "paises_o_economias_catalogo_bm": 0,
+      "agregados_catalogo_bm": 0,
+      "otros_codigos_o_historicos": [
+        "WB:World"
+      ],
+      "indicadores_con_datos": 139,
+      "codigos_indicadores": [
+        "Annual Prices (Nominal)|Aluminum|($/mt)",
+        "Annual Prices (Nominal)|Banana, Europe|($/kg)",
+        "Annual Prices (Nominal)|Banana, US|($/kg)",
+        "Annual Prices (Nominal)|Barley|($/mt)",
+        "Annual Prices (Nominal)|Beef|($/kg)",
+        "Annual Prices (Nominal)|Chicken|($/kg)",
+        "Annual Prices (Nominal)|Coal, Australian|($/mt)",
+        "Annual Prices (Nominal)|Coal, South African|($/mt)",
+        "Annual Prices (Nominal)|Cocoa|($/kg)",
+        "Annual Prices (Nominal)|Coconut oil|($/mt)",
+        "Annual Prices (Nominal)|Coffee, Arabica|($/kg)",
+        "Annual Prices (Nominal)|Coffee, Robusta|($/kg)",
+        "Annual Prices (Nominal)|Copper|($/mt)",
+        "Annual Prices (Nominal)|Cotton, A Index|($/kg)",
+        "Annual Prices (Nominal)|Crude oil, Brent|($/bbl)",
+        "Annual Prices (Nominal)|Crude oil, Dubai|($/bbl)",
+        "Annual Prices (Nominal)|Crude oil, WTI|($/bbl)",
+        "Annual Prices (Nominal)|Crude oil, average|($/bbl)",
+        "Annual Prices (Nominal)|DAP|($/mt)",
+        "Annual Prices (Nominal)|Fish meal|($/mt)",
+        "Annual Prices (Nominal)|Gold|($/troy oz)",
+        "Annual Prices (Nominal)|Groundnut oil|($/mt)",
+        "Annual Prices (Nominal)|Groundnuts|($/mt)",
+        "Annual Prices (Nominal)|Iron ore, cfr spot|($/dmtu)",
+        "Annual Prices (Nominal)|Lamb **|($/kg)",
+        "Annual Prices (Nominal)|Lead|($/mt)",
+        "Annual Prices (Nominal)|Liquefied natural gas, Japan|($/mmbtu)",
+        "Annual Prices (Nominal)|Logs, Cameroon|($/cubic meter)",
+        "Annual Prices (Nominal)|Logs, Malaysian|($/cubic meter)",
+        "Annual Prices (Nominal)|Maize|($/mt)",
+        "Annual Prices (Nominal)|Natural gas index|(2010=100)",
+        "Annual Prices (Nominal)|Natural gas, Europe|($/mmbtu)",
+        "Annual Prices (Nominal)|Natural gas, US|($/mmbtu)",
+        "Annual Prices (Nominal)|Nickel|($/mt)",
+        "Annual Prices (Nominal)|Orange|($/kg)",
+        "Annual Prices (Nominal)|Palm kernel oil|($/mt)",
+        "Annual Prices (Nominal)|Palm oil|($/mt)",
+        "Annual Prices (Nominal)|Phosphate rock|($/mt)",
+        "Annual Prices (Nominal)|Platinum|($/troy oz)",
+        "Annual Prices (Nominal)|Plywood|(¢/sheet)",
+        "Annual Prices (Nominal)|Potassium chloride|($/mt)",
+        "Annual Prices (Nominal)|Rice, Thai 25% |($/mt)",
+        "Annual Prices (Nominal)|Rice, Thai 5% |($/mt)",
+        "Annual Prices (Nominal)|Rice, Thai A.1|($/mt)",
+        "Annual Prices (Nominal)|Rice, Viet Namese 5%|($/mt)",
+        "Annual Prices (Nominal)|Rubber, RSS3|($/kg)",
+        "Annual Prices (Nominal)|Rubber, TSR20 **|($/kg)",
+        "Annual Prices (Nominal)|Sawnwood, Cameroon|($/cubic meter)",
+        "Annual Prices (Nominal)|Sawnwood, Malaysian|($/cubic meter)",
+        "Annual Prices (Nominal)|Shrimps, Mexican|($/kg)",
+        "Annual Prices (Nominal)|Silver|($/troy oz)",
+        "Annual Prices (Nominal)|Sorghum|($/mt)",
+        "Annual Prices (Nominal)|Soybean meal|($/mt)",
+        "Annual Prices (Nominal)|Soybean oil|($/mt)",
+        "Annual Prices (Nominal)|Soybeans|($/mt)",
+        "Annual Prices (Nominal)|Sugar, EU|($/kg)",
+        "Annual Prices (Nominal)|Sugar, US|($/kg)",
+        "Annual Prices (Nominal)|Sugar, world|($/kg)",
+        "Annual Prices (Nominal)|TSP|($/mt)",
+        "Annual Prices (Nominal)|Tea, Colombo|($/kg)",
+        "Annual Prices (Nominal)|Tea, Kolkata|($/kg)",
+        "Annual Prices (Nominal)|Tea, Mombasa|($/kg)",
+        "Annual Prices (Nominal)|Tea, avg 3 auctions|($/kg)",
+        "Annual Prices (Nominal)|Tin|($/mt)",
+        "Annual Prices (Nominal)|Tobacco, US import u.v.|($/mt)",
+        "Annual Prices (Nominal)|Urea |($/mt)",
+        "Annual Prices (Nominal)|Wheat, US HRW|($/mt)",
+        "Annual Prices (Nominal)|Wheat, US SRW|($/mt)",
+        "Annual Prices (Nominal)|Zinc|($/mt)",
+        "Annual Prices (Real)|Aluminum|($/mt)",
+        "Annual Prices (Real)|Banana, Europe|($/kg)",
+        "Annual Prices (Real)|Banana, US|($/kg)",
+        "Annual Prices (Real)|Barley|($/mt)",
+        "Annual Prices (Real)|Beef|($/kg)",
+        "Annual Prices (Real)|Chicken|($/kg)",
+        "Annual Prices (Real)|Coal, Australian|($/mt)",
+        "Annual Prices (Real)|Coal, South African|($/mt)",
+        "Annual Prices (Real)|Cocoa|($/kg)",
+        "Annual Prices (Real)|Coconut oil|($/mt)",
+        "Annual Prices (Real)|Coffee, Arabica|($/kg)",
+        "Annual Prices (Real)|Coffee, Robusta|($/kg)",
+        "Annual Prices (Real)|Copper|($/mt)",
+        "Annual Prices (Real)|Cotton, A Index|($/kg)",
+        "Annual Prices (Real)|Crude oil, Brent|($/bbl)",
+        "Annual Prices (Real)|Crude oil, Dubai|($/bbl)",
+        "Annual Prices (Real)|Crude oil, WTI|($/bbl)",
+        "Annual Prices (Real)|Crude oil, average|($/bbl)",
+        "Annual Prices (Real)|DAP|($/mt)",
+        "Annual Prices (Real)|Fish meal|($/mt)",
+        "Annual Prices (Real)|Gold|($/troy oz)",
+        "Annual Prices (Real)|Groundnut oil|($/mt)",
+        "Annual Prices (Real)|Groundnuts|($/mt)",
+        "Annual Prices (Real)|Iron ore, cfr spot|($/dmtu)",
+        "Annual Prices (Real)|Lamb|($/kg)",
+        "Annual Prices (Real)|Lead|($/mt)",
+        "Annual Prices (Real)|Liquefied natural gas, Japan|($/mmbtu)",
+        "Annual Prices (Real)|Logs, Cameroon|($/cubic meter)",
+        "Annual Prices (Real)|Logs, Malaysian|($/cubic meter)",
+        "Annual Prices (Real)|MUV Index|(2010=100)",
+        "Annual Prices (Real)|Maize|($/mt)",
+        "Annual Prices (Real)|Natural gas index|(2010=100)",
+        "Annual Prices (Real)|Natural gas, Europe|($/mmbtu)",
+        "Annual Prices (Real)|Natural gas, US|($/mmbtu)",
+        "Annual Prices (Real)|Nickel|($/mt)",
+        "Annual Prices (Real)|Orange|($/kg)",
+        "Annual Prices (Real)|Palm kernel oil|($/mt)",
+        "Annual Prices (Real)|Palm oil|($/mt)",
+        "Annual Prices (Real)|Phosphate rock|($/mt)",
+        "Annual Prices (Real)|Platinum|($/troy oz)",
+        "Annual Prices (Real)|Plywood|(¢/sheet)",
+        "Annual Prices (Real)|Potassium chloride|($/mt)",
+        "Annual Prices (Real)|Rice, Thai 25% |($/mt)",
+        "Annual Prices (Real)|Rice, Thai 5% |($/mt)",
+        "Annual Prices (Real)|Rice, Thai A.1|($/mt)",
+        "Annual Prices (Real)|Rice, Viet Namese 5%|($/mt)",
+        "Annual Prices (Real)|Rubber, RSS3|($/kg)",
+        "Annual Prices (Real)|Rubber, TSR20 **|($/kg)",
+        "Annual Prices (Real)|Sawnwood, Cameroon|($/cubic meter)",
+        "Annual Prices (Real)|Sawnwood, Malaysian|($/cubic meter)",
+        "Annual Prices (Real)|Shrimps, Mexican|($/kg)",
+        "Annual Prices (Real)|Silver|($/troy oz)",
+        "Annual Prices (Real)|Sorghum|($/mt)",
+        "Annual Prices (Real)|Soybean meal|($/mt)",
+        "Annual Prices (Real)|Soybean oil|($/mt)",
+        "Annual Prices (Real)|Soybeans|($/mt)",
+        "Annual Prices (Real)|Sugar, EU|($/kg)",
+        "Annual Prices (Real)|Sugar, US|($/kg)",
+        "Annual Prices (Real)|Sugar, world|($/kg)",
+        "Annual Prices (Real)|TSP|($/mt)",
+        "Annual Prices (Real)|Tea, Colombo|($/kg)",
+        "Annual Prices (Real)|Tea, Kolkata|($/kg)",
+        "Annual Prices (Real)|Tea, Mombasa|($/kg)",
+        "Annual Prices (Real)|Tea, avg 3 auctions|($/kg)",
+        "Annual Prices (Real)|Tin|($/mt)",
+        "Annual Prices (Real)|Tobacco, US import u.v.|($/mt)",
+        "Annual Prices (Real)|Urea |($/mt)",
+        "Annual Prices (Real)|Wheat, US HRW|($/mt)",
+        "Annual Prices (Real)|Wheat, US SRW|($/mt)",
+        "Annual Prices (Real)|Zinc|($/mt)"
+      ],
+      "por_indicador": {
+        "Annual Prices (Nominal)|Crude oil, average|($/bbl)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Crude oil, Brent|($/bbl)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Crude oil, Dubai|($/bbl)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Natural gas, US|($/mmbtu)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Natural gas, Europe|($/mmbtu)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Cocoa|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Coffee, Arabica|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Coffee, Robusta|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Tea, avg 3 auctions|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Tea, Colombo|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Tea, Kolkata|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Tea, Mombasa|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Coconut oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Groundnut oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Palm oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Soybeans|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Soybean oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Soybean meal|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Barley|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Maize|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Sorghum|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Rice, Thai 5% |($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Wheat, US HRW|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Banana, US|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Orange|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Beef|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Chicken|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Shrimps, Mexican|($/kg)": {
+          "celdas_no_nulas": 64,
+          "desde": 1960,
+          "hasta": 2023
+        },
+        "Annual Prices (Nominal)|Sugar, EU|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Sugar, US|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Sugar, world|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Tobacco, US import u.v.|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Logs, Malaysian|($/cubic meter)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Sawnwood, Malaysian|($/cubic meter)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Cotton, A Index|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Rubber, RSS3|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Phosphate rock|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|DAP|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|TSP|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Urea |($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Potassium chloride|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Aluminum|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Iron ore, cfr spot|($/dmtu)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Copper|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Lead|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Tin|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Nickel|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Zinc|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Gold|($/troy oz)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Platinum|($/troy oz)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Silver|($/troy oz)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Coal, Australian|($/mt)": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Logs, Cameroon|($/cubic meter)": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Sawnwood, Cameroon|($/cubic meter)": {
+          "celdas_no_nulas": 35,
+          "desde": 1970,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Lamb **|($/kg)": {
+          "celdas_no_nulas": 55,
+          "desde": 1971,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Liquefied natural gas, Japan|($/mmbtu)": {
+          "celdas_no_nulas": 49,
+          "desde": 1977,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Natural gas index|(2010=100)": {
+          "celdas_no_nulas": 49,
+          "desde": 1977,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Fish meal|($/mt)": {
+          "celdas_no_nulas": 47,
+          "desde": 1979,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Wheat, US SRW|($/mt)": {
+          "celdas_no_nulas": 47,
+          "desde": 1979,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Plywood|(¢/sheet)": {
+          "celdas_no_nulas": 47,
+          "desde": 1979,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Groundnuts|($/mt)": {
+          "celdas_no_nulas": 46,
+          "desde": 1980,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Crude oil, WTI|($/bbl)": {
+          "celdas_no_nulas": 44,
+          "desde": 1982,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Coal, South African|($/mt)": {
+          "celdas_no_nulas": 42,
+          "desde": 1984,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Rice, Thai 25% |($/mt)": {
+          "celdas_no_nulas": 36,
+          "desde": 1986,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Rice, Thai A.1|($/mt)": {
+          "celdas_no_nulas": 40,
+          "desde": 1986,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Palm kernel oil|($/mt)": {
+          "celdas_no_nulas": 30,
+          "desde": 1996,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Banana, Europe|($/kg)": {
+          "celdas_no_nulas": 29,
+          "desde": 1997,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Rubber, TSR20 **|($/kg)": {
+          "celdas_no_nulas": 27,
+          "desde": 1999,
+          "hasta": 2025
+        },
+        "Annual Prices (Nominal)|Rice, Viet Namese 5%|($/mt)": {
+          "celdas_no_nulas": 17,
+          "desde": 2004,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Crude oil, average|($/bbl)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Crude oil, Brent|($/bbl)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Crude oil, Dubai|($/bbl)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Natural gas, US|($/mmbtu)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Natural gas, Europe|($/mmbtu)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Cocoa|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Coffee, Arabica|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Coffee, Robusta|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Tea, avg 3 auctions|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Tea, Colombo|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Tea, Kolkata|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Tea, Mombasa|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Coconut oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Groundnut oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Palm oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Soybeans|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Soybean oil|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Soybean meal|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Barley|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Maize|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Sorghum|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Rice, Thai 5% |($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Wheat, US HRW|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Banana, US|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Orange|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Beef|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Chicken|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Shrimps, Mexican|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Sugar, EU|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Sugar, US|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Sugar, world|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Tobacco, US import u.v.|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Logs, Malaysian|($/cubic meter)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Sawnwood, Malaysian|($/cubic meter)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Cotton, A Index|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Rubber, RSS3|($/kg)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Phosphate rock|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|DAP|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|TSP|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Urea |($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Potassium chloride|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Aluminum|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Iron ore, cfr spot|($/dmtu)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Copper|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Lead|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Tin|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Nickel|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Zinc|($/mt)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Gold|($/troy oz)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Platinum|($/troy oz)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Silver|($/troy oz)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|MUV Index|(2010=100)": {
+          "celdas_no_nulas": 66,
+          "desde": 1960,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Coal, Australian|($/mt)": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Logs, Cameroon|($/cubic meter)": {
+          "celdas_no_nulas": 56,
+          "desde": 1970,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Sawnwood, Cameroon|($/cubic meter)": {
+          "celdas_no_nulas": 35,
+          "desde": 1970,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Lamb|($/kg)": {
+          "celdas_no_nulas": 55,
+          "desde": 1971,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Liquefied natural gas, Japan|($/mmbtu)": {
+          "celdas_no_nulas": 49,
+          "desde": 1977,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Natural gas index|(2010=100)": {
+          "celdas_no_nulas": 49,
+          "desde": 1977,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Fish meal|($/mt)": {
+          "celdas_no_nulas": 47,
+          "desde": 1979,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Wheat, US SRW|($/mt)": {
+          "celdas_no_nulas": 47,
+          "desde": 1979,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Plywood|(¢/sheet)": {
+          "celdas_no_nulas": 47,
+          "desde": 1979,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Groundnuts|($/mt)": {
+          "celdas_no_nulas": 46,
+          "desde": 1980,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Crude oil, WTI|($/bbl)": {
+          "celdas_no_nulas": 44,
+          "desde": 1982,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Coal, South African|($/mt)": {
+          "celdas_no_nulas": 42,
+          "desde": 1984,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Rice, Thai 25% |($/mt)": {
+          "celdas_no_nulas": 36,
+          "desde": 1986,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Rice, Thai A.1|($/mt)": {
+          "celdas_no_nulas": 40,
+          "desde": 1986,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Palm kernel oil|($/mt)": {
+          "celdas_no_nulas": 30,
+          "desde": 1996,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Banana, Europe|($/kg)": {
+          "celdas_no_nulas": 29,
+          "desde": 1997,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Rubber, TSR20 **|($/kg)": {
+          "celdas_no_nulas": 27,
+          "desde": 1999,
+          "hasta": 2025
+        },
+        "Annual Prices (Real)|Rice, Viet Namese 5%|($/mt)": {
+          "celdas_no_nulas": 17,
+          "desde": 2004,
+          "hasta": 2025
+        }
+      },
+      "indicadores_catalogados": [],
+      "cuarentena_datos": true,
+      "motivo_cuarentena": "Aunque la URL es la anunciada en la página oficial actual, la portada del fichero contiene referencias a una copia subida y comparación de discrepancias. Hojas de precios inspeccionadas, pero edición y consistencia pendientes de contraste antes de usar cifras como evidencia.",
+      "nota_clave": "Solo hojas de precios nominales y reales; excluye índices y fórmulas sin caché numérica. Portada con referencias editoriales atípicas: requiere revisar edición antes de usar sus valores en RAG.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ms_mil_xpnd_gd_zs": {
@@ -34401,6 +36223,7 @@
       "indicadores_catalogados": [
         "MS.MIL.XPND.GD.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_con_govt_kd": {
@@ -34652,6 +36475,7 @@
       "indicadores_catalogados": [
         "NE.CON.GOVT.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_con_prvt_kd": {
@@ -34905,6 +36729,7 @@
       "indicadores_catalogados": [
         "NE.CON.PRVT.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_con_totl_cd": {
@@ -35166,6 +36991,7 @@
       "indicadores_catalogados": [
         "NE.CON.TOTL.CD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_con_totl_kd": {
@@ -35418,6 +37244,7 @@
       "indicadores_catalogados": [
         "NE.CON.TOTL.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_exp_gnfs_cd": {
@@ -35687,6 +37514,7 @@
       "indicadores_catalogados": [
         "NE.EXP.GNFS.CD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_exp_gnfs_kd_zg": {
@@ -35930,6 +37758,7 @@
       "indicadores_catalogados": [
         "NE.EXP.GNFS.KD.ZG"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_gdi_ftot_kd": {
@@ -36176,6 +38005,7 @@
       "indicadores_catalogados": [
         "NE.GDI.FTOT.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_gdi_ftot_zs": {
@@ -36430,6 +38260,7 @@
       "indicadores_catalogados": [
         "NE.GDI.FTOT.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_gdi_totl_kd_zg": {
@@ -36672,6 +38503,7 @@
       "indicadores_catalogados": [
         "NE.GDI.TOTL.KD.ZG"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_gdi_totl_zs": {
@@ -36932,6 +38764,7 @@
       "indicadores_catalogados": [
         "NE.GDI.TOTL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_imp_gnfs_cd": {
@@ -37202,6 +39035,7 @@
       "indicadores_catalogados": [
         "NE.IMP.GNFS.CD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_imp_gnfs_kd_zg": {
@@ -37447,6 +39281,7 @@
       "indicadores_catalogados": [
         "NE.IMP.GNFS.KD.ZG"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ne_trd_gnfs_zs": {
@@ -37716,6 +39551,7 @@
       "indicadores_catalogados": [
         "NE.TRD.GNFS.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_agr_empl_kd": {
@@ -37973,6 +39809,7 @@
       "indicadores_catalogados": [
         "NV.AGR.EMPL.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_agr_totl_zs": {
@@ -38257,6 +40094,7 @@
       "indicadores_catalogados": [
         "NV.AGR.TOTL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_ind_empl_kd": {
@@ -38515,6 +40353,7 @@
       "indicadores_catalogados": [
         "NV.IND.EMPL.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_ind_manf_kd_zg": {
@@ -38772,6 +40611,7 @@
       "indicadores_catalogados": [
         "NV.IND.MANF.KD.ZG"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_ind_manf_zs": {
@@ -39054,6 +40894,7 @@
       "indicadores_catalogados": [
         "NV.IND.MANF.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_ind_totl_zs": {
@@ -39340,6 +41181,7 @@
       "indicadores_catalogados": [
         "NV.IND.TOTL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_srv_empl_kd": {
@@ -39598,6 +41440,7 @@
       "indicadores_catalogados": [
         "NV.SRV.EMPL.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_nv_srv_totl_zs": {
@@ -39881,6 +41724,7 @@
       "indicadores_catalogados": [
         "NV.SRV.TOTL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_mktp_cd": {
@@ -40173,6 +42017,7 @@
       "indicadores_catalogados": [
         "NY.GDP.MKTP.CD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_mktp_cn": {
@@ -40417,6 +42262,7 @@
       "indicadores_catalogados": [
         "NY.GDP.MKTP.CN"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_mktp_kd": {
@@ -40708,6 +42554,7 @@
       "indicadores_catalogados": [
         "NY.GDP.MKTP.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_mktp_kd_zg": {
@@ -41000,6 +42847,7 @@
       "indicadores_catalogados": [
         "NY.GDP.MKTP.KD.ZG"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_mktp_kn": {
@@ -41244,6 +43092,7 @@
       "indicadores_catalogados": [
         "NY.GDP.MKTP.KN"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_pcap_cd": {
@@ -41536,6 +43385,7 @@
       "indicadores_catalogados": [
         "NY.GDP.PCAP.CD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_pcap_kd": {
@@ -41827,6 +43677,7 @@
       "indicadores_catalogados": [
         "NY.GDP.PCAP.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_pcap_pp_kd": {
@@ -42104,6 +43955,7 @@
       "indicadores_catalogados": [
         "NY.GDP.PCAP.PP.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_petr_rt_zs": {
@@ -42382,6 +44234,7 @@
       "indicadores_catalogados": [
         "NY.GDP.PETR.RT.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gdp_totl_rt_zs": {
@@ -42674,6 +44527,7 @@
       "indicadores_catalogados": [
         "NY.GDP.TOTL.RT.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gds_totl_zs": {
@@ -42935,6 +44789,7 @@
       "indicadores_catalogados": [
         "NY.GDS.TOTL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_ny_gns_ictr_zs": {
@@ -43188,6 +45043,7 @@
       "indicadores_catalogados": [
         "NY.GNS.ICTR.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_pa_nus_fcrf": {
@@ -43433,6 +45289,7 @@
       "indicadores_catalogados": [
         "PA.NUS.FCRF"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_pa_nus_ppp": {
@@ -43668,6 +45525,7 @@
       "indicadores_catalogados": [
         "PA.NUS.PPP"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_px_rex_reer": {
@@ -43792,6 +45650,7 @@
       "indicadores_catalogados": [
         "PX.REX.REER"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_dst_05th_20": {
@@ -43993,6 +45852,7 @@
       "indicadores_catalogados": [
         "SI.DST.05TH.20"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_dst_10th_10": {
@@ -44194,6 +46054,7 @@
       "indicadores_catalogados": [
         "SI.DST.10TH.10"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_dst_frst_10": {
@@ -44395,6 +46256,7 @@
       "indicadores_catalogados": [
         "SI.DST.FRST.10"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_pov_dday": {
@@ -44611,6 +46473,7 @@
       "indicadores_catalogados": [
         "SI.POV.DDAY"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_pov_gini": {
@@ -44812,6 +46675,7 @@
       "indicadores_catalogados": [
         "SI.POV.GINI"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_pov_lmic": {
@@ -45028,6 +46892,7 @@
       "indicadores_catalogados": [
         "SI.POV.LMIC"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_pov_nahc": {
@@ -45219,6 +47084,7 @@
       "indicadores_catalogados": [
         "SI.POV.NAHC"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_si_pov_umic": {
@@ -45435,6 +47301,7 @@
       "indicadores_catalogados": [
         "SI.POV.UMIC"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_agr_empl_zs": {
@@ -45700,6 +47567,7 @@
       "indicadores_catalogados": [
         "SL.AGR.EMPL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_emp_self_zs": {
@@ -45965,6 +47833,7 @@
       "indicadores_catalogados": [
         "SL.EMP.SELF.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_emp_totl_sp_zs": {
@@ -46230,6 +48099,7 @@
       "indicadores_catalogados": [
         "SL.EMP.TOTL.SP.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_emp_work_zs": {
@@ -46495,6 +48365,7 @@
       "indicadores_catalogados": [
         "SL.EMP.WORK.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_gdp_pcap_em_kd": {
@@ -46750,6 +48621,7 @@
       "indicadores_catalogados": [
         "SL.GDP.PCAP.EM.KD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_ind_empl_zs": {
@@ -47015,6 +48887,7 @@
       "indicadores_catalogados": [
         "SL.IND.EMPL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_srv_empl_zs": {
@@ -47280,6 +49153,7 @@
       "indicadores_catalogados": [
         "SL.SRV.EMPL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_tlf_cact_fe_zs": {
@@ -47545,6 +49419,7 @@
       "indicadores_catalogados": [
         "SL.TLF.CACT.FE.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_tlf_cact_zs": {
@@ -47810,6 +49685,7 @@
       "indicadores_catalogados": [
         "SL.TLF.CACT.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_uem_1524_zs": {
@@ -48075,6 +49951,7 @@
       "indicadores_catalogados": [
         "SL.UEM.1524.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_uem_totl_ne_zs": {
@@ -48350,6 +50227,7 @@
       "indicadores_catalogados": [
         "SL.UEM.TOTL.NE.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sl_uem_totl_zs": {
@@ -48615,6 +50493,7 @@
       "indicadores_catalogados": [
         "SL.UEM.TOTL.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sp_dyn_le00_in": {
@@ -48910,6 +50789,7 @@
       "indicadores_catalogados": [
         "SP.DYN.LE00.IN"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sp_pop_grow": {
@@ -49205,6 +51085,7 @@
       "indicadores_catalogados": [
         "SP.POP.GROW"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sp_pop_totl": {
@@ -49500,6 +51381,7 @@
       "indicadores_catalogados": [
         "SP.POP.TOTL"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_sp_urb_totl_in_zs": {
@@ -49795,6 +51677,7 @@
       "indicadores_catalogados": [
         "SP.URB.TOTL.IN.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_tm_tax_mrch_wm_ar_zs": {
@@ -50014,6 +51897,7 @@
       "indicadores_catalogados": [
         "TM.TAX.MRCH.WM.AR.ZS"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_tm_val_mrch_cd_wt": {
@@ -50299,6 +52183,7 @@
       "indicadores_catalogados": [
         "TM.VAL.MRCH.CD.WT"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_tt_pri_mrch_xd_wd": {
@@ -50536,6 +52421,7 @@
       "indicadores_catalogados": [
         "TT.PRI.MRCH.XD.WD"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wb_tx_val_mrch_cd_wt": {
@@ -50821,6 +52707,7 @@
       "indicadores_catalogados": [
         "TX.VAL.MRCH.CD.WT"
       ],
+      "cuarentena_datos": false,
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
     "wid_br": {
@@ -50875,6 +52762,7 @@
         "aptinc992j",
         "ahweal992j"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -50930,6 +52818,7 @@
         "aptinc992j",
         "ahweal992j"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -50985,6 +52874,7 @@
         "aptinc992j",
         "ahweal992j"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -51040,6 +52930,7 @@
         "aptinc992j",
         "ahweal992j"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -51095,6 +52986,7 @@
         "aptinc992j",
         "ahweal992j"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -51150,6 +53042,7 @@
         "aptinc992j",
         "ahweal992j"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     },
@@ -51205,11 +53098,100 @@
         "aptinc992j",
         "ahweal992j"
       ],
+      "cuarentena_datos": false,
       "nota_clave": "Solo cuatro variables seleccionadas, sin contar percentiles/edad/población como indicadores diferentes; no sumar percentiles.",
       "unidad_de_conteo": "Celdas originales con valor numérico desde 1900; no observaciones armonizadas ni sumables entre fuentes"
     }
   },
   "resumen_proveedores": {
+    "bde": {
+      "conjuntos": 1,
+      "codigos": [
+        "ESP"
+      ],
+      "desde": 1900,
+      "hasta": 1997,
+      "celdas": 1587,
+      "territorios_o_agregados": 1,
+      "economias_bm": 1,
+      "agregados_bm": 0,
+      "variables_originales": 52
+    },
+    "bis": {
+      "conjuntos": 3,
+      "codigos": [
+        "AE",
+        "AR",
+        "AT",
+        "AU",
+        "BE",
+        "BG",
+        "BR",
+        "CA",
+        "CH",
+        "CL",
+        "CN",
+        "CO",
+        "CY",
+        "CZ",
+        "DE",
+        "DK",
+        "DZ",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GB",
+        "GR",
+        "HK",
+        "HR",
+        "HU",
+        "ID",
+        "IE",
+        "IL",
+        "IN",
+        "IS",
+        "IT",
+        "JP",
+        "KR",
+        "KW",
+        "LT",
+        "LU",
+        "LV",
+        "MA",
+        "MK",
+        "MT",
+        "MX",
+        "MY",
+        "NL",
+        "NO",
+        "NZ",
+        "PE",
+        "PH",
+        "PL",
+        "PT",
+        "RO",
+        "RS",
+        "RU",
+        "SA",
+        "SE",
+        "SG",
+        "SI",
+        "SK",
+        "TH",
+        "TR",
+        "US",
+        "XM",
+        "ZA"
+      ],
+      "desde": 1900,
+      "hasta": 2026,
+      "celdas": 777193,
+      "territorios_o_agregados": 63,
+      "economias_bm": 0,
+      "agregados_bm": 0,
+      "variables_originales": 9
+    },
     "boe": {
       "conjuntos": 1,
       "codigos": [
@@ -51800,7 +53782,7 @@
       "variables_originales": 2932
     },
     "ilo": {
-      "conjuntos": 14,
+      "conjuntos": 16,
       "codigos": [
         "BRA",
         "CHN",
@@ -51812,7 +53794,7 @@
       ],
       "desde": 1947,
       "hasta": 2025,
-      "celdas": 8927,
+      "celdas": 9159,
       "territorios_o_agregados": 7,
       "economias_bm": 7,
       "agregados_bm": 0,
@@ -52320,7 +54302,7 @@
       "variables_originales": 1
     },
     "owid": {
-      "conjuntos": 13,
+      "conjuntos": 14,
       "codigos": [
         "ABW",
         "AFG",
@@ -52535,6 +54517,7 @@
         "OWID:Middle East and North Africa (Moatsos)",
         "OWID:Middle-income countries",
         "OWID:More developed regions",
+        "OWID:Netherlands TTF",
         "OWID:No income group available",
         "OWID:Non-OECD (GCP)",
         "OWID:North America (GCP)",
@@ -52554,8 +54537,11 @@
         "OWID:South China",
         "OWID:South and South-East Asia (Moatsos)",
         "OWID:Sub-Saharan Africa (Moatsos)",
+        "OWID:UK NBP",
+        "OWID:US Henry Hub",
         "OWID:Western Europe (Moatsos)",
         "OWID:Western offshoots (Moatsos)",
+        "OWID:Zeebrugge",
         "OWID_AFR",
         "OWID_ASI",
         "OWID_CZS",
@@ -52651,11 +54637,11 @@
       ],
       "desde": 1900,
       "hasta": 2025,
-      "celdas": 145936,
-      "territorios_o_agregados": 326,
+      "celdas": 146045,
+      "territorios_o_agregados": 330,
       "economias_bm": 215,
       "agregados_bm": 0,
-      "variables_originales": 13
+      "variables_originales": 14
     },
     "wb": {
       "conjuntos": 91,

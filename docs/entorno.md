@@ -191,3 +191,18 @@ con temporales en `.cache/tmp`; `pip check` no detecta conflictos. Las seis prue
 de infraestructura pasan en `verificacion_entorno_ampliacion.json`. El sandbox
 bloqueó los sockets internos de TestClient; se interrumpió esa ejecución y se
 repitió autorizadamente con localhost. No se descargó E5 ni se llamó a Groq.
+
+## Cierre del refuerzo histórico
+
+Se añaden `cryptography==51.0.1` y `xlrd==2.0.2` para PDF públicos AES con
+permiso de copia y los XLS originales de la historia monetaria española. Sus
+transitivas son cffi 2.1.1 y pycparser 3.12. La instalación editable local se
+actualiza sin resolver dependencias ni modificar Python global: 17 directas y
+70 versiones fijadas. Pasan 40 regresiones, seis comprobaciones y pip check.
+
+El OCR usa Windows.Media.Ocr con es-ES ya instalado y Poppler; no se descarga
+ningún idioma ni modelo. El extractor alternativo pdfplumber 0.11.9 / pdfminer.six
+20251230 se ejecutó en el runtime documental de Codex, separado de `.venv`; las
+versiones se registran en el manifiesto. El script opcional exige un intérprete
+con esas bibliotecas y un PDF local del proyecto, nunca lee credenciales ni red.
+La portabilidad de este OCR a otros sistemas no está comprobada.
