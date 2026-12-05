@@ -1,0 +1,1976 @@
+{
+  "version": 1,
+  "revisado": "2026-12-05",
+  "politica": "Solo adquisición previa; datos y textos locales excluidos de GitHub. Fechas y coberturas declaradas no sustituyen inspección real.",
+  "licencias": {
+    "wb": {
+      "nombre": "CC BY 4.0 para datos, salvo excepciones de terceros",
+      "url": "https://data.worldbank.org/summary-terms-of-use",
+      "condiciones": "Atribuir Banco Mundial y proveedores; revisar metadatos de cada indicador antes de redistribuir. Los informes tienen sus propios avisos."
+    },
+    "mpd": {
+      "nombre": "CC BY 4.0 y requisitos de cita de MPD",
+      "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023",
+      "condiciones": "Citar Bolt y van Zanden (2024); citar fuentes originales para gráficos o subconjuntos de menos de 12 países; consultar hoja Sources."
+    },
+    "jst": {
+      "nombre": "CC BY-NC-SA 4.0",
+      "url": "https://www.macrohistory.net/database/",
+      "condiciones": "Uso no comercial, atribución y compartir con la misma licencia. Citas adicionales según variables. No incorporar datos en la licencia del código."
+    },
+    "imf": {
+      "nombre": "Condiciones de copyright y uso del FMI; revisar recurso concreto",
+      "url": "https://www.imf.org/external/terms.htm",
+      "condiciones": "Acceso público; atribuir autor, edición y FMI. No presumir licencia abierta general para todos los informes o datos de terceros."
+    },
+    "eurostat": {
+      "nombre": "Política de reutilización de Eurostat",
+      "url": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+      "condiciones": "Atribuir Eurostat; conservar fecha, códigos, banderas y excepciones de terceros."
+    },
+    "ine": {
+      "nombre": "Condiciones de reutilización INE",
+      "url": "https://www.ine.es/ine/avisolegal.htm",
+      "condiciones": "Citar INE y operación; no desnaturalizar ni alterar metadatos. Revisión específica antes de publicación."
+    },
+    "fred": {
+      "nombre": "Condiciones FRED y proveedor original",
+      "url": "https://fred.stlouisfed.org/legal/",
+      "condiciones": "FRED es distribuidor; comprobar derechos y atribución del proveedor de cada serie (BEA, BLS, etc.). No presumir licencia uniforme."
+    },
+    "ocde": {
+      "nombre": "Condiciones OCDE; revisar edición y derechos de terceros",
+      "url": "https://www.oecd.org/en/about/terms-conditions.html",
+      "condiciones": "Atribución y revisión de condiciones específicas del conjunto. API pública con limitación de frecuencia."
+    },
+    "bde": {
+      "nombre": "Condiciones Banco de España y aviso del documento",
+      "url": "https://www.bde.es/wbe/es/pie/aviso-legal/",
+      "condiciones": "Los informes anuales permiten reproducción docente o no lucrativa con cita; comprobar aviso específico para los demás recursos."
+    },
+    "fed": {
+      "nombre": "Términos Federal Reserve History; fotografías de terceros excluidas",
+      "url": "https://www.federalreservehistory.org/terms-of-use",
+      "condiciones": "Uso académico local del texto; revisar derechos por autor/recurso antes de redistribuir. No descargar fotografías."
+    },
+    "frb": {
+      "nombre": "Copyright y disclaimer de la Reserva Federal",
+      "url": "https://www.federalreserve.gov/disclaimer.htm",
+      "condiciones": "Citar autor, fecha y fuente. Las opiniones del discurso pertenecen a su autor; revisar materiales de terceros."
+    },
+    "ecb": {
+      "nombre": "Aviso legal BCE",
+      "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+      "condiciones": "Reproducción con reconocimiento de fuente salvo excepciones; conservar aviso del documento. No publicar los datos en esta fase."
+    },
+    "gutenberg": {
+      "nombre": "Dominio público en EEUU; licencia Project Gutenberg",
+      "url": "https://www.gutenberg.org/policy/license.html",
+      "condiciones": "Comprobar legislación del país de uso; conservar cabecera/licencia de la edición. Keynes falleció en 1946; verificar derechos de edición/traducción."
+    },
+    "bis": {
+      "nombre": "Condiciones BIS y titular del discurso",
+      "url": "https://www.bis.org/terms_conditions.htm",
+      "condiciones": "Atribuir BIS y banco/autor del discurso; revisión de redistribución, sin presuponer titularidad uniforme."
+    },
+    "fbbva": {
+      "nombre": "Copyright Fundación BBVA; lectura local, no redistribución autorizada",
+      "url": "https://www.fbbva.es/aviso-legal/",
+      "condiciones": "Libro accesible públicamente; conservar copyright. No publicar copias ni texto íntegro en GitHub."
+    },
+    "rbi": {
+      "nombre": "Copyright y disclaimer RBI",
+      "url": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+      "condiciones": "Acceso público no equivale a permiso de redistribución; pendiente revisión específica."
+    },
+    "afdb": {
+      "nombre": "Condiciones AfDB; acceso pendiente",
+      "url": "https://www.afdb.org/en/terms-and-conditions",
+      "condiciones": "No eludir controles de acceso. Revisión de licencia antes de redistribuir."
+    },
+    "parlamento": {
+      "nombre": "Aviso del Parlamento Europeo y autores",
+      "url": "https://www.europarl.europa.eu/legal-notice/en/",
+      "condiciones": "Opiniones de los autores; revisar aviso específico, atribuir estudio y autores. No publicar el PDF en esta fase."
+    }
+  },
+  "fuentes": [
+    {
+      "id": "wb_ny_gdp_mktp_cd",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "PIB nominal — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.MKTP.CD.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.MKTP.CD"
+      ],
+      "unidades": "USD corrientes",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ny_gdp_mktp_cn",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "PIB nominal — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CN?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.MKTP.CN.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.MKTP.CN"
+      ],
+      "unidades": "Moneda local corriente",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ny_gdp_mktp_kd",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "PIB real — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.MKTP.KD.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.MKTP.KD"
+      ],
+      "unidades": "USD constantes de 2015",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ny_gdp_mktp_kn",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "PIB real — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KN?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.MKTP.KN.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.MKTP.KN"
+      ],
+      "unidades": "Moneda local constante; año base según país",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ny_gdp_mktp_kd_zg",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Crecimiento del PIB real — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.MKTP.KD.ZG.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.MKTP.KD.ZG"
+      ],
+      "unidades": "% anual",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ny_gdp_pcap_cd",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "PIB nominal por habitante — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.PCAP.CD.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.PCAP.CD"
+      ],
+      "unidades": "USD corrientes por persona",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ny_gdp_pcap_kd",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "PIB real por habitante — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.PCAP.KD.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.PCAP.KD"
+      ],
+      "unidades": "USD de 2015 por persona",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ny_gdp_pcap_pp_kd",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "PIB real por habitante PPA — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NY.GDP.PCAP.PP.KD.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NY.GDP.PCAP.PP.KD"
+      ],
+      "unidades": "Dólares internacionales constantes de 2021",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_fp_cpi_totl_zg",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Inflación de precios de consumo — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "FP.CPI.TOTL.ZG.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "FP.CPI.TOTL.ZG"
+      ],
+      "unidades": "% anual",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_fp_cpi_totl",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Índice de precios de consumo — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "FP.CPI.TOTL.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "FP.CPI.TOTL"
+      ],
+      "unidades": "Índice 2010=100",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_sl_uem_totl_zs",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Desempleo estimación modelada OIT — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "SL.UEM.TOTL.ZS.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "SL.UEM.TOTL.ZS"
+      ],
+      "unidades": "% población activa",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_sl_uem_totl_ne_zs",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Desempleo estimación nacional — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.NE.ZS?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "SL.UEM.TOTL.NE.ZS.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "SL.UEM.TOTL.NE.ZS"
+      ],
+      "unidades": "% población activa",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_gc_dod_totl_gd_zs",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Deuda del gobierno central — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/GC.DOD.TOTL.GD.ZS?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "GC.DOD.TOTL.GD.ZS.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "GC.DOD.TOTL.GD.ZS"
+      ],
+      "unidades": "% del PIB; no equiparar a gobierno general",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ne_exp_gnfs_cd",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Exportaciones de bienes y servicios — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.EXP.GNFS.CD?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NE.EXP.GNFS.CD.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NE.EXP.GNFS.CD"
+      ],
+      "unidades": "USD corrientes",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ne_imp_gnfs_cd",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Importaciones de bienes y servicios — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NE.IMP.GNFS.CD.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NE.IMP.GNFS.CD"
+      ],
+      "unidades": "USD corrientes",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_ne_trd_gnfs_zs",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Comercio de bienes y servicios — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "NE.TRD.GNFS.ZS.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "NE.TRD.GNFS.ZS"
+      ],
+      "unidades": "% del PIB",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_sp_pop_totl",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Población — WDI",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&downloadformat=csv",
+      "formato": "ZIP",
+      "archivo": "SP.POP.TOTL.zip",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Principalmente 1960–último año publicado; faltantes por país",
+      "cobertura_geografica_declarada": "Todas las economías y agregados disponibles en WDI",
+      "indicadores": [
+        "SP.POP.TOTL"
+      ],
+      "unidades": "Personas",
+      "metodologia": "WDI, fuente 2. Datos observados y estimaciones según indicador; preservar Metadata_Indicator y Metadata_Country.",
+      "licencia_id": "wb",
+      "perfil": "banco_mundial_zip",
+      "eventos": []
+    },
+    {
+      "id": "wb_territorios",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Catálogo de países y agregados WDI",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "formato": "JSON",
+      "archivo": "territorios.json",
+      "tipo": "metadatos",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "wb",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "mpd_2023",
+      "institucion_id": "mpd",
+      "institucion": "GGDC, Universidad de Groningen / Bolt y van Zanden",
+      "nombre": "Maddison Project Database 2023",
+      "url": "https://dataverse.nl/api/access/datafile/421302",
+      "formato": "XLSX",
+      "archivo": "mpd2023_web.xlsx",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Año 1–2022, con lagunas; uso del proyecto desde 1900",
+      "cobertura_geografica_declarada": "169 países declarados",
+      "indicadores": [
+        "gdppc",
+        "pop"
+      ],
+      "unidades": "PIB real pc en dólares internacionales de 2011; población en miles, confirmar hoja de información",
+      "metodologia": "Reconstrucciones históricas; no equiparar PPA2011 de MPD a PPA2021 de WDI; conservar fuentes nacionales y rupturas",
+      "licencia_id": "mpd",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "mpd_metadatos",
+      "institucion_id": "mpd",
+      "institucion": "GGDC, Universidad de Groningen / Bolt y van Zanden",
+      "nombre": "Metadatos Dataverse de MPD 2023",
+      "url": "https://dataverse.nl/api/datasets/:persistentId/?persistentId=doi:10.34894/INZBF2",
+      "formato": "JSON",
+      "archivo": "metadatos_dataverse.json",
+      "tipo": "metadatos",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "mpd",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "jst_r6",
+      "institucion_id": "jst",
+      "institucion": "Jordà, Schularick y Taylor / Macrohistory Lab",
+      "nombre": "Jordà-Schularick-Taylor Macrohistory R6",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1763503850",
+      "formato": "XLSX",
+      "archivo": "JSTdatasetR6.xlsx",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1870–2020 (verificar edición)",
+      "cobertura_geografica_declarada": "18 economías avanzadas, incluida España y Japón",
+      "indicadores": [
+        "gdp",
+        "rgdpmad",
+        "rgdpbarro",
+        "pop",
+        "cpi",
+        "unemp",
+        "debtgdp",
+        "imports",
+        "exports",
+        "crisisJST"
+      ],
+      "unidades": "Ver documentación: gdp/imports/exports en millones de moneda local; pop en miles; cpi índice 1990=100; rgdpbarro índice 2005=100; debtgdp es razón deuda/PIB, no porcentaje. Validar todas antes de ingerir.",
+      "metodologia": "Panel histórico anual con empalmes; índice real pc, moneda local nominal, CPI índice, desempleo %, deuda/PIB; no inferir dimensiones faltantes",
+      "licencia_id": "jst",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "jst_documentacion",
+      "institucion_id": "jst",
+      "institucion": "Jordà, Schularick y Taylor / Macrohistory Lab",
+      "nombre": "Documentación principal JST R6",
+      "url": "https://www.macrohistory.net/app/download/9834516169/JST_documentationR6.pdf?t=1676279836",
+      "formato": "PDF",
+      "archivo": "jst_documentacion.pdf",
+      "tipo": "documental_metodologica",
+      "cobertura_temporal_declarada": "1870–2020",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "jst",
+      "perfil": "",
+      "eventos": [
+        "crisis_financieras"
+      ]
+    },
+    {
+      "id": "jst_cronologia",
+      "institucion_id": "jst",
+      "institucion": "Jordà, Schularick y Taylor / Macrohistory Lab",
+      "nombre": "Cronología de crisis financieras JST",
+      "url": "https://www.macrohistory.net/app/download/9844625569/JSTcrisis_chronology.pdf?t=1616702593",
+      "formato": "PDF",
+      "archivo": "jst_cronologia.pdf",
+      "tipo": "documental_metodologica",
+      "cobertura_temporal_declarada": "1870–2020",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "jst",
+      "perfil": "",
+      "eventos": [
+        "crisis_financieras"
+      ]
+    },
+    {
+      "id": "jst_retornos",
+      "institucion_id": "jst",
+      "institucion": "Jordà, Schularick y Taylor / Macrohistory Lab",
+      "nombre": "Notas de actualización y retornos JST R6",
+      "url": "https://www.macrohistory.net/app/download/9918957869/JST_RORE_Documentation_R6.pdf?t=1658254098",
+      "formato": "PDF",
+      "archivo": "jst_retornos.pdf",
+      "tipo": "documental_metodologica",
+      "cobertura_temporal_declarada": "1870–2020",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "jst",
+      "perfil": "",
+      "eventos": [
+        "crisis_financieras"
+      ]
+    },
+    {
+      "id": "imf_indicators",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "DataMapper catálogo indicators",
+      "url": "https://www.imf.org/external/datamapper/api/v2/indicators",
+      "formato": "JSON",
+      "archivo": "indicators.json",
+      "tipo": "metadatos",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "imf",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "imf_countries",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "DataMapper catálogo countries",
+      "url": "https://www.imf.org/external/datamapper/api/v2/countries",
+      "formato": "JSON",
+      "archivo": "countries.json",
+      "tipo": "metadatos",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "imf",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "imf_regions",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "DataMapper catálogo regions",
+      "url": "https://www.imf.org/external/datamapper/api/v2/regions",
+      "formato": "JSON",
+      "archivo": "regions.json",
+      "tipo": "metadatos",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "imf",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "imf_groups",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "DataMapper catálogo groups",
+      "url": "https://www.imf.org/external/datamapper/api/v2/groups",
+      "formato": "JSON",
+      "archivo": "groups.json",
+      "tipo": "metadatos",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "Multipaís",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "imf",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "imf_d",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Deuda pública histórica — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/d",
+      "formato": "JSON",
+      "archivo": "d.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "d"
+      ],
+      "unidades": "% PIB",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_rgc",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Crecimiento real histórico — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/rgc",
+      "formato": "JSON",
+      "archivo": "rgc.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "rgc"
+      ],
+      "unidades": "% anual",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_rev",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Ingresos públicos históricos — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/rev",
+      "formato": "JSON",
+      "archivo": "rev.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "rev"
+      ],
+      "unidades": "% PIB",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_exp",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Gasto público histórico — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/exp",
+      "formato": "JSON",
+      "archivo": "exp.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "exp"
+      ],
+      "unidades": "% PIB",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_pb",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Saldo primario histórico — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/pb",
+      "formato": "JSON",
+      "archivo": "pb.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "pb"
+      ],
+      "unidades": "% PIB",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_ngdp_rpch",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Crecimiento real WEO — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/NGDP_RPCH",
+      "formato": "JSON",
+      "archivo": "NGDP_RPCH.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "NGDP_RPCH"
+      ],
+      "unidades": "% anual",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_pcpipch",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Inflación media WEO — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/PCPIPCH",
+      "formato": "JSON",
+      "archivo": "PCPIPCH.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "PCPIPCH"
+      ],
+      "unidades": "% anual",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_lur",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Desempleo WEO — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/LUR",
+      "formato": "JSON",
+      "archivo": "LUR.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "LUR"
+      ],
+      "unidades": "% población activa",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_ggxwdg_ngdp",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Deuda bruta gobierno general WEO — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/GGXWDG_NGDP",
+      "formato": "JSON",
+      "archivo": "GGXWDG_NGDP.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "GGXWDG_NGDP"
+      ],
+      "unidades": "% PIB",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_ngdpd",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "PIB nominal WEO — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/NGDPD",
+      "formato": "JSON",
+      "archivo": "NGDPD.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "NGDPD"
+      ],
+      "unidades": "Miles de millones USD corrientes",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "imf_ngdpdpc",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "PIB nominal pc WEO — DataMapper",
+      "url": "https://www.imf.org/external/datamapper/api/v2/NGDPDPC",
+      "formato": "JSON",
+      "archivo": "NGDPDPC.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "1800–2024 FPP / 1980–horizonte de previsión WEO; verificar metadatos",
+      "cobertura_geografica_declarada": "Todos los territorios y agregados ofrecidos por el indicador",
+      "indicadores": [
+        "NGDPDPC"
+      ],
+      "unidades": "USD corrientes por persona",
+      "metodologia": "API v2 con metadatos de edición. projection-year de WEO indica comienzo de previsiones; no considerar realizado el año corriente. FPP contiene reconstrucciones históricas y revisiones.",
+      "licencia_id": "imf",
+      "perfil": "imf_serie",
+      "eventos": []
+    },
+    {
+      "id": "eurostat_pib",
+      "institucion_id": "eurostat",
+      "institucion": "Eurostat, Comisión Europea",
+      "nombre": "PIB real anual — Eurostat",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&freq=A&unit=CLV20_MEUR&na_item=B1GQ",
+      "formato": "JSON",
+      "archivo": "nama_10_gdp.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible por dimensión",
+      "cobertura_geografica_declarada": "UE, zona euro y países informantes; agregados según código",
+      "indicadores": [
+        "nama_10_gdp"
+      ],
+      "unidades": "Millones de euros, volumen encadenado referencia 2020",
+      "metodologia": "JSON-stat 2.0; conservar dimensiones, códigos geográficos, unidades, flags y valores ausentes. No mezclar agregados de composición distinta.",
+      "licencia_id": "eurostat",
+      "perfil": "eurostat",
+      "eventos": []
+    },
+    {
+      "id": "eurostat_pib_pc",
+      "institucion_id": "eurostat",
+      "institucion": "Eurostat, Comisión Europea",
+      "nombre": "PIB real por habitante — Eurostat",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?lang=EN&freq=A&unit=CLV20_EUR_HAB&na_item=B1GQ",
+      "formato": "JSON",
+      "archivo": "nama_10_pc.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible por dimensión",
+      "cobertura_geografica_declarada": "UE, zona euro y países informantes; agregados según código",
+      "indicadores": [
+        "nama_10_pc"
+      ],
+      "unidades": "Euros por habitante, volumen encadenado 2020",
+      "metodologia": "JSON-stat 2.0; conservar dimensiones, códigos geográficos, unidades, flags y valores ausentes. No mezclar agregados de composición distinta.",
+      "licencia_id": "eurostat",
+      "perfil": "eurostat",
+      "eventos": []
+    },
+    {
+      "id": "eurostat_ipc",
+      "institucion_id": "eurostat",
+      "institucion": "Eurostat, Comisión Europea",
+      "nombre": "Inflación armonizada media anual — Eurostat",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind?lang=EN&freq=A&unit=RCH_A_AVG&coicop=CP00",
+      "formato": "JSON",
+      "archivo": "prc_hicp_aind.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible por dimensión",
+      "cobertura_geografica_declarada": "UE, zona euro y países informantes; agregados según código",
+      "indicadores": [
+        "prc_hicp_aind"
+      ],
+      "unidades": "% variación media anual",
+      "metodologia": "JSON-stat 2.0; conservar dimensiones, códigos geográficos, unidades, flags y valores ausentes. No mezclar agregados de composición distinta.",
+      "licencia_id": "eurostat",
+      "perfil": "eurostat",
+      "eventos": []
+    },
+    {
+      "id": "eurostat_paro",
+      "institucion_id": "eurostat",
+      "institucion": "Eurostat, Comisión Europea",
+      "nombre": "Desempleo anual 15–74 años — Eurostat",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?lang=EN&freq=A&sex=T&age=Y15-74&unit=PC_ACT",
+      "formato": "JSON",
+      "archivo": "une_rt_a.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible por dimensión",
+      "cobertura_geografica_declarada": "UE, zona euro y países informantes; agregados según código",
+      "indicadores": [
+        "une_rt_a"
+      ],
+      "unidades": "% población activa, ambos sexos",
+      "metodologia": "JSON-stat 2.0; conservar dimensiones, códigos geográficos, unidades, flags y valores ausentes. No mezclar agregados de composición distinta.",
+      "licencia_id": "eurostat",
+      "perfil": "eurostat",
+      "eventos": []
+    },
+    {
+      "id": "eurostat_deuda",
+      "institucion_id": "eurostat",
+      "institucion": "Eurostat, Comisión Europea",
+      "nombre": "Deuda bruta gobierno general — Eurostat",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=EN&freq=A&sector=S13&na_item=GD&unit=PC_GDP",
+      "formato": "JSON",
+      "archivo": "gov_10dd_edpt1.json",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible por dimensión",
+      "cobertura_geografica_declarada": "UE, zona euro y países informantes; agregados según código",
+      "indicadores": [
+        "gov_10dd_edpt1"
+      ],
+      "unidades": "% PIB, definición Maastricht",
+      "metodologia": "JSON-stat 2.0; conservar dimensiones, códigos geográficos, unidades, flags y valores ausentes. No mezclar agregados de composición distinta.",
+      "licencia_id": "eurostat",
+      "perfil": "eurostat",
+      "eventos": []
+    },
+    {
+      "id": "fred_gdpc1",
+      "institucion_id": "fred",
+      "institucion": "Federal Reserve Bank of St. Louis / proveedor original",
+      "nombre": "PIB real estadounidense",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "formato": "CSV",
+      "archivo": "GDPC1.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible; no se solicita previsión",
+      "cobertura_geografica_declarada": "Estados Unidos",
+      "indicadores": [
+        "GDPC1"
+      ],
+      "unidades": "Miles de millones USD encadenados 2017",
+      "metodologia": "Trimestral, tasa anual desestacionalizada (SAAR), BEA",
+      "licencia_id": "fred",
+      "perfil": "fred",
+      "eventos": []
+    },
+    {
+      "id": "fred_gdp",
+      "institucion_id": "fred",
+      "institucion": "Federal Reserve Bank of St. Louis / proveedor original",
+      "nombre": "PIB nominal estadounidense",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+      "formato": "CSV",
+      "archivo": "GDP.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible; no se solicita previsión",
+      "cobertura_geografica_declarada": "Estados Unidos",
+      "indicadores": [
+        "GDP"
+      ],
+      "unidades": "Miles de millones USD corrientes",
+      "metodologia": "Trimestral SAAR, BEA",
+      "licencia_id": "fred",
+      "perfil": "fred",
+      "eventos": []
+    },
+    {
+      "id": "fred_cpiaucsl",
+      "institucion_id": "fred",
+      "institucion": "Federal Reserve Bank of St. Louis / proveedor original",
+      "nombre": "IPC EEUU",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+      "formato": "CSV",
+      "archivo": "CPIAUCSL.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible; no se solicita previsión",
+      "cobertura_geografica_declarada": "Estados Unidos",
+      "indicadores": [
+        "CPIAUCSL"
+      ],
+      "unidades": "Índice 1982–1984=100",
+      "metodologia": "Mensual desestacionalizado, BLS; no es tasa de inflación",
+      "licencia_id": "fred",
+      "perfil": "fred",
+      "eventos": []
+    },
+    {
+      "id": "fred_unrate",
+      "institucion_id": "fred",
+      "institucion": "Federal Reserve Bank of St. Louis / proveedor original",
+      "nombre": "Tasa de desempleo EEUU",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "formato": "CSV",
+      "archivo": "UNRATE.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible; no se solicita previsión",
+      "cobertura_geografica_declarada": "Estados Unidos",
+      "indicadores": [
+        "UNRATE"
+      ],
+      "unidades": "%",
+      "metodologia": "Mensual desestacionalizado, BLS",
+      "licencia_id": "fred",
+      "perfil": "fred",
+      "eventos": []
+    },
+    {
+      "id": "fred_gfdegdq188s",
+      "institucion_id": "fred",
+      "institucion": "Federal Reserve Bank of St. Louis / proveedor original",
+      "nombre": "Deuda federal EEUU",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
+      "formato": "CSV",
+      "archivo": "GFDEGDQ188S.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible; no se solicita previsión",
+      "cobertura_geografica_declarada": "Estados Unidos",
+      "indicadores": [
+        "GFDEGDQ188S"
+      ],
+      "unidades": "% PIB",
+      "metodologia": "Trimestral, gobierno federal; no comparar directamente con deuda general",
+      "licencia_id": "fred",
+      "perfil": "fred",
+      "eventos": []
+    },
+    {
+      "id": "fred_desempleo_historico",
+      "institucion_id": "fred",
+      "institucion": "Federal Reserve Bank of St. Louis / proveedor original",
+      "nombre": "Desempleo histórico EEUU",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR",
+      "formato": "CSV",
+      "archivo": "M0892AUSM156SNBR.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Todo el histórico disponible; no se solicita previsión",
+      "cobertura_geografica_declarada": "Estados Unidos",
+      "indicadores": [
+        "M0892AUSM156SNBR"
+      ],
+      "unidades": "%",
+      "metodologia": "Mensual 1929–1942, reconstrucción NBER; metodología diferente del UNRATE moderno",
+      "licencia_id": "fred",
+      "perfil": "fred",
+      "eventos": []
+    },
+    {
+      "id": "ocde_ipc",
+      "institucion_id": "ocde",
+      "institucion": "OCDE",
+      "nombre": "Inflación anual CPI OCDE, principales países",
+      "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/ESP+USA+CHN+JPN+IND.A.N.CPI.PA._T.N.GY?startPeriod=1900&format=csvfilewithlabels",
+      "formato": "CSV",
+      "archivo": "precios.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "España, EEUU, China, Japón, India, si disponibles",
+      "indicadores": [
+        "CPI"
+      ],
+      "unidades": "% variación anual, índice general",
+      "metodologia": "SDMX CSV con nombres y códigos; conservar OBS_STATUS y diferencias nacionales.",
+      "licencia_id": "ocde",
+      "perfil": "ocde",
+      "eventos": []
+    },
+    {
+      "id": "ine_paro",
+      "institucion_id": "ine",
+      "institucion": "Instituto Nacional de Estadística",
+      "nombre": "EPA, tasas de paro por edad, sexo y comunidad autónoma, tabla 65334",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/65334.csv",
+      "formato": "CSV",
+      "archivo": "epa_65334.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "España y comunidades autónomas",
+      "indicadores": [
+        "tasa_paro_epa"
+      ],
+      "unidades": "Tasas de paro, % población activa",
+      "metodologia": "CSV de INE; conservar sexo, edad, trimestre y geografía; no sumar tasas ni confundir media anual con trimestre.",
+      "licencia_id": "ine",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "bde_cuentas",
+      "institucion_id": "bde",
+      "institucion": "Banco de España",
+      "nombre": "Boletín estadístico, cuadro 1.1, cuentas nacionales",
+      "url": "https://www.bde.es/webbde/es/estadis/infoest/series/be0101.csv",
+      "formato": "CSV",
+      "archivo": "be0101.csv",
+      "tipo": "cuantitativa",
+      "cobertura_temporal_declarada": "Variable; verificar archivo",
+      "cobertura_geografica_declarada": "España y zona euro",
+      "indicadores": [
+        "cuentas_nacionales"
+      ],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Ruta de series publicada en el manual; si redirige a HTML, rechazar y registrar pendiente.",
+      "licencia_id": "bde",
+      "perfil": "",
+      "eventos": []
+    },
+    {
+      "id": "fed_panic_of_1907",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Pánico de 1907",
+      "url": "https://www.federalreservehistory.org/essays/panic-of-1907",
+      "formato": "HTML",
+      "archivo": "panic-of-1907.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1907",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "patron_oro",
+        "principios_siglo_xx"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_feds_role_during_wwi",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Reserva Federal y Primera Guerra Mundial",
+      "url": "https://www.federalreservehistory.org/essays/feds-role-during-wwi",
+      "formato": "HTML",
+      "archivo": "feds-role-during-wwi.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1914–1918",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "primera_guerra",
+        "entreguerras"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_stock_market_crash_of_1929",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Crack bursátil de 1929",
+      "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+      "formato": "HTML",
+      "archivo": "stock-market-crash-of-1929.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1929",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "gran_depresion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_great_depression",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Gran Depresión",
+      "url": "https://www.federalreservehistory.org/essays/great-depression",
+      "formato": "HTML",
+      "archivo": "great-depression.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1929–1941",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "gran_depresion",
+        "entreguerras"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_banking_panics_1930_31",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Pánicos bancarios 1930–1931",
+      "url": "https://www.federalreservehistory.org/essays/banking-panics-1930-31",
+      "formato": "HTML",
+      "archivo": "banking-panics-1930-31.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1930–1931",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "gran_depresion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_roosevelts_gold_program",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Programa del oro de Roosevelt",
+      "url": "https://www.federalreservehistory.org/essays/roosevelts-gold-program",
+      "formato": "HTML",
+      "archivo": "roosevelts-gold-program.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1933–1934",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "patron_oro",
+        "gran_depresion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_bretton_woods_created",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Creación de Bretton Woods",
+      "url": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+      "formato": "HTML",
+      "archivo": "bretton-woods-created.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1944",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "bretton_woods",
+        "reconstruccion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_bretton_woods_launched",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Funcionamiento de Bretton Woods",
+      "url": "https://www.federalreservehistory.org/essays/bretton-woods-launched",
+      "formato": "HTML",
+      "archivo": "bretton-woods-launched.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1944–1958",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "bretton_woods",
+        "reconstruccion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_wwii_and_its_aftermath",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Segunda Guerra Mundial y posguerra",
+      "url": "https://www.federalreservehistory.org/essays/wwii-and-its-aftermath",
+      "formato": "HTML",
+      "archivo": "wwii-and-its-aftermath.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1941–1951",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "reconstruccion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_gold_convertibility_ends",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Fin de la convertibilidad del dólar",
+      "url": "https://www.federalreservehistory.org/essays/gold-convertibility-ends",
+      "formato": "HTML",
+      "archivo": "gold-convertibility-ends.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1971",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "bretton_woods",
+        "estanflacion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_oil_shock_of_1973_74",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Primera crisis del petróleo",
+      "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
+      "formato": "HTML",
+      "archivo": "oil-shock-of-1973-74.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1973–1974",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "petroleo",
+        "estanflacion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_oil_shock_of_1978_79",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Segunda crisis del petróleo",
+      "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1978-79",
+      "formato": "HTML",
+      "archivo": "oil-shock-of-1978-79.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1978–1979",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "petroleo",
+        "estanflacion"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_great_inflation",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Gran Inflación",
+      "url": "https://www.federalreservehistory.org/essays/great-inflation",
+      "formato": "HTML",
+      "archivo": "great-inflation.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1965–1982",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "estanflacion",
+        "petroleo"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_latin_american_debt_crisis",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Crisis de deuda latinoamericana",
+      "url": "https://www.federalreservehistory.org/essays/latin-american-debt-crisis",
+      "formato": "HTML",
+      "archivo": "latin-american-debt-crisis.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1982–1989",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "deuda_latinoamericana"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_asian_financial_crisis",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Crisis financiera asiática",
+      "url": "https://www.federalreservehistory.org/essays/asian-financial-crisis",
+      "formato": "HTML",
+      "archivo": "asian-financial-crisis.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1997–1998",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "globalizacion",
+        "asia_1997"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_subprime_mortgage_crisis",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Crisis de hipotecas subprime",
+      "url": "https://www.federalreservehistory.org/essays/subprime-mortgage-crisis",
+      "formato": "HTML",
+      "archivo": "subprime-mortgage-crisis.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2007–2010",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "crisis_2008"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "fed_great_recession_of_200709",
+      "institucion_id": "fed",
+      "institucion": "Federal Reserve History",
+      "nombre": "Gran Recesión",
+      "url": "https://www.federalreservehistory.org/essays/great-recession-of-200709",
+      "formato": "HTML",
+      "archivo": "great-recession-of-200709.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2007–2009",
+      "cobertura_geografica_declarada": "EEUU y contexto internacional según artículo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fed",
+      "perfil": "",
+      "eventos": [
+        "crisis_2008"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "keynes_paz",
+      "institucion_id": "gutenberg",
+      "institucion": "John Maynard Keynes / Project Gutenberg",
+      "nombre": "The Economic Consequences of the Peace (1919)",
+      "url": "https://www.gutenberg.org/ebooks/15776.txt.utf-8",
+      "formato": "TXT",
+      "archivo": "keynes_1919.txt",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "Europa antes de 1914 y posguerra de 1919",
+      "cobertura_geografica_declarada": "Europa",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Fuente primaria de interpretación histórica de Keynes; no presentar opiniones como consenso ni usar cifras sin contexto de edición.",
+      "licencia_id": "gutenberg",
+      "perfil": "",
+      "eventos": [
+        "primera_guerra",
+        "entreguerras",
+        "patron_oro"
+      ]
+    },
+    {
+      "id": "bernanke_oro",
+      "institucion_id": "frb",
+      "institucion": "Board of Governors, Federal Reserve System",
+      "nombre": "Money, Gold, and the Great Depression (Bernanke, 2004)",
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2004/200403022/default.htm",
+      "formato": "HTML",
+      "archivo": "bernanke_oro.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1900–1939",
+      "cobertura_geografica_declarada": "Internacional",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "frb",
+      "perfil": "",
+      "eventos": [
+        "patron_oro",
+        "gran_depresion",
+        "entreguerras"
+      ],
+      "extraer_txt": "body",
+      "terminos_control": [
+        "Bernanke"
+      ]
+    },
+    {
+      "id": "bernanke_reforma",
+      "institucion_id": "frb",
+      "institucion": "Board of Governors, Federal Reserve System",
+      "nombre": "International Monetary Reform and Capital Freedom (2004)",
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2004/20041014/default.htm",
+      "formato": "HTML",
+      "archivo": "bernanke_reforma.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1870–2004",
+      "cobertura_geografica_declarada": "Internacional",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "frb",
+      "perfil": "",
+      "eventos": [
+        "patron_oro",
+        "bretton_woods",
+        "globalizacion"
+      ],
+      "extraer_txt": "body",
+      "terminos_control": [
+        "Bernanke"
+      ]
+    },
+    {
+      "id": "draghi_2012",
+      "institucion_id": "ecb",
+      "institucion": "Banco Central Europeo",
+      "nombre": "Discurso de Mario Draghi en Londres, 26 de julio de 2012",
+      "url": "https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html",
+      "formato": "HTML",
+      "archivo": "draghi_2012.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2012",
+      "cobertura_geografica_declarada": "Zona euro",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "ecb",
+      "perfil": "",
+      "eventos": [
+        "deuda_europea",
+        "euro",
+        "integracion_europea"
+      ],
+      "extraer_txt": "main",
+      "terminos_control": [
+        "Draghi"
+      ]
+    },
+    {
+      "id": "ecb_historia",
+      "institucion_id": "ecb",
+      "institucion": "Banco Central Europeo",
+      "nombre": "Historia del BCE y lanzamiento del euro",
+      "url": "https://www.ecb.europa.eu/ecb/history-arts-culture/archives/european/html/index.en.html",
+      "formato": "HTML",
+      "archivo": "historia_bce.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1998–actualidad",
+      "cobertura_geografica_declarada": "UE y zona euro",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "ecb",
+      "perfil": "",
+      "eventos": [
+        "euro",
+        "integracion_europea"
+      ],
+      "extraer_txt": "main"
+    },
+    {
+      "id": "rbi_reformas",
+      "institucion_id": "rbi",
+      "institucion": "Reserve Bank of India",
+      "nombre": "Discurso RBI sobre reformas de la economía india tras 1991",
+      "url": "https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?Id=603",
+      "formato": "HTML",
+      "archivo": "reformas_india.html",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1991–2011",
+      "cobertura_geografica_declarada": "India",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "rbi",
+      "perfil": "",
+      "eventos": [
+        "globalizacion",
+        "india_1991"
+      ],
+      "extraer_txt": "body",
+      "terminos_control": [
+        "1991"
+      ]
+    },
+    {
+      "id": "imf_latam_oro",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "Central Banking in Latin America: From the Gold Standard to the Golden Years",
+      "url": "https://www.imf.org/external/pubs/ft/wp/2015/wp1560.pdf",
+      "formato": "PDF",
+      "archivo": "imf_latam_oro.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1900–2015",
+      "cobertura_geografica_declarada": "América Latina",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "imf",
+      "perfil": "",
+      "eventos": [
+        "patron_oro",
+        "gran_depresion",
+        "deuda_latinoamericana"
+      ]
+    },
+    {
+      "id": "ecb_tres_crisis",
+      "institucion_id": "ecb",
+      "institucion": "Banco Central Europeo",
+      "nombre": "A tale of three crises: synergies between ECB tasks",
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op305~f9d43bd762.en.pdf",
+      "formato": "PDF",
+      "archivo": "ecb_tres_crisis.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2007–2023",
+      "cobertura_geografica_declarada": "UE y zona euro",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "ecb",
+      "perfil": "",
+      "eventos": [
+        "crisis_2008",
+        "deuda_europea",
+        "covid"
+      ]
+    },
+    {
+      "id": "ecb_informe_2025",
+      "institucion_id": "ecb",
+      "institucion": "Banco Central Europeo",
+      "nombre": "ECB Annual Report 2025",
+      "url": "https://www.ecb.europa.eu/pub/pdf/annrep/ecb.ar2025~b7f898b33d.en.pdf",
+      "formato": "PDF",
+      "archivo": "ecb_informe_2025.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2020–2025",
+      "cobertura_geografica_declarada": "Zona euro y mundo",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "ecb",
+      "perfil": "",
+      "eventos": [
+        "covid",
+        "pospandemia",
+        "integracion_europea"
+      ]
+    },
+    {
+      "id": "bde_informe_2024",
+      "institucion_id": "bde",
+      "institucion": "Banco de España",
+      "nombre": "Informe Anual 2024",
+      "url": "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/24/Fich/InfAnual_2024.pdf",
+      "formato": "PDF",
+      "archivo": "bde_informe_2024.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2020–2025",
+      "cobertura_geografica_declarada": "España y entorno internacional",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "bde",
+      "perfil": "",
+      "eventos": [
+        "covid",
+        "pospandemia",
+        "globalizacion"
+      ]
+    },
+    {
+      "id": "bde_informe_2020",
+      "institucion_id": "bde",
+      "institucion": "Banco de España",
+      "nombre": "Informe Anual 2020",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/20/Fich/InfAnual_2020.pdf",
+      "formato": "PDF",
+      "archivo": "bde_informe_2020.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2008–2021",
+      "cobertura_geografica_declarada": "España y entorno internacional",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "bde",
+      "perfil": "",
+      "eventos": [
+        "covid",
+        "crisis_2008",
+        "deuda_europea"
+      ]
+    },
+    {
+      "id": "wb_gep_2026",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "Global Economic Prospects June 2026",
+      "url": "https://thedocs.worldbank.org/en/doc/2b672b3b0415d6b66c45b66579db4ef5-0050012026/original/GEP-Jun-2026.pdf",
+      "formato": "PDF",
+      "archivo": "wb_gep_2026.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2023–2028; incluye previsiones",
+      "cobertura_geografica_declarada": "Mundo, África, Asia, América Latina, Europa, EEUU",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "wb",
+      "perfil": "",
+      "eventos": [
+        "pospandemia",
+        "globalizacion"
+      ]
+    },
+    {
+      "id": "wb_wdr_2020",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial",
+      "nombre": "World Development Report 2020: Trading for Development in the Age of Global Value Chains",
+      "url": "https://digitallibrary.un.org/record/3850531/files/9781464814570.pdf",
+      "formato": "PDF",
+      "archivo": "wb_wdr_2020.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1990–2020",
+      "cobertura_geografica_declarada": "Mundial",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "wb",
+      "perfil": "",
+      "eventos": [
+        "globalizacion"
+      ],
+      "url_editor": "https://www.worldbank.org/en/publication/wdr2020",
+      "repositorio_descarga": "Biblioteca Digital de Naciones Unidas, ejemplar editorial del Banco Mundial"
+    },
+    {
+      "id": "bis_japon",
+      "institucion_id": "bis",
+      "institucion": "Banco de Pagos Internacionales / autor del discurso",
+      "nombre": "Japón: deflación, sistema financiero y política monetaria",
+      "url": "https://www.bis.org/events/conf0406/shirakawaueda.pdf",
+      "formato": "PDF",
+      "archivo": "bis_japon.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1980–2004",
+      "cobertura_geografica_declarada": "Japón",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "bis",
+      "perfil": "",
+      "eventos": [
+        "japon_deflacion",
+        "globalizacion"
+      ]
+    },
+    {
+      "id": "bis_japon_2019",
+      "institucion_id": "bis",
+      "institucion": "Banco de Pagos Internacionales / autor del discurso",
+      "nombre": "Overcoming Deflation: Japan’s Experience and Challenges Ahead",
+      "url": "https://www.bis.org/speeches/20190729-overcoming-deflation-japans-experience-and-challenges-ahead.pdf",
+      "formato": "PDF",
+      "archivo": "bis_japon_2019.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1990–2019",
+      "cobertura_geografica_declarada": "Japón",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "bis",
+      "perfil": "",
+      "eventos": [
+        "japon_deflacion"
+      ]
+    },
+    {
+      "id": "espana_historica",
+      "institucion_id": "fbbva",
+      "institucion": "Fundación BBVA / Leandro Prados de la Escosura",
+      "nombre": "El progreso económico de España, 1850–2000",
+      "url": "https://www.fbbva.es/wp-content/uploads/2003/09/DE_2003_LPrados_El_progreso_economico.pdf",
+      "formato": "PDF",
+      "archivo": "espana_historica.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1850–2000",
+      "cobertura_geografica_declarada": "España",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "fbbva",
+      "perfil": "",
+      "eventos": [
+        "principios_siglo_xx",
+        "primera_guerra",
+        "entreguerras",
+        "gran_depresion",
+        "reconstruccion",
+        "integracion_europea"
+      ]
+    },
+    {
+      "id": "rbi_historia",
+      "institucion_id": "rbi",
+      "institucion": "Reserve Bank of India",
+      "nombre": "Presentación del cuarto volumen de la historia del RBI",
+      "url": "https://www.rbi.org.in/commonman/Upload/English/PressRelease/PDFs/ENP336BR0813.pdf",
+      "formato": "PDF",
+      "archivo": "rbi_historia.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1981–1997",
+      "cobertura_geografica_declarada": "India",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "rbi",
+      "perfil": "",
+      "eventos": [
+        "india_1991",
+        "globalizacion"
+      ]
+    },
+    {
+      "id": "parlamento_euro25",
+      "institucion_id": "ecb",
+      "institucion": "Parlamento Europeo / autores del estudio",
+      "nombre": "Euro@25: Where has the euro area been? Where does it go from here? (Parlamento Europeo)",
+      "url": "https://www.europarl.europa.eu/RegData/etudes/IDAN/2024/755716/IPOL_IDA(2024)755716_EN.pdf",
+      "formato": "PDF",
+      "archivo": "parlamento_euro25.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1999–2024",
+      "cobertura_geografica_declarada": "Zona euro",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "parlamento",
+      "perfil": "",
+      "eventos": [
+        "euro",
+        "integracion_europea",
+        "deuda_europea"
+      ]
+    },
+    {
+      "id": "imf_china_2018",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "China, consulta Artículo IV de 2018: cuarenta años de reforma y apertura",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2018/cr18240.pdf",
+      "formato": "PDF",
+      "archivo": "imf_china_2018.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "1978–2023; previsiones de la edición 2018",
+      "cobertura_geografica_declarada": "China",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "imf",
+      "perfil": "",
+      "eventos": [
+        "china_reformas",
+        "globalizacion"
+      ]
+    },
+    {
+      "id": "imf_weo_2026",
+      "institucion_id": "imf",
+      "institucion": "Fondo Monetario Internacional",
+      "nombre": "World Economic Outlook, April 2026: Global Economy in the Shadow of War",
+      "url": "https://www.imf.org/-/media/files/publications/weo/2026/april/english/text.pdf",
+      "formato": "PDF",
+      "archivo": "imf_weo_2026.pdf",
+      "tipo": "documental",
+      "cobertura_temporal_declarada": "2020–2031; previsiones de abril de 2026",
+      "cobertura_geografica_declarada": "Mundo, regiones y países",
+      "indicadores": [],
+      "unidades": "Consultar metadatos originales",
+      "metodologia": "Conservar edición y metodología de la fuente",
+      "licencia_id": "imf",
+      "perfil": "",
+      "eventos": [
+        "pospandemia",
+        "globalizacion"
+      ]
+    }
+  ]
+}

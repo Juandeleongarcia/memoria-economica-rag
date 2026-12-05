@@ -1,0 +1,10 @@
+# Metadatos y código reproducibles; el SHA del manifiesto no depende del checkout.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.sql text eol=lf
+*.lock text eol=lf
+.gitignore text eol=lf
+.env.example text eol=lf

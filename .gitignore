@@ -48,6 +48,7 @@ temp/
 .tmp/
 *.tmp
 *.temp
+*.part
 *.bak
 *.swp
 *.swo

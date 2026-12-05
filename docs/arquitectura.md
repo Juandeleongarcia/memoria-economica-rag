@@ -3,7 +3,8 @@
 Decisión actualizada el 3 de diciembre de 2026: sustituir Streamlit por un frontend
 web personalizado y un backend FastAPI. La preparación inicial del entorno se da
 por finalizada. Esta fase adapta la estructura y valida infraestructura; no
-implementa el asistente ni la interfaz definitiva.
+implementa el asistente ni la interfaz definitiva. El 05/12 se añadió adquisición
+previa real; consultar `adquisicion.md` y `modelo_datos.md`.
 
 ## Tecnologías adoptadas
 
@@ -12,9 +13,9 @@ implementa el asistente ni la interfaz definitiva.
 | Navegador | HTML, CSS y JavaScript | Carpetas reservadas; interfaz pendiente |
 | Gráficos | Plotly.js | Acordado; versión, descarga e integración pendientes |
 | Backend | Python 3.13.7, FastAPI, Pydantic y Uvicorn | API mínima de salud |
-| Cifras y metadatos | SQLite | Motor comprobado; esquema económico pendiente |
+| Cifras y metadatos | SQLite | Esquema v1 definido y probado en memoria; carga real pendiente |
 | Búsqueda semántica | FAISS CPU | Biblioteca comprobada; índice real pendiente |
-| Búsqueda léxica | SQLite FTS5 | Motor comprobado; corpus pendiente |
+| Búsqueda léxica | SQLite FTS5 | Motor y triggers comprobados; indexación del corpus pendiente |
 | Embeddings locales | intfloat/multilingual-e5-small | Configurado, no descargado ni probado |
 | Generación | GPT-OSS 120B mediante GroqCloud | Cliente modular, catálogo y cuatro generaciones reales correctas; detalle en groq.md |
 | Repositorio | Git y GitHub | Privado: Juandeleongarcia/memoria-economica-rag; rama main |
@@ -31,12 +32,12 @@ por lo que se conserva JavaScript sencillo, sin añadir un framework ni compilad
   No contiene credenciales ni consulta Groq directamente.
 - `src/memoria_economica/backend/`: rutas HTTP, validación de entradas y respuestas,
   estado del servicio y futura coordinación de la lógica RAG.
-- `src/memoria_economica/rag/`: futura ingesta, almacenamiento, recuperación y
-  cálculos. Ninguno de estos módulos depende del navegador.
+- `src/memoria_economica/rag/`: adquisición y validación reales en `ingesta`;
+  normalización, carga, recuperación y cálculos todavía pendientes. No depende del navegador.
 - `src/memoria_economica/llm/`: cliente del único modelo Groq, carga explícita del
   archivo privado, validación de estructuras y errores saneados. Sustituye el
   marcador vacío anterior `rag/llm/` por este módulo independiente.
-- `scripts/`: comprobaciones y, posteriormente, preparación independiente del corpus.
+- `scripts/`: comprobaciones, adquisición y auditoría independiente del corpus.
 - `config/`: declaraciones públicas; el endpoint de salud no lee configuración ni `.env`.
 
 Se prevé que FastAPI sirva el frontend y la API desde el mismo origen. Esto aún no
@@ -103,7 +104,8 @@ inferencia de GPT-OSS 120B se comprobaron el 05/12/2026 sin habilitar herramient
 
 Pendientes: confirmar en el panel privado los límites de cuenta no expuestos en
 cabeceras (RPM/TPD), integrar el cliente en el flujo RAG, revisión y descarga de
-E5; fuentes y licencias; esquema SQLite; persistencia FAISS; fusión de resultados;
+E5; ampliación de fuentes y revisión de derechos antes de redistribución; carga SQLite;
+fragmentación documental; persistencia FAISS; fusión de resultados;
 contratos de respuesta y gráficos; versión y empaquetado local de Plotly.js;
 diseño final; evaluación y preparación de la entrega académica.
 

@@ -9,7 +9,8 @@ Streamlit se sustituye por HTML, CSS y JavaScript en el navegador, FastAPI en el
 backend y Plotly.js para los gráficos futuros. Consultar `arquitectura.md`.
 
 Solo se ha desarrollado el endpoint de salud. La interfaz definitiva, Plotly.js,
-el RAG y el corpus siguen pendientes. El cliente modular Groq, con GPT-OSS 120B,
+el RAG siguen pendientes. El corpus real ya se ha adquirido; consultar `adquisicion.md`.
+El cliente modular Groq, con GPT-OSS 120B,
 está implementado y probado con cuatro consultas reales; consultar `groq.md`.
 Los documentos
 del 25/11 se conservan en `historico/` y no describen el entorno actual.
@@ -19,8 +20,8 @@ del 25/11 se conservan en `historico/` y no describen el entorno actual.
 - CPython 3.13.7 x64, Windows, entorno exclusivo `.venv`.
 - `include-system-site-packages = false`; Python global no se modifica.
 - Instalar mediante `.venv/Scripts/python.exe -m pip`.
-- 13 dependencias directas fijadas en `pyproject.toml`.
-- `requirements.lock`: 65 versiones, incluidas transitivas y herramientas; el
+- 15 dependencias directas fijadas en `pyproject.toml`.
+- `requirements.lock`: 66 versiones, incluidas transitivas y herramientas; el
   paquete local editable `memoria-economica 0.1.0` se instala aparte.
 - SQLite 3.50.4 y FTS5 incluidos en Python; no se instala un paquete `sqlite3`.
 - PyTorch CPU utiliza `https://download.pytorch.org/whl/cpu`.
@@ -29,6 +30,7 @@ del 25/11 se conservan en `historico/` y no describen el entorno actual.
 |---|---|---|
 | faiss-cpu | 1.16.0 | Recuperación vectorial |
 | fastapi | 0.165.1 | API HTTP |
+| fonttools | 4.69.1 | Interpretación de fuentes embebidas en PDF reales |
 | groq | 1.7.0 | SDK oficial del LLM |
 | httpx | 0.28.1 | Transporte y pruebas locales |
 | numpy | 2.5.5 | Vectores y matrices |
@@ -36,9 +38,10 @@ del 25/11 se conservan en `historico/` y no describen el entorno actual.
 | pandas | 3.1.1 | Preparación tabular |
 | pydantic | 2.14.4 | Contratos de la API |
 | pypdf | 7.1.1 | PDF |
-| python-dotenv | 1.2.4 | Carga futura de configuración privada |
+| python-dotenv | 1.2.4 | Carga explícita de configuración privada |
 | sentence-transformers | 6.3.0 | Canalización de embeddings |
 | torch | 2.15.0+cpu | Inferencia en CPU |
+| truststore | 0.10.5 | Validación TLS nativa en adquisición; ya estaba instalada |
 | uvicorn | 0.54.0 | Servidor ASGI local |
 
 FastAPI 0.165.1 admite Python 3.11 o superior y es compatible con Starlette 1.10.0,
@@ -88,7 +91,7 @@ editable y encuentra el backend y los módulos reorganizados del RAG.
 
 La batería sintética no lee `.env` ni utiliza una clave real. La verificación real
 de Groq se ejecutó por separado, con lectura privada mediante python-dotenv, sin
-mostrar ni registrar el valor. No se descargó E5-small ni fuentes económicas. La prueba BoW no
+mostrar ni registrar el valor. Esta batería no descarga E5-small ni fuentes. La prueba BoW no
 acredita funcionamiento ni calidad de E5. La salud HTTP no acredita un RAG útil.
 No hay HTML, estilos, JavaScript o Plotly.js implementados ni prueba de navegador.
 
@@ -135,7 +138,7 @@ una evaluación exhaustiva al finalizar, corrigiendo y documentando errores.
 
 No se añadieron dependencias: Groq, python-dotenv, HTTPX y Pydantic ya estaban
 instalados. El módulo `src/memoria_economica/llm/` sustituye al marcador `rag/llm/`.
-Se mantienen 65 versiones fijadas más el paquete local. El registro del entorno
+En aquella fase se mantenían 65 versiones fijadas más el paquete local. El registro del entorno
 del 03/12 se conserva en `historico/verificacion_entorno_2026-12-03.json`.
 
 Doce pruebas locales del cliente han pasado. El catálogo autenticado devolvió
@@ -161,6 +164,20 @@ contra la credencial real y patrones de secretos, sin imprimir sus valores.
 La revisión también excluye copias `.env.txt`, temporales, credenciales, entornos,
 cachés y posibles copias de los originales docentes. Los registros históricos
 conservan el estado de cada fase y no deben confundirse con el estado actual.
+
+## Adquisición real del 05/12/2026
+
+Se añadió `fonttools==4.69.1` exclusivamente a `.venv` para leer fuentes CFF de
+los PDF reales. `truststore==0.10.5` ya estaba instalada y pasa a dependencia directa
+para la validación TLS nativa de las descargas, sin modificar globalmente SSL ni
+el cliente Groq. Se mantienen 15 dependencias directas y 66 versiones bloqueadas.
+`pip check` y las seis comprobaciones generales vuelven a pasar. El corpus se
+documenta y mide separadamente en `adquisicion.md`; E5 continúa sin descargarse.
+
+La primera ejecución de regresión en sesión restringida se bloqueó al crear los
+sockets internos de FastAPI TestClient; se interrumpió ese proceso y se repitió
+con acceso a localhost, sin modificar el backend. Las pruebas que crean temporales
+usan `.cache/tmp` cuando los temporales de Windows no son escribibles en la sesión.
 
 Referencias: [pruebas de FastAPI](https://fastapi.tiangolo.com/tutorial/testing/),
 [servidor ASGI](https://fastapi.tiangolo.com/deployment/manually/) y

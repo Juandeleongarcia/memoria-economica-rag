@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-05T15:20:30.466751+00:00",
+  "primer_pase": [
+    {
+      "id": "bde_cuentas",
+      "url": "https://www.bde.es/webbde/es/estadis/infoest/series/be0101.csv",
+      "tipo": "ArchivoInvalido",
+      "http": null,
+      "motivo": "Respuesta HTML inesperada; no se guarda como datos"
+    },
+    {
+      "id": "bernanke_oro",
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2004/20040302/default.htm",
+      "tipo": "ArchivoInvalido",
+      "http": null,
+      "motivo": "Página sin contenido documental esperado"
+    },
+    {
+      "id": "bis_japon",
+      "url": "https://www.bis.org/events/conf0406/shirakawaueda.pdf",
+      "tipo": "HTTPStatusError",
+      "http": 404,
+      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
+    },
+    {
+      "id": "fred_m0932ausm350nnbr",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0932AUSM350NNBR",
+      "tipo": "HTTPStatusError",
+      "http": 404,
+      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
+    },
+    {
+      "id": "ine_paro",
+      "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/65334.csv",
+      "tipo": "ConnectError",
+      "http": null,
+      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
+    },
+    {
+      "id": "parlamento_euro25",
+      "url": "https://www.europarl.europa.eu/RegData/etudes/IDAN/2024/755716/IPOL_IDA(2024)755716_EN.pdf",
+      "tipo": "HTTPStatusError",
+      "http": 403,
+      "motivo": "Fallo HTTP/TLS/conexión; revisar origen sin eludir restricciones"
+    },
+    {
+      "id": "wb_wdr_2020",
+      "url": "https://openknowledge.worldbank.org/bitstream/handle/10986/32437/9781464814570.pdf",
+      "tipo": "ArchivoInvalido",
+      "http": null,
+      "motivo": "Respuesta HTML inesperada; no se guarda como datos"
+    }
+  ],
+  "resoluciones": {
+    "bernanke_oro": "Ruta oficial corregida: /200403022/. Descargado.",
+    "fred_m0932ausm350nnbr": "Código corregido a M0892AUSM156SNBR; recurso fred_desempleo_historico descargado.",
+    "ine_paro": "TLS nativo mediante truststore; descargado.",
+    "wb_wdr_2020": "Ejemplar editorial público de Naciones Unidas descargado; página PDF 77 con LimitReachedError, registrada.",
+    "bde_cuentas": "Pendiente: HTML rechazado.",
+    "bis_japon": "Pendiente 404; discurso BIS/Japón 2019 sí descargado.",
+    "parlamento_euro25": "Pendiente 403; sin eludir controles."
+  },
+  "intentos_adicionales_pendientes": {
+    "imf_china_2018": 403,
+    "imf_weo_2026": 403
+  }
+}

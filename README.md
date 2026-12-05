@@ -7,7 +7,10 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 Preparación inicial finalizada. La arquitectura se ha actualizado a una aplicación
 web personalizada con frontend HTML/CSS/JavaScript y backend FastAPI. Por ahora
 solo existe un endpoint de salud local; el asistente RAG y la interfaz definitiva
-no están implementados. No hay corpus económico, índices ni modelos descargados.
+no están implementados. Ya existe un corpus real descargado localmente y auditado:
+series internacionales e históricas, documentos PDF y TXT, CSV y XLSX. El catálogo,
+manifiesto y cobertura están en [adquisición](docs/adquisicion.md).
+No se ha cargado aún SQLite ni creado índices o descargado modelos de embeddings.
 El cliente Groq utiliza un único GPT-OSS 120B y está probado con cuatro consultas
 reales; las cuotas observadas y las publicadas se distinguen en `docs/groq.md`.
 Repositorio privado: [memoria-economica-rag](https://github.com/Juandeleongarcia/memoria-economica-rag).
@@ -46,16 +49,19 @@ trabajoRAGjuan/
 ├── .gitignore
 ├── .python-version
 ├── .venv/                       # Entorno local excluido de Git
-├── config/configuracion.toml    # Configuración pública; único LLM seleccionado
+├── config/
+│   ├── configuracion.toml       # Configuración pública; único LLM seleccionado
+│   ├── fuentes.json             # Catálogo reproducible y licencias
+│   └── esquema_sqlite.sql       # Esquema propuesto, probado en memoria
 ├── frontend/
 │   ├── README.md                # Alcance y responsabilidades del navegador
 │   ├── css/                     # Estilos futuros
 │   ├── js/                      # Interacción y Plotly.js futuros
 │   └── assets/                  # Recursos estáticos futuros
 ├── data/
-│   ├── manifests/               # Futuros inventarios y procedencia
-│   ├── raw/                     # Originales adquiridos; contenido local
-│   └── processed/               # Datos normalizados y base local
+│   ├── manifests/fuentes.json   # Procedencia, estado, fechas y hashes sin datos
+│   ├── raw/                     # Originales reales; excluidos de Git
+│   └── processed/textos/        # TXT extraídos de HTML; excluidos de Git
 ├── docs/
 │   ├── arquitectura.md          # Diseño y cambio de tecnología
 │   ├── entorno.md               # Dependencias y alcance de las pruebas
@@ -70,6 +76,8 @@ trabajoRAGjuan/
 ├── scripts/
 │   ├── comprobar_entorno.py
 │   ├── comprobar_http_local.py
+│   ├── adquirir_fuentes.py      # Descarga explícita, separada del asistente
+│   ├── auditar_fuentes.py       # Validación local y cobertura calculada
 │   └── verificar_groq.py        # Catálogo y pruebas reales con flags explícitos
 ├── src/memoria_economica/
 │   ├── backend/
@@ -78,7 +86,7 @@ trabajoRAGjuan/
 │   └── rag/
 │       ├── almacenamiento/
 │       ├── calculos/
-│       ├── ingesta/
+│       ├── ingesta/             # Adquisición, validación y cobertura reales
 │       └── recuperacion/
 ├── tests/test_cliente_groq.py   # Pruebas locales, sin cuota real
 ├── pyproject.toml              # Dependencias directas y paquete local
@@ -86,7 +94,8 @@ trabajoRAGjuan/
 ```
 
 La carpeta docente `enunciado` es hermana de este repositorio, queda fuera de Git y
-no debe modificarse. Los módulos de `rag` solo describen su responsabilidad futura.
+no debe modificarse. Los módulos de `rag` reservan sus responsabilidades; `rag/ingesta`
+ya implementa adquisición, validación de formatos y auditoría de cobertura.
 El frontend aún no contiene HTML, CSS ni JavaScript de la aplicación. Plotly.js está
 acordado pero no descargado ni integrado; no se necesita npm en esta fase.
 
@@ -211,6 +220,24 @@ el modelo ni se activa un nivel de servicio premium.
 - Cifras y cálculos mediante código reproducible con procedencia.
 - Abstención explícita cuando no haya evidencia suficiente.
 - Secretos, entornos, modelos, datos pesados y salidas locales fuera de Git.
+
+## Adquisición previa del corpus
+
+Desde la raíz del proyecto:
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts\adquirir_fuentes.py
+.\.venv\Scripts\python.exe -B scripts\adquirir_fuentes.py --descargar
+.\.venv\Scripts\python.exe -B scripts\auditar_fuentes.py --revalidar
+```
+
+El primer comando solo valida el catálogo; el segundo accede a fuentes públicas
+y reutiliza descargas verificadas. No utiliza Groq ni claves. El tercero lee los
+originales locales, comprueba hashes y calcula estadísticas sin Internet. Las
+fuentes fallidas quedan explícitas en el manifiesto; no son información disponible.
+Consultar [adquisición y límites](docs/adquisicion.md) y [esquema SQLite](docs/modelo_datos.md).
+No se redistribuyen originales ni textos completos en GitHub: el repositorio
+contiene código, catálogo, manifiesto y estadísticas, con condiciones de uso por fuente.
 
 ## Documentación técnica
 

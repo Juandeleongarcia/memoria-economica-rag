@@ -1,11 +1,12 @@
 {
-  "fecha_utc": "2026-12-05T14:41:44.289052+00:00",
+  "fecha_utc": "2026-12-05T15:37:21.325954+00:00",
   "python": "3.13.7",
   "plataforma": "Windows-11-10.0.26200-SP0",
   "sqlite": "3.50.4",
   "versiones": {
     "faiss-cpu": "1.16.0",
     "fastapi": "0.165.1",
+    "fonttools": "4.69.1",
     "groq": "1.7.0",
     "httpx": "0.28.1",
     "numpy": "2.5.5",
@@ -22,7 +23,8 @@
     "scikit-learn": "1.9.1",
     "scipy": "1.18.1",
     "pip": "25.2",
-    "setuptools": "78.1.0"
+    "setuptools": "78.1.0",
+    "truststore": "0.10.5"
   },
   "comprobaciones": [
     {
@@ -58,7 +60,7 @@
   ],
   "limites": [
     "Esta comprobación no lee .env ni utiliza una clave real.",
-    "No se han descargado fuentes económicas ni modelos.",
+    "Esta prueba no descarga fuentes ni modelos; el corpus real se audita por separado.",
     "E5-small no se comprueba; la API real de Groq tiene un informe separado.",
     "El RAG está pendiente; GPT-OSS 120B es el único LLM seleccionado.",
     "Frontend HTML/CSS/JavaScript y Plotly.js pendientes; no hay prueba de navegador.",

@@ -23,9 +23,9 @@ import tempfile
 RAIZ = Path(__file__).resolve().parents[1]
 TEMPORALES = RAIZ / ".cache" / "tmp"
 PAQUETES = (
-    "faiss-cpu", "fastapi", "groq", "httpx", "numpy", "openpyxl", "pandas", "pypdf",
+    "faiss-cpu", "fastapi", "fonttools", "groq", "httpx", "numpy", "openpyxl", "pandas", "pypdf",
     "pydantic", "python-dotenv", "sentence-transformers", "starlette", "torch", "uvicorn",
-    "transformers", "scikit-learn", "scipy", "pip", "setuptools",
+    "transformers", "scikit-learn", "scipy", "pip", "setuptools", "truststore",
 )
 
 
@@ -179,7 +179,7 @@ def main() -> int:
         "comprobaciones": [],
         "limites": [
             "Esta comprobación no lee .env ni utiliza una clave real.",
-            "No se han descargado fuentes económicas ni modelos.",
+            "Esta prueba no descarga fuentes ni modelos; el corpus real se audita por separado.",
             "E5-small no se comprueba; la API real de Groq tiene un informe separado.",
             "El RAG está pendiente; GPT-OSS 120B es el único LLM seleccionado.",
             "Frontend HTML/CSS/JavaScript y Plotly.js pendientes; no hay prueba de navegador.",
