@@ -38,7 +38,7 @@ def tabla_simple(f):
             dims={};flags={};estado='no_clasificado';nombre=codigo
             if fid=='mpd_2023':
                 etiqueta='Real GDP per capita, PPP 2011 international $' if codigo=='gdppc' else 'Population, thousands of persons'
-                estado='reconstruccion_historica';dims={'region':r.get('region')};nombre='PIB real por habitante' if codigo=='gdppc' else 'Población'
+                estado='reconstruccion_historica' if int(p)<1960 else 'no_clasificado';dims={};nombre='PIB real por habitante' if codigo=='gdppc' else 'Población'
             elif fid=='jst_r6':
                 etiqueta=JST_UNIDADES.get(codigo,'Nominal millions of local currency (consult country notes)' if codigo in JST_DINERO else 'Nominal return as fraction (ratio)' if codigo in JST_RETORNOS else 'Binary event / flag' if codigo in {'peg','peg_strict','crisisJST','crisisJST_old'} or codigo.endswith(('_ipolated','_interp')) else 'No suministrada; JST documentation pages 6–7 and country notes')
                 flags={k:r.get(k) for k in ['peg_type','peg_base','rent_ipolated','housing_capgain_ipolated','eq_capgain_interp','eq_tr_interp','eq_dp_interp']};dims={'metodo_fronteras':'Consultar notas específicas del país; sin homogeneización propia'}
@@ -48,7 +48,16 @@ def tabla_simple(f):
                 etiqueta={'VA':'Value added, millions of current local currency','VAK':'Value added, millions of constant 2015 local currency','EMP':'Employment, thousands of persons'}.get(variable,'No suministrada: '+variable)
                 codigo=variable;estado='no_clasificado'
             valor=r.get(nombre.split(' | ')[-1] if fid=='etd_2023' else codigo)
-            yield Registro(t,p,codigo,valor,a['ruta_local'],{'hoja':hoja,'fila':n,'columna':nombre.split(' | ')[-1] if fid=='etd_2023' else codigo},nombre=nombre,nombre_territorio=r.get('country',''),unidad=interpretar_unidad(etiqueta),dimensiones=dims,flags=flags,estado=estado,metadatos={'referencia_metodologia':'mpd_metadatos' if fid=='mpd_2023' else 'jst_documentacion; páginas 6–7 y notas por país' if fid=='jst_r6' else 'ETD Introduction; native values, no conversion'})
+            u=interpretar_unidad(etiqueta)
+            if fid=='mpd_2023' and codigo=='gdppc':u.update(precios='constantes',anio_base=2011,anio_ppa=2011)
+            yield Registro(t,p,codigo,valor,a['ruta_local'],{'hoja':hoja,'fila':n,'columna':nombre.split(' | ')[-1] if fid=='etd_2023' else codigo},nombre=nombre,nombre_territorio=r.get('country',''),unidad=u,dimensiones=dims,flags=flags,estado=estado,metadatos={'referencia_metodologia':'mpd_metadatos' if fid=='mpd_2023' else 'jst_documentacion; páginas 6–7 y notas por país' if fid=='jst_r6' else 'ETD Introduction; native values, no conversion'})
+    if fid=='mpd_2023':
+        it=filas(RAIZ/a['ruta_local'],'Regional data');next(it);_,cab=next(it)
+        u=interpretar_unidad('Real GDP per capita, PPP 2011 international $',precios='constantes',anio_base=2011,anio_ppa=2011)
+        for n,row in it:
+            if not row or not row[0] or not re.fullmatch(r'\d{4}',row[0]):continue
+            for c in range(1,min(len(cab),len(row))):
+                if cab[c] and row[c] is not None:yield Registro('MPD_REGION:'+cab[c],row[0],'gdppc',row[c],a['ruta_local'],{'hoja':'Regional data','fila':n,'columna':c+1},nombre='PIB real por habitante',nombre_territorio=cab[c],unidad=u,dimensiones={'agregacion':'Regional GDPpc based on all available estimates, native MPD'},estado='reconstruccion_historica' if int(row[0])<1960 else 'no_clasificado')
 
 
 def hfs(f):

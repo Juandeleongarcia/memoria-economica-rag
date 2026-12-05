@@ -39,4 +39,15 @@ del ejemplo, directamente de los materiales intactos. Se mantienen los requisito
 de referencias, cálculos reproducibles, único LLM y abstención; los 75/15 términos
 del ejemplo son una recomendación, no una obligación de chunking.
 
-Implementación y resultados por registrar en los siguientes puntos de control.
+Primer checkpoint: `90c239b`, sincronizado con GitHub. Esquema versión 2 y lectores
+económicos implementados; carga completa en curso, aún sin afirmar cobertura final.
+Las primeras cargas reales de MPD/BM y las pruebas de edición/reanudación pasan
+integridad y claves foráneas. Regresión ampliada a 47 pruebas locales superadas.
+
+Segundo bloque: extracción documental con caché por página, OCR reutilizado,
+fragmentador E5 por tokens reales y consultas/cálculos parametrizados implementados.
+Pendiente ejecutar el corpus completo, contrastar muestras, medir y cerrar informes.
+
+Incidencia del entorno de pruebas: Windows denegaba escrituras bajo el temporal
+del sandbox. Ejecutar unittest con TMP/TEMP dentro de `.cache` resuelve el problema;
+no requirió instalar paquetes ni alterar la integración de Groq.

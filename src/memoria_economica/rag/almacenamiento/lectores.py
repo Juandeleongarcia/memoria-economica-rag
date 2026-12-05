@@ -44,7 +44,8 @@ def leer(f,fuentes):
         for n,r in csv_filas(a,saltar_wb=True):
             for periodo,valor in r.items():
                 if re.fullmatch(r'\d{4}',periodo):
-                    yield Registro(r['Country Code'],periodo,r['Indicator Code'],valor,a['ruta_local'],{'fila_csv':n,'columna':periodo},nombre=r['Indicator Name'],nombre_territorio=r['Country Name'],unidad=interpretar_unidad(r['Indicator Name']),definicion=md.get('Indicator Description',''),metadatos=md)
+                    u=interpretar_unidad('persons' if r['Indicator Code']=='SP.POP.TOTL' else r['Indicator Name'])
+                    yield Registro(r['Country Code'],periodo,r['Indicator Code'],valor,a['ruta_local'],{'fila_csv':n,'columna':periodo},nombre=r['Indicator Name'],nombre_territorio=r['Country Name'],unidad=u,definicion=md.get('Indicator Description',''),metadatos=md,estado='estimado' if 'modeled ILO estimate' in r['Indicator Name'] or 'modelled ILO estimate' in r['Indicator Name'] else 'no_clasificado')
     elif perfil=='gmd':
         meta={r['variables']:r for _,r in csv_filas(auxiliar(fuentes,'gmd_variables'))}
         excluidos={'countryname','ISO3','id','year','income_group'}
@@ -54,6 +55,10 @@ def leer(f,fuentes):
                 md=meta.get(codigo,{})
                 flag=r.get('forecast_'+codigo)
                 u=interpretar_unidad(md.get('units','Indicador binario de crisis' if 'Crisis' in codigo else 'No suministrada'))
+                if codigo=='pop':u.update(magnitud='personas',precios='no_aplica',ajuste_ppa='no')
+                if codigo.startswith(('nGDP','rGDP')):
+                    u.update(magnitud='moneda_por_persona' if '_pc' in codigo else 'moneda',precios='constantes' if codigo.startswith('rGDP') else 'corrientes',ajuste_ppa='no')
+                    u['base_no_suministrada']='No se presupone año base común de las series reales'
                 yield Registro(r['ISO3'],r['year'],codigo,valor,a['ruta_local'],{'fila_csv':n,'columna':codigo},nombre=md.get('definition',codigo),nombre_territorio=r['countryname'],unidad=u,estado='prevision' if flag in {'1','1.0'} else 'no_clasificado',flags={'forecast':flag,'income_group':r.get('income_group')},definicion=md.get('definition',''),metadatos=md)
     elif perfil=='wid':
         ma=auxiliar(fuentes,fid+'_meta');meta={}
@@ -86,7 +91,7 @@ def leer(f,fuentes):
                 dims={k:r.get(k) for k in ['CURRENCY','CURRENCY_DENOM','EXR_TYPE','EXR_SUFFIX','DATA_TYPE','FM_PROVIDER','FM_DATA_TYPE'] if k in r};flags={'OBS_STATUS':r.get('OBS_STATUS')}
                 u=interpretar_unidad(r.get('UNIT') or f['unidades'],escala_decimal=int(r.get('UNIT_MULT') or 0));md={k:r.get(k) for k in ['TITLE','TITLE_COMPL','UNIT','UNIT_INDEX_BASE','DECIMALS','COMPILATION'] if k in r}
             elif perfil=='fred':
-                codigo=f['indicadores'][0];territorio='USA';periodo=r['observation_date'];valor=r[codigo];nombre=codigo;tn='United States';fr='Q' if codigo in {'GDP','GDPC1'} else 'M' if codigo in {'CPIAUCSL','UNRATE'} else 'D'
+                codigo=f['indicadores'][0];territorio='USA';periodo=r['observation_date'];valor=r[codigo];nombre=codigo;tn='United States';fr='Q' if codigo in {'GDP','GDPC1','GFDEGDQ188S'} else 'M' if codigo in {'CPIAUCSL','UNRATE','M0892AUSM156SNBR'} else 'D'
                 if fr=='Q':periodo=periodo[:4]+'Q'+str((int(periodo[5:7])-1)//3+1)
                 elif fr=='M':periodo=periodo[:7]
                 u=interpretar_unidad(f['unidades']);flags={'fecha_csv':r['observation_date']};ajuste='SAAR' if codigo in {'GDP','GDPC1'} else 'SA' if codigo in {'CPIAUCSL','UNRATE'} else 'DESCONOCIDO'

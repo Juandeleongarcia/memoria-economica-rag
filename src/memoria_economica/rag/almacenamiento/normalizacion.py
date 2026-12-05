@@ -38,6 +38,7 @@ def interpretar_unidad(etiqueta,**extra):
     if 'percentage point' in s or s=='pps':u.update(magnitud='puntos_porcentuales',precios='no_aplica')
     if 'index' in s or 'indice' in s:u['magnitud']='indice'
     if 'person' in s or s in {'people','population'}:u.update(magnitud='personas',precios='no_aplica',ajuste_ppa='no')
+    if 'ratio' in s or 'fraction' in s:u.update(magnitud='ratio',precios='no_aplica',ajuste_ppa='no')
     for moneda,patron in [('USD',r'us\$|\busd\b|us dollar'),('EUR',r'\beur\b|euro'),('GBP',r'£|pound sterling'),('ESP',r'peseta')]:
         if re.search(patron,s):u.update(moneda_iso=moneda,magnitud='moneda_por_persona' if 'per capita' in s or 'per person' in s else 'moneda')
     for palabra,n in [('billion',9),('miles de millones',9),('million',6),('millones',6),('thousand',3),('miles',3)]:
@@ -45,7 +46,8 @@ def interpretar_unidad(etiqueta,**extra):
     if 'current' in s or 'corriente' in s:u.update(precios='corrientes',ajuste_ppa='no')
     if 'constant' in s or 'constante' in s:u['precios']='constantes'
     if 'chain' in s or 'encadenad' in s:u['precios']='encadenados'
-    if 'ppp' in s or 'ppa' in s or 'international $' in s:u.update(ajuste_ppa='si',moneda_iso='INT$')
+    if 'ppp' in s or 'ppa' in s or 'international $' in s or 'int$' in s:u.update(ajuste_ppa='si',moneda_iso='INT$',magnitud='moneda_por_persona' if 'per capita' in s else 'moneda')
+    if 'real gdp' in s:u['precios']='constantes'
     base=re.search(r'(?:constant(?:es)?|reference year|base|precios)\s*(\d{4})|(\d{4})\s*(?:prices|=\s*100)',s)
     if base:u['anio_base']=int(next(x for x in base.groups() if x))
     u.update(extra);return u
