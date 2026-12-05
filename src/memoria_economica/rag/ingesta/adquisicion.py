@@ -156,12 +156,14 @@ def derivados(fuente: dict, original: Path) -> list[dict]:
         carpeta.mkdir(exist_ok=True)
         with ZipFile(original) as z:
             for entry in z.infolist():
-                if entry.is_dir() or not entry.filename.endswith(".csv"):
+                extension=Path(entry.filename).suffix.lower()
+                if entry.is_dir() or extension not in {'.csv','.xls','.xlsx'}:
                     continue
                 destino = ruta_segura(carpeta, entry.filename)
                 destino.parent.mkdir(parents=True, exist_ok=True)
                 destino.write_bytes(z.read(entry))
-                salida.append(registro_archivo(destino, "CSV", validar(destino, "CSV"),
+                formato=extension[1:].upper()
+                salida.append(registro_archivo(destino, formato, validar(destino, formato),
                               "miembro_original_extraido", huella(original)))
     if fuente.get("extraer_txt"):
         texto = extraer_txt(texto_bytes(original.read_bytes()), fuente["extraer_txt"])

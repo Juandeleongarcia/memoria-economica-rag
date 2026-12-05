@@ -98,7 +98,7 @@ def registros_libro(ruta: Path, mpd: bool):
         libro.close()
 
 
-def inspeccionar_serie(fuente: dict, tipos: dict) -> dict | None:
+def inspeccionar_serie(fuente: dict, tipos: dict, territorios: set[str] | None = None) -> dict | None:
     original = ruta_segura(RAIZ, fuente["archivos"][0]["ruta_local"])
     id = fuente["id"]
     if fuente.get("perfil") == "banco_mundial_zip":
@@ -146,7 +146,12 @@ def inspeccionar_serie(fuente: dict, tipos: dict) -> dict | None:
         registros = seleccionar(fuente, RAIZ)
         if registros is None:
             return None
+    if territorios is not None:
+        registros=(r for r in registros if r[0] in territorios)
     resultado = contar_celdas(registros, fuente["indicadores"], tipos)
+    resultado['cuarentena_datos']=fuente.get('control_calidad',{}).get('cuarentena_datos',False)
+    if resultado['cuarentena_datos']:
+        resultado['motivo_cuarentena']=fuente['control_calidad']['motivo']
     nota = NOTAS.get(fuente.get('perfil')) or NOTAS.get(id)
     if nota:
         resultado['nota_clave'] = nota
@@ -154,6 +159,8 @@ def inspeccionar_serie(fuente: dict, tipos: dict) -> dict | None:
         flags = Counter()
         for fila in filas_csv(original):
             if int(fila['year']) < 1900:
+                continue
+            if territorios is not None and fila['ISO3'] not in territorios:
                 continue
             for variable in resultado['codigos_indicadores']:
                 if numero(fila.get(variable)):
@@ -193,7 +200,13 @@ def auditar(revalidar: bool = False) -> dict:
                 problemas.append({"id": fuente["id"], "archivo": a["ruta_local"], "problema": "ausente_o_hash_distinto"})
                 continue
             if revalidar:
+                previa=a['validacion']
                 a["validacion"] = validar(ruta, a["formato"], fuente.get("perfil", "") if a["papel"] == "original_descargado" else "")
+                if a['papel']=='texto_alternativo_revisado':
+                    # El hash ya se comprobó. Revalidar bytes no borra el acta de
+                    # revisión ni sus localizadores de páginas del PDF original.
+                    conservar={'alternativa_revisada','texto_util','requiere_ocr','motor','versiones_motor','paginas','paginas_texto_aprovechable','paginas_sin_texto','caracteres_por_pagina','revision_muestras','advertencia','paginas_excluidas_revision'}
+                    a['validacion'].update({k:v for k,v in previa.items() if k in conservar})
             archivos[a["ruta_local"]] = a
         datos = inspeccionar_serie(fuente, tipos)
         if datos:
@@ -209,11 +222,13 @@ def auditar(revalidar: bool = False) -> dict:
     originales = [a for a in archivos.values() if a["papel"] == "original_descargado"]
     pdfs = [a for a in archivos.values() if a["formato"] == "PDF"]
     # Verificación inversa: no ignorar archivos huérfanos o versiones anteriores en disco.
-    disco = [p for base in ("data/raw", "data/processed/textos") for p in (RAIZ/base).rglob("*") if p.is_file() and p.name != ".gitkeep"]
+    disco = [p for base in ("data/raw", "data/processed") for p in (RAIZ/base).rglob("*") if p.is_file() and p.name != ".gitkeep"]
     no_activos = [p.relative_to(RAIZ).as_posix() for p in disco if p.relative_to(RAIZ).as_posix() not in archivos]
     por_proveedor = {}
     for fuente in fuentes:
         if fuente["id"] not in series:
+            continue
+        if series[fuente['id']].get('cuarentena_datos'):
             continue
         grupo = por_proveedor.setdefault(fuente["institucion_id"], {"conjuntos":0,"codigos":set(),"variables":set(),"desde":9999,"hasta":0,"celdas":0})
         s = series[fuente["id"]]
@@ -246,6 +261,7 @@ def auditar(revalidar: bool = False) -> dict:
                "pdf_extraccion_parcial": [{"ruta":a["ruta_local"], "paginas":a["validacion"]["paginas_error_extraccion"]} for a in pdfs if a["validacion"].get("paginas_error_extraccion")],
                "documentos_historicos": sum(f["tipo"] == "documental" for f in fuentes),
                "documentos_metodologicos": sum(f["tipo"] == "documental_metodologica" for f in fuentes),
+               "tablas_en_cuarentena": [f['id'] for f in fuentes if f.get('control_calidad',{}).get('cuarentena_datos')],
                "eventos_con_documentos": eventos, "series": series, "resumen_proveedores": por_proveedor,
                "limites": ["Cobertura temática catalogada no equivale a evaluación de recuperación o fidelidad.",
                            "No hay carga SQLite, fragmentación para RAG, embeddings ni índice FAISS real.",

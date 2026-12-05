@@ -7,10 +7,11 @@ import subprocess
 from collections import defaultdict
 
 from .adquisicion import RAIZ, ahora, guardar_json
+from .documental import evidencia_textual, texto_apto
 
 PERIODOS = [(1900,1913),(1914,1918),(1919,1928),(1929,1939),(1940,1959),(1960,1972),
             (1973,1989),(1990,2007),(2008,2012),(2013,2019),(2020,2022),(2023,2026)]
-REGIONES = ["España","Europa","EEUU","China","Japón","India","África","América Latina","Mundo"]
+REGIONES = ["España","Europa","Europa del Este y URSS","EEUU","China","Japón","India","África","América Latina","Mundo"]
 TEMAS = ["actividad","precios","empleo_salarios","finanzas_publicas","politica_monetaria",
          "sistema_financiero","comercio","desarrollo","desigualdad_pobreza","energia","poblacion","guerras_reconstruccion"]
 
@@ -45,13 +46,14 @@ def construir(fuentes: list[dict]) -> dict:
     docs=[]; hashes=set(); obras=set()
     for f in fuentes:
         if f.get("estado")!="descargada" or f.get("tipo")!="documental" or not f.get("archivos"):continue
+        if f.get('parte_de_obra'):continue
         a=f["archivos"][0];obra=f.get("obra_id",f["id"])
         if a["sha256"] in hashes or obra in obras:continue
         hashes.add(a["sha256"]);obras.add(obra)
         regiones,temas,periodo=etiquetas(f)
-        textual=next((x for x in f['archivos'] if x['formato'] in {'TXT','PDF'}),None)
+        textual=evidencia_textual(f)
         v=textual['validacion'] if textual else {}
-        apto=bool(textual) and v.get('texto_util',v.get('caracteres',v.get('caracteres_extraibles',0))>=300) and not v.get('requiere_ocr',False) and not f.get('control_calidad',{}).get('excluir_texto',False)
+        apto=texto_apto(f,textual)
         docs.append({"id":f["id"],"regiones":regiones,"temas":temas,"periodo":periodo,
                      "apto_textual":apto,
                      "seleccion":"Metadatos editoriales/título/alcance; no prueba de todas las afirmaciones"})

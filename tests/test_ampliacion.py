@@ -9,7 +9,8 @@ import httpx
 
 from memoria_economica.rag.ingesta import adquisicion as adq, validacion as val
 from memoria_economica.rag.ingesta.matriz import construir, etiquetas
-from memoria_economica.rag.ingesta.series_ampliadas import registros_csv
+from memoria_economica.rag.ingesta.series_ampliadas import registros_csv, registros_bde_monetario, registros_bis
+from memoria_economica.rag.ingesta.documental import evidencia_textual, texto_apto
 
 
 class AmpliacionTest(unittest.TestCase):
@@ -60,10 +61,46 @@ class AmpliacionTest(unittest.TestCase):
         y=list(registros_csv(p,'owid',[],'produccion'))[0]
         self.assertNotEqual(x[2],y[2])
 
+    def test_owid_region_sin_iso_no_inventa_pais(self):
+        p=self.csv('Entity,Year,Gas price\nEuropa,1970,0\n')
+        val.validar(p,'CSV','owid')
+        x=list(registros_csv(p,'owid',[],'gas'))[0]
+        self.assertEqual(x,('OWID:Europa',1970,'gas|Gas price','0'))
+
+    def test_bde_xls_anio_en_columna_desplazada(self):
+        filas=[['','','Years','Currency'],['','',1900,0],['','',1901,2]]
+        hoja=Mock(nrows=3);hoja.name='Moneda';hoja.row_values.side_effect=lambda n:filas[n]
+        libro=Mock();libro.sheets.return_value=[hoja]
+        f={'archivos':[{'formato':'XLS','ruta_local':'fixture.xls'}]}
+        with patch('xlrd.open_workbook',return_value=libro):r=list(registros_bde_monetario(f,self.raiz))
+        self.assertIn(('ESP',1900,'fixture.xls|Moneda|col_4',0),r)
+        self.assertTrue(all(x[2]!='fixture.xls|Moneda|col_3' for x in r))
+        libro.release_resources.assert_called_once()
+
+    def test_bis_conserva_frecuencia_fecha_y_territorio_nativo(self):
+        p=self.csv('FREQ,REF_AREA,MEASURE,Series,1900,1900-01\nA,ES,771,A:ES:771,0,\nM,ES,771,M:ES:771,,2\n')
+        f={'id':'bis_cpi','archivos':[{'formato':'CSV','ruta_local':p.name}]}
+        r=list(registros_bis(f,self.raiz))
+        self.assertEqual(r[0],('ES',1900,'bis_cpi|FREQ=A|MEASURE=771','0',('1900','A:ES:771')))
+        self.assertNotEqual(r[0][2],r[-1][2])
+
     def test_rar_rechaza_rutas_inseguras_sin_extraer(self):
         p=self.raiz/'fixture.rar';p.write_bytes(b'Rar!fixture')
         with patch.object(val.subprocess,'run',return_value=Mock(returncode=0,stdout=b'../fuera.dta\n')):
             with self.assertRaises(val.ArchivoInvalido):val.validar(p,'RAR')
+
+    def test_pdf_publico_cifrado_respeta_permisos_y_password(self):
+        from pypdf import PdfWriter
+        from pypdf.constants import UserAccessPermissions as P
+        p=self.raiz/'permisos.pdf'
+        for clave,permisos,aceptar in [('',P.EXTRACT,True),('',P.PRINT,False),('clave-sintetica',P.EXTRACT,False)]:
+            w=PdfWriter();w.add_blank_page(72,72)
+            w.encrypt(user_password=clave,owner_password='propietario-sintetico',permissions_flag=permisos)
+            with p.open('wb') as flujo:w.write(flujo)
+            if aceptar:
+                self.assertTrue(val.validar(p,'PDF')['pdf_cifrado_apertura_publica_copia_permitida'])
+            else:
+                with self.assertRaises(val.ArchivoInvalido):val.validar(p,'PDF')
 
     def test_matriz_no_rellena_periodo_desconocido_ni_escaneos(self):
         f={'id':'fixture','estado':'descargada','tipo':'documental','archivos':[{'sha256':'a','formato':'PDF','validacion':{'texto_util':False,'requiere_ocr':True}}],
@@ -73,6 +110,19 @@ class AmpliacionTest(unittest.TestCase):
         self.assertEqual(etiquetas({'id':'sin_fecha'})[2],(0,0))
         f['archivos'][0]['validacion']={'texto_util':True};f['control_calidad']={'excluir_texto':True}
         self.assertEqual(construir([f])['documentos_aptos_textualmente'],0)
+
+    def test_alternativa_revisada_no_resucita_original_ilegible(self):
+        original={'formato':'PDF','validacion':{'texto_util':False,'requiere_ocr':True}}
+        alternativo={'formato':'TXT','validacion':{'texto_util':True,'alternativa_revisada':True}}
+        f={'control_calidad':{'excluir_texto':True},'archivos':[original,alternativo]}
+        self.assertIs(evidencia_textual(f),alternativo)
+        self.assertTrue(texto_apto(f,alternativo));self.assertFalse(texto_apto(f,original))
+        alternativo['validacion']['alternativa_revisada']=False
+        self.assertFalse(texto_apto(f,alternativo))
+
+    def test_capitulos_no_aumentan_obras_independientes(self):
+        f={'id':'capitulo','estado':'descargada','tipo':'documental','parte_de_obra':True,'archivos':[{'sha256':'a'}]}
+        self.assertEqual(construir([f])['documentos_independientes'],0)
 
     def test_limite_declarado_evitar_descarga(self):
         f={'id':'fixture','institucion_id':'test','tipo':'cuantitativa','url':'https://example.test/x','archivo':'x.csv','formato':'CSV','licencia_id':'test'}

@@ -211,7 +211,7 @@ def main() -> int:
         if destino.suffix.lower() != ".json" or destino.parent != RAIZ / "docs":
             analizador.error("El informe debe ser un .json dentro de docs/.")
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(json.dumps(informe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        destino.write_text(json.dumps(informe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return 0 if all(item["correcto"] for item in informe["comprobaciones"]) else 1
 
 

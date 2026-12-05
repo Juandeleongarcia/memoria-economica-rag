@@ -17,7 +17,8 @@ from zipfile import BadZipFile, ZipFile
 from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 from pypdf import PdfReader
-from pypdf.errors import LimitReachedError, PdfReadError
+from pypdf.constants import UserAccessPermissions
+from pypdf.errors import FileNotDecryptedError, LimitReachedError, PdfReadError
 
 
 class ArchivoInvalido(ValueError):
@@ -72,8 +73,18 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
         if not datos.startswith(b"%PDF-"):
             raise ArchivoInvalido("Cabecera PDF ausente")
         reader = PdfReader(io.BytesIO(datos))
+        apertura_publica = False
         if reader.is_encrypted:
-            raise ArchivoInvalido("PDF cifrado: requiere revisión manual")
+            # Algunos editores cifran documentos que abren sin contraseña y
+            # autorizan copiar. No se prueban claves ni se ignoran permisos.
+            permisos = reader.user_access_permissions
+            if permisos is None or not permisos & UserAccessPermissions.EXTRACT or getattr(reader,'are_permissions_valid',None) is False:
+                raise ArchivoInvalido("PDF cifrado sin permiso de copia verificable: revisión manual")
+            try:
+                len(reader.pages)  # Solo si el lector ya puede abrirlo sin clave.
+            except FileNotDecryptedError as error:
+                raise ArchivoInvalido("PDF requiere contraseña: no se descifra") from error
+            apertura_publica = True
         # Los avisos de fuentes se resumen como metadatos, sin inundar la consola.
         avisos: list[str] = []
         class RegistroAvisos(logging.Handler):
@@ -100,6 +111,7 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
         caracteres = sum(map(len, textos))
         caracterizacion = caracterizar_texto("\n".join(textos))
         return {"paginas": len(reader.pages), "caracteres_extraibles": caracteres,
+                "pdf_cifrado_apertura_publica_copia_permitida": apertura_publica,
                 "paginas_sin_texto": sum(len(t.strip()) < 50 for t in textos),
                 "caracteres_por_pagina": [len(t.strip()) for t in textos],
                 "paginas_texto_aprovechable": sum(len(t.strip())>=150 for t in textos),
@@ -122,6 +134,14 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
             return {"hojas": hojas}
         finally:
             book.close()
+    if formato == 'XLS':
+        import xlrd
+        book=xlrd.open_workbook(file_contents=datos,on_demand=True)
+        try:
+            hojas={s.name:{'filas':s.nrows,'columnas':s.ncols} for s in book.sheets()}
+            if not any(s['filas']>2 for s in hojas.values()):raise ArchivoInvalido('XLS sin datos')
+            return {'hojas':hojas,'lector':'xlrd'}
+        finally:book.release_resources()
     if formato == "DTA":
         import pandas as pd
         frame=pd.read_stata(ruta,convert_categoricals=False)
@@ -175,7 +195,7 @@ def _validar(ruta: Path, formato: str, perfil: str = "") -> dict:
         if perfil == "gmd" and not {"countryname","ISO3","year","nGDP","rGDP"}.issubset(cabecera):
             raise ArchivoInvalido("Contrato GMD inesperado")
         contratos={"wid":{"country","variable","percentile","year","value"},
-                   "owid":{"Entity","Code","Year"},
+                   "owid":{"Entity","Year"},
                    "ilostat":{"ref_area","indicator","time","obs_value"},
                    "ecb_csv":{"TIME_PERIOD","OBS_VALUE"}}
         if perfil in contratos and not contratos[perfil].issubset(cabecera):

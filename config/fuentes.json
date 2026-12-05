@@ -182,6 +182,51 @@
       "nombre": "RIETI / Japan SPOTLIGHT / Tetsuji Okazaki",
       "url": "https://www.rieti.go.jp/en/papers/contribution/okazaki/06.html",
       "condiciones": "Artículo ofrecido públicamente por su autor/institución para lectura académica; preservar atribución y edición. No redistribuir original."
+    },
+    "mpr": {
+      "nombre": "Ministerio de la Presidencia",
+      "url": "https://www.mpr.gob.es/",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "cepc": {
+      "nombre": "Centro de Estudios Políticos y Constitucionales",
+      "url": "https://www.cepc.gob.es/",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "uc3m": {
+      "nombre": "Universidad Carlos III de Madrid",
+      "url": "https://e-archivo.uc3m.es/",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "ujaen": {
+      "nombre": "Universidad de Jaén",
+      "url": "https://ruja.ujaen.es/",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "ulpgc": {
+      "nombre": "Universidad de Las Palmas de Gran Canaria",
+      "url": "https://accedacris.ulpgc.es/",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "hitotsubashi": {
+      "nombre": "Hitotsubashi University",
+      "url": "https://hermes-ir.lib.hit-u.ac.jp/",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "warwick": {
+      "nombre": "University of Warwick / autores",
+      "url": "https://warwick.ac.uk/fac/soc/economics/staff/mharrison/public/",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "nber": {
+      "nombre": "NBER / autores",
+      "url": "https://www.nber.org/research/data",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "ebrd": {
+      "nombre": "European Bank for Reconstruction and Development",
+      "url": "https://www.ebrd.com/home/news-and-events/publications/economics/transition-reports.html",
+      "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
     }
   },
   "fuentes": [
@@ -8579,7 +8624,13 @@
           "empleo_salarios"
         ]
       },
-      "nombre_editorial_archivo": "EEAL1990v2_es.pdf"
+      "nombre_editorial_archivo": "EEAL1990v2_es.pdf",
+      "control_calidad": {
+        "paginas_excluidas_revision": [
+          592
+        ],
+        "motivo": "OCR de catálogo bibliográfico al final, muestra página PDF 592 ilegible. Excluir esa página; todas las tablas OCR requieren cotejo numérico independiente."
+      }
     },
     {
       "id": "cepal_664d182d",
@@ -9038,7 +9089,7 @@
       "id": "cepal_e553f566",
       "institucion_id": "cepal",
       "institucion": "Comisión Económica para América Latina y el Caribe, Naciones Unidas",
-      "nombre": "Estrategias de industrialización e inserción internacional",
+      "nombre": "Industrialización y desarrollo tecnológico, informe n.º 8 (contiene Estrategias de industrialización e inserción internacional)",
       "url": "https://repositorio.cepal.org/server/api/core/bitstreams/48b12c94-bf02-4ee7-bbbf-6f7ec9836dad/content",
       "formato": "PDF",
       "archivo": "cepal_e553f566.pdf",
@@ -9047,7 +9098,7 @@
       "cobertura_geografica_declarada": "América Latina",
       "indicadores": [],
       "unidades": "Ver cuadros y metodología del documento",
-      "metodologia": "Selección académica/institucional; conservar autor, estado de publicación y contexto. No convertir tablas PDF en cifras exactas sin revisión.",
+      "metodologia": "El registro editorial remite al informe completo de 80 páginas, con varios artículos. Se conserva y cuenta una sola entrega de la publicación, sin contar sus artículos o secciones por separado.",
       "licencia_id": "cepal",
       "perfil": "",
       "eventos": [],
@@ -9068,7 +9119,9 @@
           "comercio"
         ]
       },
-      "nombre_editorial_archivo": "S9000115_es.pdf"
+      "nombre_editorial_archivo": "S9000115_es.pdf",
+      "titulo_catalogo_editor": "Estrategias de industrialización e inserción internacional",
+      "obra_id": "cepal_industrializacion_informe8_1990"
     },
     {
       "id": "cepal_ddc21aa1",
@@ -12331,7 +12384,7 @@
       "institucion_id": "bis",
       "institucion": "Banco de Pagos Internacionales",
       "nombre": "WS_CBPOL — estadísticas históricas BIS",
-      "url": "https://www.bis.org/static/bulk/WS_CBPOL_csv_col.zip",
+      "url": "https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip",
       "formato": "ZIP",
       "archivo": "bis_ws_cbpol.zip",
       "tipo": "cuantitativa",
@@ -12343,16 +12396,17 @@
       "unidades": "Conservar unidad, escala, precios y clasificación originales; ver metadatos",
       "metodologia": "No armonizar ni agregar en adquisición. Conservar periodo, fuente primaria, flags, variantes y metodología.",
       "licencia_id": "bis",
-      "perfil": "",
+      "perfil": "bis_bulk",
       "eventos": [],
-      "lote": "ampliacion_04_datos"
+      "lote": "refuerzo_09_bis",
+      "url_editor": "https://data.bis.org/bulkdownload"
     },
     {
       "id": "bis_ws_long_cpi",
       "institucion_id": "bis",
       "institucion": "Banco de Pagos Internacionales",
       "nombre": "WS_LONG_CPI — estadísticas históricas BIS",
-      "url": "https://www.bis.org/static/bulk/WS_LONG_CPI_csv_col.zip",
+      "url": "https://data.bis.org/static/bulk/WS_LONG_CPI_csv_col.zip",
       "formato": "ZIP",
       "archivo": "bis_ws_long_cpi.zip",
       "tipo": "cuantitativa",
@@ -12364,16 +12418,17 @@
       "unidades": "Conservar unidad, escala, precios y clasificación originales; ver metadatos",
       "metodologia": "No armonizar ni agregar en adquisición. Conservar periodo, fuente primaria, flags, variantes y metodología.",
       "licencia_id": "bis",
-      "perfil": "",
+      "perfil": "bis_bulk",
       "eventos": [],
-      "lote": "ampliacion_04_datos"
+      "lote": "refuerzo_09_bis",
+      "url_editor": "https://data.bis.org/bulkdownload"
     },
     {
       "id": "bis_ws_dsr",
       "institucion_id": "bis",
       "institucion": "Banco de Pagos Internacionales",
       "nombre": "WS_DSR — estadísticas históricas BIS",
-      "url": "https://www.bis.org/static/bulk/WS_DSR_csv_col.zip",
+      "url": "https://data.bis.org/static/bulk/WS_DSR_csv_col.zip",
       "formato": "ZIP",
       "archivo": "bis_ws_dsr.zip",
       "tipo": "cuantitativa",
@@ -12385,9 +12440,10 @@
       "unidades": "Conservar unidad, escala, precios y clasificación originales; ver metadatos",
       "metodologia": "No armonizar ni agregar en adquisición. Conservar periodo, fuente primaria, flags, variantes y metodología.",
       "licencia_id": "bis",
-      "perfil": "",
+      "perfil": "bis_bulk",
       "eventos": [],
-      "lote": "ampliacion_04_datos"
+      "lote": "refuerzo_09_bis",
+      "url_editor": "https://data.bis.org/bulkdownload"
     },
     {
       "id": "boe_millennium",
@@ -13117,6 +13173,1279 @@
         "Industrial Policy in Japan",
         "Okazaki"
       ]
+    },
+    {
+      "id": "bde_ley1921",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "100 años de la Ley de Ordenación Bancaria de 1921",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/BE-EHE-76.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/BE-EHE-76.pdf",
+      "archivo": "bde_ley1921.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1930",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          1930
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "politica_monetaria",
+          "sistema_financiero",
+          "precios",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "bde_dinero1883",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "La teoría cuantitativa del dinero. La demanda de dinero en España: 1883–1998",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja72.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja72.pdf",
+      "archivo": "bde_dinero1883.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1998",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          1998
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "politica_monetaria",
+          "precios"
+        ]
+      }
+    },
+    {
+      "id": "bde_ipc_historico",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "La inflación en España. Un índice de precios de consumo, 1830–2012",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja64.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja64.pdf",
+      "archivo": "bde_ipc_historico.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–2012",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          2012
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "precios",
+          "empleo_salarios"
+        ]
+      }
+    },
+    {
+      "id": "bde_crisis_cambiarias",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf",
+      "archivo": "bde_crisis_cambiarias.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1975",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          1975
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "politica_monetaria",
+          "sistema_financiero",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "bde_historia1782",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "The Banco de España, 1782–2017. The history of a central bank",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Files/roja73e.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Files/roja73e.pdf",
+      "archivo": "bde_historia1782.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–2017",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          2017
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "politica_monetaria",
+          "sistema_financiero",
+          "finanzas_publicas",
+          "guerras_reconstruccion"
+        ]
+      }
+    },
+    {
+      "id": "bde_gran_banca",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "El comportamiento de la gran banca en España, 1921–1974",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja48.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja48.pdf",
+      "archivo": "bde_gran_banca.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1921–1974",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1921,
+          1974
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "sistema_financiero",
+          "desarrollo",
+          "finanzas_publicas"
+        ]
+      }
+    },
+    {
+      "id": "bde_patron_oro",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "Ventajas y riesgos del patrón oro para la economía española, 1850–1913",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja47.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja47.pdf",
+      "archivo": "bde_patron_oro.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1913",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          1913
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "politica_monetaria",
+          "precios",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "bde_estabilizacion1959",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "La contribución del Banco de España al Plan de Estabilización de 1959",
+      "url": "https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2019/MALO.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2019/MALO.pdf",
+      "archivo": "bde_estabilizacion1959.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1940–1965",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1940,
+          1965
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "politica_monetaria",
+          "finanzas_publicas",
+          "comercio",
+          "desarrollo"
+        ]
+      }
+    },
+    {
+      "id": "moncloa_textos",
+      "institucion_id": "mpr",
+      "institucion": "Ministerio de la Presidencia",
+      "nombre": "Los Pactos de la Moncloa, Colección Informe 17",
+      "url": "https://www.mpr.gob.es/servicios2/publicaciones/vol17/descarga/Coleccion-Informe-17-Los-Pactos-de-la-Moncloa.pdf",
+      "url_editor": "https://www.mpr.gob.es/servicios2/publicaciones/vol17/descarga/Coleccion-Informe-17-Los-Pactos-de-la-Moncloa.pdf",
+      "archivo": "moncloa_textos.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "mpr",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1973–1982",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1973,
+          1982
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "finanzas_publicas",
+          "precios",
+          "empleo_salarios",
+          "politica_monetaria"
+        ]
+      }
+    },
+    {
+      "id": "moncloa_cabrera",
+      "institucion_id": "cepc",
+      "institucion": "Centro de Estudios Políticos y Constitucionales",
+      "nombre": "Los Pactos de la Moncloa: acuerdos políticos frente a la crisis",
+      "url": "https://www.cepc.gob.es/sites/default/files/2022-06/36172mercedescabrerahyp26.pdf",
+      "url_editor": "https://www.cepc.gob.es/sites/default/files/2022-06/36172mercedescabrerahyp26.pdf",
+      "archivo": "moncloa_cabrera.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "cepc",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1973–1978",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1973,
+          1978
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "finanzas_publicas",
+          "empleo_salarios",
+          "precios"
+        ]
+      }
+    },
+    {
+      "id": "uc3m_primo_presupuesto",
+      "institucion_id": "uc3m",
+      "institucion": "Universidad Carlos III de Madrid",
+      "nombre": "La política presupuestaria de la Dictadura de Primo de Rivera: ¿una reconsideración necesaria?",
+      "url": "https://e-archivo.uc3m.es/bitstreams/21afbf52-f6fa-45c9-ab4f-586efd10fc16/download",
+      "url_editor": "https://e-archivo.uc3m.es/bitstreams/21afbf52-f6fa-45c9-ab4f-586efd10fc16/download",
+      "archivo": "uc3m_primo_presupuesto.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "uc3m",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1923–1930",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1923,
+          1930
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "finanzas_publicas",
+          "actividad",
+          "desarrollo"
+        ]
+      }
+    },
+    {
+      "id": "uc3m_salarios_mercados",
+      "institucion_id": "uc3m",
+      "institucion": "Universidad Carlos III de Madrid",
+      "nombre": "La integración de los mercados de trabajo en España, 1850–1930",
+      "url": "https://e-archivo.uc3m.es/bitstreams/69f83a79-f8c7-426f-9c6c-b82ef4f9ed79/download",
+      "url_editor": "https://e-archivo.uc3m.es/bitstreams/69f83a79-f8c7-426f-9c6c-b82ef4f9ed79/download",
+      "archivo": "uc3m_salarios_mercados.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "uc3m",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1930",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          1930
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "empleo_salarios",
+          "precios",
+          "desarrollo"
+        ]
+      }
+    },
+    {
+      "id": "ujaen_siglo_economia",
+      "institucion_id": "ujaen",
+      "institucion": "Universidad de Jaén",
+      "nombre": "España 1923–1939: los años críticos (capítulo en España 1923–2023: un siglo de economía)",
+      "url": "https://ruja.ujaen.es/server/api/core/bitstreams/5af25754-fc15-4562-89b1-3ea07f140a4c/content",
+      "url_editor": "https://ruja.ujaen.es/server/api/core/bitstreams/5af25754-fc15-4562-89b1-3ea07f140a4c/content",
+      "archivo": "ujaen_siglo_economia.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "ujaen",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Depósito de un capítulo autónomo de 62 páginas, no el libro entero. Misma obra_id para todo el volumen si se adquieren más capítulos; no atribuir 1923–2023 como cobertura de este capítulo.",
+      "cobertura_temporal_declarada": "1923–1939",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1923,
+          1939
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "finanzas_publicas",
+          "empleo_salarios",
+          "comercio",
+          "guerras_reconstruccion"
+        ]
+      },
+      "autores": [
+        "María Luz de Prado Herrera",
+        "Luis Garrido-González"
+      ],
+      "obra_id": "espana_siglo_economia_1923_2023",
+      "parte_de_obra": true
+    },
+    {
+      "id": "ulpgc_historia_economica",
+      "institucion_id": "ulpgc",
+      "institucion": "Universidad de Las Palmas de Gran Canaria",
+      "nombre": "Historia económica mundial y de España. Materiales de estudio",
+      "url": "https://accedacris.ulpgc.es/bitstream/10553/1180/1/3886.pdf",
+      "url_editor": "https://accedacris.ulpgc.es/bitstream/10553/1180/1/3886.pdf",
+      "archivo": "ulpgc_historia_economica.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "ulpgc",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–2000",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          2000
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "comercio",
+          "energia",
+          "guerras_reconstruccion"
+        ]
+      }
+    },
+    {
+      "id": "bde_notas_tipos1938",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "Notas estadísticas relativas a las series históricas de los tipos de interés del Banco de España, 1938–1998",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/NotasEstadisticas/22/Fich/nest16.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/NotasEstadisticas/22/Fich/nest16.pdf",
+      "archivo": "bde_notas_tipos1938.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1938–1998",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1938,
+          1998
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "politica_monetaria",
+          "sistema_financiero"
+        ]
+      }
+    },
+    {
+      "id": "bde_money_spain",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "Money in Spain. New historical statistics, 1830–1998",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosTrabajo/18/Files/dt1806e.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosTrabajo/18/Files/dt1806e.pdf",
+      "archivo": "bde_money_spain.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1998",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          1998
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "politica_monetaria",
+          "sistema_financiero",
+          "finanzas_publicas"
+        ]
+      }
+    },
+    {
+      "id": "uc3m_segunda_republica",
+      "institucion_id": "uc3m",
+      "institucion": "Universidad Carlos III de Madrid",
+      "nombre": "Aproximación a los estudios sobre la economía en la Segunda República española hasta 1936",
+      "url": "https://e-revistas.uc3m.es/index.php/REVHISTO/article/download/4297/2863",
+      "url_editor": "https://e-revistas.uc3m.es/index.php/REVHISTO/article/download/4297/2863",
+      "archivo": "uc3m_segunda_republica.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "uc3m",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1931–1936",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1931,
+          1936
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "finanzas_publicas",
+          "empleo_salarios",
+          "desarrollo"
+        ]
+      }
+    },
+    {
+      "id": "bde_cambio_estructural",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "El proceso de cambio estructural de la economía española desde una perspectiva histórica",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/19/Fich/do1907.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/19/Fich/do1907.pdf",
+      "archivo": "bde_cambio_estructural.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–2018",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1900,
+          2018
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "empleo_salarios"
+        ]
+      }
+    },
+    {
+      "id": "bde_constitucion25",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "Una visión macroeconómica de los veinticinco años de vigencia de la Constitución española",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/03/Fic/do0307.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosOcasionales/03/Fic/do0307.pdf",
+      "archivo": "bde_constitucion25.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1973–2003",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1973,
+          2003
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "politica_monetaria",
+          "finanzas_publicas",
+          "energia",
+          "empleo_salarios",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "bde_adhesion_cee",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/01/Fich/be0110_art4.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/01/Fich/be0110_art4.pdf",
+      "archivo": "bde_adhesion_cee.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1986–2001",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_08_espana",
+      "matriz": {
+        "periodo": [
+          1986,
+          2001
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "comercio",
+          "finanzas_publicas",
+          "desarrollo"
+        ]
+      }
+    },
+    {
+      "id": "lse_india_tecnologia",
+      "institucion_id": "lse",
+      "institucion": "London School of Economics, documentos de trabajo",
+      "nombre": "Useful and Reliable: Technological Transformation in Colonial India",
+      "url": "https://eprints.lse.ac.uk/113442/1/Roy_Technology_and_Culture_post_copyedited_version_March_2021.pdf",
+      "url_editor": "https://eprints.lse.ac.uk/113442/1/Roy_Technology_and_Culture_post_copyedited_version_March_2021.pdf",
+      "archivo": "lse_india_tecnologia.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "lse",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1947",
+      "cobertura_geografica_declarada": "India",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1900,
+          1947
+        ],
+        "regiones": [
+          "India"
+        ],
+        "temas": [
+          "desarrollo",
+          "actividad",
+          "empleo_salarios",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "hitotsubashi_japon_industria",
+      "institucion_id": "hitotsubashi",
+      "institucion": "Hitotsubashi University",
+      "nombre": "Industrialization and External Relations: Industrialization of Japan, 1887–1969",
+      "url": "https://hermes-ir.lib.hit-u.ac.jp/hermes/ir/re/7972/HJeco0180200330.pdf",
+      "url_editor": "https://hermes-ir.lib.hit-u.ac.jp/hermes/ir/re/7972/HJeco0180200330.pdf",
+      "archivo": "hitotsubashi_japon_industria.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "hitotsubashi",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1969",
+      "cobertura_geografica_declarada": "Japón",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1900,
+          1969
+        ],
+        "regiones": [
+          "Japón"
+        ],
+        "temas": [
+          "desarrollo",
+          "actividad",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "rieti_japon_algodon",
+      "institucion_id": "rieti",
+      "institucion": "RIETI / Japan SPOTLIGHT / Tetsuji Okazaki",
+      "nombre": "Industrial Development, Firm Dynamics and Patterns of Productivity Growth: Cotton-spinning in Prewar Japan, 1894–1924",
+      "url": "https://www.rieti.go.jp/jp/publications/dp/08e021.pdf",
+      "url_editor": "https://www.rieti.go.jp/jp/publications/dp/08e021.pdf",
+      "archivo": "rieti_japon_algodon.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "rieti",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1924",
+      "cobertura_geografica_declarada": "Japón",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1900,
+          1924
+        ],
+        "regiones": [
+          "Japón"
+        ],
+        "temas": [
+          "desarrollo",
+          "actividad",
+          "empleo_salarios",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "lse_china_mecanismos",
+      "institucion_id": "lse",
+      "institucion": "London School of Economics, documentos de trabajo",
+      "nombre": "Performance and Mechanisms of the Maoist Economy: A Holistic Approach, 1950–1980",
+      "url": "https://www.lse.ac.uk/Economic-History/Assets/Documents/WorkingPapers/Economic-History/2022/WP345.pdf",
+      "url_editor": "https://www.lse.ac.uk/Economic-History/Assets/Documents/WorkingPapers/Economic-History/2022/WP345.pdf",
+      "archivo": "lse_china_mecanismos.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "lse",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1950–1980",
+      "cobertura_geografica_declarada": "China",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1950,
+          1980
+        ],
+        "regiones": [
+          "China"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "empleo_salarios",
+          "finanzas_publicas"
+        ]
+      }
+    },
+    {
+      "id": "wb_china_industria_empleo",
+      "institucion_id": "wb",
+      "institucion": "CC BY 4.0 para datos, salvo excepciones de terceros",
+      "nombre": "Industrialization, technology and employment in the People’s Republic of China",
+      "url": "https://documents1.worldbank.org/curated/en/824001468771854639/pdf/multi0page.pdf",
+      "url_editor": "https://documents1.worldbank.org/curated/en/824001468771854639/pdf/multi0page.pdf",
+      "archivo": "wb_china_industria_empleo.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "wb",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1950–1980",
+      "cobertura_geografica_declarada": "China",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1950,
+          1980
+        ],
+        "regiones": [
+          "China"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "empleo_salarios"
+        ]
+      }
+    },
+    {
+      "id": "wb_china_industria_urbana",
+      "institucion_id": "wb",
+      "institucion": "CC BY 4.0 para datos, salvo excepciones de terceros",
+      "nombre": "Industrial change and urban development in China: WPS3806",
+      "url": "https://documents1.worldbank.org/curated/en/260841468019146874/pdf/wps3806.pdf",
+      "url_editor": "https://documents1.worldbank.org/curated/en/260841468019146874/pdf/wps3806.pdf",
+      "archivo": "wb_china_industria_urbana.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "wb",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1950–2005",
+      "cobertura_geografica_declarada": "China",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1950,
+          2005
+        ],
+        "regiones": [
+          "China"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "comercio",
+          "poblacion"
+        ]
+      }
+    },
+    {
+      "id": "warwick_urss_produccion",
+      "institucion_id": "warwick",
+      "institucion": "University of Warwick / autores",
+      "nombre": "Soviet industrial production, 1928 to 1955: real growth and hidden inflation",
+      "url": "https://warwick.ac.uk/fac/soc/economics/staff/mharrison/public/jce00.pdf",
+      "url_editor": "https://warwick.ac.uk/fac/soc/economics/staff/mharrison/public/jce00.pdf",
+      "archivo": "warwick_urss_produccion.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "warwick",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1928–1955",
+      "cobertura_geografica_declarada": "Europa del Este y URSS",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1928,
+          1955
+        ],
+        "regiones": [
+          "Europa del Este y URSS"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "precios",
+          "guerras_reconstruccion"
+        ]
+      }
+    },
+    {
+      "id": "nber_urss_transformacion",
+      "institucion_id": "nber",
+      "institucion": "NBER / autores",
+      "nombre": "Was Stalin Necessary for Russia’s Economic Development?",
+      "url": "https://www.nber.org/system/files/working_papers/w19425/w19425.pdf",
+      "url_editor": "https://www.nber.org/system/files/working_papers/w19425/w19425.pdf",
+      "archivo": "nber_urss_transformacion.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "nber",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1940",
+      "cobertura_geografica_declarada": "Europa del Este y URSS",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1900,
+          1940
+        ],
+        "regiones": [
+          "Europa del Este y URSS"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "empleo_salarios",
+          "guerras_reconstruccion"
+        ]
+      }
+    },
+    {
+      "id": "ebrd_transicion1999",
+      "institucion_id": "ebrd",
+      "institucion": "European Bank for Reconstruction and Development",
+      "nombre": "Transition Report 1999: Ten years of transition",
+      "url": "https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/office-of-the-chief-economist/transition-report-archive/transition-report-1999/Transition-Report-1999-Ten-years-of-Transition-English.pdf",
+      "url_editor": "https://www.ebrd.com/home/news-and-events/publications/economics/transition-reports.html",
+      "archivo": "ebrd_transicion1999.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "ebrd",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1989–1999",
+      "cobertura_geografica_declarada": "Europa del Este y URSS",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1989,
+          1999
+        ],
+        "regiones": [
+          "Europa del Este y URSS"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "precios",
+          "sistema_financiero",
+          "desigualdad_pobreza"
+        ]
+      }
+    },
+    {
+      "id": "lse_india_capacidad_fiscal",
+      "institucion_id": "lse",
+      "institucion": "London School of Economics, documentos de trabajo",
+      "nombre": "State Capacity and the Economic History of Colonial India",
+      "url": "https://eprints.lse.ac.uk/100723/3/Roy_State_Capacity_Copy_edit.pdf",
+      "url_editor": "https://eprints.lse.ac.uk/100723/3/Roy_State_Capacity_Copy_edit.pdf",
+      "archivo": "lse_india_capacidad_fiscal.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "lse",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1900–1947",
+      "cobertura_geografica_declarada": "India",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1900,
+          1947
+        ],
+        "regiones": [
+          "India"
+        ],
+        "temas": [
+          "finanzas_publicas",
+          "desarrollo",
+          "comercio"
+        ]
+      }
+    },
+    {
+      "id": "lse_africa_moneda_comercio",
+      "institucion_id": "lse",
+      "institucion": "London School of Economics, documentos de trabajo",
+      "nombre": "Trade and Money in British West Africa, 1912–1970",
+      "url": "https://eprints.lse.ac.uk/128610/1/project_muse_962969.pdf",
+      "url_editor": "https://eprints.lse.ac.uk/128610/1/project_muse_962969.pdf",
+      "archivo": "lse_africa_moneda_comercio.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "lse",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original; no observaciones armonizadas",
+      "metodologia": "Selección dirigida a un hueco histórico. Documento completo independiente; no sumar capítulos/derivados. Conservar autor, fuentes y discrepancias metodológicas.",
+      "cobertura_temporal_declarada": "1912–1970",
+      "cobertura_geografica_declarada": "África",
+      "eventos": [],
+      "lote": "refuerzo_08_internacional",
+      "matriz": {
+        "periodo": [
+          1912,
+          1970
+        ],
+        "regiones": [
+          "África"
+        ],
+        "temas": [
+          "politica_monetaria",
+          "comercio",
+          "desarrollo",
+          "finanzas_publicas"
+        ]
+      }
+    },
+    {
+      "id": "wb_materias_primas_anual",
+      "institucion_id": "wb",
+      "institucion": "CC BY 4.0 para datos, salvo excepciones de terceros",
+      "nombre": "Commodity Price Data: Historical Annual Prices",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Annual.xlsx",
+      "url_editor": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Annual.xlsx",
+      "archivo": "wb_materias_primas_anual.xlsx",
+      "formato": "XLSX",
+      "tipo": "cuantitativa",
+      "licencia_id": "wb",
+      "perfil": "pink_sheet",
+      "indicadores": [],
+      "unidades": "Ver hojas, unidades y metodología nativas; no mezclar precios reales y nominales",
+      "metodologia": "Selección dirigida, conservar originales y diccionarios; auditar columnas antes de importación futura. Crisis: eventos y pérdidas estimadas, no series armonizadas de PIB.",
+      "cobertura_temporal_declarada": "Histórico ofrecido: medir valores efectivos desde 1900",
+      "cobertura_geografica_declarada": "Mundo",
+      "eventos": [],
+      "lote": "refuerzo_09_datos",
+      "matriz": null,
+      "control_calidad": {
+        "cuarentena_datos": true,
+        "motivo": "Aunque la URL es la anunciada en la página oficial actual, la portada del fichero contiene referencias a una copia subida y comparación de discrepancias. Hojas de precios inspeccionadas, pero edición y consistencia pendientes de contraste antes de usar cifras como evidencia."
+      }
+    },
+    {
+      "id": "bde_money_spain_anexo",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "Money in Spain: Statistical Annex",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosTrabajo/18/Files/Statistical_Annex.zip",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosTrabajo/18/Files/Statistical_Annex.zip",
+      "archivo": "bde_money_spain_anexo.zip",
+      "formato": "ZIP",
+      "tipo": "cuantitativa",
+      "licencia_id": "bde",
+      "perfil": "bde_monetario",
+      "indicadores": [],
+      "unidades": "Ver hojas, unidades y metodología nativas; no mezclar precios reales y nominales",
+      "metodologia": "Selección dirigida, conservar originales y diccionarios; auditar columnas antes de importación futura. Crisis: eventos y pérdidas estimadas, no series armonizadas de PIB.",
+      "cobertura_temporal_declarada": "Histórico ofrecido: medir valores efectivos desde 1900",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_09_datos",
+      "matriz": null
+    },
+    {
+      "id": "imf_crisis_bancarias2026",
+      "institucion_id": "imf",
+      "institucion": "Condiciones de copyright y uso del FMI; revisar recurso concreto",
+      "nombre": "Systemic Banking Crises Database: 1970–2025",
+      "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026094-source-pdf.pdf",
+      "url_editor": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026094-source-pdf.pdf",
+      "archivo": "imf_crisis_bancarias2026.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "imf",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Ver hojas, unidades y metodología nativas; no mezclar precios reales y nominales",
+      "metodologia": "Selección dirigida, conservar originales y diccionarios; auditar columnas antes de importación futura. Crisis: eventos y pérdidas estimadas, no series armonizadas de PIB.",
+      "cobertura_temporal_declarada": "1970–2025",
+      "cobertura_geografica_declarada": "Mundo",
+      "eventos": [],
+      "lote": "refuerzo_09_datos",
+      "matriz": {
+        "periodo": [
+          1970,
+          2025
+        ],
+        "regiones": [
+          "Mundo"
+        ],
+        "temas": [
+          "sistema_financiero",
+          "finanzas_publicas",
+          "actividad"
+        ]
+      }
+    },
+    {
+      "id": "bde_autarquia_exterior",
+      "institucion_id": "bde",
+      "institucion": "Condiciones Banco de España y aviso del documento",
+      "nombre": "El sector exterior durante la autarquía: una reconstrucción de las balanzas de pagos de España, 1940–1958",
+      "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja43.pdf",
+      "url_editor": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja43.pdf",
+      "archivo": "bde_autarquia_exterior.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "bde",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto y unidades originales",
+      "metodologia": "Selección dirigida, obra completa independiente; no sumar capítulos como obras adicionales. No publicar original.",
+      "cobertura_temporal_declarada": "1940–1958",
+      "cobertura_geografica_declarada": "España",
+      "eventos": [],
+      "lote": "refuerzo_10_episodios",
+      "matriz": {
+        "periodo": [
+          1940,
+          1958
+        ],
+        "regiones": [
+          "España"
+        ],
+        "temas": [
+          "actividad",
+          "comercio",
+          "desarrollo",
+          "politica_monetaria"
+        ]
+      }
+    },
+    {
+      "id": "cepal_deuda_perspectiva",
+      "institucion_id": "cepal",
+      "institucion": "Naciones Unidas/CEPAL, aviso de cada publicación",
+      "nombre": "La crisis latinoamericana de la deuda desde la perspectiva histórica",
+      "url": "https://repositorio.cepal.org/server/api/core/bitstreams/d9d07ec1-d5cc-4c57-ac11-178a62105b48/content",
+      "url_editor": "https://repositorio.cepal.org/server/api/core/bitstreams/d9d07ec1-d5cc-4c57-ac11-178a62105b48/content",
+      "archivo": "cepal_deuda_perspectiva.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "cepal",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto y unidades originales",
+      "metodologia": "Selección dirigida, obra completa independiente; no sumar capítulos como obras adicionales. No publicar original.",
+      "cobertura_temporal_declarada": "1929–2013",
+      "cobertura_geografica_declarada": "América Latina",
+      "eventos": [],
+      "lote": "refuerzo_10_episodios",
+      "matriz": {
+        "periodo": [
+          1929,
+          2013
+        ],
+        "regiones": [
+          "América Latina"
+        ],
+        "temas": [
+          "finanzas_publicas",
+          "comercio",
+          "desarrollo",
+          "sistema_financiero"
+        ]
+      }
+    },
+    {
+      "id": "wb_urss_declive",
+      "institucion_id": "wb",
+      "institucion": "Banco Mundial / William Easterly y Stanley Fischer",
+      "nombre": "The Soviet Economic Decline: Historical and Republican Data",
+      "autores": [
+        "William Easterly",
+        "Stanley Fischer"
+      ],
+      "edicion": "Policy Research Working Paper 1284, abril 1994",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0039308/1/DR0048769/sovieteconomicdecline_0_0.pdf",
+      "url_editor": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/452851468768730480",
+      "archivo": "wb_urss_declive.pdf",
+      "formato": "PDF",
+      "tipo": "documental",
+      "licencia_id": "wb",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Definiciones, estimaciones y datos originales de autores",
+      "metodologia": "Análisis académico con datos soviéticos oficiales y reconstrucciones occidentales; conservar discrepancias y no tratar el modelo como consenso.",
+      "cobertura_temporal_declarada": "1950–1989",
+      "cobertura_geografica_declarada": "Europa del Este y URSS",
+      "eventos": [],
+      "lote": "refuerzo_10_episodios",
+      "matriz": {
+        "periodo": [
+          1950,
+          1989
+        ],
+        "regiones": [
+          "Europa del Este y URSS"
+        ],
+        "temas": [
+          "actividad",
+          "desarrollo",
+          "empleo_salarios",
+          "finanzas_publicas"
+        ]
+      }
     }
   ]
 }

@@ -7,6 +7,7 @@ from itertools import combinations
 
 from .adquisicion import RAIZ, ahora, guardar_json, huella
 from .validacion import validar
+from .documental import evidencia_textual, texto_apto
 
 
 def auditar_calidad() -> dict:
@@ -25,15 +26,17 @@ def auditar_calidad() -> dict:
                 print('Caracterización local:',f['id'],a['formato'],flush=True)
         if f['tipo'] != 'documental':
             continue
-        a = next((a for a in f['archivos'] if a['formato'] in {'TXT','PDF'}),None)
+        a = evidencia_textual(f)
         if a is None:
             continue
         v = a['validacion']
-        util = v.get('texto_util',a['formato']=='TXT') and not v.get('requiere_ocr',False) and not f.get('control_calidad',{}).get('excluir_texto',False)
+        util = texto_apto(f,a)
         documentos.append({'id':f['id'],'obra_id':f.get('obra_id',f['id']),
             'sha256_original':f['archivos'][0]['sha256'],'formato_textual':a['formato'],
             'apto_textual':util,'requiere_ocr':v.get('requiere_ocr',False),
             'control_manual':f.get('control_calidad',{}),
+            'parte_de_obra':f.get('parte_de_obra',False),
+            'motor_texto':v.get('motor','pypdf o extracción HTML original'),
             'paginas':v.get('paginas',0),'paginas_sin_texto':v.get('paginas_sin_texto',0),
             'paginas_texto_aprovechable':v.get('paginas_texto_aprovechable',0),
             'errores':v.get('paginas_error_extraccion',[]),
@@ -57,12 +60,14 @@ def auditar_calidad() -> dict:
     # Una edición anual constituye una obra; capítulos y copias no aumentan el total.
     independientes=[];obras=set();hashes=set()
     for d in documentos:
+        if d['parte_de_obra']:continue
         if d['obra_id'] in obras or d['sha256_original'] in hashes:
             continue
         obras.add(d['obra_id']);hashes.add(d['sha256_original']);independientes.append(d)
     resumen={'fecha_utc':ahora(),'manifiesto_sha256':huella(ruta),
         'documentos_independientes':len(independientes),
         'documentos_aptos_textualmente':sum(d['apto_textual'] for d in independientes),
+        'partes_documentales_no_contadas_como_obras':[d['id'] for d in documentos if d['parte_de_obra']],
         'obras_por_institucion':dict(Counter(d['institucion'] for d in independientes)),
         'paginas_documentales':sum(d['paginas'] for d in independientes),
         'paginas_documentales_con_150_caracteres':sum(d['paginas_texto_aprovechable'] for d in independientes),
