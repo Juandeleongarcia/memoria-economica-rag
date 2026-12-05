@@ -1,0 +1,112 @@
+# Arquitectura de la aplicación
+
+Decisión actualizada el 3 de diciembre de 2026: sustituir Streamlit por un frontend
+web personalizado y un backend FastAPI. La preparación inicial del entorno se da
+por finalizada. Esta fase adapta la estructura y valida infraestructura; no
+implementa el asistente ni la interfaz definitiva.
+
+## Tecnologías adoptadas
+
+| Capa | Tecnología | Estado |
+|---|---|---|
+| Navegador | HTML, CSS y JavaScript | Carpetas reservadas; interfaz pendiente |
+| Gráficos | Plotly.js | Acordado; versión, descarga e integración pendientes |
+| Backend | Python 3.13.7, FastAPI, Pydantic y Uvicorn | API mínima de salud |
+| Cifras y metadatos | SQLite | Motor comprobado; esquema económico pendiente |
+| Búsqueda semántica | FAISS CPU | Biblioteca comprobada; índice real pendiente |
+| Búsqueda léxica | SQLite FTS5 | Motor comprobado; corpus pendiente |
+| Embeddings locales | intfloat/multilingual-e5-small | Configurado, no descargado ni probado |
+| Generación | GPT-OSS 120B mediante GroqCloud | Cliente modular, catálogo y cuatro generaciones reales correctas; detalle en groq.md |
+| Repositorio | Git y GitHub | Privado: Juandeleongarcia/memoria-economica-rag; rama main |
+
+La interfaz propia permite controlar la conversación, las tablas, las fuentes y
+los gráficos económicos sin depender de un framework de interfaz Python. FastAPI
+proporciona un contrato HTTP explícito; la lógica económica y RAG queda separada
+de la presentación y del transporte. Esta separación añade trabajo de frontend,
+por lo que se conserva JavaScript sencillo, sin añadir un framework ni compilador.
+
+## Separación de responsabilidades
+
+- `frontend/`: presentación, interacción y futura representación con Plotly.js.
+  No contiene credenciales ni consulta Groq directamente.
+- `src/memoria_economica/backend/`: rutas HTTP, validación de entradas y respuestas,
+  estado del servicio y futura coordinación de la lógica RAG.
+- `src/memoria_economica/rag/`: futura ingesta, almacenamiento, recuperación y
+  cálculos. Ninguno de estos módulos depende del navegador.
+- `src/memoria_economica/llm/`: cliente del único modelo Groq, carga explícita del
+  archivo privado, validación de estructuras y errores saneados. Sustituye el
+  marcador vacío anterior `rag/llm/` por este módulo independiente.
+- `scripts/`: comprobaciones y, posteriormente, preparación independiente del corpus.
+- `config/`: declaraciones públicas; el endpoint de salud no lee configuración ni `.env`.
+
+Se prevé que FastAPI sirva el frontend y la API desde el mismo origen. Esto aún no
+está implementado: no se monta el repositorio entero como contenido estático ni
+se configura CORS abierto. Solo se deberán publicar recursos de `frontend/`.
+
+## Flujo previsto, no implementado
+
+```mermaid
+flowchart TD
+    F[Frontend HTML / CSS / JavaScript] --> A[Backend FastAPI]
+    A --> I[Interpretación de pregunta: único LLM Groq]
+    I --> P[Plan y parámetros validados]
+    P --> T[Textos: FAISS y FTS5 locales]
+    P --> S[Series: SQLite y cálculos reproducibles]
+    T --> E[Paquete de evidencias]
+    S --> E
+    E --> G[Redacción: el mismo LLM Groq]
+    G --> V[Validación de cifras y referencias]
+    V --> R[Respuesta, tablas, series y fuentes]
+    R --> F
+```
+
+La adquisición de fuentes, la normalización y la creación de índices se realizan
+previamente y fuera del flujo conversacional. Las consultas no utilizan búsqueda
+web, navegación del LLM ni APIs externas de recuperación. La API Groq se limita a
+interpretar y redactar con evidencias aportadas por la aplicación.
+
+Los datos de un gráfico o tabla deberán proceder de consultas y cálculos del
+backend con indicador, territorio, periodo, unidad y procedencia. Plotly.js los
+representará: no realizará generación libre de cifras ni recuperación externa.
+
+## Funcionalidades de producto planificadas
+
+- Conversación personalizada con apariencia profesional y temática económica.
+- Gráficos interactivos, tablas comparativas e historial.
+- Panel de fuentes verificables y explicación de cálculos.
+- Preguntas cualitativas, cuantitativas y mixtas.
+- Evidencia parcial y abstención literal cuando corresponda.
+
+No se han implementado estas funcionalidades. El almacenamiento del historial,
+los contratos de conversación, la entrega progresiva de respuestas y la política
+de retención de datos se decidirán en sus fases; no se presupone autenticación.
+
+## Único contrato implementado
+
+| Ruta | Método | Resultado |
+|---|---|---|
+| `/api/salud` | GET | HTTP 200, estado ok y rag_disponible=false |
+| `/api/openapi.json` | GET | Esquema OpenAPI de la ruta de salud |
+
+La salud indica funcionamiento HTTP, no disponibilidad del RAG ni de Groq, fuentes,
+índices o modelos. No se han creado rutas de chat, gráficos, historial o fuentes.
+Swagger/ReDoc están desactivados en esta base; no se añade una interfaz auxiliar
+que descargue recursos CDN. La API no lee secretos ni crea bases al importarse.
+
+## Seguridad y decisiones pendientes
+
+Se mantienen `.env` y los artefactos locales excluidos de Git. La clave de Groq
+pertenecerá exclusivamente al backend: nunca al HTML, JavaScript o almacenamiento
+del navegador. La clave se carga únicamente al crear el cliente explícitamente.
+El endpoint de salud no la carga ni contacta con Groq. La autenticación y la
+inferencia de GPT-OSS 120B se comprobaron el 05/12/2026 sin habilitar herramientas.
+
+Pendientes: confirmar en el panel privado los límites de cuenta no expuestos en
+cabeceras (RPM/TPD), integrar el cliente en el flujo RAG, revisión y descarga de
+E5; fuentes y licencias; esquema SQLite; persistencia FAISS; fusión de resultados;
+contratos de respuesta y gráficos; versión y empaquetado local de Plotly.js;
+diseño final; evaluación y preparación de la entrega académica.
+
+Se mantienen pruebas pequeñas durante el desarrollo y evaluación exhaustiva al
+final, con corrección y documentación de errores. No se inicia ahora una batería
+extensa ni se entrena ningún modelo.

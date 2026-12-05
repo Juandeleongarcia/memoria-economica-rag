@@ -1,0 +1,50 @@
+{
+  "http_status": 200,
+  "modelos": [
+    {
+      "id": "canopylabs/orpheus-v1-english",
+      "activo": true
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "activo": true
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "activo": true
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "activo": true
+    },
+    {
+      "id": "allam-2-7b",
+      "activo": true
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "activo": true
+    },
+    {
+      "id": "whisper-large-v3",
+      "activo": true
+    },
+    {
+      "id": "meta-llama/llama-prompt-guard-2-22m",
+      "activo": true
+    },
+    {
+      "id": "meta-llama/llama-prompt-guard-2-86m",
+      "activo": true
+    },
+    {
+      "id": "openai/gpt-oss-safeguard-20b",
+      "activo": true
+    },
+    {
+      "id": "canopylabs/orpheus-arabic-saudi",
+      "activo": true
+    }
+  ],
+  "fecha_utc": "2026-12-05T14:35:11.047338+00:00"
+}

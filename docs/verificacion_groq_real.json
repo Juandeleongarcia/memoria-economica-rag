@@ -1,0 +1,117 @@
+{
+  "fecha_utc": "2026-12-05T14:35:11.047338+00:00",
+  "modelo": "openai/gpt-oss-120b",
+  "pruebas": [
+    {
+      "nombre": "espanol",
+      "pregunta": "Preséntate en dos frases como asistente de historia económica que utiliza evidencias.",
+      "respuesta": "Soy un asistente especializado en historia económica, y analizo los procesos productivos, comerciales y financieros a lo largo del tiempo. Utilizo datos, documentos y estadísticas históricas para ofrecer explicaciones fundamentadas y contextualizadas.",
+      "modelo": "openai/gpt-oss-120b",
+      "latencia_segundos": 0.2716,
+      "tokens_entrada": 105,
+      "tokens_salida": 62,
+      "tokens_total": 167,
+      "cabeceras_cuota": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "999",
+        "x-ratelimit-remaining-tokens": "7633",
+        "x-ratelimit-reset-requests": "1m26.4s",
+        "x-ratelimit-reset-tokens": "2.752s"
+      },
+      "comprobacion_automatica": null,
+      "limite": "Revisión humana del idioma; no hay detector automático.",
+      "revision_humana": "Correcta: respuesta fluida en español; prueba de idioma, no respuesta histórica respaldada."
+    },
+    {
+      "nombre": "interpretacion_estructurada",
+      "pregunta": "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?",
+      "respuesta": "{\n  \"tipo\": \"cuantitativa\",\n  \"indicadores\": [\"tasa_desempleo\"],\n  \"territorios\": [\"España\"],\n  \"anio_inicial\": 2008,\n  \"anio_final\": 2015,\n  \"operacion\": \"serie_temporal\",\n  \"necesita_aclaracion\": false\n}",
+      "modelo": "openai/gpt-oss-120b",
+      "latencia_segundos": 0.6848,
+      "tokens_entrada": 367,
+      "tokens_salida": 162,
+      "tokens_total": 529,
+      "cabeceras_cuota": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "998",
+        "x-ratelimit-remaining-tokens": "7215",
+        "x-ratelimit-reset-requests": "2m52.8s",
+        "x-ratelimit-reset-tokens": "5.887s"
+      },
+      "datos": {
+        "tipo": "cuantitativa",
+        "indicadores": [
+          "tasa_desempleo"
+        ],
+        "territorios": [
+          "España"
+        ],
+        "anio_inicial": 2008,
+        "anio_final": 2015,
+        "operacion": "serie_temporal",
+        "necesita_aclaracion": false
+      },
+      "comprobacion_automatica": true
+    },
+    {
+      "nombre": "evidencias_sinteticas",
+      "pregunta": "Resume el cambio del PIB real de Puerto Claro en 2020 y su contexto.\n{\"evidencias\": [{\"id\": \"E1\", \"fuente\": \"Ficha sintética del proyecto\", \"contenido\": \"Puerto Claro es un territorio ficticio. Su PIB real (índice base 2019=100) fue 100 en 2019 y 95 en 2020. En 2020 hubo una suspensión temporal de actividad. Esta ficha no demuestra causalidad.\"}, {\"id\": \"C1\", \"fuente\": \"Cálculo Decimal del código de prueba\", \"contenido\": \"Variación del PIB real entre 2019 y 2020: -5.00 %. Fórmula: 100*(95/100-1).\"}]}",
+      "respuesta": "Los datos son simulados. El PIB real de Puerto Claro (índice base 2019 = 100) pasó de 100 en 2019 a 95 en 2020, lo que representa una variación de –5,00 % según la fórmula 100 × (95/100 – 1) [E1][C1]. En 2020 hubo una suspensión temporal de actividad, aunque la ficha no establece causalidad.",
+      "modelo": "openai/gpt-oss-120b",
+      "latencia_segundos": 0.5922,
+      "tokens_entrada": 301,
+      "tokens_salida": 138,
+      "tokens_total": 439,
+      "cabeceras_cuota": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "997",
+        "x-ratelimit-remaining-tokens": "6835",
+        "x-ratelimit-reset-requests": "4m19.2s",
+        "x-ratelimit-reset-tokens": "8.737s"
+      },
+      "comprobacion_automatica": true,
+      "limite": "La comprobación de citas y datos no sustituye la revisión humana de fidelidad.",
+      "comprobacion_inicial_ascii": false,
+      "revision_humana": "Correcta: datos simulados, índice 100 a 95, variación negativa del 5 %, ambas referencias y sin atribuir causalidad."
+    },
+    {
+      "nombre": "abstencion",
+      "pregunta": "¿Cuál fue el PIB de Puerto Claro en 1901? Evidencias disponibles: ninguna.",
+      "respuesta": "No dispongo de evidencia suficiente para responder",
+      "modelo": "openai/gpt-oss-120b",
+      "latencia_segundos": 0.5569,
+      "tokens_entrada": 127,
+      "tokens_salida": 37,
+      "tokens_total": 164,
+      "cabeceras_cuota": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "996",
+        "x-ratelimit-remaining-tokens": "6683",
+        "x-ratelimit-reset-requests": "5m45.6s",
+        "x-ratelimit-reset-tokens": "9.877s"
+      },
+      "comprobacion_automatica": true
+    }
+  ],
+  "limites": [
+    "Pruebas pequeñas con datos sintéticos; no validan calidad general ni cobertura histórica.",
+    "No se habilitaron herramientas ni se cambiaron planes de facturación."
+  ],
+  "incidencias_resueltas": [
+    "La copia privada se había guardado como .env.txt; se renombró a .env sin mostrar ni cambiar su contenido.",
+    "El comprobador de evidencias se ajustó para reconocer el signo negativo Unicode; la respuesta original se conserva y no se repitió la llamada."
+  ],
+  "resumen": {
+    "generaciones": 4,
+    "tokens_entrada": 900,
+    "tokens_salida": 399,
+    "tokens_total": 1299,
+    "latencia_media_segundos": 0.5264,
+    "latencia_min_segundos": 0.2716,
+    "latencia_max_segundos": 0.6848
+  }
+}

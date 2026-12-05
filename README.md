@@ -1,0 +1,220 @@
+# La memoria económica
+
+Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
+
+## Estado actual
+
+Preparación inicial finalizada. La arquitectura se ha actualizado a una aplicación
+web personalizada con frontend HTML/CSS/JavaScript y backend FastAPI. Por ahora
+solo existe un endpoint de salud local; el asistente RAG y la interfaz definitiva
+no están implementados. No hay corpus económico, índices ni modelos descargados.
+El cliente Groq utiliza un único GPT-OSS 120B y está probado con cuatro consultas
+reales; las cuotas observadas y las publicadas se distinguen en `docs/groq.md`.
+Repositorio privado: [memoria-economica-rag](https://github.com/Juandeleongarcia/memoria-economica-rag).
+La rama de trabajo y publicación es `main`.
+
+Se realizarán comprobaciones pequeñas durante el desarrollo. La evaluación extensa
+se llevará a cabo al finalizar la aplicación, corrigiendo y documentando los errores.
+
+## Tecnologías acordadas
+
+- Python 3.13.7 de 64 bits, con un entorno virtual exclusivo en `.venv`.
+- SQLite y FTS5 incluidos en el intérprete de Python; no se instalan con pip.
+- FAISS para recuperación vectorial y FTS5 para búsqueda léxica.
+- Sentence Transformers; modelo inicial previsto: `intfloat/multilingual-e5-small`.
+- PyTorch para CPU, sin requerir GPU.
+- GroqCloud mediante el SDK oficial `groq`; único LLM `openai/gpt-oss-120b`.
+- FastAPI, Pydantic y Uvicorn para el backend HTTP de Python.
+- HTML, CSS y JavaScript para la interfaz conversacional personalizada.
+- Plotly.js para los gráficos económicos interactivos futuros.
+- Git y GitHub para el control de versiones y la entrega.
+
+Python 3.13.7 se utiliza porque ya está instalado y las dependencias seleccionadas
+disponen de paquetes compatibles con Windows x64. Las comprobaciones locales
+deben pasar antes de considerar validado el entorno. No se modifica Python global.
+
+## Organización
+
+El repositorio contiene exclusivamente el proyecto `trabajoRAGjuan`. Los materiales
+docentes de la carpeta hermana `enunciado` permanecen fuera del repositorio.
+Secretos, entornos, cachés, temporales, datos locales y modelos no se publican.
+
+```text
+trabajoRAGjuan/
+├── .env                         # Privado y excluido de Git
+├── .env.example                 # Plantilla pública sin credenciales
+├── .gitignore
+├── .python-version
+├── .venv/                       # Entorno local excluido de Git
+├── config/configuracion.toml    # Configuración pública; único LLM seleccionado
+├── frontend/
+│   ├── README.md                # Alcance y responsabilidades del navegador
+│   ├── css/                     # Estilos futuros
+│   ├── js/                      # Interacción y Plotly.js futuros
+│   └── assets/                  # Recursos estáticos futuros
+├── data/
+│   ├── manifests/               # Futuros inventarios y procedencia
+│   ├── raw/                     # Originales adquiridos; contenido local
+│   └── processed/               # Datos normalizados y base local
+├── docs/
+│   ├── arquitectura.md          # Diseño y cambio de tecnología
+│   ├── entorno.md               # Dependencias y alcance de las pruebas
+│   ├── groq.md                  # Modelo, cuotas, seguridad y pruebas reales
+│   ├── catalogo_groq.json
+│   ├── verificacion_groq_real.json
+│   ├── verificacion_entorno.json
+│   ├── verificacion_http_local.json
+│   └── historico/               # Registro anterior, identificado como histórico
+├── indexes/                    # Futuros índices locales
+├── outputs/                    # Resultados locales
+├── scripts/
+│   ├── comprobar_entorno.py
+│   ├── comprobar_http_local.py
+│   └── verificar_groq.py        # Catálogo y pruebas reales con flags explícitos
+├── src/memoria_economica/
+│   ├── backend/
+│   │   └── app.py               # API mínima: GET /api/salud
+│   ├── llm/                     # Cliente, configuración y errores saneados
+│   └── rag/
+│       ├── almacenamiento/
+│       ├── calculos/
+│       ├── ingesta/
+│       └── recuperacion/
+├── tests/test_cliente_groq.py   # Pruebas locales, sin cuota real
+├── pyproject.toml              # Dependencias directas y paquete local
+└── requirements.lock           # Versiones directas y transitivas
+```
+
+La carpeta docente `enunciado` es hermana de este repositorio, queda fuera de Git y
+no debe modificarse. Los módulos de `rag` solo describen su responsabilidad futura.
+El frontend aún no contiene HTML, CSS ni JavaScript de la aplicación. Plotly.js está
+acordado pero no descargado ni integrado; no se necesita npm en esta fase.
+
+## Utilizar el entorno preparado
+
+Desde esta carpeta, en PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe scripts\comprobar_entorno.py
+```
+
+No es necesario activar el entorno ni cambiar la política de ejecución de
+PowerShell. Utilizar siempre su intérprete evita instalar en Python global.
+
+## Arrancar el backend mínimo
+
+Desde la raíz del proyecto:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn memoria_economica.backend.app:app --host 127.0.0.1 --port 8000
+```
+
+En otra terminal, comprobar `http://127.0.0.1:8000/api/salud`. La respuesta es:
+
+```json
+{"estado":"ok","servicio":"memoria-economica","rag_disponible":false}
+```
+
+`GET /api/openapi.json` describe el contrato. No se sirve todavía una página en
+`/`, ni existen endpoints de conversación, historial, fuentes o gráficos. El
+endpoint de salud no inicializa el cliente Groq ni lee `.env`. Finalizar con `Ctrl+C`.
+
+## Recrear el entorno en Windows x64
+
+Con acceso autorizado al repositorio privado:
+
+```powershell
+git clone https://github.com/Juandeleongarcia/memoria-economica-rag.git
+cd memoria-economica-rag
+```
+
+Con Python 3.13.7 disponible, desde esa copia sin `.venv`:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-deps --no-build-isolation -e .
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe scripts\comprobar_entorno.py
+```
+
+El archivo de versiones incluye el índice oficial de PyTorch para la variante CPU.
+Esta instalación descarga bibliotecas, pero no pesos de modelos ni fuentes
+económicas. El bloqueo recoge versiones para este sistema; no contiene hashes de
+distribuciones y no garantiza compatibilidad con otros sistemas operativos.
+
+## Clave de Groq
+
+El archivo `.env` es privado y solo lo lee el cargador del cliente. La plantilla pública define
+`GROQ_API_KEY` sin valor. La clave se introduce manualmente en el archivo privado,
+sin enviarla al chat ni incluirla en código, frontend, documentación, capturas o
+commits. En una nueva copia, crear `.env` manualmente
+a partir de `.env.example` si no existe. No sobrescribir un `.env` ya configurado.
+
+`cargar_configuracion_groq()` lee explícitamente `.env` mediante python-dotenv al
+crear el cliente; admite UTF-8 con/sin BOM y no altera `os.environ`. No se lee al
+importar módulos ni desde el endpoint de salud. La batería general de entorno
+utiliza una clave ficticia y HTTP simulado. Las pruebas reales consumen cuota y
+se ejecutan solo con los flags explícitos de `scripts/verificar_groq.py`.
+
+Para verificar la exclusión sin mostrar el contenido:
+
+```powershell
+git check-ignore -v -- .env
+```
+
+## Alcance de las comprobaciones
+
+`scripts/comprobar_entorno.py` verifica SQLite en memoria, FTS5, búsqueda FAISS,
+una canalización sintética local de Sentence Transformers, la API FastAPI mediante
+TestClient y el SDK Groq con transporte HTTP simulado. También comprueba PDF y
+Excel mediante documentos sintéticos en memoria. La prueba FastAPI comprueba el
+contrato de salud, OpenAPI, errores 404/405 y ausencia de Streamlit.
+
+`scripts/comprobar_http_local.py` comprueba además Uvicorn por HTTP real en un
+puerto temporal de localhost y detiene el proceso al terminar. Su último resultado
+está en `docs/verificacion_http_local.json`.
+
+No descarga ni ejecuta E5-small. La comprobación de Sentence Transformers valida
+la biblioteca y PyTorch con un módulo local de vocabulario, no la calidad ni el
+funcionamiento del modelo de embeddings definitivo. La prueba general de Groq es
+simulada; el catálogo autenticado, cuatro consultas reales, tokens y latencias
+se registran por separado en `docs/verificacion_groq_real.json` y `docs/groq.md`.
+
+## Comprobar el cliente Groq
+
+Sin red ni credenciales reales:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -p test_cliente_groq.py -v
+```
+
+Con solicitudes reales explícitas (el segundo comando realiza cuatro generaciones):
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts\verificar_groq.py --catalogo
+.\.venv\Scripts\python.exe -B scripts\verificar_groq.py --pruebas
+```
+
+Un solo modelo, sin herramientas, navegación ni fallback. Ante errores de conexión,
+autenticación, timeout o cuota se devuelve un error técnico saneado; no se cambia
+el modelo ni se activa un nivel de servicio premium.
+
+## Restricciones del proyecto
+
+- Un único LLM durante el funcionamiento del futuro asistente.
+- Recuperación sobre fuentes incorporadas previamente, sin búsqueda web ni APIs
+  externas de información durante las consultas.
+- Adquisición de fuentes independiente de la aplicación conversacional.
+- Cifras y cálculos mediante código reproducible con procedencia.
+- Abstención explícita cuando no haya evidencia suficiente.
+- Secretos, entornos, modelos, datos pesados y salidas locales fuera de Git.
+
+## Documentación técnica
+
+Consultar [arquitectura](docs/arquitectura.md), [entorno](docs/entorno.md) y
+`docs/verificacion_entorno.json`. El estado inicial con Streamlit se conserva en
+`docs/historico/` y no describe el entorno vigente. La licencia del código propio y
+las condiciones de los futuros materiales de terceros se decidirán antes de publicar.

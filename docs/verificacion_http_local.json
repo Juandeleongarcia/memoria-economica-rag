@@ -1,0 +1,14 @@
+{
+  "fecha_utc": "2026-12-03T16:53:29.943077+00:00",
+  "correcto": true,
+  "prueba": "uvicorn_http_local",
+  "host": "127.0.0.1",
+  "ruta": "/api/salud",
+  "http_status": 200,
+  "respuesta": {
+    "estado": "ok",
+    "servicio": "memoria-economica",
+    "rag_disponible": false
+  },
+  "limite": "Solo salud HTTP; no valida frontend, Groq real ni RAG."
+}

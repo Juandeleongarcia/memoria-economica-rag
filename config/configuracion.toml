@@ -1,0 +1,26 @@
+# Configuración pública de arquitectura. No guardar credenciales en este archivo.
+# Declarativa: el endpoint de salud no carga este fichero ni implementa el RAG.
+[web]
+frontend = "html-css-javascript"
+backend = "fastapi"
+graficos = "plotly.js" # Versión e integración JavaScript pendientes.
+
+[llm]
+proveedor = "groq"
+modelo = "openai/gpt-oss-120b" # Seleccionado y probado con la cuenta el 05/12/2026.
+archivo_env = ".env" # Ruta explícita relativa a la raíz del proyecto; nunca se publica.
+timeout_segundos = 30
+conexion_segundos = 10
+max_tokens_salida = 1024
+max_caracteres_entrada = 12000
+temperatura = 0
+razonamiento = "low"
+
+[embeddings]
+modelo = "intfloat/multilingual-e5-small"
+dispositivo = "cpu"
+descarga_autorizada = false
+
+[almacenamiento]
+sqlite = "data/processed/economia.sqlite3"
+faiss = "indexes/corpus.faiss"

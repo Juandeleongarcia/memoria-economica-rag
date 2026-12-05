@@ -1,0 +1,62 @@
+{
+  "fecha_utc": "2026-11-25T18:23:36.262860+00:00",
+  "python": "3.13.7",
+  "plataforma": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.50.4",
+  "versiones": {
+    "faiss-cpu": "1.16.0",
+    "groq": "1.7.0",
+    "httpx": "0.28.1",
+    "numpy": "2.5.5",
+    "openpyxl": "3.1.5",
+    "pandas": "3.1.1",
+    "pypdf": "7.1.1",
+    "python-dotenv": "1.2.4",
+    "sentence-transformers": "6.3.0",
+    "streamlit": "1.67.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "pip": "25.2",
+    "setuptools": "78.1.0"
+  },
+  "comprobaciones": [
+    {
+      "nombre": "sqlite_fts5",
+      "correcto": true,
+      "detalle": "SQLite 3.50.4: SQL parametrizado y FTS5 con MATCH/bm25 correctos"
+    },
+    {
+      "nombre": "faiss",
+      "correcto": true,
+      "detalle": "FAISS: vecino esperado y serialización en memoria correctos"
+    },
+    {
+      "nombre": "sentence_transformers",
+      "correcto": true,
+      "detalle": "Sentence Transformers/PyTorch CPU: inferencia sintética correcta; E5-small no descargado ni probado"
+    },
+    {
+      "nombre": "streamlit",
+      "correcto": true,
+      "detalle": "Streamlit AppTest: renderizado e interacción de chat correctos; no es la aplicación RAG"
+    },
+    {
+      "nombre": "groq_sdk_simulado",
+      "correcto": true,
+      "detalle": "SDK Groq: serialización y respuesta simulada correctas; sin red, credenciales reales ni modelo seleccionado"
+    },
+    {
+      "nombre": "formatos_y_dotenv",
+      "correcto": true,
+      "detalle": "PDF, Excel, pandas y dotenv: operaciones sintéticas en memoria correctas"
+    }
+  ],
+  "limites": [
+    "No se ha leído .env ni utilizado una clave real.",
+    "No se han descargado fuentes económicas ni modelos.",
+    "E5-small y la API real de Groq permanecen sin comprobar.",
+    "No hay un RAG ni un modelo de Groq seleccionado."
+  ]
+}
