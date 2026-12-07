@@ -108,6 +108,7 @@ def cargar(db,f,fuentes,norm,ejecucion,limite_lotes=None):
         with transaccion(db):
             db.execute('UPDATE ediciones SET activo=0 WHERE fuente_id=?',(fid,));db.execute('UPDATE ediciones SET activo=1 WHERE edicion_id=?',(eid,))
             db.execute('UPDATE series SET activo=EXISTS(SELECT 1 FROM observaciones o WHERE o.serie_id=series.serie_id AND o.edicion_id=?) WHERE fuente_id=?',(eid,fid))
+            db.execute('UPDATE series SET metodologia=? WHERE fuente_id=? AND activo=1',(f.get('metodologia',''),fid))
             db.execute("UPDATE procesamientos SET estado='completo',actualizado_utc=?,segundos=? WHERE fuente_id=? AND etapa='datos' AND huella_entrada=?",(ahora(),time.perf_counter()-inicio,fid,h))
         return {'id':fid,'estado':'completo','registros':contados,'descartes':dict(descartes),'segundos':round(time.perf_counter()-inicio,3)}
     except BaseException as e:

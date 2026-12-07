@@ -48,6 +48,9 @@ class Persistencia(unittest.TestCase):
         self.ejecutar([r(1900,'4'),r(1902,'6')])
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observaciones_vigentes').fetchone()[0],2)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observaciones').fetchone()[0],5)
+        sid=self.db.execute('SELECT serie_id FROM series WHERE activo=1').fetchone()[0]
+        with Consultas(Path(self.tmp.name)/'test.sqlite3') as c:
+            self.assertEqual(c.serie(sid)[0]['metodologia'],'Edición revisada')
         self.assertEqual(self.db.execute('PRAGMA integrity_check').fetchone()[0],'ok');self.assertEqual(list(self.db.execute('PRAGMA foreign_key_check')),[])
         registrar_catalogo(self.db,{'fuentes':[]})
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observaciones_vigentes').fetchone()[0],0)
@@ -64,6 +67,14 @@ class Persistencia(unittest.TestCase):
         with self.assertRaises(ValueError):self.ejecutar(rs)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observaciones_vigentes').fetchone()[0],0)
         self.assertEqual(self.db.execute("SELECT estado FROM procesamientos WHERE fuente_id='prueba'").fetchone()[0],'error')
+
+    def test_alias_territorial_nativo_no_se_confunde_con_iso(self):
+        self.ejecutar([Registro('PRUEBA:AREA','1900','PIB_PRUEBA','1','prueba.csv',{'fila':1},nombre_territorio='Área económica de prueba')])
+        t=self.db.execute("SELECT territorio_id FROM alias_territorios WHERE fuente_id='prueba'").fetchone()[0]
+        self.db.execute("INSERT INTO alias_indicadores VALUES('pib_prueba','pib_real','es','otra_fuente')")
+        with Consultas(Path(self.tmp.name)/'test.sqlite3') as c:
+            self.assertEqual(c.territorio('PRUEBA:AREA'),t)
+            self.assertEqual(c.indicador('PIB_PRUEBA',fuente='prueba'),'test:PIB_PRUEBA')
 
     def test_mpd_bloques_regionales_con_unidades_distintas(self):
         from openpyxl import Workbook

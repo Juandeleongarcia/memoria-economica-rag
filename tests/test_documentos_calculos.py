@@ -62,6 +62,7 @@ class Calculos(unittest.TestCase):
         self.assertEqual(__import__('decimal').Decimal(variacion(a,b,'cagr')['resultado_decimal']),10)
         self.assertEqual(variacion(a,b,'puntos_porcentuales')['resultado_decimal'],'21')
         self.assertEqual(len(variacion(a,b)['referencias']),2)
+        self.assertEqual(__import__('decimal').Decimal(variacion(a,b,'acumulado')['resultado_decimal']),21)
 
     def test_huecos_estadisticas_y_capitalizacion(self):
         ps=[punto(1900,10),punto(1901,20)]
@@ -78,6 +79,10 @@ class Calculos(unittest.TestCase):
         b=punto(1901,2);b['estado']='prevision'
         with self.assertRaises(SeriesIncompatibles):variacion(a,b)
         with self.assertRaises(EvidenciaInsuficiente):resumen([])
+
+    def test_unidad_pendiente_de_revision_no_habilita_calculos(self):
+        a,b=punto(1900,10),punto(1901,20);a['calculo_habilitado']=False
+        with self.assertRaises(SeriesIncompatibles):variacion(a,b)
 
 
 if __name__=='__main__':unittest.main()

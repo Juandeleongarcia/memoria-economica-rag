@@ -28,6 +28,8 @@ class Consultas(AbstractContextManager):
         if r:return r[0]
         opciones={r[0] for r in self._db.execute('SELECT territorio_id FROM alias_globales_territorios WHERE alias=?',(normalizar_nombre(texto),))}
         if not opciones:
+            opciones={r[0] for r in self._db.execute('SELECT DISTINCT territorio_id FROM alias_territorios WHERE lower(codigo_original)=lower(?)',(str(texto),))}
+        if not opciones:
             for r in self._db.execute('SELECT territorio_id,nombre,tipo FROM territorios'):
                 nombre=normalizar_nombre(r['nombre'])
                 if r['tipo']=='region':nombre=re.sub(r'^\d+\s*','',nombre)
@@ -36,16 +38,19 @@ class Consultas(AbstractContextManager):
         if not opciones:raise EvidenciaInsuficiente('territorio sin equivalencia revisada')
         return opciones.pop()
 
-    def indicador(self,texto):
+    def indicador(self,texto,fuente=None):
         r=self._db.execute('SELECT indicador_id FROM indicadores WHERE indicador_id=?',(texto,)).fetchone()
         if r:return r[0]
+        if fuente:
+            locales={r[0] for r in self._db.execute('SELECT indicador_id FROM alias_indicadores WHERE alias=? AND procedencia=?',(normalizar_nombre(texto),fuente))}
+            if len(locales)==1:return locales.pop()
         opciones={r[0] for r in self._db.execute('SELECT indicador_id FROM alias_indicadores WHERE alias=?',(normalizar_nombre(texto),))}
         if len(opciones)>1:raise SeleccionAmbigua('Indicador ambiguo: '+', '.join(sorted(opciones)))
         if not opciones:raise EvidenciaInsuficiente('indicador sin equivalencia revisada; consultar códigos originales')
         return opciones.pop()
 
     def fuentes_disponibles(self,territorio,indicador,fuente=None,frecuencia=None,dimensiones=None):
-        t=self.territorio(territorio);i=self.indicador(indicador)
+        t=self.territorio(territorio);i=self.indicador(indicador,fuente=fuente)
         sql='''SELECT s.*,u.etiqueta AS unidad,u.magnitud,u.moneda_iso,u.escala_decimal,u.precios,u.anio_base,u.ajuste_ppa,u.anio_ppa,u.descripcion AS unidad_metadatos,f.nombre AS fuente_nombre,f.url_original
          FROM series s JOIN unidades u USING(unidad_id) JOIN fuentes f USING(fuente_id)
          JOIN recursos r USING(fuente_id) WHERE s.territorio_id=? AND s.indicador_id=? AND s.activo=1 AND r.presente=1 AND r.estado_descarga='descargada'
@@ -64,7 +69,7 @@ class Consultas(AbstractContextManager):
         return opciones[0]
 
     def serie(self,serie_id,desde=None,hasta=None,incluir_previsiones=False):
-        sql='''SELECT o.*,a.sha256 AS archivo_sha256,a.ruta_local,f.url_original,f.nombre AS fuente_nombre,s.fuente_id,s.codigo_original,s.territorio_id,s.indicador_id,i.normalizado AS indicador_normalizado,s.unidad_id,s.frecuencia,s.ajuste_estacional,s.dimensiones_json,s.metodologia,u.etiqueta AS unidad,u.magnitud,u.escala_decimal,e.etiqueta AS edicion
+        sql='''SELECT o.*,a.sha256 AS archivo_sha256,a.ruta_local,f.url_original,f.nombre AS fuente_nombre,s.fuente_id,s.codigo_original,s.territorio_id,s.indicador_id,i.normalizado AS indicador_normalizado,s.unidad_id,s.frecuencia,s.ajuste_estacional,s.dimensiones_json,e.notas AS metodologia,u.etiqueta AS unidad,u.magnitud,u.escala_decimal,e.etiqueta AS edicion
          FROM observaciones_vigentes o JOIN series s USING(serie_id) JOIN unidades u USING(unidad_id)
          JOIN indicadores i USING(indicador_id)
          JOIN ediciones e USING(edicion_id) JOIN archivos a USING(archivo_id) JOIN fuentes f ON f.fuente_id=s.fuente_id
@@ -73,7 +78,12 @@ class Consultas(AbstractContextManager):
         if hasta:sql+=' AND o.periodo_inicio<=?';params.append(periodo_original(hasta)[2])
         if not incluir_previsiones:sql+=" AND o.estado<>'prevision'"
         filas=[dict(r) for r in self._db.execute(sql+' ORDER BY o.periodo_inicio,o.periodo_original',params)]
-        for r in filas:r['localizador']=json.loads(r.pop('localizador_json'));r['flags']=json.loads(r.pop('flags_originales') or '{}')
+        unidad_revisada=True
+        if filas and filas[0]['fuente_id'] in {'boe_millennium','bde_money_spain_anexo'}:
+            unidad_revisada=self.metadatos_serie(serie_id).get('unidad_desambiguada') is True
+        for r in filas:
+            r['localizador']=json.loads(r.pop('localizador_json'));r['flags']=json.loads(r.pop('flags_originales') or '{}')
+            r['calculo_habilitado']=unidad_revisada and r['magnitud']!='otra'
         return filas
 
     def punto(self,serie_id,periodo,incluir_previsiones=False):

@@ -10,7 +10,7 @@ from collections import Counter
 from unittest.mock import patch
 
 from memoria_economica.rag.ingesta.adquisicion import RAIZ,ahora,guardar_json
-from memoria_economica.rag.almacenamiento.base import conectar
+from memoria_economica.rag.almacenamiento.base import conectar,bloqueo_escritura,BASE_PREDETERMINADA
 
 TABLAS={'observaciones':'observacion_id','series':'serie_id','documentos':'documento_id','paginas':'pagina_id','fragmentos':'fragmento_id','cambios_fragmentos':'cambio_id'}
 EVIDENCIA={'observaciones','documentos','paginas','fragmentos','cambios_fragmentos'}
@@ -27,6 +27,10 @@ def snapshot():
 
 
 def main():
+    try:
+        with bloqueo_escritura(BASE_PREDETERMINADA):pass
+    except OSError:
+        print('Hay una actualización/validación activa. Repetir la auditoría cuando termine.');return 2
     inicio=time.perf_counter();antes=snapshot();mutaciones=Counter()
     patron=re.compile(r'^\s*(?:INSERT(?: OR \w+)? INTO|UPDATE|DELETE FROM)\s+(\w+)',re.I)
     class ConexionAuditada(sqlite3.Connection):

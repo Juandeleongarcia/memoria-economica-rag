@@ -1,5 +1,10 @@
 # Matriz de cobertura documental
 
+Esta matriz corresponde a la adquisición. La incorporación efectiva de páginas,
+fragmentos y observaciones se mide en [cobertura SQLite](cobertura_sqlite.md) y su
+[detalle JSON](cobertura_sqlite.json); estos resultados deben utilizarse para
+evaluar el estado de la base construida.
+
 Los recuentos se basan en alcance editorial, no certifican profundidad, consenso ni recuperación correcta. Mundo no sustituye evidencia específica de un país.
 
 Cada celda indica **inicial → actual** de documentos con texto suficiente. Los escaneos pendientes de OCR no rellenan celdas. Un periodo sin declarar tampoco. No son porcentajes de cobertura ni una evaluación RAG.

@@ -7,6 +7,8 @@ import json
 import statistics
 import time
 from collections import Counter
+from collections import defaultdict
+import unicodedata
 from decimal import Decimal
 from pathlib import Path
 
@@ -53,6 +55,14 @@ def celda_original(r,f):
 
 def validar(ruta=BASE_PREDETERMINADA):
     inicio=time.perf_counter();db=conectar(ruta,solo_lectura=True);m=json.loads((RAIZ/'data/manifests/fuentes.json').read_text(encoding='utf-8'));fs={f['id']:f for f in m['fuentes']};fallos=[];chequeos={};tiempos={}
+    db.execute('PRAGMA cache_size=-1048576') # 1 GiB acotado solo para la auditoría exhaustiva de índices.
+    etapa='inicio';ultimo_aviso=time.perf_counter()
+    def avance():
+        nonlocal ultimo_aviso
+        t=time.perf_counter()
+        if t-ultimo_aviso>=20:print('validando',etapa,round(t-inicio,1),'s',flush=True);ultimo_aviso=t
+        return 0
+    db.set_progress_handler(avance,100000)
     consultas={
       'integridad':"PRAGMA integrity_check",
       'claves_foraneas':"PRAGMA foreign_key_check",
@@ -66,15 +76,18 @@ def validar(ruta=BASE_PREDETERMINADA):
       'fragmentos_fuera_limite':"SELECT fragmento_id FROM fragmentos_vigentes WHERE tokens>448 OR tokens<=0 LIMIT 10",
       'ocr_numerico_validado_indebidamente':"SELECT pagina_id FROM paginas WHERE cuantitativo_validado<>0 LIMIT 10",
       'documentos_sin_fuente':"SELECT documento_id FROM documentos WHERE fuente_id IS NULL LIMIT 10",
+      'vectores_no_autorizados':"SELECT indice_id FROM indices_vectoriales LIMIT 10",
       'ediciones_incompletas_activas':"SELECT p.fuente_id,p.estado FROM procesamientos p JOIN ediciones e USING(edicion_id) WHERE p.estado<>'completo' AND e.activo=1 LIMIT 10",
       'referencias_fuera_pagina':"SELECT fp.fragmento_id FROM fragmentos_paginas fp JOIN paginas p USING(pagina_id) JOIN fragmentos f USING(fragmento_id) WHERE f.documento_id<>p.documento_id OR fp.inicio_en_pagina<0 OR fp.fin_en_pagina>length(p.texto_limpio) OR fp.fin_en_pagina<=fp.inicio_en_pagina LIMIT 10",
     }
     for nombre,sql in consultas.items():
+        etapa=nombre
         t=time.perf_counter();rows=[tuple(r) for r in db.execute(sql)];ok=rows==[('ok',)] if nombre=='integridad' else not rows;chequeos[nombre]={'correcto':ok,'resultados':rows};tiempos[nombre]=round(time.perf_counter()-t,3)
         if not ok:fallos.append(nombre)
         print(nombre,ok,tiempos[nombre],flush=True)
     # Extremos por perfil, además de muestras españolas y de precisión extensa.
     seleccion=[];perfiles=set()
+    etapa='muestras_originales'
     for fid,perfil in db.execute("SELECT DISTINCT s.fuente_id,json_extract(r.metadatos_json,'$.perfil') FROM series s JOIN recursos r USING(fuente_id) WHERE s.activo=1 ORDER BY s.fuente_id"):
         grupo=perfil or fid
         if grupo in perfiles:continue
@@ -104,6 +117,20 @@ def validar(ruta=BASE_PREDETERMINADA):
         if len(ids)%10000==0:print('fragmentos_recotejados',len(ids),flush=True)
     if duplicados:fallos.append('inputs_e5_duplicados_por_documento')
     if errores_fragmentos:fallos.append('huellas_tokens_fragmentos')
+    # Unión de offsets por página útil: no omitir letras/cifras entre fragmentos.
+    huecos_paginas=[];paginas_cotejadas=0
+    for d in db.execute('SELECT documento_id,fuente_id FROM documentos WHERE activo=1').fetchall():
+        refs=defaultdict(list)
+        for r in db.execute('''SELECT fp.pagina_id,fp.inicio_en_pagina,fp.fin_en_pagina FROM fragmentos_paginas fp JOIN fragmentos f USING(fragmento_id) WHERE f.documento_id=? AND f.activo=1''',(d['documento_id'],)):refs[r[0]].append((r[1],r[2]))
+        for p in db.execute("SELECT pagina_id,numero,texto_limpio FROM paginas WHERE documento_id=? AND estado='util'",(d['documento_id'],)):
+            texto=p['texto_limpio'];cursor=0;huecos=[];paginas_cotejadas+=1
+            for a,b in sorted(refs[p['pagina_id']]):
+                if a>cursor:huecos.append(texto[cursor:a])
+                cursor=max(cursor,b)
+            huecos.append(texto[cursor:]);n=sum(not c.isspace() and not unicodedata.category(c).startswith('C') for s in huecos for c in s)
+            if n:huecos_paginas.append({'fuente_id':d['fuente_id'],'pagina':p['numero'],'caracteres_sin_referencia':n})
+    if huecos_paginas:fallos.append('texto_util_sin_fragmentar')
+    print('cobertura_paginas_utiles',paginas_cotejadas,'huecos',len(huecos_paginas),flush=True)
     originales={a['ruta_local']:a for f in m['fuentes'] if f['estado']=='descargada' for a in f.get('archivos',[])};errores_archivos=[]
     for path,a in originales.items():
         p=RAIZ/path
@@ -111,6 +138,7 @@ def validar(ruta=BASE_PREDETERMINADA):
     if errores_archivos:fallos.append('hashes_originales')
     raw={p.relative_to(RAIZ).as_posix() for p in (RAIZ/'data/raw').rglob('*') if p.is_file() and p.name!='.gitkeep'}
     informe={'fecha_utc':ahora(),'base':str(Path(ruta).relative_to(RAIZ)),'correcto':not fallos,'fallos':fallos,'chequeos':chequeos,'segundos_comprobaciones':tiempos,'muestras_celdas':muestras,'fragmentos_recotejados':len(ids),'errores_fragmentos':errores_fragmentos,'inputs_e5_duplicados':duplicados,'archivos_hash_verificados':len(originales),'errores_archivos':errores_archivos,'raw_no_registrados_en_manifiesto_actual':sorted(raw-set(originales)),'segundos_total':round(time.perf_counter()-inicio,3),'limite':'Las muestras tabulares no equivalen a revisión humana de todas las celdas y tablas; los tokens y hashes se comprueban en todos los fragmentos. Las cifras PDF/OCR siguen sin validación cuantitativa.'}
+    informe['paginas_utiles_cotejadas_por_offsets']=paginas_cotejadas;informe['huecos_texto_util']=huecos_paginas
     guardar_json(RAIZ/'docs/validacion_sqlite.json',informe);db.close();print('VALIDACIÓN',informe['correcto'],informe['segundos_total']);return informe
 
 

@@ -22,6 +22,7 @@ def ejecutar():
         ejemplo('España 1900: PIB real por habitante MPD, dólares internacionales de 2011',lambda:referencia(c.punto(mpd('España')['serie_id'],'1900')))
         ejemplo('España 1913–1950: variación absoluta',lambda:variacion(c.punto(mpd('ESP')['serie_id'],'1913'),c.punto(mpd('ESP')['serie_id'],'1950'),'absoluta'))
         ejemplo('España 1913–1950: CAGR de extremos',lambda:variacion(c.punto(mpd('ESP')['serie_id'],'1913'),c.punto(mpd('ESP')['serie_id'],'1950'),'cagr'))
+        ejemplo('España 1913–1950: crecimiento acumulado de extremos',lambda:variacion(c.punto(mpd('ESP')['serie_id'],'1913'),c.punto(mpd('ESP')['serie_id'],'1950'),'acumulado'))
         ejemplo('Comparación España, EEUU y Reino Unido en 1950; misma edición MPD',lambda:{'filas':[referencia(r) for r in c.comparar([mpd(t)['serie_id'] for t in ['ESP','USA','GBR']],'1950')['filas']]})
         ejemplo('España 1900–1959: estadísticos y años sin información',lambda:{'resumen':resumen(c.serie(mpd('ESP')['serie_id'],'1900','1959')),'ausentes':periodos_ausentes(c.serie(mpd('ESP')['serie_id'],'1900','1959'),'1900','1959','A')})
         def paro():
@@ -40,7 +41,13 @@ def ejecutar():
         ejemplo('WEO 2026: previsión excluida por defecto',lambda:prevision(False))
         ejemplo('WEO 2026: previsión solicitada explícitamente',lambda:prevision(True))
     informe={'fecha_utc':ahora(),'resultados':resultados,'alcance':'Datos reales locales; no hay llamadas a Groq, búsquedas, embeddings ni preguntas conversacionales. Los estados de origen y referencias se conservan; no se certifica causalidad.'}
-    guardar_json(RAIZ/'docs/ejemplos_sqlite.json',informe)
+    guardar_json(RAIZ/'data/processed/ejemplos_consultas_completos.json',informe)
+    def publicable(x):
+        if isinstance(x,list):return [publicable(v) for v in x]
+        if isinstance(x,dict):return {k:publicable(v) for k,v in x.items() if k not in {'valor_decimal','valor_original'}}
+        return x
+    publico=publicable(informe);publico['redistribucion']='Sin series de valores originales. Cálculos y localizadores públicos; valores y referencias completos en data/processed, excluido de Git.'
+    guardar_json(RAIZ/'docs/ejemplos_sqlite.json',publico)
     for r in resultados:
         v=r['resultado'];breve=v.get('resultado_decimal') if isinstance(v,dict) else None
         if breve is None and isinstance(v,dict):breve=v.get('valor_decimal') or v.get('abstencion') or v.get('solicitar_seleccion')

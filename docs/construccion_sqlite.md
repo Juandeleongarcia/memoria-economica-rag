@@ -22,6 +22,18 @@ Admite `--fase datos`, `--fase documentos` y `--ids id1 id2` para mantenimiento
 acotado. Una segunda ejecución sin cambios verifica los originales y devuelve
 `sin_cambios`; no crea nuevas observaciones, fragmentos ni eventos vectoriales.
 
+La actualización ordinaria termina con `PRAGMA quick_check` y
+`PRAGMA foreign_key_check`. La reconstrucción siempre utiliza `integrity_check`,
+que verifica también todos los índices. Puede solicitarse esa comprobación en una
+actualización con `--integridad-completa`; `validar_base.py` también la ejecuta.
+En esta base de varios GiB la auditoría exhaustiva tarda considerablemente más
+que las consultas de usuario. La ejecución permanece en estado `validando` hasta
+terminar los controles; no se declara completa antes de conocer su resultado.
+
+`verificar_idempotencia.py` repite realmente la actualización y compara todos los
+IDs ordenados antes/después, además de contar las filas de evidencia afectadas.
+Se ejecuta después de finalizar el escritor principal, sin cargas simultáneas.
+
 Para reconstruir completamente con un archivo temporal y respaldo del vigente:
 
 ```powershell
@@ -113,6 +125,11 @@ Lo no suministrado permanece desconocido. Las unidades ambiguas se delimitan por
 fuente/territorio; una moneda local sin identificar no equivale a la de otro país.
 Las bases reales no suministradas tampoco se consideran comparables entre países.
 Los descriptores complejos de BoE/HFS requieren revisión antes de armonizarse.
+En BoE y en el anexo monetario BdE, las unidades de las cabeceras complejas aún
+no están certificadas por columna: la consulta entrega valor y procedencia, con
+`calculo_habilitado=false`. Los cálculos y comparaciones se bloquean hasta una
+desambiguación explícita. No se convierte una heurística de unidad en autorización
+para calcular. El resto de unidades no interpretadas también bloquea aritmética.
 
 Se conservan flags explícitos de previsión, estimación y provisionalidad. La
 ausencia de flags da `no_clasificado`, nunca `observado` por defecto. MPD reúne
@@ -146,6 +163,11 @@ en `observaciones_vigentes`. No se suman distintas ediciones.
 Un bloqueo del sistema operativo impide dos escritores del mismo archivo. SQLite
 usa WAL, caché acotada y temporales en disco. La extracción PDF tiene además caché
 por página, que permite reanudar sin volver a extraer páginas terminadas. Los
+fragmentos preparados tienen caché con checksum. `preparar_documentos.py` permite
+adelantar esa preparación durante una carga de datos, sin escribir SQLite; el
+comando normal de actualización también los prepara si faltan. Los derivados
+TXT/JSON con rutas reutilizadas se copian por hash para preservar las ediciones.
+Los
 tiempos registrados por recurso corresponden al tramo de ejecución medido; las
 ejecuciones interrumpidas se distinguen. No se presenta su suma como un cronómetro
 perfecto de toda la fase, que incluye desarrollo, ensayos y reanudaciones.
@@ -249,3 +271,9 @@ Se publican código, esquema/migraciones, configuración, pruebas, documentació
 métricas agregadas. Los originales, textos íntegros, cachés, base de datos, modelos,
 índices y credenciales siguen fuera de Git. La fase no contacta con Groq ni activa
 servicios de pago. Se mantiene `openai/gpt-oss-120b` como único LLM futuro.
+
+Los ejemplos completos se guardan privadamente en
+`data/processed/ejemplos_consultas_completos.json`. La versión publicable
+`docs/ejemplos_sqlite.json` omite los valores originales de las observaciones y
+conserva los resultados calculados y sus localizadores. No sustituye a los
+archivos fuente necesarios para reconstruir la base.

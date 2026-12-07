@@ -134,6 +134,13 @@ no se descargan fuentes al preguntar ni al actualizar SQLite. Los archivos que
 no coinciden con el manifiesto se rechazan. Véanse las condiciones y límites en
 [construcción SQLite](docs/construccion_sqlite.md).
 
+Los resultados medidos están en [cobertura real](docs/cobertura_sqlite.md),
+[validación exhaustiva](docs/validacion_sqlite.json),
+[idempotencia](docs/idempotencia_sqlite.json) y
+[pruebas de regresión](docs/pruebas_sqlite.json). El
+[registro de continuidad](docs/estado_construccion.md) conserva los puntos de
+control y distingue resultados definitivos de las mediciones parciales anteriores.
+
 ## Utilizar el entorno preparado
 
 Desde esta carpeta, en PowerShell:

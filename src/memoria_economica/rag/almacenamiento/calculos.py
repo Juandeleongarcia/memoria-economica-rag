@@ -11,6 +11,7 @@ class SeriesIncompatibles(ValueError):pass
 
 
 def compatibles(a,b,entre_territorios=False):
+    if a.get('calculo_habilitado') is False or b.get('calculo_habilitado') is False:raise SeriesIncompatibles('Unidades pendientes de revisión; no se certifica comparabilidad')
     campos=['fuente_id','indicador_id','unidad_id','frecuencia','ajuste_estacional','metodologia','edicion_id']
     if not (entre_territorios and a.get('indicador_normalizado')==b.get('indicador_normalizado')==1):campos.append('codigo_original')
     if not entre_territorios:campos.append('territorio_id')
@@ -24,11 +25,12 @@ def compatibles(a,b,entre_territorios=False):
 
 
 def referencia(o):
-    return {k:o[k] for k in ['observacion_id','serie_id','edicion_id','fuente_id','codigo_original','territorio_id','periodo_original','estado','valor_decimal','valor_original','unidad','archivo_sha256','localizador','url_original'] if k in o}
+    return {k:o[k] for k in ['observacion_id','serie_id','edicion_id','fuente_id','codigo_original','territorio_id','periodo_original','estado','valor_decimal','valor_original','unidad','escala_decimal','frecuencia','ajuste_estacional','dimensiones_json','metodologia','calculo_habilitado','archivo_sha256','localizador','url_original'] if k in o}
 
 
 def _valor(o):
     if o['valor_decimal'] is None:raise EvidenciaInsuficiente('valor ausente')
+    if o.get('calculo_habilitado') is False:raise SeriesIncompatibles('Unidad o cabeceras complejas pendientes de desambiguación; se conserva el valor y su referencia, sin derivar cálculos')
     if o.get('magnitud')=='otra':raise SeriesIncompatibles('Unidad sin interpretar: consultar y validar el descriptor original antes de calcular')
     return Decimal(o['valor_decimal'])
 

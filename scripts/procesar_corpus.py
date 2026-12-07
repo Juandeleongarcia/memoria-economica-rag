@@ -20,6 +20,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--fase',choices=['datos','documentos','todo'],default='todo');p.add_argument('--ids',nargs='+')
     p.add_argument('--base',type=Path,default=BASE_PREDETERMINADA);p.add_argument('--reconstruir',action='store_true')
+    p.add_argument('--integridad-completa',action='store_true',help='Verificar también todos los índices; siempre activo al reconstruir')
     args=p.parse_args();ruta=args.base.resolve()
     if not ruta.is_relative_to(RAIZ/'data/processed') and not ruta.is_relative_to(RAIZ/'.cache'):p.error('Base fuera de los directorios privados autorizados')
     if args.reconstruir and (args.ids or args.fase!='todo'):p.error('Reconstruir requiere corpus completo con --fase todo')
@@ -30,7 +31,7 @@ def main():
     inicio=time.perf_counter();run=uuid.uuid4().hex;resultados=[];errores=[]
     with bloqueo_escritura(final):
         db=conectar(ruta);inicializar(db);registrar_catalogo(db,m);norm=Normalizador(db,m)
-        db.execute("UPDATE ejecuciones_procesamiento SET estado='interrumpido',fin_utc=? WHERE estado='en_curso'",(ahora(),))
+        db.execute("UPDATE ejecuciones_procesamiento SET estado='interrumpido',fin_utc=? WHERE estado IN ('en_curso','validando')",(ahora(),))
         db.execute("UPDATE procesamientos SET estado='interrumpido',error_tipo='InterrupcionAnterior' WHERE estado='en_curso'")
         db.execute('INSERT INTO ejecuciones_procesamiento VALUES(?,?,NULL,?,?)',(run,ahora(),'en_curso',canonico(vars(args))))
         for f in m['fuentes']:
@@ -62,10 +63,22 @@ def main():
                 if isinstance(e,(FileNotFoundError,ValueError)) and any(x in str(e) for x in ('Hash de archivo','Archivo ausente')):
                     db.execute("UPDATE recursos SET estado_descarga='alterado' WHERE fuente_id=?",(f['id'],));retirar_documentos(db,f['id'])
                 r={'id':f['id'],'estado':'error','tipo':type(e).__name__,'detalle':str(e)[:300]};errores.append(r);print(canonico(r),flush=True)
-        db.execute('UPDATE ejecuciones_procesamiento SET fin_utc=?,estado=? WHERE ejecucion_id=?',(ahora(),'errores' if errores else 'completo',run))
+        db.execute("UPDATE ejecuciones_procesamiento SET estado='validando' WHERE ejecucion_id=?",(run,))
         norm.sincronizar_equivalencias(fuentes)
-        db.execute('PRAGMA wal_checkpoint(TRUNCATE)');integridad=db.execute('PRAGMA integrity_check').fetchone()[0];fk=list(db.execute('PRAGMA foreign_key_check'));db.close()
-        informe={'ejecucion':run,'fecha_utc':ahora(),'base':ruta.relative_to(RAIZ).as_posix(),'segundos':round(time.perf_counter()-inicio,3),'integridad':integridad,'errores_fk':len(fk),'resultados':resultados,'errores':errores}
+        metodo='integrity_check' if args.reconstruir or args.integridad_completa else 'quick_check'
+        if metodo=='integrity_check':db.execute('PRAGMA cache_size=-1048576')
+        etapa=metodo;inicio_validacion=time.perf_counter();ultimo_aviso=inicio_validacion
+        def avance():
+            nonlocal ultimo_aviso
+            t=time.perf_counter()
+            if t-ultimo_aviso>=20:print(canonico({'etapa':etapa,'segundos':round(t-inicio_validacion,1)}),flush=True);ultimo_aviso=t
+            return 0
+        db.set_progress_handler(avance,100000)
+        print(canonico({'etapa':metodo,'estado':'validando'}),flush=True)
+        db.execute('PRAGMA wal_checkpoint(TRUNCATE)');integridad=db.execute('PRAGMA '+metodo).fetchone()[0]
+        etapa='foreign_key_check';print(canonico({'etapa':etapa,'estado':'validando'}),flush=True);fk=list(db.execute('PRAGMA foreign_key_check'));db.set_progress_handler(None,0)
+        db.execute('UPDATE ejecuciones_procesamiento SET fin_utc=?,estado=? WHERE ejecucion_id=?',(ahora(),'errores' if errores or integridad!='ok' or fk else 'completo',run));db.close()
+        informe={'ejecucion':run,'fecha_utc':ahora(),'base':ruta.relative_to(RAIZ).as_posix(),'segundos':round(time.perf_counter()-inicio,3),'metodo_integridad':metodo,'integridad':integridad,'errores_fk':len(fk),'resultados':resultados,'errores':errores}
         guardar_json(RAIZ/'data/processed/ejecuciones'/f'{run}.json',informe)
         if args.reconstruir and not errores and integridad=='ok' and not fk:
             if final.exists():
