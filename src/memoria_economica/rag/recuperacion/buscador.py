@@ -99,6 +99,7 @@ def seleccionar_diversos(candidatos,top_k,max_por_documento=2,solapamiento_maxim
         clave=r['sha256_texto']
         if clave in huellas:
             huellas[clave]['referencias_adicionales'].append(r['referencia']);continue
+        if len(elegidos)>=top_k:continue
         if cuenta[r['documento_id']]>=max_por_documento:continue
         repetido=False
         for previo in elegidos:
@@ -107,7 +108,6 @@ def seleccionar_diversos(candidatos,top_k,max_por_documento=2,solapamiento_maxim
             if max(0,min(b,d)-max(a,c))/min(b-a,d-c)>solapamiento_maximo:repetido=True;break
         if repetido:continue
         r['referencias_adicionales']=[];elegidos.append(r);huellas[clave]=r;cuenta[r['documento_id']]+=1
-        if len(elegidos)>=top_k:break
     return elegidos
 
 
@@ -232,4 +232,6 @@ class Recuperador:
                 'suficiencia_factual':'pendiente de comprobar afirmaciones frente al contenido; ranking no garantiza evidencia',
                 'abstencion':None if resultados else 'No dispongo de evidencia suficiente para responder'},
             'configuracion':{'top_k':top_k,'candidatos_por_buscador':n,'rrf_k':self.config['rrf_k'],'diversidad_max_por_documento':self.config['max_por_documento']},
+            'metricas':{'semantica':'coseno: mayor es mejor','lexica':'BM25 de SQLite: menor es mejor',
+                'puntuacion_rrf':'suma de rangos recíprocos: mayor es mejor; no es probabilidad ni suficiencia'},
             'indice_id':self.meta['indice_id'] if self.meta and metodo!='lexica' else None}

@@ -42,6 +42,8 @@ class Recuperacion(unittest.TestCase):
         cs=[candidato(1,1,0,100,'a'),candidato(2,1,10,110,'b'),candidato(3,2,0,100,'a'),candidato(4,3,0,100,'c')]
         r=seleccionar_diversos(cs,3);self.assertEqual([x['fragmento_id'] for x in r],[1,4])
         self.assertEqual(r[0]['referencias_adicionales'],[{'documento_id':2}])
+        r=seleccionar_diversos(cs,1)
+        self.assertEqual(len(r),1);self.assertEqual(r[0]['referencias_adicionales'],[{'documento_id':2}])
 
 
 if __name__=='__main__':unittest.main()
