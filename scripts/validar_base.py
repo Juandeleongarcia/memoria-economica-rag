@@ -66,12 +66,14 @@ def validar(ruta=BASE_PREDETERMINADA):
       'fragmentos_fuera_limite':"SELECT fragmento_id FROM fragmentos_vigentes WHERE tokens>448 OR tokens<=0 LIMIT 10",
       'ocr_numerico_validado_indebidamente':"SELECT pagina_id FROM paginas WHERE cuantitativo_validado<>0 LIMIT 10",
       'documentos_sin_fuente':"SELECT documento_id FROM documentos WHERE fuente_id IS NULL LIMIT 10",
+      'ediciones_incompletas_activas':"SELECT p.fuente_id,p.estado FROM procesamientos p JOIN ediciones e USING(edicion_id) WHERE p.estado<>'completo' AND e.activo=1 LIMIT 10",
+      'referencias_fuera_pagina':"SELECT fp.fragmento_id FROM fragmentos_paginas fp JOIN paginas p USING(pagina_id) JOIN fragmentos f USING(fragmento_id) WHERE f.documento_id<>p.documento_id OR fp.inicio_en_pagina<0 OR fp.fin_en_pagina>length(p.texto_limpio) OR fp.fin_en_pagina<=fp.inicio_en_pagina LIMIT 10",
     }
     for nombre,sql in consultas.items():
         t=time.perf_counter();rows=[tuple(r) for r in db.execute(sql)];ok=rows==[('ok',)] if nombre=='integridad' else not rows;chequeos[nombre]={'correcto':ok,'resultados':rows};tiempos[nombre]=round(time.perf_counter()-t,3)
         if not ok:fallos.append(nombre)
         print(nombre,ok,tiempos[nombre],flush=True)
-    # Una muestra por perfil, más España pre-1960 y valores extremos de precisión.
+    # Extremos por perfil, además de muestras españolas y de precisión extensa.
     seleccion=[];perfiles=set()
     for fid,perfil in db.execute("SELECT DISTINCT s.fuente_id,json_extract(r.metadatos_json,'$.perfil') FROM series s JOIN recursos r USING(fuente_id) WHERE s.activo=1 ORDER BY s.fuente_id"):
         grupo=perfil or fid
@@ -80,6 +82,9 @@ def validar(ruta=BASE_PREDETERMINADA):
         for orden in ('ASC','DESC'):
             row=db.execute(f'''SELECT o.*,s.fuente_id,a.ruta_local,a.formato FROM observaciones_vigentes o JOIN series s USING(serie_id) JOIN archivos a USING(archivo_id) WHERE s.fuente_id=? ORDER BY o.periodo_inicio {orden},o.observacion_id LIMIT 1''',(fid,)).fetchone()
             if row:seleccion.append(dict(row))
+    for sql in ["s.territorio_id='ESP' AND o.periodo_inicio>='1900-01-01' AND o.periodo_inicio<'1960-01-01'", "length(o.valor_original)>24"]:
+        seleccion.extend(dict(r) for r in db.execute(f'''SELECT o.*,s.fuente_id,a.ruta_local,a.formato FROM observaciones_vigentes o JOIN series s USING(serie_id) JOIN archivos a USING(archivo_id) WHERE {sql} ORDER BY o.observacion_id LIMIT 4'''))
+    seleccion=list({r['observacion_id']:r for r in seleccion}.values())
     muestras=[]
     for r in seleccion:
         f=fs[r['fuente_id']]
@@ -89,14 +94,15 @@ def validar(ruta=BASE_PREDETERMINADA):
         except Exception as e:resultado={'observacion_id':r['observacion_id'],'fuente_id':r['fuente_id'],'correcto':False,'error_tipo':type(e).__name__}
         muestras.append(resultado)
     if not all(r['correcto'] for r in muestras):fallos.append('contraste_originales')
-    # Tokenización y huellas de una muestra determinista y de extremos.
-    frag=Fragmentador();ids={r[0] for r in db.execute('SELECT fragmento_id FROM fragmentos_vigentes WHERE fragmento_id%997=0 LIMIT 250')}
-    for orden in ('ASC','DESC'):
-        ids.update(r[0] for r in db.execute(f'SELECT fragmento_id FROM fragmentos_vigentes ORDER BY tokens {orden} LIMIT 8'))
-    errores_fragmentos=[]
-    for cid in ids:
-        r=db.execute('SELECT * FROM fragmentos WHERE fragmento_id=?',(cid,)).fetchone();entrada=json.loads(r['metadatos_json'])['entrada_e5']
-        if frag.contar(entrada)!=r['tokens'] or hashlib.sha256(r['texto'].encode()).hexdigest()!=r['sha256_texto']:errores_fragmentos.append(cid)
+    # Recuento exhaustivo, sin truncación, y deduplicación del input E5 por obra.
+    frag=Fragmentador();ids=set();entradas=set();duplicados=[];errores_fragmentos=[]
+    for r in db.execute('SELECT fragmento_id,documento_id,texto,tokens,sha256_texto,metadatos_json FROM fragmentos_vigentes'):
+        cid=r['fragmento_id'];ids.add(cid);entrada=json.loads(r['metadatos_json'])['entrada_e5'];clave=(r['documento_id'],hashlib.sha256(entrada.encode()).digest())
+        if clave in entradas:duplicados.append(cid)
+        entradas.add(clave)
+        if frag.contar(entrada)!=r['tokens'] or hashlib.sha256(r['texto'].encode()).hexdigest()!=r['sha256_texto'] or not entrada.endswith(r['texto']):errores_fragmentos.append(cid)
+        if len(ids)%10000==0:print('fragmentos_recotejados',len(ids),flush=True)
+    if duplicados:fallos.append('inputs_e5_duplicados_por_documento')
     if errores_fragmentos:fallos.append('huellas_tokens_fragmentos')
     originales={a['ruta_local']:a for f in m['fuentes'] if f['estado']=='descargada' for a in f.get('archivos',[])};errores_archivos=[]
     for path,a in originales.items():
@@ -104,7 +110,7 @@ def validar(ruta=BASE_PREDETERMINADA):
         if not p.is_file() or huella(p)!=a['sha256']:errores_archivos.append(path)
     if errores_archivos:fallos.append('hashes_originales')
     raw={p.relative_to(RAIZ).as_posix() for p in (RAIZ/'data/raw').rglob('*') if p.is_file() and p.name!='.gitkeep'}
-    informe={'fecha_utc':ahora(),'base':str(Path(ruta).relative_to(RAIZ)),'correcto':not fallos,'fallos':fallos,'chequeos':chequeos,'segundos_comprobaciones':tiempos,'muestras_celdas':muestras,'fragmentos_recotejados':len(ids),'errores_fragmentos':errores_fragmentos,'archivos_hash_verificados':len(originales),'errores_archivos':errores_archivos,'raw_no_registrados_en_manifiesto_actual':sorted(raw-set(originales)),'segundos_total':round(time.perf_counter()-inicio,3),'limite':'Muestras no equivalen a revisión humana de todas las celdas y tablas; las cifras PDF/OCR siguen sin validación cuantitativa.'}
+    informe={'fecha_utc':ahora(),'base':str(Path(ruta).relative_to(RAIZ)),'correcto':not fallos,'fallos':fallos,'chequeos':chequeos,'segundos_comprobaciones':tiempos,'muestras_celdas':muestras,'fragmentos_recotejados':len(ids),'errores_fragmentos':errores_fragmentos,'inputs_e5_duplicados':duplicados,'archivos_hash_verificados':len(originales),'errores_archivos':errores_archivos,'raw_no_registrados_en_manifiesto_actual':sorted(raw-set(originales)),'segundos_total':round(time.perf_counter()-inicio,3),'limite':'Las muestras tabulares no equivalen a revisión humana de todas las celdas y tablas; los tokens y hashes se comprueban en todos los fragmentos. Las cifras PDF/OCR siguen sin validación cuantitativa.'}
     guardar_json(RAIZ/'docs/validacion_sqlite.json',informe);db.close();print('VALIDACIÓN',informe['correcto'],informe['segundos_total']);return informe
 
 

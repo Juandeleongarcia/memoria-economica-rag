@@ -63,3 +63,16 @@ medidas por recurso, todavía no el cierre global. La caché de páginas llegó 
 último PDF; la preparación de fragmentos se ejecuta en paralelo con datos, sin
 segundo escritor SQLite. El motor reanuda los lotes confirmados después de los
 ajustes del lector. La activación de ediciones es atómica.
+
+## Reanudación del 07/12/2026
+
+No quedaban procesos Python activos. Se recuperaron 6.549.123 observaciones
+almacenadas; WID España estaba en el cursor 380.000, con su edición inactiva.
+No había ediciones incompletas activas. La carga completa reanuda esa entrada y
+reutiliza las cachés, sin repetir fuentes ya terminadas.
+
+Ya incorporados a la base principal: los 242 documentos, 78.411 fragmentos y la
+edición corregida de MPD (39.650 observaciones). Sigue la carga restante de WID.
+Pasan 51 pruebas locales. Se añade auditoría exhaustiva de tokens/hashes y una
+repetición real instrumentada para comprobar IDs y ausencia de escrituras de
+evidencia. Los resultados globales definitivos todavía están pendientes.

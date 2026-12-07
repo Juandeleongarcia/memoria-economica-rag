@@ -4,6 +4,8 @@ from __future__ import annotations
 import contextlib
 import json
 import sqlite3
+import shutil
+import uuid
 from pathlib import Path
 
 from ..ingesta.adquisicion import RAIZ, ahora, huella
@@ -98,7 +100,7 @@ def retirar_documentos(db,fuente_id):
     for r in db.execute('SELECT f.fragmento_id,f.sha256_texto,f.configuracion_fragmentador FROM fragmentos f JOIN documentos d USING(documento_id) WHERE d.fuente_id=? AND f.activo=1',(fuente_id,)).fetchall():
         db.execute('INSERT INTO cambios_fragmentos(fragmento_id,operacion,sha256_texto,configuracion_fragmentador,fecha_utc) VALUES(?,?,?,?,?)',(r[0],'baja',r[1],r[2],ahora()))
     db.execute('UPDATE fragmentos SET activo=0 WHERE activo=1 AND documento_id IN (SELECT documento_id FROM documentos WHERE fuente_id=?)',(fuente_id,))
-    db.execute('UPDATE documentos SET activo=0 WHERE fuente_id=?',(fuente_id,))
+    db.execute('UPDATE documentos SET activo=0 WHERE fuente_id=? AND activo=1',(fuente_id,))
 
 
 def registrar_archivos(db,fuente,verificar=True):
@@ -110,12 +112,27 @@ def registrar_archivos(db,fuente,verificar=True):
             p=(RAIZ/a['ruta_local']).resolve()
             if not p.is_relative_to(RAIZ/'data') or not p.is_file():raise ValueError('Archivo ausente o externo al corpus')
             if verificar and huella(p)!=a['sha256']:raise ValueError('Hash de archivo distinto del manifiesto')
+            registrado=p
+            if p.is_relative_to(RAIZ/'data/processed'):
+                # Los TXT/JSON derivados pueden reutilizar su nombre en una edición
+                # posterior. Su evidencia debe seguir apuntando a bytes inmutables.
+                registrado=RAIZ/'data/processed/archivos'/a['sha256'][:16]/p.name
+                registrado.parent.mkdir(parents=True,exist_ok=True)
+                if not registrado.exists():
+                    temporal=registrado.with_suffix(registrado.suffix+'.tmp-'+uuid.uuid4().hex)
+                    shutil.copyfile(p,temporal)
+                    if huella(temporal)!=a['sha256']:raise ValueError('Hash de archivo cambió durante la copia de procedencia')
+                    temporal.replace(registrado)
+                elif huella(registrado)!=a['sha256']:raise ValueError('Hash de archivo inmutable alterado')
+            ruta_registrada=registrado.relative_to(RAIZ).as_posix()
             existente=db.execute('SELECT archivo_id FROM archivos WHERE sha256=?',(a['sha256'],)).fetchone()
             aid=existente[0] if existente else entero_estable('archivo',a['sha256'])
             if not existente:
                 papel='original' if a['papel']=='original_descargado' else 'extraido' if a['papel']=='miembro_original_extraido' else 'transformado'
                 db.execute('''INSERT INTO archivos(archivo_id,fuente_id,sha256,ruta_local,formato,bytes,descargado_utc,url_descarga,url_resuelta,papel,metadatos_json)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?)''',(aid,fuente['id'],a['sha256'],a['ruta_local'],a['formato'],a['bytes'],fuente.get('fecha_descarga_utc',fuente.get('intento_utc',ahora())),fuente['url'],fuente.get('url_resuelta'),papel,canonico(a)))
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?)''',(aid,fuente['id'],a['sha256'],ruta_registrada,a['formato'],a['bytes'],fuente.get('fecha_descarga_utc',fuente.get('intento_utc',ahora())),fuente['url'],fuente.get('url_resuelta'),papel,canonico(a)))
+            elif registrado!=p:
+                db.execute('UPDATE archivos SET ruta_local=? WHERE archivo_id=?',(ruta_registrada,aid))
             db.execute('INSERT INTO archivos_procedencias VALUES(?,?,?,?,?,1) ON CONFLICT(fuente_id,ruta_original,sha256) DO UPDATE SET activo=1',(fuente['id'],aid,a['ruta_local'],a['sha256'],a['papel']))
             salida[a['ruta_local'].replace('\\','/')]=aid
             if a.get('derivado_de_sha256'):pendientes.append((aid,a['derivado_de_sha256']))

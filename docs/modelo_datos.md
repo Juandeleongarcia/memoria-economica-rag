@@ -1,8 +1,15 @@
-# Modelo relacional propuesto: SQLite, versión 1
+# Modelo relacional: SQLite, versión 5
 
-El DDL ejecutable está en `config/esquema_sqlite.sql`. Se ha probado exclusivamente
-en SQLite **en memoria**: todavía no existe una base económica persistente ni se
-ha importado el corpus. Las fixtures de pruebas no se guardan en `data/raw`.
+El DDL base está en `config/esquema_sqlite.sql` y las migraciones 002–005 en
+`config/migraciones`. Existe una base persistente en `data/processed` con cifras,
+páginas y fragmentos reales. Los resultados medidos se calculan separadamente del
+inventario de descargas. Las fixtures se aíslan en `.cache`, fuera del corpus.
+
+La implementación y los comandos están en `construccion_sqlite.md`. Se añaden al
+modelo inicial `recursos`, `archivos_procedencias`, `denominaciones_territorios`,
+`codigos_indicadores`, alias, `metadatos_series`/`contenidos_metadatos`, ediciones
+activas, ejecuciones/checkpoints, incidencias, páginas, enlaces de páginas y la cola
+de cambios para futuros consumidores vectoriales. No se crean vectores en esta fase.
 
 ## Grano y relaciones
 
@@ -70,10 +77,9 @@ revisión las series de distintas instituciones o las revisiones de una misma se
 
 ## Precisión, faltantes y procedencia
 
-`valor_decimal` guarda decimal canónico como TEXT. La futura ingesta deberá
+`valor_decimal` guarda decimal canónico como TEXT. La ingesta implementada permite
 validarlo con `Decimal`, rechazar NaN/infinito y conservar `valor_original` y flags.
-Así no se pierden dígitos por el almacenamiento REAL de SQLite. Esta validación de
-producción todavía no existe. No se admitirá ejecutar `SUM(valor_decimal)` o
+Así no se pierden dígitos por el almacenamiento REAL de SQLite. No se admite ejecutar `SUM(valor_decimal)` o
 `CAST(... AS REAL)` como cálculo exacto: los cálculos usarán Decimal o una política
 numérica documentada y probada. `NULL` es ausencia; `"0"` sigue siendo un valor.
 
@@ -83,9 +89,10 @@ sus fragmentos referenciarán página y offsets o líneas del TXT derivado. Las
 referencias HTML conservarán también la URL y el hash del HTML original y la versión
 del extractor. Las fuentes múltiples no se resuelven eligiendo silenciosamente una.
 
-La tabla de archivos deduplica contenidos por hash. Para representar un mismo
-metadato distribuido en varios ZIP, la futura carga conservará las relaciones de
-procedencia del manifiesto en metadatos JSON; no se crearán observaciones duplicadas.
+La tabla de archivos deduplica contenidos por hash. `archivos_procedencias` conserva
+las rutas y fuentes de un mismo metadato distribuido en varios ZIP. Los derivados
+TXT/JSON con nombre reutilizable tienen copia inmutable por hash, sin reemplazar
+la evidencia de una edición anterior. No se crean observaciones duplicadas.
 La política de archivos/ediciones será inmutable una vez usados como evidencia;
 se generarán nuevas ediciones en lugar de cambiar la fuente de una fila existente.
 
@@ -100,9 +107,9 @@ posteriormente con manifiesto y publicación atómica de versiones.
 
 Las pruebas verifican ejecución íntegra del DDL, referencias inválidas, unicidad,
 incompatibilidad de fuentes, ceros frente a ausencias, preservación de precisión
-decimal y actualización/borrado de FTS5. No validan aún una carga económica real.
-La comprobación de formatos de fecha, intervalos, compatibilidad económica,
-clasificación observación/previsión y conversiones pertenece a la futura ingesta.
+decimal y actualización/borrado de FTS5, además de revisiones, interrupciones,
+reactivación y cálculos. La validación real contrasta celdas originales, integridad,
+referencias y tokens. No se realizan conversiones económicas automáticas.
 
 La futura aplicación consultará exclusivamente la copia local, con consultas
 parametrizadas y permisos de solo lectura para recuperación. El esquema no autoriza

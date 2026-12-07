@@ -28,11 +28,13 @@ def normalizar_nombre(texto: str) -> str:
 
 class ValorInvalido(ValueError):pass
 
+MARCADORES_AUSENTES={'','..','...','…','na','n/a','n.a.','no data','not available','unavailable','missing','nan','none','null',':','-','?'}
+
 
 def decimal_original(valor,locale: str = 'en') -> tuple[str | None,str]:
     original='' if valor is None else str(valor)
     s=original.strip().replace('\u2212','-').replace('\u00a0','')
-    if s.casefold() in {'','..','...','…','na','n/a','nan','none','null',':','-'}:return None,original
+    if s.casefold() in MARCADORES_AUSENTES:return None,original
     if isinstance(valor,bool):raise ValorInvalido('Booleano fuera de una serie de eventos explícita')
     if locale=='es' and ',' in s:s=s.replace('.','').replace(',','.')
     try:

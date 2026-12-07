@@ -16,7 +16,7 @@ from pypdf.constants import UserAccessPermissions
 from ..ingesta.adquisicion import RAIZ,ahora,guardar_json
 from ..ingesta.documental import evidencia_textual,texto_apto
 from ..ingesta.matriz import etiquetas
-from .base import registrar_archivos,transaccion,retirar_documentos
+from .base import registrar_archivos,transaccion,retirar_documentos,bloqueo_escritura
 from .economia import huella_entrada,incidencia
 from .fragmentacion import fragmentador_local
 from .tipos import canonico,entero_estable,identidad
@@ -27,6 +27,33 @@ DIRECTORIO_CACHE_DOCUMENTOS=RAIZ/'data/processed/cache_documentos'
 
 
 def sha(texto):return hashlib.sha256(texto.encode()).hexdigest()
+
+
+def paginas_pdf(pdf):
+    cache=RAIZ/'data/processed/cache_paginas'/pdf['sha256']/f'{VERSION_EXTRACCION}.jsonl'
+    cache.parent.mkdir(parents=True,exist_ok=True)
+    with bloqueo_escritura(cache):
+        reader=PdfReader(RAIZ/pdf['ruta_local'])
+        if reader.is_encrypted:
+            permisos=reader.user_access_permissions
+            if permisos is None or not permisos & UserAccessPermissions.EXTRACT or getattr(reader,'are_permissions_valid',None) is False:raise ValueError('PDF sin permiso de copia verificable')
+        paginas=[];validos=0
+        if cache.exists():
+            with cache.open('rb') as s:
+                for linea in s:
+                    try:p=json.loads(linea)
+                    except (json.JSONDecodeError,UnicodeDecodeError):break
+                    if p.get('numero')!=len(paginas)+1 or len(paginas)>=len(reader.pages):break
+                    if p.get('sha256_texto') and p['sha256_texto']!=sha(p['texto']):break
+                    paginas.append(p);validos+=len(linea)
+            with cache.open('r+b') as s:s.truncate(validos)
+        with cache.open('ab') as s:
+            for n in range(len(paginas),len(reader.pages)):
+                try:p={'numero':n+1,'texto':reader.pages[n].extract_text() or '', 'metodo':'pypdf '+version('pypdf'),'estado':'pendiente'}
+                except Exception as e:p={'numero':n+1,'texto':'','metodo':'pypdf '+version('pypdf'),'estado':'error','error_tipo':type(e).__name__}
+                p['sha256_texto']=sha(p['texto']);s.write((canonico(p)+'\n').encode());s.flush();paginas.append(p)
+        pm=reader.metadata or {};meta={'pdf_metadata':{str(k):str(v)[:2000] for k,v in pm.items()},'ocr':False}
+    return paginas,meta
 
 
 def extraer(f):
@@ -45,23 +72,7 @@ def extraer(f):
         original_html=next((x for x in f['archivos'] if x['papel']=='original_descargado' and x['formato']=='HTML'),None)
         if original_html:meta['html_editorial']=metadatos_html(RAIZ/original_html['ruta_local'])
     else:
-        cache=RAIZ/'data/processed/cache_paginas'/pdf['sha256']/f'{VERSION_EXTRACCION}.jsonl';cache.parent.mkdir(parents=True,exist_ok=True);paginas=[];validos=0
-        if cache.exists():
-            with cache.open('rb') as s:
-                for linea in s:
-                    try:p=json.loads(linea);paginas.append(p);validos+=len(linea)
-                    except (json.JSONDecodeError,UnicodeDecodeError):break
-            with cache.open('r+b') as s:s.truncate(validos)
-        reader=PdfReader(RAIZ/pdf['ruta_local'])
-        if reader.is_encrypted:
-            permisos=reader.user_access_permissions
-            if permisos is None or not permisos & UserAccessPermissions.EXTRACT or getattr(reader,'are_permissions_valid',None) is False:raise ValueError('PDF sin permiso de copia verificable')
-        pm=reader.metadata or {};meta={'pdf_metadata':{str(k):str(v)[:2000] for k,v in pm.items()},'ocr':False}
-        with cache.open('ab') as s:
-            for n in range(len(paginas),len(reader.pages)):
-                try:p={'numero':n+1,'texto':reader.pages[n].extract_text() or '', 'metodo':'pypdf '+version('pypdf'),'estado':'pendiente'}
-                except Exception as e:p={'numero':n+1,'texto':'','metodo':'pypdf '+version('pypdf'),'estado':'error','error_tipo':type(e).__name__}
-                s.write((canonico(p)+'\n').encode());s.flush();paginas.append(p)
+        paginas,meta=paginas_pdf(pdf)
     excluidas=set(f.get('control_calidad',{}).get('paginas_excluidas_revision',[]))
     bordes=Counter()
     def lineas(p):return [x.strip() for x in p['texto'].splitlines() if x.strip()]

@@ -12,7 +12,7 @@ from .lectores import leer
 from .tipos import canonico,decimal_original,entero_estable,identidad,periodo_original,ValorInvalido
 
 VERSION='economia-1'
-REVISIONES={'boe_millennium':2,'mpd_2023':3,'etd_2023':3,'etd_historico':2,'fred':2,'gmd':2,'banco_mundial_zip':2,'jst_r6':2}
+REVISIONES={'boe_millennium':2,'mpd_2023':4,'etd_2023':3,'etd_historico':2,'fred':2,'gmd':2,'banco_mundial_zip':2,'jst_r6':2}
 LOTE=10000
 
 
@@ -112,7 +112,8 @@ def cargar(db,f,fuentes,norm,ejecucion,limite_lotes=None):
         return {'id':fid,'estado':'completo','registros':contados,'descartes':dict(descartes),'segundos':round(time.perf_counter()-inicio,3)}
     except BaseException as e:
         db.rollback()
-        with transaccion(db):db.execute("UPDATE procesamientos SET estado='interrumpido',error_tipo=?,actualizado_utc=? WHERE fuente_id=? AND etapa='datos' AND huella_entrada=?",(type(e).__name__,ahora(),fid,h))
+        estado_error='interrumpido' if isinstance(e,(KeyboardInterrupt,InterruptedError)) else 'error'
+        with transaccion(db):db.execute("UPDATE procesamientos SET estado=?,error_tipo=?,actualizado_utc=? WHERE fuente_id=? AND etapa='datos' AND huella_entrada=?",(estado_error,type(e).__name__,ahora(),fid,h))
         # Los diccionarios no deben recordar INSERT revertidos por un fallo.
         norm.codigos.clear();norm.unidades.clear();norm.claves_unidades.clear()
         norm.territorios={k:v for k,v in norm.territorios.items() if isinstance(k,str)}

@@ -56,11 +56,17 @@ def tabla_simple(f):
             yield Registro(t,p,codigo,valor,a['ruta_local'],{'hoja':hoja,'fila':n,'columna':nombre.split(' | ')[-1] if fid=='etd_2023' else codigo},nombre=etiqueta_nativa if fid=='etd_2023' else nombre,nombre_territorio=r.get('country',''),unidad=u,dimensiones=dims,flags=flags,estado=estado,metadatos={'referencia_metodologia':'mpd_metadatos' if fid=='mpd_2023' else 'jst_documentacion; páginas 6–7 y notas por país' if fid=='jst_r6' else 'ETD Notes, metadata rows 19–21; native values, no conversion'})
     if fid=='mpd_2023':
         it=filas(RAIZ/a['ruta_local'],'Regional data');next(it);_,cab=next(it)
-        u=interpretar_unidad('Real GDP per capita, PPP 2011 international $',precios='constantes',anio_base=2011,anio_ppa=2011)
+        ugdp=interpretar_unidad('Real GDP per capita, PPP 2011 international $',precios='constantes',anio_base=2011,anio_ppa=2011)
+        upop=interpretar_unidad('Population, thousands of persons')
         for n,row in it:
             if not row or not row[0] or not re.fullmatch(r'\d{4}',row[0]):continue
-            for c in range(1,min(len(cab),len(row))):
-                if cab[c] and row[c] is not None:yield Registro('MPD_REGION:'+cab[c],row[0],'gdppc',row[c],a['ruta_local'],{'hoja':'Regional data','fila':n,'columna':c+1},nombre='PIB real por habitante',nombre_territorio=cab[c],unidad=u,dimensiones={'agregacion':'Regional GDPpc based on all available estimates, native MPD'},estado='no_clasificado')
+            for c in list(range(1,10))+list(range(11,20)):
+                if c>=len(row) or row[c] is None:continue
+                es_pop=c>=11;world=c in {9,19};codigo='pop' if es_pop else 'gdppc'
+                # La hoja presenta PIBpc y población en bloques horizontales.
+                # Una cabecera regional repetida no convierte población en PIBpc.
+                nombre='World' if world else cab[c-10] if es_pop else cab[c]
+                yield Registro('WLD' if world else 'MPD_REGION:'+nombre,row[0],codigo,row[c],a['ruta_local'],{'hoja':'Regional data','fila':n,'columna':c+1},nombre='Población' if es_pop else 'PIB real por habitante',nombre_territorio='World' if world else cab[c],unidad=upop if es_pop else ugdp,dimensiones={'agregacion':'Based on all available estimates, native MPD'},estado='no_clasificado',metadatos={'bloque':'Regional Population' if es_pop else 'Regional GDPpc','cabecera_original':cab[c] if c<len(cab) else None,'referencia':'Regional data, rows 1–2'})
 
 
 def hfs(f):

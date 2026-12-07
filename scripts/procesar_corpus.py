@@ -35,7 +35,12 @@ def main():
         db.execute('INSERT INTO ejecuciones_procesamiento VALUES(?,?,NULL,?,?)',(run,ahora(),'en_curso',canonico(vars(args))))
         for f in m['fuentes']:
             if args.ids and f['id'] not in args.ids:continue
-            if f['estado']!='descargada' or f.get('control_calidad',{}).get('cuarentena_datos'):continue
+            if f['estado']!='descargada':continue
+            if f.get('control_calidad',{}).get('cuarentena_datos'):
+                # Registrar procedencia no autoriza a interpretar ni activar sus cifras.
+                registrar_archivos(db,f)
+                db.execute("INSERT OR IGNORE INTO procesamientos(fuente_id,etapa,huella_entrada,version_procesador,estado,ejecucion_id,actualizado_utc,descartes_json) VALUES(?,'datos',?,'exclusion-1','excluido',?,?,?)",(f['id'],huella_entrada(f,'datos'),run,ahora(),canonico(f['control_calidad'])))
+                continue
             fase='datos' if f['tipo']=='cuantitativa' else 'documentos' if f['tipo'] in {'documental','documental_metodologica'} else None
             if not fase:
                 try:

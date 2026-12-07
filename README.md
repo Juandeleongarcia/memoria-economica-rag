@@ -15,7 +15,11 @@ con texto utilizable según los controles actuales. Las alternativas OCR están
 revisadas por muestras; una tabla en cuarentena permanece excluida del uso.
 Véanse el [cierre del refuerzo histórico](docs/refuerzo_historico.md) y la
 [matriz de cobertura](docs/matriz_cobertura.md).
-No se ha cargado aún SQLite ni creado índices o descargado modelos de embeddings.
+SQLite ya es persistente y contiene series económicas, páginas y fragmentos con
+procedencia. La actualización incremental, las consultas parametrizadas y los
+cálculos Decimal están implementados. FTS5 indexa los textos locales. Solo se ha
+preparado el vocabulario de E5 para medir tokens: no hay pesos, embeddings ni FAISS.
+Los contratos y comandos están en [construcción SQLite](docs/construccion_sqlite.md).
 El cliente Groq utiliza un único GPT-OSS 120B y está probado con cuatro consultas
 reales; las cuotas observadas y las publicadas se distinguen en `docs/groq.md`.
 Repositorio privado: [memoria-economica-rag](https://github.com/Juandeleongarcia/memoria-economica-rag).
@@ -57,7 +61,9 @@ trabajoRAGjuan/
 ├── config/
 │   ├── configuracion.toml       # Configuración pública; único LLM seleccionado
 │   ├── fuentes.json             # Catálogo reproducible y licencias
-│   └── esquema_sqlite.sql       # Esquema propuesto, probado en memoria
+│   ├── esquema_sqlite.sql       # DDL base
+│   ├── migraciones/             # Evolución reproducible del esquema
+│   └── tokenizador_e5.json      # Revisión, hash y límites de chunking
 ├── frontend/
 │   ├── README.md                # Alcance y responsabilidades del navegador
 │   ├── css/                     # Estilos futuros
@@ -66,7 +72,7 @@ trabajoRAGjuan/
 ├── data/
 │   ├── manifests/fuentes.json   # Procedencia, estado, fechas y hashes sin datos
 │   ├── raw/                     # Originales reales; excluidos de Git
-│   └── processed/textos/        # TXT extraídos de HTML; excluidos de Git
+│   └── processed/               # SQLite, textos, OCR y cachés privados
 ├── docs/
 │   ├── arquitectura.md          # Diseño y cambio de tecnología
 │   ├── entorno.md               # Dependencias y alcance de las pruebas
@@ -83,7 +89,12 @@ trabajoRAGjuan/
 │   ├── comprobar_http_local.py
 │   ├── adquirir_fuentes.py      # Descarga explícita, separada del asistente
 │   ├── auditar_fuentes.py       # Validación local y cobertura calculada
-│   └── verificar_groq.py        # Catálogo y pruebas reales con flags explícitos
+│   ├── verificar_groq.py        # Catálogo y pruebas reales con flags explícitos
+│   ├── procesar_corpus.py       # Actualización/reconstrucción local
+│   ├── validar_base.py          # Integridad, celdas y todos los tokens
+│   ├── verificar_idempotencia.py
+│   ├── ejemplos_consultas.py
+│   └── cobertura_sqlite.py      # Cobertura incorporada, distinta de descargas
 ├── src/memoria_economica/
 │   ├── backend/
 │   │   └── app.py               # API mínima: GET /api/salud
@@ -103,6 +114,25 @@ no debe modificarse. Los módulos de `rag` reservan sus responsabilidades; `rag/
 ya implementa adquisición, validación de formatos y auditoría de cobertura.
 El frontend aún no contiene HTML, CSS ni JavaScript de la aplicación. Plotly.js está
 acordado pero no descargado ni integrado; no se necesita npm en esta fase.
+
+## Construir o actualizar la base local
+
+Con los originales del manifiesto y el vocabulario ya disponibles, sin red:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\procesar_corpus.py
+.\.venv\Scripts\python.exe scripts\validar_base.py
+.\.venv\Scripts\python.exe scripts\verificar_idempotencia.py
+.\.venv\Scripts\python.exe scripts\cobertura_sqlite.py
+.\.venv\Scripts\python.exe scripts\ejemplos_consultas.py
+```
+
+El primer comando reanuda checkpoints y activa cada edición cuando termina.
+`--reconstruir` construye una base temporal, comprueba integridad y conserva un
+respaldo antes de sustituir la vigente. La adquisición sigue siendo independiente;
+no se descargan fuentes al preguntar ni al actualizar SQLite. Los archivos que
+no coinciden con el manifiesto se rechazan. Véanse las condiciones y límites en
+[construcción SQLite](docs/construccion_sqlite.md).
 
 ## Utilizar el entorno preparado
 

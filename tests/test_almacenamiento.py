@@ -59,5 +59,36 @@ class Persistencia(unittest.TestCase):
             self.assertEqual([r['periodo_original'] for r in c.serie(sid,'2020Q2','2020Q3')],['2020Q2','2020Q3'])
             self.assertEqual(c.punto(sid,'2020Q2')['valor_decimal'],'2')
 
+    def test_conflicto_no_activa_edicion(self):
+        rs=[Registro('ESP','1900','PIB_PRUEBA',v,'prueba.csv',{'fila':i}) for i,v in enumerate(['1','2'])]
+        with self.assertRaises(ValueError):self.ejecutar(rs)
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observaciones_vigentes').fetchone()[0],0)
+        self.assertEqual(self.db.execute("SELECT estado FROM procesamientos WHERE fuente_id='prueba'").fetchone()[0],'error')
+
+    def test_mpd_bloques_regionales_con_unidades_distintas(self):
+        from openpyxl import Workbook
+        from memoria_economica.rag.almacenamiento.lectores_libros import tabla_simple
+        p=Path(self.tmp.name)/'mpd_fixture.xlsx';w=Workbook();h=w.active;h.title='Full data';h.append(['countrycode','country','region','year','gdppc','pop']);h.append(['ESP','Spain','Western Europe',1900,100,10]);h=w.create_sheet('Regional data')
+        r=[None]*20;r[1]='Regional GDPpc';r[9]='World GDP pc';r[11]='Regional Population';h.append(r)
+        r=[None]*20;r[1]=r[11]='East Asia';r[19]='World Population';h.append(r)
+        r=[None]*20;r[0]=1900;r[1]=123.456;r[9]=140;r[11]=2000;r[19]=3000;h.append(r);w.save(p);w.close()
+        datos=list(tabla_simple({'id':'mpd_2023','archivos':[{'ruta_local':p.relative_to(RAIZ).as_posix()}]}))
+        region=[r for r in datos if r.territorio=='MPD_REGION:East Asia'];self.assertEqual({r.codigo for r in region},{'gdppc','pop'})
+        self.assertEqual(next(r for r in region if r.codigo=='pop').valor,'2000')
+        self.assertEqual(next(r for r in region if r.codigo=='pop').unidad['magnitud'],'personas')
+        self.assertEqual({r.codigo for r in datos if r.territorio=='WLD'},{'gdppc','pop'})
+
+    def test_derivados_mismo_nombre_conservan_bytes_de_ambas_ediciones(self):
+        import hashlib
+        from memoria_economica.rag.almacenamiento.base import registrar_archivos
+        raiz=Path(self.tmp.name);p=raiz/'data/processed/textos/fixture.txt';p.parent.mkdir(parents=True);rutas=[]
+        with patch('memoria_economica.rag.almacenamiento.base.RAIZ',raiz):
+            for contenido in (b'Original de prueba, primera edicion',b'Original de prueba, segunda edicion'):
+                p.write_bytes(contenido);a={'ruta_local':'data/processed/textos/fixture.txt','sha256':hashlib.sha256(contenido).hexdigest(),'bytes':len(contenido),'formato':'TXT','papel':'texto_extraido_html_sin_resumen'}
+                f={**self.f,'archivos':[a]};ids=registrar_archivos(self.db,f);aid=ids[a['ruta_local']];rutas.append(raiz/self.db.execute('SELECT ruta_local FROM archivos WHERE archivo_id=?',(aid,)).fetchone()[0])
+            p.write_bytes(b'Modificacion sin actualizar el manifiesto')
+            with self.assertRaises(ValueError):registrar_archivos(self.db,f)
+        self.assertNotEqual(rutas[0],rutas[1]);self.assertIn(b'primera',rutas[0].read_bytes());self.assertIn(b'segunda',rutas[1].read_bytes())
+
 
 if __name__=='__main__':unittest.main()

@@ -206,3 +206,12 @@ ningún idioma ni modelo. El extractor alternativo pdfplumber 0.11.9 / pdfminer.
 versiones se registran en el manifiesto. El script opcional exige un intérprete
 con esas bibliotecas y un PDF local del proyecto, nunca lee credenciales ni red.
 La portabilidad de este OCR a otros sistemas no está comprobada.
+
+## Construcción SQLite y documental
+
+Se declara directamente `tokenizers==0.23.3`, que ya estaba instalado como
+transitiva: 18 dependencias directas declaradas y 70 versiones en el lock, sin
+instalar nuevas bibliotecas en esta fase. Se reutiliza Python 3.13.7 y SQLite
+3.50.4 del entorno del proyecto. El tokenizador E5 fijado es vocabulario, sin pesos
+ni inferencia. Las pruebas se ejecutan con TMP/TEMP dentro de `.cache` cuando el
+temporal del sandbox de Windows no permite escribir. No se modifica Python global.

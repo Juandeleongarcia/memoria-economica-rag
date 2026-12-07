@@ -64,6 +64,7 @@ def resumen(observaciones):
     if not datos:raise EvidenciaInsuficiente('no hay valores numéricos')
     for o in datos[1:]:compatibles(datos[0],o)
     with localcontext() as ctx:
+        ctx.rounding=ROUND_HALF_EVEN
         ctx.prec=max(50,max(len(_valor(o).as_tuple().digits)+abs(_valor(o).adjusted()) for o in datos)+len(str(len(datos)))+20)
         minimo=min(datos,key=_valor);maximo=max(datos,key=_valor);media=sum((_valor(o) for o in datos),Decimal(0))/len(datos)
         return {'n':len(datos),'inicial':referencia(datos[0]),'final':referencia(datos[-1]),'minimo':referencia(minimo),'maximo':referencia(maximo),'media_decimal':str(media),'unidad':datos[0]['unidad'],'precision_decimal':ctx.prec,'referencias':[referencia(o) for o in datos],'advertencia':'Media aritmética no ponderada de observaciones; no es una agregación territorial ni temporal.'}
@@ -93,7 +94,7 @@ def capitalizar_tasas(observaciones):
     if f!='A':raise SeriesIncompatibles('Composición inicial restringida a tasas anuales; no capitalizar variaciones interanuales mensuales')
     if periodos_ausentes(observaciones,observaciones[0]['periodo_original'],observaciones[-1]['periodo_original'],f):raise EvidenciaInsuficiente('faltan tasas intermedias')
     with localcontext() as ctx:
-        ctx.prec=80;producto=Decimal(1)
+        ctx.prec=80;ctx.rounding=ROUND_HALF_EVEN;producto=Decimal(1)
         for o in observaciones:
             v=_valor(o)
             if v < -100:raise SeriesIncompatibles('Tasa inferior a -100%')
