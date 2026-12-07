@@ -215,3 +215,18 @@ instalar nuevas bibliotecas en esta fase. Se reutiliza Python 3.13.7 y SQLite
 3.50.4 del entorno del proyecto. El tokenizador E5 fijado es vocabulario, sin pesos
 ni inferencia. Las pruebas se ejecutan con TMP/TEMP dentro de `.cache` cuando el
 temporal del sandbox de Windows no permite escribir. No se modifica Python global.
+
+## Recuperación semántica e híbrida
+
+La fase posterior reutiliza las mismas 18 dependencias directas y el lock de
+70 paquetes: no instala bibliotecas adicionales. Se descargan explícitamente los
+pesos safetensors y archivos de configuración de E5 a `models/`, excluidos de Git.
+La revisión coincide con el tokenizador de la fase anterior. Sentence Transformers
+6.3.0, Transformers 5.24.1, PyTorch 2.15.0+cpu y FAISS CPU 1.16.0 ejecutan
+inferencia y persistencia reales. Los resultados están en `rendimiento_e5.json`,
+`comprobacion_modelo_e5.json` y `estado_recuperacion.md`.
+
+La memoria se mide con `GetProcessMemoryInfo` de Windows mediante ctypes, sin
+añadir psutil. Son working set y pico del proceso, no memoria total del equipo.
+Las latencias frías, las pruebas concurrentes con la carga y las búsquedas calientes
+deben interpretarse por separado. La IO de FAISS usa callbacks para rutas Unicode.

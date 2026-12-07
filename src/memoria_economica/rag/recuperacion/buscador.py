@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import json
 import time
 import sqlite3
+import math
 
 import faiss
 
@@ -27,8 +28,11 @@ class Filtros:
     conservar_desconocidos:bool=True
 
     def __post_init__(self):
+        if any(v is not None and type(v) is not int for v in (self.desde,self.hasta)):raise ValueError('Los años deben ser enteros')
         if self.desde is not None and self.hasta is not None and self.desde>self.hasta:raise ValueError('Intervalo invertido')
-        if any(isinstance(v,str) for v in (self.idiomas,self.fuentes,self.territorios,self.temas)):raise ValueError('Filtros de lista deben ser tuplas/listas, no un string')
+        for valores in (self.idiomas,self.fuentes,self.territorios,self.temas):
+            if not isinstance(valores,(tuple,list)) or len(valores)>100 or any(not isinstance(v,str) or not v.strip() or len(v)>200 for v in valores):
+                raise ValueError('Filtros deben ser listas acotadas de textos no vacíos')
 
 
 PAISES={'spain':'espana','esp':'espana','united states':'eeuu','estados unidos':'eeuu','usa':'eeuu','us':'eeuu',
@@ -76,7 +80,7 @@ def admite(doc,filtro):
 
 
 def fusion_rrf(semanticos,lexicos,k=60,peso_semantico=1.0,peso_lexico=1.0):
-    if k<=0 or min(peso_semantico,peso_lexico)<0 or peso_semantico+peso_lexico==0:raise ValueError('Parámetros RRF inválidos')
+    if not all(math.isfinite(v) for v in (k,peso_semantico,peso_lexico)) or k<=0 or min(peso_semantico,peso_lexico)<0 or peso_semantico+peso_lexico==0:raise ValueError('Parámetros RRF inválidos')
     fusion={}
     for nombre,lista,peso in [('semantica',semanticos,peso_semantico),('lexica',lexicos,peso_lexico)]:
         vistos=set()
@@ -181,7 +185,7 @@ class Recuperador:
         if metodo not in ('semantica','lexica','hibrida'):raise ValueError('Método desconocido')
         if not isinstance(consulta,str) or not consulta.strip() or len(consulta)>6000 or '\x00' in consulta:raise ValueError('Consulta vacía o inválida')
         top_k=top_k if top_k is not None else self.config['top_k'];n=candidatos if candidatos is not None else self.config['candidatos_por_buscador']
-        if not 1<=top_k<=50 or not top_k<=n<=400:raise ValueError('top_k/candidatos fuera de rango')
+        if type(top_k) is not int or type(n) is not int or not 1<=top_k<=50 or not top_k<=n<=400:raise ValueError('top_k/candidatos fuera de rango')
         t0=time.perf_counter();permitidos,desconocidos=self._elegibles(filtros or Filtros());tiempos={};sem=[];lex=[];expansion={}
         if metodo!='lexica':
             t=time.perf_counter();self._vectorial();tiempos['preparacion_vectorial_ms']=(time.perf_counter()-t)*1000

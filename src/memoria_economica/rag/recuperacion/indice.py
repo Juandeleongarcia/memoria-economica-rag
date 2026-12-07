@@ -147,11 +147,16 @@ def actualizar(base=BASE_PREDETERMINADA,directorio=DIRECTORIO,lote=16,hilos=4,
             # Si el proceso murió tras activar archivos pero antes del cursor, reparar solo el cursor.
             with bloqueo_escritura(base):
                 db=conectar(base)
-                with transaccion(db):
-                    db.execute('''INSERT INTO consumidores_indices VALUES(?,?,?,?) ON CONFLICT(consumidor) DO UPDATE SET
-                        ultimo_cambio_id=excluded.ultimo_cambio_id,revision_modelo=excluded.revision_modelo,metadatos_json=excluded.metadatos_json''',
-                        ('e5-'+clave,meta['ultimo_cambio_id'],conf['revision'],canonico({'indice_id':activa['indice_id'],'snapshot_sha256':meta['snapshot_sha256']})))
-                db.close()
+                try:
+                    comprobar_vigencia(db,activa,clave)
+                    esperado=(meta['ultimo_cambio_id'],conf['revision'],canonico({'indice_id':activa['indice_id'],'snapshot_sha256':meta['snapshot_sha256']}))
+                    previo=db.execute('SELECT ultimo_cambio_id,revision_modelo,metadatos_json FROM consumidores_indices WHERE consumidor=?',('e5-'+clave,)).fetchone()
+                    if previo is None or tuple(previo)!=esperado:
+                        with transaccion(db):
+                            db.execute('''INSERT INTO consumidores_indices VALUES(?,?,?,?) ON CONFLICT(consumidor) DO UPDATE SET
+                                ultimo_cambio_id=excluded.ultimo_cambio_id,revision_modelo=excluded.revision_modelo,metadatos_json=excluded.metadatos_json''',
+                                ('e5-'+clave,*esperado))
+                finally:db.close()
             return {'estado':'sin_cambios','generados':0,'fragmentos':meta['fragmentos'],'indice_id':activa['indice_id'],'segundos':round(time.perf_counter()-inicio,3)}
         cache=abrir_cache(carpeta_cache/'embeddings.sqlite3')
         cache.execute('ATTACH DATABASE ? AS objetivo',(str(snap),))

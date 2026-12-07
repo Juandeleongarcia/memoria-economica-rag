@@ -12,6 +12,7 @@ class Recuperacion(unittest.TestCase):
         self.assertAlmostEqual(r[0]['puntuacion_rrf'],1/61+1/62)
         self.assertEqual(len(fusion_rrf(sem+sem,lex)),3)
         with self.assertRaises(ValueError):fusion_rrf(sem,lex,k=0)
+        with self.assertRaises(ValueError):fusion_rrf(sem,lex,k=float('nan'))
 
     def test_filtros_no_inventan_metadata_ausente(self):
         d={'fuente_id':'tecnica','idioma':'en','cobertura_desde':None,'cobertura_hasta':None,'geografia':[],'metadata':{}}
@@ -27,6 +28,7 @@ class Recuperacion(unittest.TestCase):
         d['geografia']=['Europa'];self.assertTrue(admite(d,Filtros(territorios=('territorio no catalogado',)))[0])
         with self.assertRaises(ValueError):Filtros(desde=2000,hasta=1900)
         with self.assertRaises(ValueError):Filtros(fuentes='tecnica')
+        with self.assertRaises(ValueError):Filtros(desde='1959')
 
     def test_alias_bilingues_y_operadores_como_texto(self):
         expresion,_=consulta_fts('¿Qué fue la Gran Depresión?');self.assertIn('"great depression"',expresion)

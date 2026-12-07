@@ -3,6 +3,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+import sqlite3
 from pathlib import Path
 from unittest.mock import patch
 
@@ -99,6 +100,14 @@ class IndiceIncremental(unittest.TestCase):
         self.db.execute("INSERT INTO cambios_fragmentos SELECT NULL,fragmento_id,'baja',sha256_texto,configuracion_fragmentador,? FROM fragmentos",(ahora(),))
         r=self.actualizar();self.assertEqual(r['fragmentos'],0);self.assertEqual(r['generados'],0)
         _,p=leer_activo(self.dir);self.assertEqual(cargar_faiss(p/'indice.faiss').ntotal,0)
+
+    def test_cache_alterada_regenera_solo_la_entrada_invalida(self):
+        self.actualizar();clave=configuracion_modelo()[1]
+        c=sqlite3.connect(self.dir/clave/'embeddings.sqlite3')
+        c.execute('UPDATE embeddings SET vector=? WHERE entrada_sha=(SELECT MIN(entrada_sha) FROM embeddings)',(b'\0'*1536,));c.commit();c.close()
+        r=self.actualizar(reconstruir=True)
+        self.assertEqual(r['invalidos_detectados'],1);self.assertEqual(r['generados'],1)
+        self.assertEqual(EncoderTecnico.llamadas,4)
 
 
 if __name__=='__main__':unittest.main()

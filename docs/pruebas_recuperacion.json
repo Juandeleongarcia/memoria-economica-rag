@@ -1,10 +1,10 @@
 {
-  "fecha_utc": "2026-12-07T16:27:57.330494+00:00",
-  "pruebas": 62,
+  "fecha_utc": "2026-12-07T16:38:37.602883+00:00",
+  "pruebas": 63,
   "correctas": true,
   "errores": [],
   "fallos": [],
   "omitidas": 0,
-  "segundos": 14.228,
+  "segundos": 14.523,
   "alcance": "Regresión y protocolos aislados de índice y recuperación; la inferencia real y el corpus completo se validan aparte."
 }

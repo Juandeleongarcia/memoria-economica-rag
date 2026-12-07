@@ -53,3 +53,21 @@ FTS5 ampliado se ha ejecutado con consultas reales y referencias. FAISS/RRF sobr
 el corpus completo y la revisión cualitativa todavía esperan a la generación.
 No hay nueva API HTTP ni interfaz ni llamadas a Groq. Las equivalencias de series
 siguen siendo una tarea posterior: 9.275 identidades frente a 12 conceptos.
+
+## Segundo checkpoint
+
+`d8948fe` sincronizado: FAISS/FTS5/RRF, interfaz estructurada, referencias, filtros
+conservadores y scripts de validación técnica/cualitativa implementados.
+
+El ensayo `incremental_real.json` ha terminado correctamente: cinco fragmentos
+originales con sus archivos, documentos, páginas y citas se copiaron a una base
+temporal privada. E5 real generó únicamente cinco entradas en total entre
+interrupción, reanudación, altas y sustituciones. La restauración, repetición y
+reconstrucción generaron cero; la repetición conservó hash y mtime del índice.
+No se modificó el corpus principal y no se utilizaron vectores simulados en este
+ensayo. Los encoders técnicos de las pruebas unitarias siguen claramente separados.
+
+Se amplía el control para reparar explícitamente un índice corrupto desde la caché
+y regenerar solo una entrada de caché inválida. Una repetición sin cambios evita
+incluso escribir el cursor si ya coincide. Los resultados globales de recuperación
+permanecen pendientes hasta que termine el proceso completo activo.
