@@ -76,3 +76,102 @@ edición corregida de MPD (39.650 observaciones). Sigue la carga restante de WID
 Pasan 51 pruebas locales. Se añade auditoría exhaustiva de tokens/hashes y una
 repetición real instrumentada para comprobar IDs y ausencia de escrituras de
 evidencia. Los resultados globales definitivos todavía están pendientes.
+
+## Cierre de la carga: 07/12/2026
+
+Los párrafos anteriores son checkpoints históricos, no el estado vigente. La
+carga reanudada terminó correctamente: 171 recursos económicos útiles y 242
+documentos incorporados. No quedan recursos descargados aptos pendientes de
+integración. Se mantienen 29 recursos de metadatos y una fuente cuantitativa en
+cuarentena (`wb_materias_primas_anual`), sin incorporar sus cifras.
+
+### Resultados medidos
+
+- 10.704.424 observaciones vigentes; 10.789.102 almacenadas incluyendo ediciones
+  anteriores o interrumpidas inactivas. Las 84.678 adicionales no participan en
+  las consultas vigentes. Ninguna edición incompleta está activa.
+- 150.264 series con observaciones vigentes; 156.743 identidades de serie
+  conservadas en total. 20.230 códigos originales contados por fuente, 9.399
+  textos de código distintos y 9.275 identidades de indicador con datos. De estas,
+  12 son conceptos armonizados explícitamente; el resto conserva su namespace.
+- 527 entidades con datos: 200 países, 164 territorios, 139 áreas económicas,
+  19 regiones, 4 entidades históricas y el agregado mundial. Las categorías y
+  las correspondencias históricas no autorizan sumar entidades entre fuentes.
+- 1.947.666 observaciones entre 1900 y 1959. Las fechas totales de las fuentes
+  abarcan del año 1 a 2039, incluyendo proyecciones; no equivalen a cobertura
+  completa ni a datos realizados para todos esos años.
+- 236 obras históricas independientes, un capítulo identificado como parte de
+  obra y cinco documentos metodológicos: 242 documentos en total.
+- 31.597 páginas internas: 31.528 físicas de PDF y 69 virtuales de HTML/TXT.
+  Se reutilizaron siete OCR aprobados y una extracción alternativa pdfminer.
+- 78.411 fragmentos; entrada E5 completa de 127 a 443 tokens, media
+  361,722 y mediana 367. Ninguno supera el límite configurado de 448 ni los
+  512 del modelo. La cola contiene 78.411 altas para la futura fase vectorial;
+  no se han generado vectores ni archivos FAISS.
+- SQLite: 5.853.884.416 bytes (aproximadamente 5,45 GiB), esquema versión 5.
+
+### Comprobaciones y continuidad
+
+La construcción completa superó `integrity_check` y claves foráneas. La repetición
+real de la actualización tardó 186,225 segundos, conservó todos los IDs ordenados
+y no afectó ninguna fila de evidencia: observaciones, documentos, páginas,
+fragmentos ni cola de cambios. Las 53 pruebas de regresión pasan, sin omisiones,
+y `pip check` no encuentra incompatibilidades. Los cambios, bajas, restauraciones,
+revisiones y checkpoints se prueban en bases temporales separadas del corpus real.
+
+El informe exhaustivo adicional de originales, tokens y offsets terminó sin
+fallos en 1.605,991 segundos (26,77 minutos). `integrity_check` devuelve `ok`;
+no hay errores de claves foráneas, duplicados naturales, referencias inválidas,
+procedencias incompatibles, ediciones incompletas activas ni cifras de cuarentena.
+Los 809 archivos del manifiesto coinciden con sus hashes. Las 42 celdas muestreadas
+en los distintos perfiles coinciden mediante comparación Decimal exacta con
+sus originales. No equivale a revisar manualmente los millones de celdas.
+
+Se retokenizaron los 78.411 fragmentos y se comprobaron sus hashes, la entrada E5
+completa y la deduplicación dentro de cada documento, sin errores. La unión de
+referencias por offsets cubre el texto de las 30.689 páginas útiles, sin huecos
+de letras o cifras; tampoco aparecen archivos raw sin registrar. Las páginas
+ruidosas, vacías y excluidas conservan su estado, sin fingir extracción correcta.
+
+Estos controles quedan en `validacion_sqlite.json`. La cobertura real y sus límites se encuentran
+en `cobertura_sqlite.json` y `cobertura_sqlite.md`; la antigua matriz corresponde
+al inventario de adquisición, no a hechos garantizados para cualquier pregunta.
+
+### Límites conservados
+
+- No se inventan flags: 10.566.811 valores permanecen `no_clasificado`, 82.650
+  `estimado`, 568 `observado`, 83 `provisional` y 54.312 `prevision`. La metodología
+  puede describir reconstrucciones aunque falte una clasificación por celda.
+- Las cifras documentales y de OCR no se usan en cálculos. Se registran una
+  página con error de parser (WDR 2020, física 77) y una exclusión revisada
+  (CEPAL 014d8619, física 592), además de páginas vacías o ruidosas.
+- Solo dos fechas de publicación se han podido identificar con el contrato
+  conservador actual; 240 permanecen sin confirmar. Títulos, alcance histórico,
+  copyright y metadatos técnicos no se confunden con fechas verificadas.
+- Las unidades/cabeceras complejas de BoE y Banco de España requieren revisión
+  explícita antes de habilitar sus cálculos. Se conservan sus datos y localizadores.
+- La cobertura es desigual; la evaluación conversacional, embeddings, FAISS,
+  orquestación RAG e interfaz siguen pendientes y fuera de esta fase.
+
+Checkpoint `5dd7073` sincronizado con el repositorio privado: carga completada,
+pruebas, ejemplos e idempotencia. Los originales, SQLite, cachés, textos íntegros,
+vocabulario y credenciales siguen excluidos de Git. No se descargaron nuevas
+fuentes ni pesos, no se consultó Groq y continúa fijado `openai/gpt-oss-120b`.
+
+### Operación posterior
+
+Desde la raíz, `scripts/procesar_corpus.py` actualiza y reanuda sin red;
+`--reconstruir` prepara una base temporal y respalda la anterior. La actualización
+ordinaria verifica quick_check/FK; `--integridad-completa` o `scripts/validar_base.py`
+comprueban además todos los índices. `scripts/verificar_idempotencia.py` repite
+la carga real; `scripts/cobertura_sqlite.py` actualiza la matriz medida, y
+`scripts/ejemplos_consultas.py` reproduce los doce ejemplos locales. Todos se
+ejecutan con `.venv/Scripts/python.exe`; los comandos completos y las condiciones
+de reconstrucción están en `construccion_sqlite.md`.
+
+Una fuente futura debe incorporarse primero al catálogo/manifiesto independiente,
+con formato, licencia, hash y edición revisados. El procesamiento detecta altas,
+cambios de contenido/configuración y bajas, conserva identidades estables de lo
+invariable y registra las sustituciones documentales para la futura sincronización
+vectorial. Una edición interrumpida permanece inactiva hasta terminar. No se
+adquieren ni admiten archivos sueltos desconocidos durante una consulta.
