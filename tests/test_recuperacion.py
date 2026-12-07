@@ -1,0 +1,45 @@
+"""Contratos locales de rankings, filtros y consultas literales, sin inferencia."""
+import unittest
+from memoria_economica.rag.recuperacion.buscador import Filtros,admite,fusion_rrf,seleccionar_diversos
+from memoria_economica.rag.recuperacion.lexico import consulta_fts
+
+
+class Recuperacion(unittest.TestCase):
+    def test_rrf_combina_rangos_no_magnitudes_incompatibles(self):
+        sem=[{'fragmento_id':1,'puntuacion':0.99},{'fragmento_id':2,'puntuacion':0.9}]
+        lex=[{'fragmento_id':2,'puntuacion':-100000},{'fragmento_id':3,'puntuacion':-0.01}]
+        r=fusion_rrf(sem,lex);self.assertEqual([x['fragmento_id'] for x in r],[2,1,3])
+        self.assertAlmostEqual(r[0]['puntuacion_rrf'],1/61+1/62)
+        self.assertEqual(len(fusion_rrf(sem+sem,lex)),3)
+        with self.assertRaises(ValueError):fusion_rrf(sem,lex,k=0)
+
+    def test_filtros_no_inventan_metadata_ausente(self):
+        d={'fuente_id':'tecnica','idioma':'en','cobertura_desde':None,'cobertura_hasta':None,'geografia':[],'metadata':{}}
+        f=Filtros(desde=1959,hasta=1959,territorios=('España',),temas=('estabilizacion',))
+        self.assertTrue(admite(d,f)[0]);self.assertEqual(set(admite(d,f)[1]),{'periodo','territorio','temas'})
+        self.assertFalse(admite(d,Filtros(desde=1959,conservar_desconocidos=False))[0])
+        self.assertFalse(admite(d,Filtros(idiomas=('es',)))[0])
+        d.update(cobertura_desde=2000,cobertura_hasta=2020);self.assertFalse(admite(d,f)[0])
+        d['geografia']=['Mundo'];self.assertTrue(admite(d,Filtros(territorios=('España',)))[0])
+        d['geografia']=['Europa'];self.assertTrue(admite(d,Filtros(territorios=('Spain',)))[0])
+        d['geografia']=['España'];self.assertTrue(admite(d,Filtros(territorios=('Europa',)))[0])
+        d['geografia']=['América Latina'];self.assertTrue(admite(d,Filtros(territorios=('Brasil',)))[0])
+        d['geografia']=['Europa'];self.assertTrue(admite(d,Filtros(territorios=('territorio no catalogado',)))[0])
+        with self.assertRaises(ValueError):Filtros(desde=2000,hasta=1900)
+        with self.assertRaises(ValueError):Filtros(fuentes='tecnica')
+
+    def test_alias_bilingues_y_operadores_como_texto(self):
+        expresion,_=consulta_fts('¿Qué fue la Gran Depresión?');self.assertIn('"great depression"',expresion)
+        expresion,_=consulta_fts('política monetaria del BCE');self.assertIn('"monetary policy"',expresion);self.assertIn('"european central bank"',expresion)
+        expresion,_=consulta_fts('"; DROP TABLE fuentes; --');self.assertIn('"drop"',expresion);self.assertNotIn(';',expresion)
+        self.assertEqual(consulta_fts('¿y de la?')[0],'')
+        with self.assertRaises(ValueError):consulta_fts('x\x00y')
+
+    def test_diversidad_y_solapamiento_conservan_referencias(self):
+        def candidato(cid,doc,a,b,sha):return {'fragmento_id':cid,'documento_id':doc,'offset_inicio':a,'offset_fin':b,'sha256_texto':sha,'referencia':{'documento_id':doc}}
+        cs=[candidato(1,1,0,100,'a'),candidato(2,1,10,110,'b'),candidato(3,2,0,100,'a'),candidato(4,3,0,100,'c')]
+        r=seleccionar_diversos(cs,3);self.assertEqual([x['fragmento_id'] for x in r],[1,4])
+        self.assertEqual(r[0]['referencias_adicionales'],[{'documento_id':2}])
+
+
+if __name__=='__main__':unittest.main()

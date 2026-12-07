@@ -17,8 +17,11 @@ Véanse el [cierre del refuerzo histórico](docs/refuerzo_historico.md) y la
 [matriz de cobertura](docs/matriz_cobertura.md).
 SQLite ya es persistente y contiene series económicas, páginas y fragmentos con
 procedencia. La actualización incremental, las consultas parametrizadas y los
-cálculos Decimal están implementados. FTS5 indexa los textos locales. Solo se ha
-preparado el vocabulario de E5 para medir tokens: no hay pesos, embeddings ni FAISS.
+cálculos Decimal están implementados. FTS5 indexa los textos locales. La fase de
+recuperación incorpora E5 local, caché reanudable, FAISS exacto y fusión con FTS5.
+La generación completa está en curso: su cierre medido quedará registrado en
+[estado de recuperación](docs/estado_recuperacion.md), sin dar por validado todavía
+el índice del corpus completo. Véanse los contratos de [recuperación](docs/recuperacion.md).
 Los contratos y comandos están en [construcción SQLite](docs/construccion_sqlite.md).
 El cliente Groq utiliza un único GPT-OSS 120B y está probado con cuatro consultas
 reales; las cuotas observadas y las publicadas se distinguen en `docs/groq.md`.
@@ -33,7 +36,7 @@ se llevará a cabo al finalizar la aplicación, corrigiendo y documentando los e
 - Python 3.13.7 de 64 bits, con un entorno virtual exclusivo en `.venv`.
 - SQLite y FTS5 incluidos en el intérprete de Python; no se instalan con pip.
 - FAISS para recuperación vectorial y FTS5 para búsqueda léxica.
-- Sentence Transformers; modelo inicial previsto: `intfloat/multilingual-e5-small`.
+- Sentence Transformers; embeddings locales: `intfloat/multilingual-e5-small`.
 - PyTorch para CPU, sin requerir GPU.
 - GroqCloud mediante el SDK oficial `groq`; único LLM `openai/gpt-oss-120b`.
 - FastAPI, Pydantic y Uvicorn para el backend HTTP de Python.
@@ -82,7 +85,7 @@ trabajoRAGjuan/
 │   ├── verificacion_entorno.json
 │   ├── verificacion_http_local.json
 │   └── historico/               # Registro anterior, identificado como histórico
-├── indexes/                    # Futuros índices locales
+├── indexes/                    # Caché de embeddings, snapshots e índices privados
 ├── outputs/                    # Resultados locales
 ├── scripts/
 │   ├── comprobar_entorno.py

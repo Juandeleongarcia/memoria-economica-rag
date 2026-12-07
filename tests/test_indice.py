@@ -90,6 +90,15 @@ class IndiceIncremental(unittest.TestCase):
         self.actualizar();_,p=leer_activo(self.dir)
         with (p/'indice.faiss').open('ab') as out:out.write(b'alterado')
         with self.assertRaises(ValueError):leer_activo(self.dir)
+        self.assertEqual(self.actualizar(reconstruir=True)['generados'],0)
+        self.assertEqual(EncoderTecnico.llamadas,3)
+        self.assertEqual(leer_activo(self.dir)[0]['fragmentos'],3)
+
+    def test_retirada_de_todos_los_fragmentos(self):
+        self.actualizar();self.db.execute('UPDATE fragmentos SET activo=0')
+        self.db.execute("INSERT INTO cambios_fragmentos SELECT NULL,fragmento_id,'baja',sha256_texto,configuracion_fragmentador,? FROM fragmentos",(ahora(),))
+        r=self.actualizar();self.assertEqual(r['fragmentos'],0);self.assertEqual(r['generados'],0)
+        _,p=leer_activo(self.dir);self.assertEqual(cargar_faiss(p/'indice.faiss').ntotal,0)
 
 
 if __name__=='__main__':unittest.main()

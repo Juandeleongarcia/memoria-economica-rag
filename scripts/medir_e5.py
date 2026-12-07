@@ -36,7 +36,7 @@ def main():
         'carga_modelo_segundos':round(carga,3),'muestra':{'fragmentos':len(ids),'idiomas':['es','en'],'seleccion':'48 cuantiles por idioma, ordenados por tokens e ID','min_tokens':min(tokens),'max_tokens':max(tokens),'ids':ids},
         'mediciones':medidas,'seleccion':elegida,'limite':'Una pasada por configuración con calentamiento inicial; no garantiza estabilidad térmica ni el rendimiento de todo el corpus.'}
     guardar_json(RAIZ/'docs/rendimiento_e5.json',informe)
-    guardar_json(RAIZ/'config/recuperacion.json',{'lote_embeddings':elegida['lote'],'hilos_cpu':elegida['hilos'],'top_k':5,'candidatos_por_buscardor':60,'rrf_k':60,'max_por_documento':2,'solapamiento_maximo':0.5})
+    guardar_json(RAIZ/'config/recuperacion.json',{'lote_embeddings':elegida['lote'],'hilos_cpu':elegida['hilos'],'top_k':5,'candidatos_por_buscador':60,'rrf_k':60,'max_por_documento':2,'solapamiento_maximo':0.25})
     print('Benchmark terminado; selección medida guardada.',flush=True)
 
 

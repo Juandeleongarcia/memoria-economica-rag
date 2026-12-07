@@ -76,7 +76,7 @@ def validar(ruta=BASE_PREDETERMINADA):
       'fragmentos_fuera_limite':"SELECT fragmento_id FROM fragmentos_vigentes WHERE tokens>448 OR tokens<=0 LIMIT 10",
       'ocr_numerico_validado_indebidamente':"SELECT pagina_id FROM paginas WHERE cuantitativo_validado<>0 LIMIT 10",
       'documentos_sin_fuente':"SELECT documento_id FROM documentos WHERE fuente_id IS NULL LIMIT 10",
-      'vectores_no_autorizados':"SELECT indice_id FROM indices_vectoriales LIMIT 10",
+      'mapeos_vectoriales_invalidos':"SELECT fv.faiss_id FROM fragmentos_vectores fv LEFT JOIN fragmentos f USING(fragmento_id) LEFT JOIN indices_vectoriales i USING(indice_id) WHERE f.fragmento_id IS NULL OR i.indice_id IS NULL OR fv.faiss_id<>fv.fragmento_id LIMIT 10",
       'ediciones_incompletas_activas':"SELECT p.fuente_id,p.estado FROM procesamientos p JOIN ediciones e USING(edicion_id) WHERE p.estado<>'completo' AND e.activo=1 LIMIT 10",
       'referencias_fuera_pagina':"SELECT fp.fragmento_id FROM fragmentos_paginas fp JOIN paginas p USING(pagina_id) JOIN fragmentos f USING(fragmento_id) WHERE f.documento_id<>p.documento_id OR fp.inicio_en_pagina<0 OR fp.fin_en_pagina>length(p.texto_limpio) OR fp.fin_en_pagina<=fp.inicio_en_pagina LIMIT 10",
     }

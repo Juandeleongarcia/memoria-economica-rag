@@ -29,6 +29,14 @@ def memoria_proceso():
 
 def configuracion_modelo(ruta=None):
     c=json.loads(Path(ruta or RAIZ/'config/modelo_e5.json').read_text(encoding='utf-8'))
+    t=json.loads((RAIZ/'config/tokenizador_e5.json').read_text(encoding='utf-8'))
+    if (c['modelo']!=t['modelo'] or c['revision']!=t['revision'] or c['dimension']!=384
+            or c['limite_tokens']!=512 or c['max_tokens_documento']!=t['max_tokens_fragmento']
+            or c['prefijo_consulta']!='query: ' or c['prefijo_pasaje']!='passage: '
+            or c['normalizacion']!='L2' or c['dtype']!='float32'):
+        raise ValueError('Configuración incompatible con el contrato E5 y la fragmentación vigente')
+    if not (RAIZ/c['ruta_local']).resolve().is_relative_to((RAIZ/'models').resolve()):
+        raise ValueError('El modelo debe estar en el directorio privado models')
     # La fecha, la ubicación física y los parámetros de rendimiento no alteran la función de embedding.
     semantica={k:v for k,v in c.items() if k not in ('verificado_utc','ruta_local','licencia_origen')}
     return c,identidad('embeddings-v1',semantica)
@@ -74,7 +82,7 @@ class ModeloE5:
             raise ValueError('Prefijo E5 o contenido inválido')
         limite=self.config['max_tokens_documento'] if tipo=='pasaje' else self.config['limite_tokens']
         # Tokenización única y explícita; se evita SentenceTransformer.tokenize, que trunca por defecto.
-        features=self.tokenizador(textos,padding=True,truncation=False,return_tensors='pt')
+        features=self.tokenizador(textos,padding=True,truncation=False,return_tensors='pt',verbose=False)
         longitudes=features['attention_mask'].sum(dim=1).tolist()
         if max(longitudes)>limite:raise ValueError('Entrada excesiva; no se trunca ni se fragmenta silenciosamente')
         if tokens_esperados is not None and longitudes!=list(tokens_esperados):

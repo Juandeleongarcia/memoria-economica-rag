@@ -30,3 +30,26 @@ la extracción ni se descargan nuevas fuentes económicas.
 
 Los pesos, textos íntegros, cachés, embeddings e índices permanecen fuera de Git.
 Se registrarán mediciones reales y checkpoints debajo a medida que terminen.
+
+## Primer checkpoint
+
+`f56fb2b`, sincronizado con GitHub: modelo oficial completo y hash verificado,
+inferencia CPU y benchmark ejecutados, caché y publicación FAISS implementadas.
+La muestra de 96 fragmentos reales seleccionó 8 hilos y lote 8 (10,8404/s).
+Las configuraciones probadas difieren como máximo 5,96e-8 en componentes float32.
+
+Se interrumpió controladamente la carga real tras 16 embeddings y se reanudó:
+el proceso completo detectó exactamente 78.395 pendientes. No se publicó un
+índice incompleto. La generación sigue en curso; progreso durable en
+`indexes/e5/<config_sha>/progreso.json` y lotes confirmados en `embeddings.sqlite3`.
+
+Se corrigió la incompatibilidad de la IO nativa FAISS con la ñ de la ruta de
+Windows mediante callbacks de archivos Python. Pasan 62 pruebas locales, incluidas
+cinco de actualización/publicación y cuatro de recuperación. La prueba real E5
+con sockets bloqueados no intentó conexiones; rechaza prefijos y longitudes
+inválidos sin truncar. El benchmark y esas pruebas no certifican relevancia.
+
+FTS5 ampliado se ha ejecutado con consultas reales y referencias. FAISS/RRF sobre
+el corpus completo y la revisión cualitativa todavía esperan a la generación.
+No hay nueva API HTTP ni interfaz ni llamadas a Groq. Las equivalencias de series
+siguen siendo una tarea posterior: 9.275 identidades frente a 12 conceptos.

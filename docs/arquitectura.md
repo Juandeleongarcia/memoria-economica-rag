@@ -14,9 +14,9 @@ previa real; consultar `adquisicion.md` y `modelo_datos.md`.
 | Gráficos | Plotly.js | Acordado; versión, descarga e integración pendientes |
 | Backend | Python 3.13.7, FastAPI, Pydantic y Uvicorn | API mínima de salud |
 | Cifras y metadatos | SQLite | Persistencia real, esquema v5, ediciones, procedencia y consultas Decimal |
-| Búsqueda semántica | FAISS CPU | Biblioteca comprobada; índice real pendiente |
-| Búsqueda léxica | SQLite FTS5 | Fragmentos locales indexados; consulta parametrizada disponible |
-| Embeddings locales | intfloat/multilingual-e5-small | Solo vocabulario fijado para chunking; pesos e inferencia pendientes |
+| Búsqueda semántica | FAISS CPU | Publicación exacta/reanudable implementada; carga completa en curso |
+| Búsqueda léxica | SQLite FTS5 | Índice existente reutilizado, alias bilingües y consultas parametrizadas |
+| Embeddings locales | intfloat/multilingual-e5-small | Pesos oficiales fijados, inferencia CPU verificada; generación completa en curso |
 | Generación | GPT-OSS 120B mediante GroqCloud | Cliente modular, catálogo y cuatro generaciones reales correctas; detalle en groq.md |
 | Repositorio | Git y GitHub | Privado: Juandeleongarcia/memoria-economica-rag; rama main |
 
@@ -34,7 +34,9 @@ por lo que se conserva JavaScript sencillo, sin añadir un framework ni compilad
   estado del servicio y futura coordinación de la lógica RAG.
 - `src/memoria_economica/rag/`: adquisición y validación en `ingesta`; lectores,
   normalización, ediciones, documentos, chunking, consultas y cálculos deterministas
-  en `almacenamiento`. La recuperación semántica y la orquestación siguen pendientes.
+  en `almacenamiento`. `recuperacion` implementa E5, FAISS, FTS5, RRF y referencias;
+  su ejecución completa se registra en `estado_recuperacion.md`. La orquestación
+  conversacional sigue pendiente.
   No depende del navegador ni importa el cliente LLM para procesar el corpus.
 - `src/memoria_economica/llm/`: cliente del único modelo Groq, carga explícita del
   archivo privado, validación de estructuras y errores saneados. Sustituye el
@@ -108,9 +110,8 @@ La fase SQLite se describe en `construccion_sqlite.md`; sus métricas de cierre 
 calculan desde la base, separadas del inventario de adquisición.
 
 Pendientes: confirmar en el panel privado los límites de cuenta no expuestos en
-cabeceras (RPM/TPD), integrar el cliente en el flujo RAG, revisión y descarga de
-los pesos de E5; ampliación de fuentes y revisión de derechos antes de redistribución;
-persistencia FAISS; fusión de resultados;
+cabeceras (RPM/TPD), integrar el cliente en el flujo RAG, completar y validar la
+carga semántica en curso; ampliación de fuentes y revisión de derechos antes de redistribución;
 contratos de respuesta y gráficos; versión y empaquetado local de Plotly.js;
 diseño final; evaluación y preparación de la entrega académica.
 

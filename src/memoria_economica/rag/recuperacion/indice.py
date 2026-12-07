@@ -139,8 +139,10 @@ def actualizar(base=BASE_PREDETERMINADA,directorio=DIRECTORIO,lote=16,hilos=4,
     inicio=time.perf_counter();generados=0;invalidos=0;modelo=None;run=uuid.uuid4().hex
     with bloqueo_escritura(directorio/'actualizacion'):
         meta,snap=snapshot(base,directorio)
-        try:activa,carpeta_activa=leer_activo(directorio)
-        except IndiceDesactualizado:activa=None
+        activa=None
+        if not reconstruir:
+            try:activa,carpeta_activa=leer_activo(directorio)
+            except IndiceDesactualizado:pass
         if activa and not reconstruir and activa['snapshot_sha256']==meta['snapshot_sha256'] and activa['configuracion_sha256']==clave:
             # Si el proceso murió tras activar archivos pero antes del cursor, reparar solo el cursor.
             with bloqueo_escritura(base):

@@ -2,8 +2,8 @@
   "lote_embeddings": 8,
   "hilos_cpu": 8,
   "top_k": 5,
-  "candidatos_por_buscardor": 60,
+  "candidatos_por_buscador": 60,
   "rrf_k": 60,
   "max_por_documento": 2,
-  "solapamiento_maximo": 0.5
+  "solapamiento_maximo": 0.25
 }
