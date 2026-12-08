@@ -23,8 +23,13 @@ def registrar_web(app,ejecutar,consulta):
     recursos={'app.css':'css/app.css','app.js':'js/app.js','core.js':'js/core.js',
         'plotly.min.js':'assets/vendor/plotly-basic.min.js','plotly-es.js':'assets/vendor/plotly-locale-es.js','logo.svg':'assets/logo.svg'}
 
+    def archivo_frontend(relativo):
+        raiz=(RAIZ/'frontend').resolve();archivo=raiz/relativo
+        if not raiz.is_relative_to(RAIZ.resolve()) or archivo.is_symlink() or not archivo.resolve().is_relative_to(raiz):raise HTTPException(404,'Recurso no disponible')
+        return archivo
+
     @app.get('/',include_in_schema=False)
-    def inicio():return FileResponse(RAIZ/'frontend/index.html',media_type='text/html',headers={'Cache-Control':'no-cache'})
+    def inicio():return FileResponse(archivo_frontend('index.html'),media_type='text/html',headers={'Cache-Control':'no-cache'})
 
     @app.get('/favicon.ico',include_in_schema=False)
     def favicon():return Response(status_code=204)
@@ -32,7 +37,7 @@ def registrar_web(app,ejecutar,consulta):
     @app.get('/static/{nombre}',include_in_schema=False)
     def estatico(nombre:str):
         if nombre not in recursos:raise HTTPException(404,'Recurso no disponible')
-        return FileResponse(RAIZ/'frontend'/recursos[nombre],headers={'Cache-Control':'no-cache'})
+        return FileResponse(archivo_frontend(recursos[nombre]),headers={'Cache-Control':'no-cache'})
 
     def leer(metodo,*args,**kwargs):
         e=Explorador()
@@ -46,8 +51,8 @@ def registrar_web(app,ejecutar,consulta):
     def informacion():return proyecto()
 
     @app.get('/api/explorador/catalogo/{tipo}',tags=['explorador'])
-    def catalogo(tipo:Literal['territorios','indicadores','fuentes'],q:str=Query(default='',max_length=120),territorio:str|None=Query(default=None,max_length=100),fuente:str|None=Query(default=None,max_length=150),limite:int=Query(default=50,ge=1,le=600)):
-        return leer('catalogo',tipo,q,territorio,fuente,min(limite,600 if tipo=='territorios' else 50))
+    def catalogo(tipo:Literal['territorios','indicadores','fuentes'],q:str=Query(default='',max_length=120),territorio:str|None=Query(default=None,max_length=100),fuente:str|None=Query(default=None,max_length=150),limite:int=Query(default=50,ge=1,le=600),indicador:str|None=Query(default=None,max_length=200)):
+        return leer('catalogo',tipo,q,territorio,fuente,min(limite,600 if tipo=='territorios' else 50),indicador)
 
     @app.get('/api/explorador/series',tags=['explorador'])
     def series(territorio:str=Query(max_length=100),indicador:str=Query(max_length=200),fuente:str|None=Query(default=None,max_length=150)):

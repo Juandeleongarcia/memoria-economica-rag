@@ -24,3 +24,17 @@ y papelera de 24h (solo SQLite privada de conversaciones). Pendientes principale
 pruebas nuevas, validación de los diez recorridos reales, launcher, refinamientos
 visuales/responsive y documentación final. Servidor de desarrollo sin --reload: parar
 y reiniciar tras cambios Python; recargar navegador tras cambios JS/CSS.
+
+Segundo punto de control: lanzador iniciar_app.bat y scripts/iniciar_app.py;
+comprobación de recursos correcta (Python 3.13.7, Plotly4.3.1; cero descargas/reconstrucciones).
+13 pruebas nuevas Python y 6 Node pasan. Corregidos huecos de calendario (posiciones
+sin observación, no interpolación), filtros de fuentes por indicador, reintento tras
+fallo de conexión, IDs int64 en biblioteca y contenido histórico revocado.
+Pruebas reales ya hechas en navegador: cuantitativa ESP1900, seguimiento FRA1900
+tras pérdida de conexión real y reintento con mismo SID; comparación ESP/FRA2000;
+gráfico ESP2000–2020; Bretton Woods parcial con fuente PDFp61 y panel local separado.
+Pendientes: mixta, abstención, explorador/biblioteca visuales, PNG/CSV, papelera,
+temas/responsive, launcher nativo y regresión/documentación final. Capturas privadas
+en outputs/capturas. Servidor actual lanzado mediante scripts/iniciar_app.py
+--sin-navegador en puerto8000; sin autoreload. Cambios Python posteriores necesitan
+reinicio antes de prueba final. Snapshot inicial preservado en commit d99eeff.

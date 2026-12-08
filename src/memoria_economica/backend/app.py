@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 from memoria_economica.rag.recuperacion.buscador import Filtros
 from .publicacion import publicar_respuesta
+from .explorador import publico
 from .web import registrar_web
 from memoria_economica.rag.motor.esquemas import PreguntaAPI, Respuesta
 from memoria_economica.rag.motor.servicio import ServicioRAG, ServicioOcupado, ServicioNoDisponible
@@ -111,9 +112,9 @@ def crear_app(servicio=None) -> FastAPI:
     @aplicacion.post('/api/busqueda-local',tags=['consultas'])
     def busqueda_local(entrada:BusquedaLocal):
         if entrada.desde and entrada.hasta and entrada.desde>entrada.hasta:raise HTTPException(422,'Intervalo invertido')
-        if not any((entrada.idioma,entrada.territorio,entrada.fuente,entrada.desde,entrada.hasta)):return ejecutar('buscar_local',entrada.pregunta)
+        if not any((entrada.idioma,entrada.territorio,entrada.fuente,entrada.desde,entrada.hasta)):return publico(ejecutar('buscar_local',entrada.pregunta))
         filtros=Filtros(idiomas=(entrada.idioma,) if entrada.idioma else (),territorios=(entrada.territorio,) if entrada.territorio else (),fuentes=(entrada.fuente,) if entrada.fuente else (),desde=entrada.desde,hasta=entrada.hasta)
-        return ejecutar('buscar_local',entrada.pregunta,filtros)
+        return publico(ejecutar('buscar_local',entrada.pregunta,filtros))
 
     def consulta(cid,qid):return publicar_respuesta(ejecutar('conversaciones.recuperar',str(cid),str(qid)))
 

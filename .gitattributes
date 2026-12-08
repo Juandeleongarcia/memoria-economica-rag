@@ -8,3 +8,5 @@
 *.lock text eol=lf
 .gitignore text eol=lf
 .env.example text eol=lf
+frontend/** text eol=lf
+*.bat text eol=crlf

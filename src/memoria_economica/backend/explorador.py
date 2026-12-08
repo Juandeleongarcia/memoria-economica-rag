@@ -30,6 +30,20 @@ def publico(obj):
 def literal_like(q):return '%'+q.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%'
 
 
+def calendario_vacio(filas,desde,hasta,frecuencia,unidad,fuente):
+    """Posiciones de calendario, no observaciones nuevas ni valores interpolados."""
+    if frecuencia not in ('A','Q','M'):return filas
+    n={'A':1,'Q':4,'M':12}[frecuencia]
+    if (hasta-desde+1)*n>600:raise SeleccionAmbigua('El calendario supera 600 periodos; reduzca el intervalo')
+    originales={f['fecha']:f for f in filas};salida=[]
+    for y in range(desde,hasta+1):
+        for i in range(n):
+            mes=1+i*(12//n);fecha=f'{y}-{mes:02}-01'
+            periodo=str(y) if n==1 else f'{y}Q{i+1}' if n==4 else f'{y}-{mes:02}'
+            salida.append(originales.get(fecha,{'evidencia_id':None,'observacion_id':None,'periodo':periodo,'fecha':fecha,'valor':None,'unidad':unidad,'estado':'sin_dato_en_filtro','fuente_id':fuente}))
+    return salida
+
+
 @lru_cache(maxsize=2)
 def _estadisticas(ruta,mtime):
     db=conectar(ruta,solo_lectura=True)
@@ -61,7 +75,7 @@ class Explorador:
     def __init__(self,ruta=BASE_PREDETERMINADA):self.q=Consultas(ruta);self.db=self.q._db
     def cerrar(self):self.q.__exit__()
 
-    def catalogo(self,tipo,q='',territorio=None,fuente=None,limite=50):
+    def catalogo(self,tipo,q='',territorio=None,fuente=None,limite=50,indicador=None):
         # Tabla/columnas provienen de esta lista fija, nunca de entrada interpolada.
         if tipo=='territorios':
             sql='''SELECT t.territorio_id,t.nombre,t.tipo FROM territorios t WHERE EXISTS(SELECT 1 FROM series s WHERE s.territorio_id=t.territorio_id AND s.activo=1) AND (t.nombre LIKE ? ESCAPE '\\' OR t.territorio_id LIKE ? ESCAPE '\\') ORDER BY t.nombre LIMIT ?'''
@@ -69,6 +83,7 @@ class Explorador:
         elif tipo=='fuentes':
             sql='''SELECT DISTINCT f.fuente_id,f.nombre,f.licencia,f.url_licencia FROM fuentes f JOIN series s USING(fuente_id) WHERE s.activo=1 AND (f.nombre LIKE ? ESCAPE '\\' OR f.fuente_id LIKE ? ESCAPE '\\')''';params=[literal_like(q)]*2
             if territorio:sql+=' AND s.territorio_id=?';params.append(territorio)
+            if indicador:sql+=' AND s.indicador_id=?';params.append(indicador)
             filas=[dict(r) for r in self.db.execute(sql+' ORDER BY f.nombre LIMIT ?',params+[limite+1])]
         elif tipo=='indicadores':
             sql='''SELECT DISTINCT i.indicador_id,i.nombre,i.definicion,i.normalizado FROM indicadores i JOIN series s USING(indicador_id) WHERE s.activo=1 AND (i.nombre LIKE ? ESCAPE '\\' OR i.indicador_id LIKE ? ESCAPE '\\' OR s.codigo_original LIKE ? ESCAPE '\\')''';params=[literal_like(q)]*3
@@ -110,6 +125,7 @@ class Explorador:
                     referencias.append(ref)
                     filas.append({'evidencia_id':eid,'observacion_id':o['observacion_id'],'periodo':o['periodo_original'],'fecha':o['periodo_inicio'],'valor':o['valor_decimal'],'unidad':o['unidad'],'estado':o['estado'],'fuente_id':o['fuente_id']})
                 etiqueta=s['territorio']+' — '+s['indicador'];permiso=exportacion(s['fuente_id'])
+                filas=calendario_vacio(filas,desde,hasta,s['frecuencia'],s['unidad'],s['fuente_id'])
                 tablas.append({'serie_id':sid,'etiqueta':etiqueta,'unidad':s['unidad'],'frecuencia':s['frecuencia'],'fuente':s['fuente_nombre'],'fuente_id':s['fuente_id'],'indicador':s['indicador'],'columnas':['periodo','valor','unidad','estado','fuente_id'],'filas':filas,'exportable':permiso})
                 graficos.append({'tipo':'barras' if desde==hasta else 'linea','etiqueta':etiqueta,'unidad':s['unidad'],'frecuencia':s['frecuencia'],'puntos':filas,'fuente':s['fuente_nombre'],'conectar_huecos':False,'interpolacion':False,'exportable':permiso})
             if len(grupos)>1:
