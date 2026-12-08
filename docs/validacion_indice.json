@@ -1,5 +1,5 @@
 {
-  "fecha_utc": "2026-12-08T01:17:28.013043+00:00",
+  "fecha_utc": "2026-12-08T01:44:26.341753+00:00",
   "correcto": true,
   "fallos": [],
   "modelo": "intfloat/multilingual-e5-small",
@@ -143,24 +143,44 @@
         "pico_rss_bytes": 1390723072,
         "rss_bytes": 549638144
       }
+    },
+    {
+      "id": "54bf0a4398e940dd9e91d8d49d7a675d",
+      "inicio_utc": "2026-12-08T01:20:35.288922+00:00",
+      "fin_utc": "2026-12-08T01:20:39.242983+00:00",
+      "estado": "embeddings_completos",
+      "generados": 0,
+      "segundos": 10.18270959999063,
+      "configuracion": {
+        "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+        "fragmentos": 78411,
+        "hilos": 8,
+        "lote": 8,
+        "snapshot_sha256": "a7bcdcb0bdc22757e2abf80bed466acb9cb01673c0c5518a854b570113ee6213",
+        "ultimo_cambio_id": 78411
+      },
+      "memoria": {
+        "pico_rss_bytes": 511733760,
+        "rss_bytes": 89858048
+      }
     }
   ],
   "generados_persistidos_total": 78411,
   "segundos_generacion_total": 14635.510167800006,
   "velocidad_media_produccion_s": 5.357585700873908,
   "tiempo_generacion_alcance": "Tiempo de pared de ejecuciones con entradas nuevas: incluye preparación, carga y checkpoints; no mide CPU-time ni permite atribuir pausas o diferencias térmicas.",
-  "carga_indice_ms": 125.781,
-  "verificacion_archivos_ms": 160.115,
+  "carga_indice_ms": 93.894,
+  "verificacion_archivos_ms": 135.976,
   "bytes": {
     "indice": 121066674,
     "cache_sqlite": 167510016,
     "snapshot": 167890944,
     "pesos_safetensors": 470641600
   },
-  "segundos_validacion": 42.646,
+  "segundos_validacion": 40.933,
   "memoria_validador": {
-    "rss_bytes": 662540288,
-    "pico_rss_bytes": 669847552
+    "rss_bytes": 663654400,
+    "pico_rss_bytes": 669913088
   },
   "limite": "Validación técnica exhaustiva de vectores e IDs; no certifica relevancia ni suficiencia factual de cada consulta."
 }

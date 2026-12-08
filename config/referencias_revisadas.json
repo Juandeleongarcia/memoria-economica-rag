@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "procedencia": "Lectura del texto de portadas locales ya extraídas, 08/12/2026. Aplicar solo al hash exacto; sin reextracción ni inferencia de autorías.",
+  "documentos": {
+    "imf_latam_oro": {
+      "archivo_sha256": "272b9a8d69345441f63218f8e211e27d78cae33fc649c9e1bbbe27d50b5ddd30",
+      "pagina": 1,
+      "autor": "Luis I. Jácome H.",
+      "titulo": "Central Banking in Latin America: From the Gold Standard to the Golden Years"
+    },
+    "wb_china_industria_urbana": {
+      "archivo_sha256": "e5a1dc4054e3be2d0ecaabf3285cdae9a48cc26de4f7035620c4e0002ae43f99",
+      "pagina": 1,
+      "autor": "Shahid Yusuf y Kaoru Nabeshima",
+      "titulo": "Two Decades of Reform: The Changing Organization Dynamics of Chinese Industrial Firms",
+      "fecha_publicacion": "2006-01"
+    },
+    "bde_estabilizacion1959": {
+      "archivo_sha256": "a76f418baed1127d5f9acc8ba75a4d156d6bdcb595b407c1c06f6af75f48a7e0",
+      "pagina": 1,
+      "autor": "José Luis Malo de Molina",
+      "titulo": "La contribución del Banco de España al Plan de Estabilización",
+      "fecha_publicacion": "2019-10-03"
+    }
+  }
+}

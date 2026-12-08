@@ -14,9 +14,9 @@ previa real; consultar `adquisicion.md` y `modelo_datos.md`.
 | Gráficos | Plotly.js | Acordado; versión, descarga e integración pendientes |
 | Backend | Python 3.13.7, FastAPI, Pydantic y Uvicorn | API mínima de salud |
 | Cifras y metadatos | SQLite | Persistencia real, esquema v5, ediciones, procedencia y consultas Decimal |
-| Búsqueda semántica | FAISS CPU | Publicación exacta/reanudable implementada; carga completa en curso |
+| Búsqueda semántica | FAISS CPU | IndexIDMap2/FlatIP persistente, 78.411 vectores/384 dimensiones, validado |
 | Búsqueda léxica | SQLite FTS5 | Índice existente reutilizado, alias bilingües y consultas parametrizadas |
-| Embeddings locales | intfloat/multilingual-e5-small | Pesos oficiales fijados, inferencia CPU verificada; generación completa en curso |
+| Embeddings locales | intfloat/multilingual-e5-small | 78.411 entradas reales, caché reanudable, modelo/revisión/hashes fijados |
 | Generación | GPT-OSS 120B mediante GroqCloud | Cliente modular, catálogo y cuatro generaciones reales correctas; detalle en groq.md |
 | Repositorio | Git y GitHub | Privado: Juandeleongarcia/memoria-economica-rag; rama main |
 
@@ -35,7 +35,7 @@ por lo que se conserva JavaScript sencillo, sin añadir un framework ni compilad
 - `src/memoria_economica/rag/`: adquisición y validación en `ingesta`; lectores,
   normalización, ediciones, documentos, chunking, consultas y cálculos deterministas
   en `almacenamiento`. `recuperacion` implementa E5, FAISS, FTS5, RRF y referencias;
-  su ejecución completa se registra en `estado_recuperacion.md`. La orquestación
+  su ejecución y validación completas se registran en `estado_recuperacion.md`. La orquestación
   conversacional sigue pendiente.
   No depende del navegador ni importa el cliente LLM para procesar el corpus.
 - `src/memoria_economica/llm/`: cliente del único modelo Groq, carga explícita del
@@ -110,8 +110,8 @@ La fase SQLite se describe en `construccion_sqlite.md`; sus métricas de cierre 
 calculan desde la base, separadas del inventario de adquisición.
 
 Pendientes: confirmar en el panel privado los límites de cuenta no expuestos en
-cabeceras (RPM/TPD), integrar el cliente en el flujo RAG, completar y validar la
-carga semántica en curso; ampliación de fuentes y revisión de derechos antes de redistribución;
+cabeceras (RPM/TPD), integrar el cliente en el flujo RAG, evaluar respuestas y
+curar alias/créditos bibliográficos; ampliación de fuentes y revisión de derechos antes de redistribución;
 contratos de respuesta y gráficos; versión y empaquetado local de Plotly.js;
 diseño final; evaluación y preparación de la entrega académica.
 

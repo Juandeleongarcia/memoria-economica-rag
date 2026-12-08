@@ -16,6 +16,7 @@ from .indice import DIRECTORIO,cargar_faiss,leer_activo,comprobar_vigencia,Indic
 from .modelo import ModeloE5,configuracion_modelo,sha_entrada
 from .lexico import consulta_fts,normalizar
 from .calidad import priorizar
+from .referencias import bibliografia
 
 
 @dataclass(frozen=True)
@@ -127,15 +128,23 @@ class Recuperador:
 
     def _cargar_documentos(self):
         self.documentos={}
-        for fila in self.db.execute('''SELECT d.*,s.institucion,s.url_original,a.sha256 AS archivo_sha256 FROM documentos d
+        revisadas=json.loads((RAIZ/'config/referencias_revisadas.json').read_text(encoding='utf-8'))['documentos']
+        for fila in self.db.execute('''SELECT d.*,s.institucion,s.url_original,a.sha256 AS archivo_sha256,
+            json_extract(r.metadatos_json,'$.institucion_id') AS institucion_id,
+            json_extract(r.metadatos_json,'$.autores') AS autores_catalogo FROM documentos d
             JOIN fuentes s USING(fuente_id) JOIN archivos a USING(archivo_id) JOIN recursos r ON r.fuente_id=d.fuente_id
             WHERE d.activo=1 AND r.presente=1 AND r.estado_descarga='descargada' '''):
-            d=dict(fila);d['metadata']=json.loads(d.pop('metadatos_json'));d['geografia']=json.loads(d['geografia_json']);self.documentos[d['documento_id']]=d
+            d=dict(fila);d['metadata']=json.loads(d.pop('metadatos_json'));d['geografia']=json.loads(d['geografia_json']);d['bibliografia']=bibliografia(d,revisadas);self.documentos[d['documento_id']]=d
         self.data_version=self.db.execute('PRAGMA data_version').fetchone()[0]
 
     def close(self):self.db.close()
     def __enter__(self):return self
     def __exit__(self,*_):self.close()
+
+    def preparar(self):
+        """Carga explícita para el arranque de una aplicación; sin consulta ni red."""
+        inicio=time.perf_counter();self._vectorial()
+        return {'indice_id':self.meta['indice_id'],'vectores':self.indice.ntotal,'segundos':round(time.perf_counter()-inicio,3)}
 
     def _vectorial(self):
         clave=configuracion_modelo()[1]
@@ -166,10 +175,10 @@ class Recuperador:
         q=','.join('?'*len(ids));resultado={}
         for fila in self.db.execute(f'SELECT * FROM fragmentos_vigentes WHERE fragmento_id IN ({q})',list(ids)):
             f=dict(fila);d=self.documentos[f['documento_id']];md=json.loads(f.pop('metadatos_json'))
-            ref={'documento_id':f['documento_id'],'fuente_id':d['fuente_id'],'titulo':d['titulo'],'autor':d['autor'],'institucion':d['institucion'],
+            ref={'documento_id':f['documento_id'],'fuente_id':d['fuente_id'],**d['bibliografia'],
                 'url':d['url_original'],'archivo_sha256':d['archivo_sha256'],'pagina_inicio':f['pagina_inicio'],'pagina_fin':f['pagina_fin'],
                 'linea_inicio':f['linea_inicio'],'linea_fin':f['linea_fin'],'referencia_tipo':md.get('referencia_tipo'),'paginas_offsets':[]}
-            f.update({'referencia':ref,'idioma':d['idioma'],'fecha_publicacion':d['fecha_publicacion'],'geografia':d['geografia'],
+            f.update({'referencia':ref,'idioma':d['idioma'],'fecha_publicacion':d['bibliografia']['fecha_publicacion'],'geografia':d['geografia'],
                 'temas':d['metadata'].get('temas',[]),'cobertura_desde':d['cobertura_desde'],'cobertura_hasta':d['cobertura_hasta'],
                 'estado_metadatos':{'idioma_metodo':d['metadata'].get('idioma_metodo','no suministrado'),
                     'fecha_publicacion':d['metadata'].get('fecha_publicacion_estado','no suministrado'),
@@ -235,6 +244,7 @@ class Recuperador:
         if len(normalizar(consulta).split())<3:advertencias.append('Consulta breve o ambigua; puede requerir aclaración.')
         if desconocidos:advertencias.append('Se conservaron documentos con alcance desconocido o no exhaustivo; comprobar la coincidencia del filtro en el fragmento.')
         if any(f.get('control_contextual',{}).get('anclas_sin_mencionar') for f in resultados):advertencias.append('Algunos candidatos no mencionan todas las anclas de la consulta; su relevancia exige revisión.')
+        if resultados and all(f.get('control_contextual',{}).get('anios_sin_mencionar') for f in resultados):advertencias.append('Ningún candidato seleccionado menciona todos los años solicitados; no se ha verificado el periodo de la respuesta.')
         return {'ruta':'documental','consulta':consulta,'metodo':metodo,'estado':'candidatos_no_validados' if resultados else 'sin_resultados',
             'resultados':resultados,'tiempos_ms':{k:round(v,3) for k,v in tiempos.items()},'expansion_lexica':expansion,
             'diagnostico':{'candidatos_semanticos':len(sem),'candidatos_lexicos':len(lex),'documentos_elegibles':len(permitidos),

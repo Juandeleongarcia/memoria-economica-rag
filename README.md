@@ -19,9 +19,12 @@ SQLite ya es persistente y contiene series económicas, páginas y fragmentos co
 procedencia. La actualización incremental, las consultas parametrizadas y los
 cálculos Decimal están implementados. FTS5 indexa los textos locales. La fase de
 recuperación incorpora E5 local, caché reanudable, FAISS exacto y fusión con FTS5.
-La generación completa está en curso: su cierre medido quedará registrado en
-[estado de recuperación](docs/estado_recuperacion.md), sin dar por validado todavía
-el índice del corpus completo. Véanse los contratos de [recuperación](docs/recuperacion.md).
+La generación completa está terminada y validada: 78.411 embeddings locales y
+78.411 vectores en un índice exacto persistente de 384 dimensiones, sin huérfanos.
+El [estado de recuperación](docs/estado_recuperacion.md), los
+[contratos y comandos](docs/recuperacion.md) y la
+[revisión cualitativa](docs/revision_recuperacion.md) distinguen la validación técnica
+de la suficiencia de evidencia, que deberá comprobar el futuro RAG.
 Los contratos y comandos están en [construcción SQLite](docs/construccion_sqlite.md).
 El cliente Groq utiliza un único GPT-OSS 120B y está probado con cuatro consultas
 reales; las cuotas observadas y las publicadas se distinguen en `docs/groq.md`.
@@ -66,7 +69,11 @@ trabajoRAGjuan/
 │   ├── fuentes.json             # Catálogo reproducible y licencias
 │   ├── esquema_sqlite.sql       # DDL base
 │   ├── migraciones/             # Evolución reproducible del esquema
-│   └── tokenizador_e5.json      # Revisión, hash y límites de chunking
+│   ├── tokenizador_e5.json      # Revisión, hash y límites de chunking
+│   ├── modelo_e5.json           # Pesos/configuración fijados por hash
+│   ├── recuperacion.json        # Lotes, hilos, top-k, RRF y diversidad
+│   ├── alias_recuperacion.json  # Variantes documentales bilingües
+│   └── referencias_revisadas.json # Créditos contrastados por hash de archivo
 ├── frontend/
 │   ├── README.md                # Alcance y responsabilidades del navegador
 │   ├── css/                     # Estilos futuros
@@ -143,6 +150,23 @@ Los resultados medidos están en [cobertura real](docs/cobertura_sqlite.md),
 [pruebas de regresión](docs/pruebas_sqlite.json). El
 [registro de continuidad](docs/estado_construccion.md) conserva los puntos de
 control y distingue resultados definitivos de las mediciones parciales anteriores.
+
+## Actualizar y consultar el índice documental
+
+```powershell
+.\.venv\Scripts\python.exe scripts\actualizar_indice.py
+.\.venv\Scripts\python.exe scripts\validar_indice.py
+.\.venv\Scripts\python.exe scripts\verificar_idempotencia_indice.py
+.\.venv\Scripts\python.exe scripts\buscar_documentos.py "Bretton Woods" --metodo hibrida --top-k 5
+```
+
+`actualizar_indice.py --reconstruir` rehace FAISS reutilizando los embeddings
+válidos; no reconstruye SQLite ni vuelve a descargar nada. En una ampliación,
+actualizar primero el corpus con `procesar_corpus.py` y después el índice.
+Una copia nueva requiere preparar explícitamente el modelo local; sus pesos,
+caché, snapshots e índices no están en Git. La aplicación futura deberá cargar
+una vez `Recuperador.preparar()` y reutilizar el objeto: la primera carga tarda
+mucho más que las búsquedas calientes. No hay todavía orquestación conversacional.
 
 ## Utilizar el entorno preparado
 

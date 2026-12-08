@@ -1,0 +1,9 @@
+{
+  "fecha_utc": "2026-12-08T01:44:36.825702+00:00",
+  "correcto": true,
+  "resultados_contrastados": 187,
+  "fragmentos_distintos": 138,
+  "archivos_originales_hash_verificados": 67,
+  "fallos": [],
+  "alcance": "Texto exacto y SHA del fragmento, hash del archivo original, documento/página/offsets y contenido localizable; no certifica que el fragmento responda la pregunta."
+}

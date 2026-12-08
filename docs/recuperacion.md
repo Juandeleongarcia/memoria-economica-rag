@@ -90,6 +90,7 @@ externo ni se duplica todo el índice para salvar el problema.
 from memoria_economica.rag.recuperacion.buscador import Recuperador, Filtros
 
 with Recuperador() as r:
+    r.preparar()  # Cargar una sola vez al arrancar; no realiza una consulta.
     paquete = r.buscar(
         "¿Qué relación tuvo el patrón oro con la Gran Depresión?",
         metodo="hibrida", top_k=5,
@@ -131,6 +132,15 @@ automática durante la consulta. Tras actualizar, recrear el objeto recuperador.
 - RRF: `score(d) = sum(1 / (60 + rango_buscador(d)))`, con pesos iguales. No se
   suman BM25 y coseno. Los parámetros 60 y el tamaño de candidatos son valores
   iniciales configurables, no óptimos demostrados. Se conservan ambas puntuaciones.
+- Solo en la modalidad híbrida se aplica después una prioridad contextual
+  explicable: relegar bibliografía/navegación probables, favorecer menciones de
+  países/acontecimientos solicitados y de años expresos en texto o contexto.
+  La prioridad es una tupla ordenada, seguida de RRF, no una suma de escalas
+  incompatibles. Los resultados incluyen sus razones, rangos y puntuaciones
+  originales. La detección bibliográfica usa encabezados y patrones de referencias;
+  es heurística, no elimina fragmentos del índice ni garantiza pertinencia.
+  Las modalidades semántica y léxica conservan sus rankings nativos y diversidad:
+  la comparación híbrida incluye estos controles, no mide RRF aislado.
 - Se deduplica por ID, se retiran cuerpos exactamente repetidos conservando sus
   referencias adicionales y se limita a dos fragmentos por documento. Se evitan
   solapamientos superiores al 25 % del intervalo menor. Esta política puede devolver
@@ -169,6 +179,7 @@ Desde la raíz del proyecto, con la venv preparada:
 .\.venv\Scripts\python.exe scripts\buscar_documentos.py "Gran Depresión" --idioma en
 .\.venv\Scripts\python.exe scripts\comprobar_recuperacion.py
 .\.venv\Scripts\python.exe scripts\comprobar_filtros_reales.py
+.\.venv\Scripts\python.exe scripts\comprobar_trazabilidad_recuperacion.py
 ```
 
 Cambiar modelo/revisión/protocolo crea otra caché; no mezclar vectores de modelos
@@ -201,6 +212,28 @@ declara 1940–1958, pero su página física 7 aporta contexto sobre el Plan de 
 Se corrigió el uso del alcance editorial como filtro excluyente; no se alteraron
 los documentos, las etiquetas originales ni los embeddings. La regresión y los
 ensayos de filtros reales conservan este caso, con un aviso de alcance no exhaustivo.
+
+La lectura de resultados detectó bibliografías en primeras posiciones y textos
+de industrialización sin mención a China para una pregunta sobre ese país. Los
+controles contextuales mejoran esos casos y el del petróleo de 1973, conservando
+los rankings originales para auditoría. Se optimizó su normalización y se comprobó
+equivalencia exacta de las decisiones en 65 resultados reales; la mediana total
+híbrida de la última pasada fue aproximadamente 296 ms (una pasada anterior: 186 ms). Estas consultas se usaron
+durante el desarrollo: no constituyen una evaluación independiente ni permiten
+afirmar una mejora generalizada o calcular Recall@K.
+
+El coste frío debe separarse: la última primera consulta tardó 34,633 s, frente a
+las latencias calientes. Cargar `Recuperador.preparar()` una vez al arrancar y
+reutilizar el objeto evita repetir la carga antes de cada pregunta. No se ha
+integrado todavía esta inicialización en FastAPI ni construido el motor RAG.
+
+La vista de referencias normaliza avisos de licencia que estaban heredados como
+institución y distingue autorías editoriales de metadatos técnicos PDF. Tres
+portadas verificadas se aplican solo al hash exacto mediante
+`referencias_revisadas.json`. Se conserva el título de catálogo y la institución
+original. Los estados de extracción originales siguen disponibles; una revisión
+editorial de presentación no modifica la entrada E5 ni exige recalcularla.
+El catálogo bibliográfico completo sigue pendiente de curación.
 
 Fuentes técnicas: [modelo E5 oficial](https://huggingface.co/intfloat/multilingual-e5-small),
 [selección de índice FAISS](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index),

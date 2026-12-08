@@ -3,9 +3,19 @@ import unittest
 from memoria_economica.rag.recuperacion.buscador import Filtros,admite,fusion_rrf,seleccionar_diversos
 from memoria_economica.rag.recuperacion.lexico import consulta_fts
 from memoria_economica.rag.recuperacion.calidad import priorizar,rol_texto
+from memoria_economica.rag.recuperacion.referencias import bibliografia
 
 
 class Recuperacion(unittest.TestCase):
+    def test_autor_tecnico_no_se_presenta_como_credito_y_revision_exige_hash(self):
+        d={'institucion':'CC BY 4.0 para datos','institucion_id':'wb','autores_catalogo':None,'metadata':{},
+            'fuente_id':'prueba','archivo_sha256':'a'*64,'titulo':'Etiqueta del catálogo','fecha_publicacion':None}
+        r=bibliografia(d,{});self.assertEqual(r['institucion'],'Banco Mundial');self.assertIsNone(r['autor'])
+        revision={'prueba':{'archivo_sha256':'b'*64,'pagina':1,'autor':'Autor de prueba','titulo':'Crédito de prueba'}}
+        self.assertFalse(bibliografia(d,revision)['revision_bibliografica_aplicada'])
+        revision['prueba']['archivo_sha256']='a'*64
+        self.assertEqual(bibliografia(d,revision)['autor'],'Autor de prueba')
+
     def test_rrf_combina_rangos_no_magnitudes_incompatibles(self):
         sem=[{'fragmento_id':1,'puntuacion':0.99},{'fragmento_id':2,'puntuacion':0.9}]
         lex=[{'fragmento_id':2,'puntuacion':-100000},{'fragmento_id':3,'puntuacion':-0.01}]
@@ -65,6 +75,8 @@ class Recuperacion(unittest.TestCase):
         self.assertEqual(r[0]['fragmento_id'],2);self.assertIn('china',anclas)
         self.assertEqual(r[0]['puntuacion_rrf'],0.01)
         self.assertEqual(rol_texto('Un párrafo con contenido.'),'contenido')
+        r,_=priorizar('crisis del petróleo de 1973',[c(1,'Crisis del petróleo de 1979','Ensayo',0.04),c(2,'Crisis del petróleo de 1973','Ensayo',0.01)])
+        self.assertEqual(r[0]['fragmento_id'],2)
 
 
 if __name__=='__main__':unittest.main()

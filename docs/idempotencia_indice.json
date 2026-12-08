@@ -1,40 +1,40 @@
 {
-  "fecha_utc": "2026-12-08T01:18:34.989044+00:00",
+  "fecha_utc": "2026-12-08T01:44:33.309417+00:00",
   "correcto": true,
   "encoder_bloqueado": true,
   "intentos_de_inferencia": 0,
   "antes": {
     "indice": {
       "bytes": 121066674,
-      "mtime_ns": 1796674731385492700,
+      "mtime_ns": 1796692843935131800,
       "sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e"
     },
     "puntero": {
       "bytes": 176,
-      "mtime_ns": 1796674765175781600,
-      "sha256": "7d03811299fe4028876950a71ea71a7f6a526e3cb893b7bd2375ea0e4f83994c"
+      "mtime_ns": 1796692849862645300,
+      "sha256": "06c838b09555f19c15e9d8207e3aad11fae0a1fee408f927d5d88c334f0fb39a"
     },
     "cache": {
       "bytes": 167510016,
-      "mtime_ns": 1796674765256957800,
-      "sha256": "b1ff851283dc11be8404c059f8578d9d2b1454ec1a50e6bcd27401fd250ba475"
+      "mtime_ns": 1796692849874581900,
+      "sha256": "76272c663ac84be884b521818222036c23554c00515847ea6f66b71a480ae066"
     }
   },
   "despues": {
     "indice": {
       "bytes": 121066674,
-      "mtime_ns": 1796674731385492700,
+      "mtime_ns": 1796692843935131800,
       "sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e"
     },
     "puntero": {
       "bytes": 176,
-      "mtime_ns": 1796674765175781600,
-      "sha256": "7d03811299fe4028876950a71ea71a7f6a526e3cb893b7bd2375ea0e4f83994c"
+      "mtime_ns": 1796692849862645300,
+      "sha256": "06c838b09555f19c15e9d8207e3aad11fae0a1fee408f927d5d88c334f0fb39a"
     },
     "cache": {
       "bytes": 167510016,
-      "mtime_ns": 1796674765256957800,
-      "sha256": "b1ff851283dc11be8404c059f8578d9d2b1454ec1a50e6bcd27401fd250ba475"
+      "mtime_ns": 1796692849874581900,
+      "sha256": "76272c663ac84be884b521818222036c23554c00515847ea6f66b71a480ae066"
     }
   },
   "actualizacion": {
@@ -42,7 +42,7 @@
     "generados": 0,
     "fragmentos": 78411,
     "indice_id": 5388652528538190073,
-    "segundos": 6.366
+    "segundos": 4.459
   },
-  "segundos": 7.305
+  "segundos": 5.065
 }
