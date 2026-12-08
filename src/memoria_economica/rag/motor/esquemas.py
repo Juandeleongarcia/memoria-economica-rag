@@ -99,6 +99,7 @@ class Respuesta(Estricto):
     respuesta: str
     estado: Literal['suficiente', 'parcial', 'insuficiente', 'ambigua', 'fuera_ambito', 'error_tecnico', 'limite_uso']
     referencias: list[dict] = Field(default_factory=list)
+    evidencias_locales: list[dict] = Field(default_factory=list)
     evidencias_cuantitativas: list[dict] = Field(default_factory=list)
     calculos: list[dict] = Field(default_factory=list)
     tablas: list[dict] = Field(default_factory=list)

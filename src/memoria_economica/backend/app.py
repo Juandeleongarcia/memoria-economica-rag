@@ -96,6 +96,9 @@ def crear_app(servicio=None) -> FastAPI:
     @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}/referencias',tags=['consultas'])
     def referencias(cid:UUID,qid:UUID):return {'referencias':consulta(cid,qid).referencias}
 
+    @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}/evidencias-locales',tags=['consultas'])
+    def locales(cid:UUID,qid:UUID):return {'evidencias_locales':consulta(cid,qid).evidencias_locales,'ambito':'Consulta privada local; no enviadas a Groq ni usadas para generar la respuesta.'}
+
     @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}/tablas',tags=['consultas'])
     def tablas(cid:UUID,qid:UUID):return {'tablas':consulta(cid,qid).tablas}
 

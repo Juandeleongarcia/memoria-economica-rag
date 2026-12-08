@@ -1,46 +1,61 @@
-"""Registra concesiones explícitas en las páginas originales; no infiere por institución.
+"""Valida la revisión explícita por SHA. NUNCA concede permisos automáticamente.
 
-No descarga ni cambia el corpus. Las expresiones comprobadas y familias acotadas
-son deliberadamente conservadoras. El resto requiere revisión antes de enviarse.
+--fragmentos cuenta ventanas narrativas candidatas; no garantiza pertinencia ni
+autoría de terceros no señalada. Solo lectura sobre el corpus; informe privado.
 """
+import argparse
+from collections import Counter
+import hashlib
 import json
+import re
 from memoria_economica.rag.almacenamiento.base import conectar
 from memoria_economica.rag.ingesta.adquisicion import RAIZ
+from memoria_economica.rag.motor.contexto import extracto
+from memoria_economica.rag.motor.permisos import PoliticaPermisos,narrativo_propio
+
+
+def ventana_admisible(texto,maximo):
+    # Enumerar comienzos de oración: prueba existencia, no selección temática.
+    for a in [0,*[m.end() for m in re.finditer(r'[.!?]\s+',texto)]]:
+        t,_,_=extracto(texto[a:],'',maximo)
+        if narrativo_propio(t):return True
+    return False
 
 
 def main():
-    db = conectar(solo_lectura=True)
-    permisos = {}
-    for r in db.execute('''SELECT d.documento_id,d.fuente_id,a.sha256,p.numero,p.texto_limpio
-        FROM documentos d JOIN archivos a USING(archivo_id) JOIN paginas p USING(documento_id)
-        WHERE d.activo=1 AND p.numero<=8 ORDER BY d.documento_id,p.numero'''):
-        texto = ' '.join(r['texto_limpio'].lower().split())
-        fuente = r['fuente_id']
-        licencia = None
-        if fuente.startswith('bde_') and ('se permite la reproducción para fines docentes' in texto or 'se autoriza la reproducción para fines docentes' in texto):
-            licencia = 'Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.'
-        elif fuente.startswith('bis_') and 'limited extracts may be reproduced or translated provided the source is stated' in texto:
-            licencia = 'Extractos limitados reproducibles/traducibles con atribución; no obra completa.'
-        elif fuente.startswith(('wb_', 'adb_', 'ilo_')) and 'creative commons attribution' in texto and ('copy, distribute, transmit' in texto or 'copy and redistribute' in texto or 'cc by 3.0 igo' in texto) and 'noncommercial-no derivative' not in texto:
-            licencia = 'CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.'
-        if licencia and r['sha256'] not in permisos:
-            permisos[r['sha256']] = {'fuente_id':fuente, 'documento_id':r['documento_id'], 'pagina_permiso':r['numero'], 'condicion':licencia, 'max_caracteres_por_consulta':1800}
-    # Revisión individual del discurso institucional ya disponible, sin aviso
-    # restrictivo propio. Concesión general de reproducción fiel del BdE, consultada
-    # el 08/12/2026; no se extiende automáticamente al resto del proveedor.
-    sha='a76f418baed1127d5f9acc8ba75a4d156d6bdcb595b407c1c06f6af75f48a7e0'
-    r=db.execute('SELECT d.documento_id FROM documentos d JOIN archivos a USING(archivo_id) WHERE d.activo=1 AND a.sha256=?',(sha,)).fetchone()
-    if r:
-        permisos[sha]={'fuente_id':'bde_estabilizacion1959','documento_id':r[0],'pagina_permiso':None,
-            'url_permiso':'https://www.bde.es/wbe/es/pie/aviso-legal/',
-            'condicion':'Reproducción fiel de extractos con atribución al Banco de España; distinguir la síntesis generada del original. Discurso individual revisado; excluir citas de terceros.',
-            'max_caracteres_por_consulta':1800}
-    salida = {'version':1, 'fecha_revision':'2026-12-08', 'politica':'Denegar transmisión remota salvo concesión explícita registrada por SHA. Solo texto narrativo propio; excluir citas y material de terceros, tablas, imágenes, listados y páginas legales.',
-              'documentos':permisos,
-              'exclusiones_destacadas':{'Federal Reserve History':'Transmisión requiere autorización según términos.', 'GMD':'Términos propios prohíben redistribuir; usar cifras y cálculos únicamente en equipo local.', 'HFS':'Condiciones específicas de bases de datos; no transmitir al proveedor remoto.', 'CEPAL':'No presumir licencia abierta; comprobar cada documento.'}}
-    (RAIZ/'config/permisos_contexto.json').write_text(json.dumps(salida,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'documentos_autorizados':len(permisos)},ensure_ascii=False))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--fragmentos',action='store_true');args=p.parse_args()
+    politica=PoliticaPermisos();db=conectar(solo_lectura=True);activos={};errores=[]
+    for r in db.execute('SELECT d.documento_id,d.fuente_id,a.sha256 FROM documentos d JOIN archivos a USING(archivo_id) WHERE d.activo=1'):
+        d=politica.documento(r['sha256'],r['documento_id'],r['fuente_id'])
+        if not d:errores.append({'fuente_id':r['fuente_id'],'error':'Versión sin revisión: denegada por defecto'});continue
+        activos[r['documento_id']]=d
+        for prueba in d['paginas_avisos_revisadas']:
+            fila=db.execute('SELECT texto_limpio FROM paginas WHERE documento_id=? AND numero=?',(r['documento_id'],prueba['pagina'])).fetchone()
+            if not fila or hashlib.sha256(fila[0].encode()).hexdigest()!=prueba['sha256_texto']:errores.append({'fuente_id':r['fuente_id'],'error':'Aviso local no coincide'})
+    informe={'fecha':'2026-12-08','registro_sha256':hashlib.sha256(politica.ruta.read_bytes()).hexdigest(),'documentos_activos':len(activos),'documentos_registrados':len(politica.documentos),
+        'documentos_groq':sum(d['groq_extractos'] for d in activos.values()),'documentos_local_exclusivo':sum(d['local_extractos'] and not d['groq_extractos'] for d in activos.values()),
+        'categorias':dict(Counter(d['categoria'] for d in activos.values())),'errores':errores,
+        'fragmentos_por_permiso':{},'fragmentos_con_ventana':{},'cobertura_editorial':[]}
+    porpermiso=Counter();ventanas=Counter();porfuente={}
+    if args.fragmentos:
+        for r in db.execute('SELECT documento_id,texto FROM fragmentos_vigentes'):
+            d=activos.get(r['documento_id'])
+            if not d:clase='sin_revision'
+            elif not d['recuperacion_textual']:clase='excluido_recuperacion'
+            elif d['groq_extractos']:clase='groq_extractos'
+            elif d['local_extractos']:clase='local_exclusivo'
+            else:clase='solo_referencia'
+            porpermiso[clase]+=1
+            pf=porfuente.setdefault(d['fuente_id'] if d else 'sin_revision',Counter());pf[clase]+=1
+            if clase in ('groq_extractos','local_exclusivo') and ventana_admisible(r['texto'],1000 if clase=='groq_extractos' else 400):ventanas[clase]+=1
+        informe['fragmentos_por_permiso']=dict(porpermiso);informe['fragmentos_con_ventana']=dict(ventanas)
+        informe['fragmentos_por_fuente']={k:dict(v) for k,v in porfuente.items()}
+        for r in db.execute('SELECT documento_id,fuente_id,cobertura_desde,cobertura_hasta,geografia_json FROM documentos WHERE activo=1'):
+            informe['cobertura_editorial'].append({**dict(r),'groq':activos[r['documento_id']]['groq_extractos']})
+        (RAIZ/'outputs/auditoria_permisos.json').write_text(json.dumps(informe,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     db.close()
+    print(json.dumps({k:v for k,v in informe.items() if k not in ('cobertura_editorial','fragmentos_por_fuente')},ensure_ascii=False,indent=2))
+    return bool(errores)
 
 
-if __name__=='__main__': main()
+if __name__=='__main__':raise SystemExit(main())

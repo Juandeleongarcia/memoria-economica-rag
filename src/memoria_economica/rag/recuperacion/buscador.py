@@ -28,8 +28,10 @@ class Filtros:
     desde:int|None=None
     hasta:int|None=None
     conservar_desconocidos:bool=True
+    documentos_excluidos:tuple[int,...]=()
 
     def __post_init__(self):
+        if not isinstance(self.documentos_excluidos,(tuple,list)) or len(self.documentos_excluidos)>1000 or any(type(v) is not int or v<=0 for v in self.documentos_excluidos):raise ValueError('Exclusiones documentales inválidas')
         if type(self.conservar_desconocidos) is not bool:raise ValueError('conservar_desconocidos debe ser booleano')
         if any(v is not None and type(v) is not int for v in (self.desde,self.hasta)):raise ValueError('Los años deben ser enteros')
         if self.desde is not None and self.hasta is not None and self.desde>self.hasta:raise ValueError('Intervalo invertido')
@@ -56,6 +58,7 @@ def territorio_canonico(s):
 def admite(doc,filtro):
     """Ámbito editorial, no localización exacta de cada afirmación. No inferir metadata ausente."""
     desconocidos=[]
+    if doc.get('documento_id') in filtro.documentos_excluidos:return False,[]
     if filtro.fuentes and doc['fuente_id'] not in filtro.fuentes:return False,[]
     if filtro.idiomas:
         if doc['idioma'] in ('und','mul',None):desconocidos.append('idioma')
