@@ -34,6 +34,7 @@ El código reside en `src/memoria_economica/rag/motor/`:
 | `catalogo.py` | Alias, equivalencias justificadas, FTS5 en RAM sobre nombres/códigos nativos, fuentes explícitas |
 | `cuantitativo.py` | Selección, observaciones, operaciones, faltantes y datos gráficos |
 | `contexto.py` | Consultas por aspectos, permisos, ventanas literales y metadatos |
+| `permisos.py` | Registro individual, comprobación previa a SDK y cuotas acumuladas persistentes |
 | `validacion.py` | Comprobaciones deterministas y aceptación conservadora de juicios |
 | `cuotas.py` | Presupuesto temporal, headers y consumo reportado |
 | `conversaciones.py` | Estado privado, aislamiento, retención e idempotencia |
@@ -125,10 +126,11 @@ legales y citas de terceros identificables. Máximo 1.800 caracteres por documen
 y consulta. La selección puede perder evidencias útiles: no garantiza exhaustividad.
 
 Se verifica el permiso por **SHA del archivo**, no por el nombre del proveedor.
-Los 23 documentos admitidos se registran en `config/permisos_contexto.json`.
-El registro comprueba concesiones explícitas en páginas de licencia y una revisión
-individual del discurso institucional de Malo de Molina bajo el
-[aviso del Banco de España](https://www.bde.es/wbe/es/pie/aviso-legal/).
+El registro v2 `config/permisos_contexto.json` contiene las 242 decisiones, incluidas
+denegaciones e incertidumbres: 106 concesiones de extractos remotos y 104 habilitadas
+para nuevo contexto (dos saldos BIS antiguos no certificables). El cargador exige
+booleanos explícitos: pertenecer al registro NO autoriza. Nuevas versiones quedan
+denegadas hasta revisión. Consulte [auditoría individual](permisos_documentales.md).
 Las condiciones originales prevalecen; no se presupone permiso para cada obra del
 Banco Mundial/ADB/CEPAL ni para material de terceros. Las concesiones CC BY/IGO
 requieren atribución y señalizar las síntesis/traducciones como elaboración propia;
@@ -138,8 +140,19 @@ de terceros como contexto. Las exclusiones conservadoras reducen cobertura.
 [Federal Reserve History](https://www.federalreservehistory.org/terms-of-use) exige
 autorización para transmisión: sus textos no se envían. GMD y HFS tienen condiciones
 específicas; sus cifras se consultan y calculan solo localmente, sin enviarlas al LLM.
+El documento HFS Data Notes sí tiene concesión individual de hasta 1.000 palabras,
+con crédito a Kurt Schuler; no se extiende a la base HFS ni al artículo Cato.
 No se publican datos, textos completos ni respuestas con series en GitHub. Este
 backend es académico y local; su código no concede derechos de redistribución del corpus.
+
+Cada generación, revisión y reparación vuelve a contrastar permiso, identidad,
+huella del texto y literalidad contra SQLite. La comprobación precede también a la
+reutilización de caché. Los límites BIS/IMF/HFS se reservan atómicamente en
+`data/processed/cuotas_extractos.sqlite3`, excluida de Git. No borrar este libro para
+restaurar cuotas. Las tarjetas locales se entregan por separado y nunca se envían
+al LLM, ni mediante resúmenes ni como historial. `/api/busqueda-local` no llama a Groq.
+Las exclusiones textuales se aplican antes de cargar fragmentos tanto en el motor
+como en el buscador general. No se reconstruye el índice.
 
 Groq recibe la pregunta, metadatos breves, el plan anterior y únicamente extractos
 autorizados; no documentos completos ni cientos de observaciones. Según

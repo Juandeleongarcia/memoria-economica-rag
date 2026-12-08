@@ -51,6 +51,22 @@ REGIONES={'europa':EUROPA,'asia':ASIA,'america latina':LATAM,'africa':AFRICA,
           'europa del este y urss':{'urss','rusia','polonia','hungria','checoslovaquia'}}
 
 
+def fuentes_sin_recuperacion(ruta=None):
+    """Exclusiones legales también en herramientas de búsqueda ajenas al motor.
+
+    La decisión negativa se conserva para una versión nueva de la misma fuente
+    hasta revisión explícita. No concede permisos positivos a ninguna versión.
+    """
+    try:
+        registro=json.loads((ruta or RAIZ/'config/permisos_contexto.json').read_text(encoding='utf-8'))
+        if registro['version']!=2:raise ValueError()
+        filas=registro['documentos'].values()
+        if any(type(d['recuperacion_textual']) is not bool for d in filas):raise ValueError()
+        return {d['fuente_id'] for d in filas if not d['recuperacion_textual']}
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        raise ValueError('Registro de exclusiones documentales inválido; búsqueda bloqueada.') from None
+
+
 def territorio_canonico(s):
     n=normalizar(s);return PAISES.get(n,n)
 
@@ -166,8 +182,9 @@ class Recuperador:
 
     def _elegibles(self,filtro):
         if self.db.execute('PRAGMA data_version').fetchone()[0]!=self.data_version:self._cargar_documentos()
-        permitidos={};desconocidos={}
+        permitidos={};desconocidos={};excluidas=fuentes_sin_recuperacion()
         for did,d in self.documentos.items():
+            if d['fuente_id'] in excluidas:continue
             ok,faltan=admite(d,filtro)
             if ok:permitidos[did]=d
             if ok and faltan:desconocidos[did]=faltan

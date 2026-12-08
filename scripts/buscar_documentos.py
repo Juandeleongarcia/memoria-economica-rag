@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from memoria_economica.rag.recuperacion.buscador import Recuperador,Filtros
+from memoria_economica.rag.motor.contexto import Contexto
 
 
 def main():
@@ -14,7 +15,11 @@ def main():
     p.add_argument('--desde',type=int);p.add_argument('--hasta',type=int)
     a=p.parse_args();hay_filtro=any((a.idioma,a.fuente,a.territorio,a.tema,a.desde is not None,a.hasta is not None))
     filtros=Filtros(tuple(a.idioma),tuple(a.fuente),tuple(a.territorio),tuple(a.tema),a.desde,a.hasta) if hay_filtro else None
-    with Recuperador() as r:resultado=r.buscar(a.consulta,a.metodo,a.top_k,filtros=filtros)
+    with Recuperador() as r:
+        resultado=r.buscar(a.consulta,a.metodo,a.top_k,filtros=filtros)
+        contexto=Contexto(r)
+        resultado['resultados']=[contexto.tarjeta_local(c,a.consulta) for c in resultado['resultados']]
+        resultado['presentacion']='Bibliografía y, si está permitido, extracto literal privado. No se muestran fragmentos íntegros por defecto.'
     print(json.dumps(resultado,ensure_ascii=False,indent=2))
 
 

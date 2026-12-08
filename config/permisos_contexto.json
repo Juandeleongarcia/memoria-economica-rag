@@ -6,7 +6,7 @@
     "condiciones_url": "https://console.groq.com/docs/legal/services-agreement",
     "datos_url": "https://console.groq.com/docs/your-data",
     "formacion": "No entrenamiento/fine-tuning de entradas/salidas sin autorización explícita del cliente según acuerdo consultado.",
-    "retencion": "Excepciones operativas/abuso hasta 30 días; no se ha comprobado ni activado ZDR de la cuenta. Tratamiento en EE.UU.; derechos limitados a prestar el servicio, incluidos subencargados. store=False no equivale a ZDR.",
+    "retencion": "Inferencia sin retención por defecto; excepciones operativas/abuso hasta 30 días, salvo obligación legal de conservación superior. ZDR de la cuenta no comprobado ni activado. Datos retenidos en EE.UU.; derechos limitados a prestar el servicio, incluidos subencargados. store=False no equivale a ZDR.",
     "alcance": "La licencia del proveedor no sustituye permisos de los titulares; no se conceden permisos sobre obras bloqueadas."
   },
   "documentos": {
@@ -59,7 +59,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Asian Development Bank"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Asian Development Bank",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "aca94cf21fc86437f28066bcc0e92bf73e9c49aac8ae577a4297a6e0ce3e25fe": {
       "fuente_id": "adb_ado_2015",
@@ -89,7 +90,7 @@
           "sha256_texto": "4ac69ae1631afe6ba163f8965db1f1844fd9698a3542a274b5e4c16b59282607"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -102,7 +103,11 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Asian Development Bank"
+      "autor_metadato_original_no_verificado": "Asian Development Bank",
+      "avisos_respuesta": [
+        "Esta adaptación/traducción no ha sido preparada ni respaldada por ADB y no constituye una publicación oficial de ADB. ADB no responde de errores de esta adaptación/traducción."
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "0b6a01cbcb4ac9cd5f18be495367d8f1f34efd70260716163e91708db1632fa0": {
       "fuente_id": "adb_ado_2020",
@@ -132,7 +137,7 @@
           "sha256_texto": "dda7f8fd0348dee0b0b3e113eacbc6ce5825c7975d43e2b1b59e4217d1a0ed63"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -145,7 +150,11 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Asian Development Bank"
+      "autor_metadato_original_no_verificado": "Asian Development Bank",
+      "avisos_respuesta": [
+        "Esta adaptación/traducción no ha sido preparada ni respaldada por ADB y no constituye una publicación oficial de ADB. ADB no responde de errores de esta adaptación/traducción."
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "9fee295105027dddb0ec1720ab0b80695c2028c86525d8ef73506de2c17f8c58": {
       "fuente_id": "adb_ado_2025",
@@ -175,7 +184,7 @@
           "sha256_texto": "68da94eeaa9d2957cc74ba58addbd40159713400e80d125f4574dfa3645569ef"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -188,7 +197,11 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Asian Development Bank (ADB)"
+      "autor_metadato_original_no_verificado": "Asian Development Bank (ADB)",
+      "avisos_respuesta": [
+        "Esta adaptación/traducción no ha sido preparada ni respaldada por ADB y no constituye una publicación oficial de ADB. ADB no responde de errores de esta adaptación/traducción."
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "5b0c543a99554abae5e17b4d07ab248bb21b3d99e35bccc8835abfdf1212a6bc": {
       "fuente_id": "adb_ado_2026",
@@ -218,7 +231,7 @@
           "sha256_texto": "17fbb18387cbb23614fc5ef64463ce22d33fb5e8091d8972050ee1a393dce761"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -231,7 +244,11 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Asian Development Bank (ADB)"
+      "autor_metadato_original_no_verificado": "Asian Development Bank (ADB)",
+      "avisos_respuesta": [
+        "Esta adaptación/traducción no ha sido preparada ni respaldada por ADB y no constituye una publicación oficial de ADB. ADB no responde de errores de esta adaptación/traducción."
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "69e748ca01ce447a102fc6096b6f0e1706bd2d339fc7305b3c243446da0bdfcd": {
       "fuente_id": "aehn_73_aehnwp_dolan",
@@ -269,7 +286,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e1dd69424ed2795066f587b0d9f70020e71963050fb1115279882c7ac033bd19": {
       "fuente_id": "aehn_81_marco_perez_rommelpacher",
@@ -307,7 +325,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "ae5647f96eb665e772dd20e0529c780d639488296532f188b62508896ff4f840": {
       "fuente_id": "aehn_83_frankema_dehaas_joshipura_westland_4",
@@ -345,7 +364,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "bf17c0ca95280369f3a3ef44f178fd9ba499cd224fb8225748f3abeee690dd06": {
       "fuente_id": "aehn_84_westland",
@@ -383,7 +403,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7652eca8c191735b690b1db1c37cc8a49ceb6556dabea465ea02be204a2dd73f": {
       "fuente_id": "aehn_aehn_78",
@@ -421,7 +442,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "793913019f90d8cf2dc8880f1580d3755b7a86f92474199e50e09485566fa0c5": {
       "fuente_id": "aehn_aehn_wp_46",
@@ -459,7 +481,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "49930875e3d4ce6c9f6e83d181db3f44eeb9c429db4311a03ad75c8596476191": {
       "fuente_id": "aehn_aehn_wp_50",
@@ -497,7 +520,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Jason Lennard"
+      "autor_metadato_original_no_verificado": "Jason Lennard",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "ceaf1257bb330893fd92cddcd111760f0643a80c58445a7a32a3809dc05b0243": {
       "fuente_id": "aehn_aehn_wp_55",
@@ -535,7 +559,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d305ce02343f0910d220ee556bf938b50584c1f4d2bb627603a17eda470b4504": {
       "fuente_id": "aehn_aehn_wp_56",
@@ -573,7 +598,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "8426552e0ad49576182e4066f4de455220d6b4bf265fa444379410f21fc6e819": {
       "fuente_id": "aehn_aehn_wp_60_1",
@@ -611,7 +637,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "32ef0c8fd97715ec507a467f3837f1d52cafe2a1a6a1b2bfbf7db2732314ef9f": {
       "fuente_id": "aehn_aehn_wp_62",
@@ -649,7 +676,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Professor Nyandoro"
+      "autor_metadato_original_no_verificado": "Professor Nyandoro",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d2f5d72e7157056750182b0ee3e99ff0b60cc77fb7eb61659ea6477054b85529": {
       "fuente_id": "aehn_aehn_wp_67ii",
@@ -687,7 +715,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: African Economic History Network / autores de cada estudio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "a840724e03ca092470af24ad33fabed8d915fe2018e0a05dade4693399d7a133": {
       "fuente_id": "bde_adhesion_cee",
@@ -725,7 +754,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7686a0f9187811800f98262e0e152050a2fe68463c517c073b69dfdea10424c6": {
       "fuente_id": "bde_anual_1998",
@@ -763,7 +793,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "150.1.2.118"
+      "autor_metadato_original_no_verificado": "150.1.2.118",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "429bf4c5547e59ec2f7f70453c7cba8fd5815e60e4745152cb605fc7327b67d4": {
       "fuente_id": "bde_anual_1999",
@@ -801,7 +832,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Jesús Peñas Artero"
+      "autor_metadato_original_no_verificado": "Jesús Peñas Artero",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "b63bfce960e075b7138bc6f8d8c99ff551ba6e322dc99f5d040f50f0961752f6": {
       "fuente_id": "bde_anual_2000",
@@ -839,7 +871,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco de España"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco de España",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "0e161967fb2c9364f953576045a57e06ff621e3a725b6d4b5fcd0d85376680df": {
       "fuente_id": "bde_anual_2002",
@@ -869,7 +902,7 @@
           "sha256_texto": "ee361ed1b765ea052430f3440a4fd7136c68450473142b633568d526b8f855d8"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -882,7 +915,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "2fd9a057cc881e7183fa55c17a337d0ee4dbd866774f9ef2146d6fe9d1071cb0": {
       "fuente_id": "bde_anual_2005",
@@ -912,7 +946,7 @@
           "sha256_texto": "bad97908fa75031fdba288f709c31f983199a4aeb105d2a8e0ab30a9764717d4"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -925,7 +959,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "84f8e49b0252ba175ba91980e27bb2c53be890aba6db71fa4299b4c59075ac07": {
       "fuente_id": "bde_anual_2007",
@@ -955,7 +990,7 @@
           "sha256_texto": "bf0e17ba7c06e4329f615d6e41a7e2b7d5544f250f795b68f7158b140821db6a"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -968,7 +1003,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "617df3b96400ba65983821fed34445a6679289e4341832663ab1c401b65ed474": {
       "fuente_id": "bde_anual_2008",
@@ -998,7 +1034,7 @@
           "sha256_texto": "789adb6788f06524559978715872bafe6ce7c329c812919d1b921740156dbe14"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1011,7 +1047,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "1928b03f838b0c9bb96913e096ea35c57940947403cabd0fadabd79d7404325c": {
       "fuente_id": "bde_anual_2009",
@@ -1041,7 +1078,7 @@
           "sha256_texto": "204ab5c81e3fa3488eb73e7a1a710cf8056da6fbaf1979f7c38f41ffb1342678"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1054,7 +1091,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "92a6d8246af2f432504d6b232298c57dbeb532f656ebebaaea800a0ed18b3dae": {
       "fuente_id": "bde_anual_2010",
@@ -1084,7 +1122,7 @@
           "sha256_texto": "c4b64cc3b331674e6b400c7bf2b08407c845d6523b151452e03e397591dddaa0"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1097,7 +1135,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "3100869a8a99f70c09effa91f8a92d268e89a6f9a49a761c991c4634cdaa5a18": {
       "fuente_id": "bde_anual_2011",
@@ -1127,7 +1166,7 @@
           "sha256_texto": "ee19ef81089fbb932549e9ad624b9c2211c565a1f14d150b8ef0509fe3b90a99"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 279,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1140,7 +1179,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "e9b90477bcb4bdb579962709f1e24cd6f6df68909a76291c489ecb10033df284": {
       "fuente_id": "bde_anual_2012",
@@ -1170,7 +1210,7 @@
           "sha256_texto": "d9662d2c8c3c95a0b342a88ecd62823070c95d85dadd1e98db0cf53538c4b23b"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 279,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1183,7 +1223,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "f9647e91b661389c82ebf9fc7e8d1daec5481b773586bbaeb291f418ebb61277": {
       "fuente_id": "bde_anual_2013",
@@ -1213,7 +1254,7 @@
           "sha256_texto": "862148721a0560dfa6dbe97e4ef99757024cddac7bbc0ae97d2be533fe5f13d5"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 257,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1226,7 +1267,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "25503f9f5bfaf0b55d760f2dfa49ca2fe37f412d5d9a23f3636a41a4b59535a1": {
       "fuente_id": "bde_anual_2014",
@@ -1256,7 +1298,7 @@
           "sha256_texto": "330056018a0a2d8ee1c71ec8ed8aaeb14bc2afbd08c84c355325f38be7483fa2"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 271,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1269,7 +1311,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "8147fba160a1d0931f9ba5b522e923212b0073d96df80bc10474f4d9af9e2711": {
       "fuente_id": "bde_anual_2015",
@@ -1299,7 +1342,7 @@
           "sha256_texto": "73aafcdb1b1852fc8cf510b0931abb69e186b5ef09fd176b64e117bfbbebef4d"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 167,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1312,7 +1355,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "7828e19e35dca7b8cab578fb6c205b19bc1d30f4636f094cafa587fa5b9eef99": {
       "fuente_id": "bde_anual_2017",
@@ -1346,7 +1390,7 @@
           "sha256_texto": "f3460e903ff079b8a924234a960c1cb3bea56850c8886b4db91b24aa56368285"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1359,7 +1403,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "86766ece51d3ee8f109c06dd51796b26260d79447ccf31c89829b6ab52126022": {
       "fuente_id": "bde_anual_2019",
@@ -1393,7 +1438,7 @@
           "sha256_texto": "9e1830134b587e1372b92e5d4c03f50cd0a5571900a6eba843c9cf382e34e178"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 241,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1406,7 +1451,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España."
+      "autor_metadato_original_no_verificado": "Banco de España.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "2c352416cceb6e62f763a9568a73ffd6039827f8c36313c743c2bd5e64372dad": {
       "fuente_id": "bde_anual_2021",
@@ -1440,7 +1486,7 @@
           "sha256_texto": "d7269ce7034ab73325848b0d57ba18b9318e4f2e2c9d34bc4c707ad64f2f49f4"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 305,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1453,7 +1499,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España."
+      "autor_metadato_original_no_verificado": "Banco de España.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "82bd5e3c524107a06c57709e1ac0598e1384b25e97740f9a30fa185276c16db2": {
       "fuente_id": "bde_anual_2022",
@@ -1487,7 +1534,7 @@
           "sha256_texto": "1f4b708b916c5c304ff314e304d3b80ec561364d569cf38f1c1e0904c1be15e1"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 242,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1500,7 +1547,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "32e9b15c2dea121f1ea4306e91d9c92c8b1e5bced3b63db10114804f3f5a7338": {
       "fuente_id": "bde_anual_2023",
@@ -1534,7 +1582,7 @@
           "sha256_texto": "7a03687f12caf358f65de9c477acb70018c1c882663c7410ad89f2456347a079"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 302,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1547,7 +1595,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España."
+      "autor_metadato_original_no_verificado": "Banco de España.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "6e8f806640969f264c5803565fb75a880654e201d026b58de0c56aaf0e7fce87": {
       "fuente_id": "bde_anual_2025",
@@ -1581,7 +1630,7 @@
           "sha256_texto": "f7b08e326d4e9b8ea82a94a3952f217f9bdc051ee670a2ad924e2086ee71f5b8"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 305,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1594,7 +1643,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco de España"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "e9c2aa4ba01f8a2fde6084e9209a869a53e589716f62cfd90e73a0e3c4e67cfd": {
       "fuente_id": "bde_autarquia_exterior",
@@ -1624,7 +1674,7 @@
           "sha256_texto": "31297050e8acc089b554e74836edf5a8472a2b367f77e8b6d9395731146def97"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1637,7 +1687,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Elena Martínez Ruiz"
+      "autor_metadato_original_no_verificado": "Elena Martínez Ruiz",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "baf99a391812c5d3e93037a3490aa1e5a50259adf48b6a350c128bfcc4a9850a": {
       "fuente_id": "bde_cambio_estructural",
@@ -1667,7 +1718,7 @@
           "sha256_texto": "8df33b239708622ee45c2a699e658f1d0046e5fc32de5fce922cd35428c684bc"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1680,7 +1731,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Víctor González-Díez y Enrique Moral-Benito."
+      "autor_metadato_original_no_verificado": "Víctor González-Díez y Enrique Moral-Benito.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "b2a55e58d3c54d9d9a00f4f517a5ed7cf57d2aa13470e70b125fc5517902c3c8": {
       "fuente_id": "bde_constitucion25",
@@ -1710,7 +1762,7 @@
           "sha256_texto": "8ed9ba809ab9470c45991b44eb4c7aab22dcbab16a1621476566cee6ee90f1cb"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1723,7 +1775,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "José Luis Malo de Molina"
+      "autor_metadato_original_no_verificado": "José Luis Malo de Molina",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa": {
       "fuente_id": "bde_crisis_cambiarias",
@@ -1753,7 +1806,7 @@
           "sha256_texto": "cbf351273427cafead0dcfa18a5b16b564e17cdd6745639a7f1dc0b4881d5fa0"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1766,7 +1819,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Elena Martínez-Ruiz y Pilar Nogues-Marco"
+      "autor_metadato_original_no_verificado": "Elena Martínez-Ruiz y Pilar Nogues-Marco",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "f96bf216b97f1e189a5fe7d9e1f90d8fc29f4ecb23aecda0531979d2347d3b6d": {
       "fuente_id": "bde_dinero1883",
@@ -1796,7 +1850,7 @@
           "sha256_texto": "a798d536caabd0779594f6d367f17b51f5eb616b8ed658958265a3237ab87599"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1809,7 +1863,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Carme Riera i Prunera y Yolanda Blasco-Martel"
+      "autor_metadato_original_no_verificado": "Carme Riera i Prunera y Yolanda Blasco-Martel",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "a76f418baed1127d5f9acc8ba75a4d156d6bdcb595b407c1c06f6af75f48a7e0": {
       "fuente_id": "bde_estabilizacion1959",
@@ -1847,7 +1902,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Condiciones Banco de España y aviso del documento"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Condiciones Banco de España y aviso del documento",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "696bbe9880f28e72aa7ca4aa5b6913ff8d66561708c6a81e20e998d95ffe8067": {
       "fuente_id": "bde_gran_banca",
@@ -1877,7 +1933,7 @@
           "sha256_texto": "993e87e35c18553671baa117f5111ca0af70ae830b6ff41d0c1cb52b1615ccea"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1890,7 +1946,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "3619807d632e162c3b8c0f156597b6fb5c3ad4b075f579382747711e583df037": {
       "fuente_id": "bde_historia1782",
@@ -1920,7 +1977,7 @@
           "sha256_texto": "4a750f6abe12882752c488a075c1f27e214f3798fc017a07e8cb9373b87184f6"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1933,7 +1990,9 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Pablo Martín-Aceña"
+      "autor_metadato_original_no_verificado": "Pablo Martín-Aceña",
+      "autor_atribucion": "Pablo Martín-Aceña",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "5c348058fa5d4fa699b8ab5882cdfbbdecf5afb57ba37c8bd1f04809a964698b": {
       "fuente_id": "bde_informe_2020",
@@ -1967,7 +2026,7 @@
           "sha256_texto": "fcb887752043d83b3ed4b8a220b244198b924fcede4073496dd6528b0e42e348"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 321,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -1980,7 +2039,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España."
+      "autor_metadato_original_no_verificado": "Banco de España.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "b7f0dc05b6c2cce9c184586c778671841ea7dbeb415e1094ec00329b9924327c": {
       "fuente_id": "bde_informe_2024",
@@ -2014,7 +2074,7 @@
           "sha256_texto": "5c20499929752c32846d483d4ca35f81586f945625bef332abd6620edec32dd7"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 198,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -2027,7 +2087,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Banco de España"
+      "autor_metadato_original_no_verificado": "Banco de España",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "1a0726863eb385bf81b28455f96b6cb5ea46637409ba42be26e7fe07f62775dd": {
       "fuente_id": "bde_ipc_historico",
@@ -2057,7 +2118,7 @@
           "sha256_texto": "ff45ee6de050668158385705a00bf3b155794314e9bed1c232ab5424ee678455"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -2070,7 +2131,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Jordi Maluquer de Motes."
+      "autor_metadato_original_no_verificado": "Jordi Maluquer de Motes.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "7ce14cb6f3e76bca9cea1507bf48ba36de9933583586cfd090b0d145b3520dca": {
       "fuente_id": "bde_ley1921",
@@ -2100,7 +2162,7 @@
           "sha256_texto": "fc746beee2e06e6452df35d3d64a6ca1d31cb74d44c5bb62fe802fb1e4465446"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -2113,7 +2175,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Condiciones Banco de España y aviso del documento"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Condiciones Banco de España y aviso del documento",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "9b0cc9ca3f43dbcc65dc82ef6891c52cd005b2147322d705a09b3ad32d070d71": {
       "fuente_id": "bde_money_spain",
@@ -2143,7 +2206,7 @@
           "sha256_texto": "b660018979ff08f983b2c9d908cd5701c3fa33bbf9181b7002bb13be1a74e81c"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -2156,7 +2219,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Pablo Martín-Aceña"
+      "autor_metadato_original_no_verificado": "Pablo Martín-Aceña",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "7444a1f60f642e357a1670c5fba1ef039fd88b7527de6ce9c86d4f70169ded8f": {
       "fuente_id": "bde_notas_tipos1938",
@@ -2199,7 +2263,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Javier Jareño Morago"
+      "autor_metadato_original_no_verificado": "Javier Jareño Morago",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "50241dd341afac84e9c76c3f92243335b489d0602cdb3e0126acb08527da8b93": {
       "fuente_id": "bde_patron_oro",
@@ -2229,7 +2294,7 @@
           "sha256_texto": "1fa9f6b76e8d51f3454720e3e04ebaee7be1c3569c0f9bc90f004892db1bb273"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -2242,7 +2307,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "María Concepción García-Iglesias Soto"
+      "autor_metadato_original_no_verificado": "María Concepción García-Iglesias Soto",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "391e5fa7de2a1698dc8295ed8ebaacaa1c7786b030279ff114cf426017fc2a3d": {
       "fuente_id": "bernanke_oro",
@@ -2280,7 +2346,9 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Board of Governors, Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Board of Governors, Federal Reserve System",
+      "autor_atribucion": "Ben S. Bernanke",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "1e4b59c0580e0693f8c931e7232bf23741f2002630ca11aa18058ff2be2832cf": {
       "fuente_id": "bernanke_reforma",
@@ -2318,7 +2386,9 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Board of Governors, Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Board of Governors, Federal Reserve System",
+      "autor_atribucion": "Ben S. Bernanke",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "9108b8781218a2534ee4671044f336d60b798ac4df3ce471da792f063772896e": {
       "fuente_id": "bis_anual_1933",
@@ -2356,7 +2426,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1933.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "af5bdb3c1672f811f665a9a0a742336edfeb35296e6f366c6c0273b66ee7986b": {
       "fuente_id": "bis_anual_1934",
@@ -2394,7 +2469,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1934.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e4cbee74ef5d443a3af0e21bd7d9ac8183f40d58bef2484e2952c600d486908b": {
       "fuente_id": "bis_anual_1936",
@@ -2432,7 +2512,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1936.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "0bec1ce2cc8885330850d1d090d5a0248b15577392ad8aebea28d4a843a5155a": {
       "fuente_id": "bis_anual_1939",
@@ -2470,7 +2555,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1939.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "4573645439e7d1873ffd402b9c90e1d428bd565005f57d54177a9068111ce8e1": {
       "fuente_id": "bis_anual_1942",
@@ -2508,7 +2598,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1942.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "68d4070aa8e56d53d0f1b129ff14170492943db12d47604e706bbee4fdc3b72a": {
       "fuente_id": "bis_anual_1945",
@@ -2551,7 +2646,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1945.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e03ec2f1474cdc83d8c8e3d0381a3f6dc80ad4ab028907efdb2afffb7da0d9ce": {
       "fuente_id": "bis_anual_1947",
@@ -2589,7 +2689,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1947.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "f3bc13aef3bc3cb4c03d5146fffbf2cc7c009a35da3f40685ac1af01585678d6": {
       "fuente_id": "bis_anual_1950",
@@ -2627,7 +2732,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1950.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "2f5f9941683e41e6d38a724c0ec7fbc11c52860a514cc7771dd7d40371e287d5": {
       "fuente_id": "bis_anual_1953",
@@ -2665,7 +2775,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1953.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e23799d04b5925a11226af60e9e053eeb113c6c28636dedd72cd5c303fddc205": {
       "fuente_id": "bis_anual_1956",
@@ -2708,7 +2823,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1956.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d53e8791f3bb7e33c9e498582fe3cda89846e9faa5518f371bcdde2ef50fcca9": {
       "fuente_id": "bis_anual_1959",
@@ -2746,7 +2866,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1959.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "bed52c4d632dcb2421416cacc1f984d2672ff31977573bcc3394612afb46c270": {
       "fuente_id": "bis_anual_1965",
@@ -2789,7 +2914,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1965.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e2f5323e1b3c3b01b8a7250f7fdde47f201f93145638ce83f5e49aa18853ec26": {
       "fuente_id": "bis_anual_1971",
@@ -2827,7 +2957,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1971.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "30201ed3edb255443e13a9d45776dd070d41f4aa2e50d0c4c7d17c88219385d7": {
       "fuente_id": "bis_anual_1974",
@@ -2865,7 +3000,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1974.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "cbe8ce20a92fa9675d76e351b476b5f139062d8a5a5de35649d62dd39324bbb6": {
       "fuente_id": "bis_anual_1975",
@@ -2908,7 +3048,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1975.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "60a223a44c2c8a0a3273b8b44b06adf072894ae1d2649b36ecbf1cfbc7cc4ca5": {
       "fuente_id": "bis_anual_1979",
@@ -2946,7 +3091,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1979.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "99ad3072f435c5568cbe07cc6079445cc88dab59dbe92cc9d3347590e44a54a5": {
       "fuente_id": "bis_anual_1982",
@@ -2984,7 +3134,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1982.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "631c5e1103aa2c2d7fc49bb31d63641aa98930b8aa156272d3be73f8085224f8": {
       "fuente_id": "bis_anual_1985",
@@ -3022,7 +3177,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1985.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "a23e1b4c78bb0746872c2348315866ed425d4c8c7b9b35301419a1bcb29ccd50": {
       "fuente_id": "bis_anual_1989",
@@ -3060,7 +3220,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1989.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "b5c64a00509ee785d6436447bc31bbc4d26140729f382b0a21574f84fd20a25e": {
       "fuente_id": "bis_anual_1992",
@@ -3098,7 +3263,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1992.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "b850e9f624c5f052d4343be576a9478d6423ddba8e0fbd0018e2632138014950": {
       "fuente_id": "bis_anual_1995",
@@ -3149,7 +3319,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank for International Settlements"
+      "autor_metadato_original_no_verificado": "Bank for International Settlements",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1995.pdf"
+      ],
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7240487d9f5b53b58f39ff17caab01845e88ffa70ebbade88f27308c69f9a358": {
       "fuente_id": "bis_anual_2020",
@@ -3183,7 +3358,7 @@
           "sha256_texto": "4d41cddcd0ef61b5afae193c6cf711a04e6034d142b7b00f22ade253f1d18671"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 2,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -3196,7 +3371,14 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "BIS"
+      "autor_metadato_original_no_verificado": "BIS",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/aer-2020.pdf"
+      ],
+      "saldo_previo_no_certificado": true,
+      "observacion_cuota": "La v1 no registraba todos los extractos enviados; no se puede certificar saldo histórico. Nuevos extractos bloqueados hasta conciliación. No se amplía ni reinicia el límite.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "d9546eb17d22bb345cf5d10d538b7bb381cc236c9b6e5e446810b239868c3ba7": {
       "fuente_id": "bis_anual_2022",
@@ -3234,7 +3416,7 @@
           "sha256_texto": "8a484b0f6416be3832f34c0eecd075140e091f64e7b099445ae0d6e5f4d93884"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 2,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -3247,7 +3429,14 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "BIS"
+      "autor_metadato_original_no_verificado": "BIS",
+      "avisos_respuesta": [
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/aer-2022.pdf"
+      ],
+      "saldo_previo_no_certificado": true,
+      "observacion_cuota": "La v1 no registraba todos los extractos enviados; no se puede certificar saldo histórico. Nuevos extractos bloqueados hasta conciliación. No se amplía ni reinicia el límite.",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "59d4ede5d671e5f49bb89e62574a4e7a80d3e35b99690371929b6997bf1a7873": {
       "fuente_id": "bis_japon_2019",
@@ -3288,7 +3477,8 @@
         "https://www.boj.or.jp/en/about/press/koen_2019/ko190723a.htm"
       ],
       "autor_atribucion": "Haruhiko Kuroda",
-      "autor_metadato_original_no_verificado": "BIS - Central bankers' speeches"
+      "autor_metadato_original_no_verificado": "BIS - Central bankers' speeches",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "91262f24dfe68d3dc3b9c539f805de8add75592e65a2c89f045b2168f3dc8555": {
       "fuente_id": "boe_recesion_historica",
@@ -3326,7 +3516,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Sally Hills, Ryland Thomas and Nicholas Dimsdale"
+      "autor_metadato_original_no_verificado": "Sally Hills, Ryland Thomas and Nicholas Dimsdale",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "694dedbe099035b748f44ed88d3b2abe4313c3b56e2f2d3251c92049279f87e4": {
       "fuente_id": "boj_entreguerras",
@@ -3364,7 +3555,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bank of Japan"
+      "autor_metadato_original_no_verificado": "Bank of Japan",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6afc75a99dea6e8e79327c3a6ba5fdcb13871bbb68535e518c4faee4b219179d": {
       "fuente_id": "boj_politica_entreguerras",
@@ -3403,7 +3595,9 @@
       },
       "fuente_oficial_adicional": [],
       "autor_atribucion": "Masato Shizume",
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Bank of Japan / autores"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Bank of Japan / autores",
+      "titulo_revisado": "Economic Developments and Monetary Policy Responses in Interwar Japan: Evaluation Based on the Taylor Rule (Masato Shizume, 2002-E-7)",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "251261521a2ce99b3036371ba5437be0898e5608af7ce1489209693ce0b94b63": {
       "fuente_id": "cepal_014d8619",
@@ -3446,7 +3640,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "60fbf3ea4a975a5cb669cae2105fb74397a5cf2bb9c60c33c135138888596fd0": {
       "fuente_id": "cepal_02b15e43",
@@ -3509,7 +3704,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "000c1153a5712f3c92b8e46fdf3192aff09626bfdc28d873e731e807bce75a71": {
       "fuente_id": "cepal_07c88de1",
@@ -3552,7 +3748,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "CEPAL"
+      "autor_metadato_original_no_verificado": "CEPAL",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "11628041c9833b3493b7fea4a1acfe2b33d2e2f8200fa492e19438e39285e420": {
       "fuente_id": "cepal_16dffd5d",
@@ -3595,7 +3792,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d275c9cabdf5fe5084f9c703088a1d9a1768ad0dc1525384ca397eb322efb6f9": {
       "fuente_id": "cepal_33201994",
@@ -3638,7 +3836,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "CEPAL"
+      "autor_metadato_original_no_verificado": "CEPAL",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e893465ca8981064082ca690b7b89949b2b96f431ce13f0dd999af8ef31b96cd": {
       "fuente_id": "cepal_5114d4bd",
@@ -3757,7 +3956,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "da024f04c01aa624c8d94e3fe1ca38e26e76cc60007fb927eb195ace62ae730e": {
       "fuente_id": "cepal_5c77aa26",
@@ -3828,7 +4028,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "b32a9068dc19c582404dcfa57c35bc5d81fb6cc2c84733fae2b54fa5103e0bc2": {
       "fuente_id": "cepal_61652648",
@@ -3871,7 +4072,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "CEPAL"
+      "autor_metadato_original_no_verificado": "CEPAL",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e73824a917960acfa5e1308e26d29c510294ab9264b12cd6dbd4ee476acdf589": {
       "fuente_id": "cepal_664d182d",
@@ -3914,7 +4116,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "625149dfb1ff30fdc8fddd9f836b1879fb1ecdc5a55b031900cdc756e29fdeea": {
       "fuente_id": "cepal_68bfc732",
@@ -3952,7 +4155,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "4d722101b5a8363f4700a1f01e07db23a5974d386f08fcd05074d497d8be85ef": {
       "fuente_id": "cepal_6c14ff6b",
@@ -4003,7 +4207,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "CEPAL"
+      "autor_metadato_original_no_verificado": "CEPAL",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d2ae7d39f25dc4a9d78a07d1ad754d28237a39b22830d44a6712c69c7d3ce121": {
       "fuente_id": "cepal_790a5340",
@@ -4126,7 +4331,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7c1146cd834c3d65bcd4f12622fc04557cfff479a468f224decf965c9f538326": {
       "fuente_id": "cepal_9d411cff",
@@ -4169,7 +4375,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "CEPAL"
+      "autor_metadato_original_no_verificado": "CEPAL",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d6d2ba03d4a1b47dffd8ee042a43989a63b6f57275815e38e383984ff13a3b98": {
       "fuente_id": "cepal_a84e8d95",
@@ -4212,7 +4419,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e3147c9439ea64e3b7d0c8f466e3f61d65b3105e36aae97439a566c6838df179": {
       "fuente_id": "cepal_dba84ced",
@@ -4250,7 +4458,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "b86a9f3b082a8771296ff25f272549b4df73318fe43bcd9988877a275a69c68f": {
       "fuente_id": "cepal_dc78086c",
@@ -4288,7 +4497,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "338f4106287bdc100ccda7cd4f5e89bbfe03c50a8862d9bb6a33b11672d124e1": {
       "fuente_id": "cepal_ddc21aa1",
@@ -4335,7 +4545,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "9a820589414343a7e1843cff8b5a3325a2e29a01a53474f1b9db9c3f40a88bd5": {
       "fuente_id": "cepal_deuda_perspectiva",
@@ -4382,7 +4593,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Naciones Unidas/CEPAL, aviso de cada publicación"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Naciones Unidas/CEPAL, aviso de cada publicación",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "87046ed31d0596f266150258c2a08dc82b606273a6b090a4c76fef7b524bc8fd": {
       "fuente_id": "cepal_e2e594df",
@@ -4425,7 +4637,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "01705c31901e51d21e025965c25dc8adb2ebe35fdf0aa7bec9332ff05f6a1723": {
       "fuente_id": "cepal_e553f566",
@@ -4463,7 +4676,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Comisión Económica para América Latina y el Caribe, Naciones Unidas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "10bb370edc316c62b13a72c313bb74e75a330d784dd061edfa3b3453fb5ec638": {
       "fuente_id": "draghi_2012",
@@ -4493,7 +4707,7 @@
           "sha256_texto": "e4dcd43e6fd25b2e4a1e7851287e8a68942c82851c5ab1d9548f8c0986df8851"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 1,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4506,7 +4720,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "03d55e168556b44ea030e3fa4803367a227cd82c1d72d2ec5282caea53338de3": {
       "fuente_id": "ebrd_transicion1999",
@@ -4549,7 +4764,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "EBRD"
+      "autor_metadato_original_no_verificado": "EBRD",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "5615f29cf10a578e9ff5557963b2d6e3bf48abc9f839677163e9c08f0afb6e69": {
       "fuente_id": "ecb_anual_1999",
@@ -4587,7 +4803,7 @@
           "sha256_texto": "b9bc498fbefbdb3bb241e548c0838969fe82a30032346fa83a3c00ecdfe4b29c"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4600,7 +4816,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "56e4be039f4a8656ad5d41004aa4fa91f5409b1d01848025de2eaf2803d1a7c4": {
       "fuente_id": "ecb_anual_2000",
@@ -4630,7 +4847,7 @@
           "sha256_texto": "3c2d074f3a4e543a978d6c159e376bfb745af9a05fd64ba5845b51d5e106d901"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4643,7 +4860,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank, Frankfurt am Main"
+      "autor_metadato_original_no_verificado": "European Central Bank, Frankfurt am Main",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "d7d6ecfb85bead71a04e145986c68a0fa5d196132e43839f9cdb6b42e215c055": {
       "fuente_id": "ecb_anual_2002",
@@ -4673,7 +4891,7 @@
           "sha256_texto": "5ea75919deb48cf71ac7644cc5d112ad8a3f5fbc1c88bbb208686fa2f24deb43"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4686,7 +4904,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "f92b135f9fbe5686f20581525191d644a8f4b564c7ea20c99c4c7f9b255f688b": {
       "fuente_id": "ecb_anual_2005",
@@ -4744,7 +4963,7 @@
           "sha256_texto": "7301576b54509ab5864d044db2d9b47800405532727980792306023f4f9fd4b2"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4757,7 +4976,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "11642d56cbc2a5bc573e9400dfa4b155b450fcb785e3c5fbaae55df8940efd0d": {
       "fuente_id": "ecb_anual_2008",
@@ -4787,7 +5007,7 @@
           "sha256_texto": "c92f6f08cb8908c5e66233a7a27199bd9c6ec900b8bdc829eea5e9495b8563bb"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4800,7 +5020,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "2eb5dfd6e9c17d9230d61fdaedfee31a37ccab0834c387df5c0dd4f74a13b439": {
       "fuente_id": "ecb_anual_2009",
@@ -4830,7 +5051,7 @@
           "sha256_texto": "9a11f38d7769b1fc60cb9d09ecb8bec0099ad13eb296fd3555a07fe716c79120"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4843,7 +5064,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "EUROPEAN CENTRAL BANK"
+      "autor_metadato_original_no_verificado": "EUROPEAN CENTRAL BANK",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "da375520dc036b4510fc77543dcd45c35eb791247099642a802889efd02a878b": {
       "fuente_id": "ecb_anual_2010",
@@ -4873,7 +5095,7 @@
           "sha256_texto": "fdff46dc715a2ec5858ccb0f12e865a332238dfdd8f3babcda6ba57aa905ca88"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4886,7 +5108,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "EUROPEAN CENTRAL BANK"
+      "autor_metadato_original_no_verificado": "EUROPEAN CENTRAL BANK",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "919147bf6fee196d906691940c23f091cb491d8b6eea632abd99a2cb9daaa26a": {
       "fuente_id": "ecb_anual_2011",
@@ -4916,7 +5139,7 @@
           "sha256_texto": "b19bb9545b780cb443e8e17acedc32cae1a932598f2e07d0e76a01855a78010a"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4929,7 +5152,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "de631f89f068bb98d64466c758c4c00c2f190620e1886040ff32786037fa4446": {
       "fuente_id": "ecb_anual_2012",
@@ -4959,7 +5183,7 @@
           "sha256_texto": "351dc08d9af9f1cca1b857050ac5cd09da9fe75ff4e88e5a737a9b4160523ce9"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -4972,7 +5196,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "4e4d71400389fcb17223557ace66b3abc9905c93a8096973df0088b3f712fb47": {
       "fuente_id": "ecb_anual_2013",
@@ -5002,7 +5227,7 @@
           "sha256_texto": "183c0af1039c8b9672a719aa72f44afaf51649733d11a4525e9ab0d180ad5a7c"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5015,7 +5240,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "12dfaff67642db9d188b06e4f5bb7f69dc47850f3ff77061d2d39b3d0b541b73": {
       "fuente_id": "ecb_anual_2014",
@@ -5045,7 +5271,7 @@
           "sha256_texto": "1ed458bbaa0fd864d83b2e485414c7121c77a6005240c2405a63dbc6c4c30f5f"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 2,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5058,7 +5284,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "a216c6235051538c53a2efc321769d009851b03c20ff16ab676b5275c276d3fd": {
       "fuente_id": "ecb_anual_2015",
@@ -5088,7 +5315,7 @@
           "sha256_texto": "f9e176b58ff1132cfcd19b8a33e77f05b8a19c460097e6922b1bdb00a4c8a3eb"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 211,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5101,7 +5328,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "aa08105dc2c6e5f9438136fee046adde442a28a5a3d5c7a5802da8a8e8327b4c": {
       "fuente_id": "ecb_anual_2017",
@@ -5131,7 +5359,7 @@
           "sha256_texto": "1f2378b02356d4b6e47c50c9b85a40186b947622bed617df95c8c71befa386b7"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 223,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5144,7 +5372,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "2fcf6a2ab9142e76567b61810358a6eace2fa519d4b53b3bab6a89cf641e5bb1": {
       "fuente_id": "ecb_anual_2019",
@@ -5174,7 +5403,7 @@
           "sha256_texto": "34f3700368f1e8ff2975c0527f755a451c49f17c0378f45f7ff52924e5fee36a"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 217,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5187,7 +5416,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "ffbd243dfae7508d94a86aec3d53c98cfacfa0792b5799870ab5a6a9abedc33b": {
       "fuente_id": "ecb_anual_2020",
@@ -5217,7 +5447,7 @@
           "sha256_texto": "bd3dd3cec76e578bac7a29fe1545adde73b8438f3754f68678aff4b5c35946a6"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 228,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5230,7 +5460,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "273af79a967bf654685fa18b6cb7377a22327109f4208c35885c5463271bb33c": {
       "fuente_id": "ecb_anual_2021",
@@ -5260,7 +5491,7 @@
           "sha256_texto": "e218313e4fd56c294be8b9ae56dca91eab705cf8ea27ebb7bb6b41fad78041a1"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 142,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5273,7 +5504,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "c41d1651e42ca4d3ea9e88550121381c9c11366216424699bbe0368a563e0b9a": {
       "fuente_id": "ecb_anual_2022",
@@ -5303,7 +5535,7 @@
           "sha256_texto": "652c8c654a17bcd5b3e95b2e650ab867ba2597fb2522a38d9576541ae1e4e406"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 187,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5316,7 +5548,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "8d241acc31e76042d46640355c7539c0bacacf75effca4b51292fcd7b1bd65dd": {
       "fuente_id": "ecb_anual_2023",
@@ -5346,7 +5579,7 @@
           "sha256_texto": "25e45888b8a15c3f31ba324a99915cb421d23f47f687fecd6af82ca705cb3708"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 195,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5359,7 +5592,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "9b1fa8402e6a50c318dba51c8158a14a54319dab92b3f25e0dfbc4a0e4ab43cc": {
       "fuente_id": "ecb_anual_2024",
@@ -5389,7 +5623,7 @@
           "sha256_texto": "9a5821613edf4d2f019a2810398d766f5220bd127e2234ef8751041772a6243a"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 200,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5402,7 +5636,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "8a2cbcccdba183772de71b024042fd6b439dba2a1f4afaac51c8211937467cbf": {
       "fuente_id": "ecb_historia",
@@ -5440,7 +5675,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "59074fd6fa5928264b496e74fc5427157f9f77c9aa636d2e1a5d2a9cbf1ae50d": {
       "fuente_id": "ecb_informe_2025",
@@ -5470,7 +5706,7 @@
           "sha256_texto": "91e723c98b434927e8db741c30de5afe83ebf7f3537c0206e1540d7503665076"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 205,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -5483,7 +5719,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "European Central Bank"
+      "autor_metadato_original_no_verificado": "European Central Bank",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "42e08bede99ba49e554c2e75c7f816eb6d635a2b71eba3a20fd4e022b827a94e": {
       "fuente_id": "ecb_tres_crisis",
@@ -5526,7 +5763,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Karin Hobelsberger;Christoffer Kok;Francesco Paolo Mongelli"
+      "autor_metadato_original_no_verificado": "Karin Hobelsberger;Christoffer Kok;Francesco Paolo Mongelli",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "407775eb2bdc862b61461ac38686c289a6a6058e4d13b2e0cb24c1aafef0709f": {
       "fuente_id": "espana_historica",
@@ -5569,7 +5807,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Fundación BBVA / Leandro Prados de la Escosura"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Fundación BBVA / Leandro Prados de la Escosura",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "18a51351db997ad52118250c17e272b62ca86324e550b9aaa14917f57c118a13": {
       "fuente_id": "fed_anti_inflation_measures",
@@ -5607,7 +5846,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bill Medley"
+      "autor_metadato_original_no_verificado": "Bill Medley",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "5671a60206cb62264db1e1abf18d79fea39047c2512aaf1981e5d3ba62009d60": {
       "fuente_id": "fed_asian_financial_crisis",
@@ -5645,7 +5885,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Michael Carson and John Clark"
+      "autor_metadato_original_no_verificado": "Michael Carson and John Clark",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "67ec8b522cf79d7466293440d1d8e695764487c7f8f053a09b0577232c946187": {
       "fuente_id": "fed_bank_holding_company_act_of_1956",
@@ -5683,7 +5924,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Joe Mahon"
+      "autor_metadato_original_no_verificado": "Joe Mahon",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "39ec3644b9b3eb53186f0ddc1853942795d78726f258f36fe359dd38d84be785": {
       "fuente_id": "fed_bank_holiday_of_1933",
@@ -5721,7 +5963,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Robert Jabaily"
+      "autor_metadato_original_no_verificado": "Robert Jabaily",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7e3cd051e39631a108d9fe96985b05401a940d554bd91d211f88a278602025af": {
       "fuente_id": "fed_banking_act_of_1932",
@@ -5759,7 +6002,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Michael Gou"
+      "autor_metadato_original_no_verificado": "Michael Gou",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "68e5efc0723aa2f9b557d248ddc96bcc45396846476e68150ffe9b25216b8646": {
       "fuente_id": "fed_banking_act_of_1935",
@@ -5797,7 +6041,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "9e1733d27ef1043a09b15627049cb7b085f1433f616023dfa0f72f1de5016530": {
       "fuente_id": "fed_banking_panics_1930_31",
@@ -5835,7 +6080,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d3d4b0d3a53d21a81d08f8815c2d3697971eacfd6831c293c4df4e3e863d111a": {
       "fuente_id": "fed_banking_panics_1931_33",
@@ -5873,7 +6119,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Kristie M. Engemann"
+      "autor_metadato_original_no_verificado": "Kristie M. Engemann",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "a78b92980d3f93b0e54b68bc44105ca2d785c66e456430f3f1720add560afe7d": {
       "fuente_id": "fed_bretton_woods_created",
@@ -5911,7 +6158,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni"
+      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6941dbaef8ba272961d0208315229dda212c446e851295577dbf78266222d3a8": {
       "fuente_id": "fed_bretton_woods_launched",
@@ -5949,7 +6197,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Robert L. Hetzel"
+      "autor_metadato_original_no_verificado": "Robert L. Hetzel",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "cef43ed04c676fe6f2ee4265a464d92608e798c0ed648cbf82e023e6af52ec7f": {
       "fuente_id": "fed_community_reinvestment_act",
@@ -5992,7 +6241,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "2f0829db8c7f5a191dcd7201350895579cf2fb052e93c9c1fc4a00943ecdb27e": {
       "fuente_id": "fed_continental_illinois",
@@ -6030,7 +6280,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7e1d555694009098cfd1402c3a507ef5f32cdc6f76693adefb4ac5b32c99c5cb": {
       "fuente_id": "fed_dodd_frank_act",
@@ -6068,7 +6319,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Keith Goodwin"
+      "autor_metadato_original_no_verificado": "Keith Goodwin",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "b522ec098b455a0c2c0f18a6837c254c75ee866265fdd8629506f289766a02c3": {
       "fuente_id": "fed_emergency_banking_act_of_1933",
@@ -6106,7 +6358,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Stephen Greene"
+      "autor_metadato_original_no_verificado": "Stephen Greene",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "aa7f2996e8d30d49473f60970e80f54d8d7d5d9da8d031a0ad3f8690b70ca97a": {
       "fuente_id": "fed_emergency_lending_13_3",
@@ -6144,7 +6397,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "48aa5d12fd1c19d57806efe50521c0b3d0505d21ebab3f3bc0f345b1316126fd": {
       "fuente_id": "fed_employment_act_of_1946",
@@ -6182,7 +6436,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Aaron Steelman"
+      "autor_metadato_original_no_verificado": "Aaron Steelman",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "a8c492907e04027a35f45810dc1592ac59382fa2f5d16f802d8eb87c4ec14c1c": {
       "fuente_id": "fed_fdicia",
@@ -6220,7 +6475,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Noelle Richards"
+      "autor_metadato_original_no_verificado": "Noelle Richards",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "466b6e9b9e31410f4ce3f146c6d26216134eec72dd146d5b919ca11b29705170": {
       "fuente_id": "fed_fed_credit_programs",
@@ -6258,7 +6514,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "John Weinberg"
+      "autor_metadato_original_no_verificado": "John Weinberg",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "39dc8d8d03e9e2f73e6c7b05f209af476ee701896bdc12e0b1b93c1a1966bc24": {
       "fuente_id": "fed_fed_reform_act_of_1977",
@@ -6296,7 +6553,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Joy Zhu"
+      "autor_metadato_original_no_verificado": "Joy Zhu",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6167f9fc744f8a713aef8c11ef85cafabb2b6a09f68081b6d0b415ef225ea9ad": {
       "fuente_id": "fed_federal_reserve_act_signed",
@@ -6334,7 +6592,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Staff of the Federal Reserve Bank of Kansas City"
+      "autor_metadato_original_no_verificado": "Staff of the Federal Reserve Bank of Kansas City",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "19819358f25f3a1ce5cdabc750f2f8338c8936e1134c76d87cec18f0218fb171": {
       "fuente_id": "fed_feds_formative_years",
@@ -6372,7 +6631,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "David C. Wheelock"
+      "autor_metadato_original_no_verificado": "David C. Wheelock",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "a6b758137c182e2e57fede7ed4588aada22c8b3dcd8419c633df48b4fc1ccd86": {
       "fuente_id": "fed_feds_role_during_wwi",
@@ -6410,7 +6670,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Phil Davies"
+      "autor_metadato_original_no_verificado": "Phil Davies",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "2374f5e273a8dd1c601096082053155cc86e861716f63aa87548711536b34ff7": {
       "fuente_id": "fed_feds_role_during_wwii",
@@ -6448,7 +6709,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "525890cac8c4acda5126d88643678123cad5093bd6faa4e391dd7184f44fa04a": {
       "fuente_id": "fed_garn_st_germain_act",
@@ -6486,7 +6748,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gillian Garcia"
+      "autor_metadato_original_no_verificado": "Gillian Garcia",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "99e1323b7735189443d3d8e2a4b71379d7a225505384bb9f9c42cf4ae97fb928": {
       "fuente_id": "fed_glass_steagall_act",
@@ -6524,7 +6787,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Julia Maues"
+      "autor_metadato_original_no_verificado": "Julia Maues",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "08dd1921d4edff912f139bdbd86a8fce0381a561420b455b97a5dc05aab4b7d6": {
       "fuente_id": "fed_gold_convertibility_ends",
@@ -6562,7 +6826,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni"
+      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "72012933353853710bac251acc88d375bd8e04235f4079f6c79dd297752d4dfa": {
       "fuente_id": "fed_gold_reserve_act",
@@ -6600,7 +6865,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "f85e2bdd368218dc059669ea35649513facc9489c936e805f934336d82fdea38": {
       "fuente_id": "fed_gramm_leach_bliley_act",
@@ -6638,7 +6904,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Joe Mahon"
+      "autor_metadato_original_no_verificado": "Joe Mahon",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "53829ea077bc9a19de52f6b23f5a71835e80fc53caa5ea7256a92d87557511b0": {
       "fuente_id": "fed_great_depression",
@@ -6676,7 +6943,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "373c608c7de73e38f5278e33ac2e431b60cc8460d6ca0fa73f130b0a805d1806": {
       "fuente_id": "fed_great_inflation",
@@ -6714,7 +6982,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Michael Bryan"
+      "autor_metadato_original_no_verificado": "Michael Bryan",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "9a24c8bfda785bc45eb4eb083605549628e06ea0e6fe9e008c771c7d0125fb3c": {
       "fuente_id": "fed_great_moderation",
@@ -6752,7 +7021,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Craig S. Hakkio"
+      "autor_metadato_original_no_verificado": "Craig S. Hakkio",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "1fd43eeb643e4eeea291df2f62160f41b9cabc6f9997474e2df90db7547f96a6": {
       "fuente_id": "fed_great_recession_and_its_aftermath",
@@ -6790,7 +7060,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "John Weinberg"
+      "autor_metadato_original_no_verificado": "John Weinberg",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6eff62d878263c9f9bb70db52c83229e3e5ab996a4b6e5b95f2a30f7c73ba7d9": {
       "fuente_id": "fed_great_recession_of_200709",
@@ -6828,7 +7099,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Robert Rich"
+      "autor_metadato_original_no_verificado": "Robert Rich",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "f114758bdeff9e003ed01bc721ceeb726e2fe183f7713bfa2958262a1f3949ae": {
       "fuente_id": "fed_hoepa",
@@ -6866,7 +7138,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "8dab1774eeedaba91438a6e52a7a490fed7ace1de0af787595c050d45858152f": {
       "fuente_id": "fed_humphrey_hawkins_act",
@@ -6904,7 +7177,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Aaron Steelman"
+      "autor_metadato_original_no_verificado": "Aaron Steelman",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "2324e3fdffa37ba01e85a7c887fc8d370adb46c9524a2d9bdadc60900ecc574b": {
       "fuente_id": "fed_japanese_during_wwii",
@@ -6942,7 +7216,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Federal Reserve History",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "5ab632bfd86c254c89f425e75ce0e3a34c535a89e6701b83b862717b72aba319": {
       "fuente_id": "fed_latin_american_debt_crisis",
@@ -6980,7 +7255,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Jocelyn Sims and Jessie Romero"
+      "autor_metadato_original_no_verificado": "Jocelyn Sims and Jessie Romero",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "52301e6034a1246019588d47413e74dacf66f986284dcd967acf79bef79496ed": {
       "fuente_id": "fed_liberty_bonds",
@@ -7018,7 +7294,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Richard Sutch"
+      "autor_metadato_original_no_verificado": "Richard Sutch",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "05e2ed967c57147337b1555fdf2b3774ead2972e961182b49aeb0bcc2fd1d299": {
       "fuente_id": "fed_ltcm_near_failure",
@@ -7056,7 +7333,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Michael Fleming and Weiling Liu"
+      "autor_metadato_original_no_verificado": "Michael Fleming and Weiling Liu",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "c6a49d6f6984edf4627a565ee39accdd6b67b3288b53d8c72d16f6b974d2986c": {
       "fuente_id": "fed_mcfadden_act",
@@ -7094,7 +7372,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "9445caf6981a23d7fc4827c42be4df92bfbb1297d748e6d5c161bc8d82dbaec9": {
       "fuente_id": "fed_monetary_control_act_of_1980",
@@ -7132,7 +7411,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Kenneth J. Robinson"
+      "autor_metadato_original_no_verificado": "Kenneth J. Robinson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "ad29c93e0c22ad2ef8c1cc0f8eb89577a636ff025629fa8d9e5a1de00607a0f6": {
       "fuente_id": "fed_oil_shock_of_1973_74",
@@ -7170,7 +7450,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Michael Corbett"
+      "autor_metadato_original_no_verificado": "Michael Corbett",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "3a70a23dd5d177d5e79cbecf08f3327520b8d13ddc2c50162ec3ee461b45ff57": {
       "fuente_id": "fed_oil_shock_of_1978_79",
@@ -7208,7 +7489,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Laurel Graefe"
+      "autor_metadato_original_no_verificado": "Laurel Graefe",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "92ed25dc5f08d6ff176f1d5ddf712044ee46d643ce22e91fe601262a8745edf8": {
       "fuente_id": "fed_panic_of_1907",
@@ -7246,7 +7528,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Jon R. Moen and Ellis W. Tallman"
+      "autor_metadato_original_no_verificado": "Jon R. Moen and Ellis W. Tallman",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "1b57247ad044908d3ad3db67c236b5a02cb12f696a20b35521ca44b2b13c1ccb": {
       "fuente_id": "fed_recession_of_1937_38",
@@ -7284,7 +7567,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Patricia Waiwood"
+      "autor_metadato_original_no_verificado": "Patricia Waiwood",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "224cf60f42913f5b3dd4b5e6bd3a91eb43e8538fd5e45a7c444f37a518e2a750": {
       "fuente_id": "fed_recession_of_1981_82",
@@ -7322,7 +7606,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Tim Sablik"
+      "autor_metadato_original_no_verificado": "Tim Sablik",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "b034ff2c3bf9c448d8162d0688b7674dec4de61bde9d9adcf0712160bfa773b1": {
       "fuente_id": "fed_reconstruction_finance_corporation",
@@ -7360,7 +7645,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Michael Gou"
+      "autor_metadato_original_no_verificado": "Michael Gou",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "afcf88a92aa349e89bb1de229eff204842c61e0676b3ce874da5019e09a38213": {
       "fuente_id": "fed_reserve_bank_organization_committee",
@@ -7398,7 +7684,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni"
+      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "3a2eb1a4e7bab393497a8cdcdf017c7e4506e401ef2ed35be4918eaca1346e75": {
       "fuente_id": "fed_reserve_banks_open",
@@ -7436,7 +7723,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni"
+      "autor_metadato_original_no_verificado": "Sandra Kollen Ghizoni",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "4798fe185793f7cded71a868151e6a646bd7bbb1eb1438d21c37a5cd4c26571a": {
       "fuente_id": "fed_riegle_neal_act_of_1994",
@@ -7474,7 +7762,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Bill Medley"
+      "autor_metadato_original_no_verificado": "Bill Medley",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "acda7ec8ff127fc52b2785c0a73e028719b9ad84d03410b643ad9f4a0f67d029": {
       "fuente_id": "fed_roosevelts_gold_program",
@@ -7512,7 +7801,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6a3b563b18445ee7fb175aa45179e9e393ebdac2d77fb252d9e28e466c2f0b3d": {
       "fuente_id": "fed_savings_and_loan_crisis",
@@ -7550,7 +7840,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Kenneth J. Robinson"
+      "autor_metadato_original_no_verificado": "Kenneth J. Robinson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "67d611475275cb65cb99259c40f26b3844a08220b3959fa5558be2ede0bed384": {
       "fuente_id": "fed_september_11",
@@ -7593,7 +7884,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "William B. English"
+      "autor_metadato_original_no_verificado": "William B. English",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "56b55c7f0b876b5478165962d012c6f94b8946e5b874d8fb9fd69e0a499baf02": {
       "fuente_id": "fed_smithsonian_agreement",
@@ -7631,7 +7923,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Owen Humpage"
+      "autor_metadato_original_no_verificado": "Owen Humpage",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "f65546efb9b257df3fb96f59e083a49447ed8490867fe80985f4beda9ba66ce6": {
       "fuente_id": "fed_stock_market_crash_of_1929",
@@ -7669,7 +7962,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Gary Richardson"
+      "autor_metadato_original_no_verificado": "Gary Richardson",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "56a68516535374665d231dd8ad2224553981e68bd51f8e6b8b8cba29f10cf021": {
       "fuente_id": "fed_stock_market_crash_of_1987",
@@ -7707,7 +8001,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Donald Bernhardt and Marshall Eckblad"
+      "autor_metadato_original_no_verificado": "Donald Bernhardt and Marshall Eckblad",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "613a9b93c23d9d93efa0d7c14424442ace9c7ea00c82b8197f80eba4e4209f09": {
       "fuente_id": "fed_subprime_mortgage_crisis",
@@ -7745,7 +8040,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "John V. Duca"
+      "autor_metadato_original_no_verificado": "John V. Duca",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7e7d7b9b97e43c8e517e4862f758c9dcc00c9e4373656a52ae4e58dd175890b1": {
       "fuente_id": "fed_support_for_specific_institutions",
@@ -7783,7 +8079,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "John Weinberg"
+      "autor_metadato_original_no_verificado": "John Weinberg",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6699c3da85539b820262f368c8d4f70cc4b9d5fed665b0834ec380f769c76769": {
       "fuente_id": "fed_treas_fed_accord_to_mid1960s",
@@ -7821,7 +8118,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Robert L. Hetzel"
+      "autor_metadato_original_no_verificado": "Robert L. Hetzel",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "5d1d5dfbd8bdde49e01381056f7b7ecccf25cd7d2f7efd2fab88507ad6c364e8": {
       "fuente_id": "fed_treasury_fed_accord",
@@ -7859,7 +8157,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Jessie Romero"
+      "autor_metadato_original_no_verificado": "Jessie Romero",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e259050a79ced93e114b4e6bdf04f6860f2910dbf1fb2106b6a4149d64ca2da2": {
       "fuente_id": "fed_wwii_and_its_aftermath",
@@ -7897,7 +8196,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Daniel Sanches"
+      "autor_metadato_original_no_verificado": "Daniel Sanches",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "8e539b7e3f378e070d0795939c93789908605725ef4ef3e8d48f540885771270": {
       "fuente_id": "fed_wwii_to_the_treasury_fed_accord",
@@ -7935,7 +8235,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Robert L. Hetzel"
+      "autor_metadato_original_no_verificado": "Robert L. Hetzel",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "baa4c7f33ef9f65b5c6a807b230b0420a864154bdf475fc6f983f00007b91e65": {
       "fuente_id": "fraser_fed_1914",
@@ -7973,7 +8274,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "35bb1a8025088b8a67a2c5f493c149ef3d1863dc05a58d47646381513ad136ed": {
       "fuente_id": "fraser_fed_1918",
@@ -8040,7 +8342,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "7a557753e1febab53d92d2f7aaf315168686d76f7090e8a7594e2e4265cf1665": {
       "fuente_id": "fraser_fed_1920",
@@ -8083,7 +8386,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "f47aaa72be03ac37e9c2426861caea994e2ab268dfc150ef9cb26e2703ea360a": {
       "fuente_id": "fraser_fed_1929",
@@ -8130,7 +8434,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "78b87ab14376b316d20b25b0cefc9d573149026764ae1f79cef3aa4d112b9662": {
       "fuente_id": "fraser_fed_1931",
@@ -8185,7 +8490,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "37ea9327f30fcce8818680d236841ce711d6dd59c46364175ddbf85138ce4c3c": {
       "fuente_id": "fraser_fed_1933",
@@ -8228,7 +8534,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "38fc02290d11f171e58291b50e195b270c695590eef212c69199506c2c6b2123": {
       "fuente_id": "fraser_fed_1937",
@@ -8271,7 +8578,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "43f20bad822e61522f3f676c6b5a68db1e2cc603c9315f06dc1c06ce71e29aed": {
       "fuente_id": "fraser_fed_1945",
@@ -8314,7 +8622,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "1f6bf4db325cab56ad94e7f98e9e0295821e6b7b8535718cc2ad475e67a691bd": {
       "fuente_id": "fraser_fed_1951",
@@ -8361,7 +8670,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "c36ea0bada5395370068845d45baf9a7c28fd59f0633b352e92f592f7f0fc189": {
       "fuente_id": "fraser_fed_1965",
@@ -8404,7 +8714,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System"
+      "autor_metadato_original_no_verificado": "Board of Governors of the Federal Reserve System",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "fdada02700e703ac93262c9371b7b16ae3e687acf44479aae986edf6e711d850": {
       "fuente_id": "gmd_apendice",
@@ -8447,7 +8758,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Müller et al."
+      "autor_metadato_original_no_verificado": "Müller et al.",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "3bd01d4083f326211b5b4a7495c442c9d1763ee7b4ab66a78e31a63f8be6a2ee": {
       "fuente_id": "hfs_hiperinflacion",
@@ -8490,7 +8802,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Center for Financial Stability / Kurt Schuler"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Center for Financial Stability / Kurt Schuler",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6f3df8db3bbfbd9e15f5911edeea1ab7e71fe54782a830545b4707b02d26f9e2": {
       "fuente_id": "hfs_notas",
@@ -8600,7 +8913,7 @@
           "sha256_texto": "eed4c5ef5f7b18dc8fbf39ee169fe62791cb122961e6e47e34b00713d023b790"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 2,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -8614,7 +8927,8 @@
       },
       "fuente_oficial_adicional": [],
       "autor_atribucion": "Kurt Schuler",
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Center for Financial Stability / Kurt Schuler"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Center for Financial Stability / Kurt Schuler",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "bdf1200f0b06d730e4bf9a797f45e42e13e87bb94030de111c069e1764bf59cd": {
       "fuente_id": "ilo_salarios_2024",
@@ -8644,7 +8958,7 @@
           "sha256_texto": "a5c58711bed996ff2effcfd47e387dc7c906dc6457870ada12365992e4540822"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -8661,7 +8975,8 @@
       "avisos_respuesta": [
         "This is an adaptation of a copyrighted work of the International Labour Organization (ILO). This adaptation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO adaptation. The ILO disclaims all responsibility for its content and accuracy. Responsibility rests solely with the author(s) of the adaptation.",
         "This is a translation of a copyrighted work of the International Labour Organization (ILO). This translation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO translation. The ILO disclaims all responsibility for its content and accuracy. Responsibility rests solely with the author(s) of the translation."
-      ]
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "272b9a8d69345441f63218f8e211e27d78cae33fc649c9e1bbbe27d50b5ddd30": {
       "fuente_id": "imf_latam_oro",
@@ -8704,7 +9019,9 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Jessica Allison"
+      "autor_metadato_original_no_verificado": "Jessica Allison",
+      "autor_atribucion": "Luis I. Jácome H. (2015). Washington, DC: International Monetary Fund. WP/15/60. © IMF.",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "9e20921dd7ec11367be7c7e584e3e7f9971a7de0db206363ad1d936c8b028791": {
       "fuente_id": "india_presupuesto_1991",
@@ -8742,7 +9059,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "balwan"
+      "autor_metadato_original_no_verificado": "balwan",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "411e0a5b84e6d44da1db848d1d48639341983d0d17d24c7274748863a8d4f323": {
       "fuente_id": "india_presupuesto_2020",
@@ -8780,7 +9098,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Gobierno de India, Ministerio de Finanzas"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Gobierno de India, Ministerio de Finanzas",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "2b1a36a933883f253acef98ee3cf83f5eb9e51eb98e2becab084702bbf7a8468": {
       "fuente_id": "jst_cronologia",
@@ -8818,7 +9137,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Jordà, Schularick y Taylor / Macrohistory Lab"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Jordà, Schularick y Taylor / Macrohistory Lab",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "36b428724246409f52b760d7803bc05a1281677abc7a67d28567a21c1c44e1f2": {
       "fuente_id": "jst_documentacion",
@@ -8861,7 +9181,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "INET"
+      "autor_metadato_original_no_verificado": "INET",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "5fa4ec8e4986f6359ea27811bbb9772fa46a4fc644e081025276a720644908d0": {
       "fuente_id": "jst_retornos",
@@ -8899,7 +9220,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Jordà, Schularick y Taylor / Macrohistory Lab"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Jordà, Schularick y Taylor / Macrohistory Lab",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "47c9ba595e2ea6c1fe2ead0c34ad5c145cb73bc5d9521338a7af4a5e4aff2a81": {
       "fuente_id": "keynes_paz",
@@ -8942,7 +9264,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "John Maynard Keynes"
+      "autor_metadato_original_no_verificado": "John Maynard Keynes",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "0c2f30e17ee3de8b531566ffaad959f7db98c8b99f354c5cd82ffa98e12118d2": {
       "fuente_id": "lse_africa_moneda_comercio",
@@ -8993,7 +9316,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: London School of Economics, documentos de trabajo"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: London School of Economics, documentos de trabajo",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "49646a02c421aea17cd65560b397d2c96006faf4e9d09341f9cd9d45d91c04dc": {
       "fuente_id": "lse_china_historia",
@@ -9036,7 +9360,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Loren Brandt; Debin Ma; Thomas G. Rawski"
+      "autor_metadato_original_no_verificado": "Loren Brandt; Debin Ma; Thomas G. Rawski",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "c566f0f9885875c3612ca3984decaf867522d82b1c37816a156928701d7c7c95": {
       "fuente_id": "lse_china_mao",
@@ -9074,7 +9399,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Kent Deng; Jim H. Shen"
+      "autor_metadato_original_no_verificado": "Kent Deng; Jim H. Shen",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d43cdd7d51125ee8d563fa3d06e001cc20c09b6644dbc7580905c6582d8539a0": {
       "fuente_id": "lse_china_mecanismos",
@@ -9112,7 +9438,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Guo33,J (pgt)"
+      "autor_metadato_original_no_verificado": "Guo33,J (pgt)",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d7ca4710bd545cebf074fb1a251d9484fa15fe11384895fe1b41ba1a3d8e6b1e": {
       "fuente_id": "lse_india_capacidad_fiscal",
@@ -9155,7 +9482,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: London School of Economics, documentos de trabajo"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: London School of Economics, documentos de trabajo",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "dc4728795ea7eab867030a2e61e97be1222752fa938a2d716e04c93fc40f658d": {
       "fuente_id": "lse_india_tecnologia",
@@ -9202,7 +9530,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: London School of Economics, documentos de trabajo"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: London School of Economics, documentos de trabajo",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "77175d36dc1116384534e63a640c9edbacb584a09259e9447a09fd57977177b5": {
       "fuente_id": "moncloa_cabrera",
@@ -9240,7 +9569,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Centro de Estudios Políticos y Constitucionales"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Centro de Estudios Políticos y Constitucionales",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "850c2079a2a4cf0bffb20e163cfac94f9242ab7ccb80b8a352d9b7103d175270": {
       "fuente_id": "rbi_evolucion_monetaria",
@@ -9278,7 +9608,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Rajeev Jain"
+      "autor_metadato_original_no_verificado": "Rajeev Jain",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "6ba124c04dc753467acf685ac4313d5904e071e653a7a656d756261e38aaf68a": {
       "fuente_id": "rbi_historia",
@@ -9316,7 +9647,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "gbhatt"
+      "autor_metadato_original_no_verificado": "gbhatt",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "a2268248b2d62b4410dcf44fd7982c157f6ac74058e5559fff8d8d0614104dfa": {
       "fuente_id": "rbi_reformas",
@@ -9359,7 +9691,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Reserve Bank of India"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Reserve Bank of India",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "ea2b0f045fa1e6e882c588ddc03eb2a77bf398a93b816d779848c21f91c5ae79": {
       "fuente_id": "rieti_japon_algodon",
@@ -9397,7 +9730,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Tetsuji Okazaki"
+      "autor_metadato_original_no_verificado": "Tetsuji Okazaki",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "fd0abfc884cefc1cf68258bd961c2a034115c1e2fb03a39c134b9a6936f920eb": {
       "fuente_id": "rieti_japon_posguerra",
@@ -9435,7 +9769,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Tetsuji Okazaki"
+      "autor_metadato_original_no_verificado": "Tetsuji Okazaki",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "bbc59111001d8943ad3055fd07d1a0ccac4d3f00a70cfcc97ae2c4d336d771f9": {
       "fuente_id": "uc3m_primo_presupuesto",
@@ -9473,7 +9808,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Tecnodoc (Dept. PDF)"
+      "autor_metadato_original_no_verificado": "Tecnodoc (Dept. PDF)",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "a0adff40df7cc03908d30a2720beb8b29a9395823f319dd002d82ee9c7f54478": {
       "fuente_id": "uc3m_salarios_mercados",
@@ -9511,7 +9847,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Universidad Carlos III de Madrid"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Universidad Carlos III de Madrid",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "bbe64e50099d5cca05ac7aa23bd84e2efeb319571ce6fdb9c8aa9cc2248fbff2": {
       "fuente_id": "uc3m_segunda_republica",
@@ -9549,7 +9886,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Inés Martín de Santos - Arturo Martín Vega"
+      "autor_metadato_original_no_verificado": "Inés Martín de Santos - Arturo Martín Vega",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "85f9c2add6b60dd4beca557bb620da483cc18d3acee08066f77005521929a49d": {
       "fuente_id": "ujaen_siglo_economia",
@@ -9587,7 +9925,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "María Luz de Prado Herrera; Luis Garrido-González"
+      "autor_metadato_original_no_verificado": "María Luz de Prado Herrera; Luis Garrido-González",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "166d9a57d0ad9ac7107c1afd57bcba6faf22ac406c1df79b7c41e7edcceaead8": {
       "fuente_id": "unctad_30_anos",
@@ -9630,7 +9969,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "UNCTAD/GDS/MDPB"
+      "autor_metadato_original_no_verificado": "UNCTAD/GDS/MDPB",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "f6548e212c1b9e737a5d26c3ffab8b463902b607794cd57bcaa48b069a26dd81": {
       "fuente_id": "unctad_africa_2010",
@@ -9660,7 +10000,7 @@
           "sha256_texto": "eebde2d9d2764d9f328ac604604ed42b4d7e6c38ea302247d973a326a91204be"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 3,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -9673,7 +10013,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: UN Trade and Development / UNCTAD"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: UN Trade and Development / UNCTAD",
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "a84b81c5017bb6fd3bc70de0aff4793130f89068403437e00c9b4b71d9a5391a": {
       "fuente_id": "unctad_africa_2024",
@@ -9812,7 +10153,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: UN Trade and Development / UNCTAD"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: UN Trade and Development / UNCTAD",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "68a88313910201a0fd2b501042ef8e39b7661b271d8a49d05474daa66ee08c3c": {
       "fuente_id": "unctad_tdr_2000",
@@ -9855,7 +10197,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "UNCTAD"
+      "autor_metadato_original_no_verificado": "UNCTAD",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "0a80b9198969fa06e5afde03374a36280eb33fdc0b4c6de75e1a03e81d69e395": {
       "fuente_id": "unctad_tdr_2009",
@@ -9898,7 +10241,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "UNCTAD/GDS/MDPB"
+      "autor_metadato_original_no_verificado": "UNCTAD/GDS/MDPB",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d965a73d105b4c9ad8801a549c221795e75dae0f119ce239be0ae0ec8673a473": {
       "fuente_id": "unctad_tdr_2020",
@@ -9941,7 +10285,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "unctad"
+      "autor_metadato_original_no_verificado": "unctad",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "d656441fa2dbae28523619a999f5f8bd9f7d210780e8685ebaa9633ab4320d38": {
       "fuente_id": "unctad_tdr_2026",
@@ -10064,7 +10409,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "UNCTAD"
+      "autor_metadato_original_no_verificado": "UNCTAD",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "8fd0880bb2fd4ab01732b699bc13e6f2700016199b60de8013b7795aee085230": {
       "fuente_id": "warwick_urss_produccion",
@@ -10107,7 +10453,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Harrison, M."
+      "autor_metadato_original_no_verificado": "Harrison, M.",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "fab24f886b9ba7e04a28a25024673b8b381249f64028420f38159cfab573765b": {
       "fuente_id": "wb_china_industria_empleo",
@@ -10154,7 +10501,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "World Bank Group"
+      "autor_metadato_original_no_verificado": "World Bank Group",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "e5a1dc4054e3be2d0ecaabf3285cdae9a48cc26de4f7035620c4e0002ae43f99": {
       "fuente_id": "wb_china_industria_urbana",
@@ -10192,7 +10540,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "World Bank Group"
+      "autor_metadato_original_no_verificado": "World Bank Group",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "865d5853fc0c03310d26cf8b9913c0527526283ebbf68131ebef8bb71ecbe767": {
       "fuente_id": "wb_china_pobreza",
@@ -10222,7 +10571,7 @@
           "sha256_texto": "5d0e15d2159992cad60a6d4ef0d26b191c030b7c33a4352a59515030daabbda4"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 6,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -10235,7 +10584,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "The World Bank"
+      "autor_metadato_original_no_verificado": "The World Bank",
+      "avisos_respuesta": [
+        "This is an adaptation of an original work by The World Bank. Views and opinions expressed in the adaptation are the sole responsibility of the author or authors of the adaptation and are not endorsed by The World Bank.",
+        "This translation was not created by The World Bank and should not be considered an official World Bank translation. The World Bank shall not be liable for any content or error in this translation."
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "5e3fd2a02052f5145b1c8c3af1307520e1e1da768b057127e301dae7313debb9": {
       "fuente_id": "wb_china_reformas",
@@ -10273,7 +10627,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "World Bank Group"
+      "autor_metadato_original_no_verificado": "World Bank Group",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "26b979eb197c903798b65d085ee5541c8e346d552d932c3c138a0c3d5950629f": {
       "fuente_id": "wb_gep_2026",
@@ -10303,7 +10658,7 @@
           "sha256_texto": "5ef13001b2283ba9ad8c50e016f9654498df6c5ce640420bb16d679f98da9052"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 6,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -10316,7 +10671,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "World Bank Prospects Group"
+      "autor_metadato_original_no_verificado": "World Bank Prospects Group",
+      "avisos_respuesta": [
+        "This is an adaptation of an original work by The World Bank. Views and opinions expressed in the adaptation are the sole responsibility of the author or authors of the adaptation and are not endorsed by The World Bank.",
+        "This translation was not created by The World Bank and should not be considered an official World Bank translation. The World Bank shall not be liable for any content or error in this translation."
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     },
     "879f71c9429c00afcdae10a7f09c8a7efbaa2b1608ce2995d203176a28b5c1e6": {
       "fuente_id": "wb_india_update_2026",
@@ -10359,7 +10719,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco Mundial"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco Mundial",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "044debe4425c3a57c8a577b1366b199d6df52457ac865fad1aee07a0f9f3579c": {
       "fuente_id": "wb_urss_declive",
@@ -10397,7 +10758,8 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "William Easterly; Stanley Fischer"
+      "autor_metadato_original_no_verificado": "William Easterly; Stanley Fischer",
+      "base_documental": "Identidad individual de la obra, avisos revisados y política oficial vinculada; no consta concesión propia adicional"
     },
     "0a7c5d8678be3018d25258bd14b94c4522c355ae859a481cd7cc9fec3dc4efd7": {
       "fuente_id": "wb_wdr_2020",
@@ -10427,7 +10789,7 @@
           "sha256_texto": "985663e2270d7e1a204255c8af33f80c1069557157214529de120b487d9a0cc5"
         }
       ],
-      "pagina_permiso": null,
+      "pagina_permiso": 4,
       "envio_completo": false,
       "redistribucion_original_por_aplicacion": false,
       "alcance": "Proyecto académico no comercial, respuestas privadas con extractos; revisar de nuevo para publicación o explotación comercial.",
@@ -10440,7 +10802,12 @@
         "metodo": "HEAD sin descargar cuerpo"
       },
       "fuente_oficial_adicional": [],
-      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco Mundial"
+      "autor_metadato_original_no_verificado": "Autor no identificado; institución editora: Banco Mundial",
+      "avisos_respuesta": [
+        "This is an adaptation of an original work by The World Bank. Views and opinions expressed in the adaptation are the sole responsibility of the author or authors of the adaptation and are not endorsed by The World Bank.",
+        "This translation was not created by The World Bank and should not be considered an official World Bank translation. The World Bank shall not be liable for any content or error in this translation."
+      ],
+      "base_documental": "Aviso individual y política oficial vinculada"
     }
   }
 }

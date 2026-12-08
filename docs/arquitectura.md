@@ -96,11 +96,18 @@ conversaciones; sin streaming. Contratos y detalles en `motor_rag.md`.
 | `/api/preparar`, `/api/recursos` | POST / GET | Preparación única y recursos |
 | `/api/conversaciones` | POST | Conversación nueva |
 | `/api/preguntas` | POST | Respuesta, evidencia, cálculo, tablas/gráficos y métricas |
+| `/api/busqueda-local` | POST | Referencias y extractos privados permitidos, sin llamadas al LLM |
 
 Las rutas de historial, borrado y referencias/tablas/gráficos de cada consulta
 están documentadas en `motor_rag.md`. La salud no certifica que una futura llamada
 de Groq vaya a funcionar ni que exista cuota. Swagger/ReDoc están desactivados;
 no se descargan recursos CDN. La API no lee secretos ni crea bases al importarse.
+
+La revisión de permisos se describe en `permisos_documentales.md`. Un control
+previo a Groq comprueba originales e identidad por SHA, decisiones individuales y
+cuotas acumuladas. Las tarjetas `evidencias_locales` y su endpoint por consulta
+permanecen separadas de los prompts. Recuperación textual prohibida se excluye
+mediante una capa de permisos, sin reconstruir SQLite ni FAISS.
 
 ## Seguridad y decisiones pendientes
 

@@ -65,6 +65,7 @@ class PoliticaPermisos:
                 if d.get('max_palabras_acumuladas') is not None and (type(d['max_palabras_acumuladas']) is not int or d['max_palabras_acumuladas']<=0):raise ValueError()
                 if d.get('fraccion_maxima') is not None and (type(d['fraccion_maxima']) not in (int,float) or not 0<d['fraccion_maxima']<1):raise ValueError()
                 if type(d['palabras_obra']) is not int or d['palabras_obra']<1:raise ValueError()
+                if type(d.get('saldo_previo_no_certificado',False)) is not bool:raise ValueError()
             self.documentos=documentos
         except (OSError,ValueError,TypeError,KeyError):
             self.documentos={}
@@ -105,9 +106,21 @@ class PoliticaPermisos:
             db.commit()
         finally:db.close()  # rollback automático de cualquier reserva parcial
 
+    def disponible(self,d,textos):
+        """Preselección sin reservar. La reserva transaccional sigue siendo obligatoria."""
+        if d.get('saldo_previo_no_certificado'):return False
+        limite=self.limite(d)
+        if limite is None:return True
+        db=self._conexion()
+        try:
+            previos=dict(db.execute('SELECT huella,palabras FROM extractos WHERE obra=?',(d['archivo_sha256'],)))
+        finally:db.close()
+        nuevos={hashlib.sha256(t.encode()).hexdigest():palabras(t) for t in textos}
+        return sum(previos.values())+sum(n for h,n in nuevos.items() if h not in previos)<=limite
+
     def validar_salida(self,evidencias,recuperador,reservar=False):
         """Releer decisiones y originales; no confiar en flags, textos ni títulos recibidos."""
-        self.recargar();salida=[];consumo=Counter();reservas=[]
+        self.recargar();salida=[];consumo=Counter();consumo_palabras=Counter();reservas=[]
         if len(evidencias)>4:raise PermisoDenegado('Demasiados extractos en contexto.')
         for e in evidencias:
             eid=e.get('id');t=e.get('texto')
@@ -117,10 +130,13 @@ class PoliticaPermisos:
             # Identidad obtenida de SQLite/recuperador, nunca del payload ni del LLM.
             ref=f['referencia'];d=self.documento(ref['archivo_sha256'],f['documento_id'],ref['fuente_id'])
             if not d or not d['groq_extractos'] or not d['recuperacion_textual']:raise PermisoDenegado('Documento no autorizado para transmisión remota.')
+            if d.get('saldo_previo_no_certificado'):raise PermisoDenegado('Saldo histórico de extractos no certificado; transmisión bloqueada.')
             if hashlib.sha256(f['texto'].encode()).hexdigest()!=f['sha256_texto']:raise PermisoDenegado('El texto original no coincide con su huella.')
             if t not in f['texto'] or not narrativo_propio(t):raise PermisoDenegado('Extracto no literal o excluido por política.')
             consumo[ref['archivo_sha256']]+=len(t)
             if consumo[ref['archivo_sha256']]>d['max_caracteres_por_consulta']:raise PermisoDenegado('Exceso de contexto por documento.')
+            consumo_palabras[ref['archivo_sha256']]+=palabras(t)
+            if consumo_palabras[ref['archivo_sha256']]>=d['palabras_obra']:raise PermisoDenegado('No se envían obras completas, incluso si son breves.')
             autor=d.get('autor_atribucion') or ref.get('autor') or ref.get('autores') or d['institucion']
             canon={'id':eid,'texto':t,'titulo':d['titulo'],'fuente':d['fuente_id'],
                 'atribucion':autor,'url':d['url_original'],'licencia':d['licencia'],'condiciones':d['condicion']}

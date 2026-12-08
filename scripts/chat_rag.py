@@ -11,11 +11,14 @@ def main():
     sys.stderr.reconfigure(encoding='utf-8')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pregunta',help='Consulta única; omitir para chat interactivo')
+    parser.add_argument('--busqueda-local',help='Solo referencias y extractos literales permitidos; cero llamadas a Groq')
     parser.add_argument('--json',action='store_true',help='Respuesta completa para inspección local')
     args=parser.parse_args()
     servicio=ServicioRAG();ultima=None;sid=None;pregunta_anterior=None
     try:
         print('Preparando recursos locales una vez por proceso…',file=sys.stderr)
+        if args.busqueda_local:
+            print(json.dumps(servicio.ejecutar('buscar_local',args.busqueda_local),ensure_ascii=False,indent=2));return 0
         cid=servicio.ejecutar('conversaciones.nueva')['conversacion_id']
         print('Conversación: '+cid,file=sys.stderr)
         while True:
@@ -30,6 +33,8 @@ def main():
                 print(json.dumps(ultima.referencias if ultima else [],ensure_ascii=False,indent=2));continue
             if pregunta=='/locales':
                 print(json.dumps(ultima.evidencias_locales if ultima else [],ensure_ascii=False,indent=2));continue
+            if pregunta.startswith('/buscar-local '):
+                print(json.dumps(servicio.ejecutar('buscar_local',pregunta[len('/buscar-local '):]),ensure_ascii=False,indent=2));continue
             if not (ultima and ultima.estado in ('limite_uso','error_tecnico') and pregunta==pregunta_anterior):sid=str(uuid4())
             pregunta_anterior=pregunta
             ultima=servicio.ejecutar('preguntar',cid,sid,pregunta)

@@ -29,8 +29,11 @@ y estadística; territorio ficticio tratado como aclaración; repetición tras c
 Las respuestas históricas y mixtas quedaron parciales tras descartar afirmaciones.
 La revisión del mismo LLM no garantiza veracidad; la evaluación humana sigue pendiente.
 
-Solo 23 documentos tienen permiso registrado para contexto remoto. El resto
-continúa local. GMD/HFS no envían cifras ni definiciones completas al proveedor.
+Al cerrar la implementación inicial había 23 documentos con permiso remoto.
+La revisión posterior de esta misma fecha está en `estado_permisos.md`: registra
+106 concesiones individuales y 104 habilitadas para nuevos extractos. No aplicar
+el recuento inicial como estado vigente. GMD/HFS no envían cifras ni definiciones completas al proveedor;
+Data Notes de Schuler tiene una concesión documental propia acotada.
 No se ha comprobado ZDR de Groq. Secretos, datos, modelos, índices, textos y
 resultados detallados excluidos de Git. No se modificó enunciado.
 

@@ -140,7 +140,7 @@ Desde la raíz del proyecto y con los recursos locales ya preparados:
 .\.venv\Scripts\python.exe -m uvicorn memoria_economica.backend.app:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
-El chat acepta `/nueva`, `/fuentes` y `/salir`. La API ofrece OpenAPI en
+El chat acepta `/nueva`, `/fuentes`, `/locales`, `/buscar-local consulta` y `/salir`. La API ofrece OpenAPI en
 `http://127.0.0.1:8000/api/openapi.json`. `POST /api/preparar` o la creación de la
 primera conversación carga E5 y FAISS una vez; el endpoint de salud no los carga.
 La clave se introduce únicamente en el `.env` local, nunca en preguntas ni Git.
@@ -149,9 +149,25 @@ del alumno. El plan gratuito exige espaciar consultas; se informa de la espera y
 se conserva la misma `solicitud_id` para reanudar etapas sin repetir llamadas.
 
 Las cifras y operaciones se renderizan por código. No se envían series numéricas
-a Groq. Solo 23 documentos cuentan por ahora con permiso de contexto registrado;
-esta restricción reduce la cobertura de respuestas históricas y puede causar
-abstenciones legítimas. Los originales completos permanecen locales.
+a Groq. La revisión individual registra 242 decisiones: **106 documentos** admiten
+extractos remotos bajo condiciones; **104** están habilitados para nuevos extractos
+(dos informes BIS conservan bloqueo por saldo histórico no conciliado). Otros
+**33 documentos** permiten extractos literales privados solo locales. Ningún permiso
+equivale a enviar o publicar la obra completa. Ver [revisión de permisos](docs/permisos_documentales.md)
+y [registro individual](docs/registro_documental_permisos.md).
+
+Consulta local sin llamadas al LLM:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\chat_rag.py --busqueda-local "Industrialización de Centroamérica entre 1960 y 1980"
+.\.venv\Scripts\python.exe scripts\revisar_permisos_contexto.py --fragmentos
+```
+
+`POST /api/busqueda-local` ofrece esa misma consulta privada. Las tarjetas locales
+no entran en prompts ni respaldan la síntesis generada. Cinco fuentes quedan
+excluidas incluso del buscador general por condiciones de almacenamiento/caching.
+Los originales heredados permanecen locales, bloqueados para recuperación textual
+cuando corresponde; su conservación/distribución requiere resolver esos permisos.
 
 ## Construir o actualizar la base local
 

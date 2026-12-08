@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from memoria_economica.rag.motor.esquemas import PreguntaAPI, Respuesta
 from memoria_economica.rag.motor.servicio import ServicioRAG, ServicioOcupado, ServicioNoDisponible
 
@@ -15,6 +15,11 @@ class EstadoServicio(BaseModel):
     estado: str
     servicio: str
     rag_disponible: bool
+
+
+class BusquedaLocal(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    pregunta: str = Field(min_length=1,max_length=1600)
 
 
 def crear_app(servicio=None) -> FastAPI:
@@ -87,6 +92,9 @@ def crear_app(servicio=None) -> FastAPI:
 
     @aplicacion.post('/api/preguntas',response_model=Respuesta,tags=['consultas'])
     def preguntar(entrada:PreguntaAPI):return ejecutar('preguntar',str(entrada.conversacion_id),str(entrada.solicitud_id),entrada.pregunta)
+
+    @aplicacion.post('/api/busqueda-local',tags=['consultas'])
+    def busqueda_local(entrada:BusquedaLocal):return ejecutar('buscar_local',entrada.pregunta)
 
     def consulta(cid,qid):return ejecutar('conversaciones.recuperar',str(cid),str(qid))
 

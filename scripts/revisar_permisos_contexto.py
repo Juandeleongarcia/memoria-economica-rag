@@ -34,6 +34,7 @@ def main():
             if not fila or hashlib.sha256(fila[0].encode()).hexdigest()!=prueba['sha256_texto']:errores.append({'fuente_id':r['fuente_id'],'error':'Aviso local no coincide'})
     informe={'fecha':'2026-12-08','registro_sha256':hashlib.sha256(politica.ruta.read_bytes()).hexdigest(),'documentos_activos':len(activos),'documentos_registrados':len(politica.documentos),
         'documentos_groq':sum(d['groq_extractos'] for d in activos.values()),'documentos_local_exclusivo':sum(d['local_extractos'] and not d['groq_extractos'] for d in activos.values()),
+        'documentos_saldo_previo_no_certificado':sum(d.get('saldo_previo_no_certificado',False) for d in activos.values()),
         'categorias':dict(Counter(d['categoria'] for d in activos.values())),'errores':errores,
         'fragmentos_por_permiso':{},'fragmentos_con_ventana':{},'cobertura_editorial':[]}
     porpermiso=Counter();ventanas=Counter();porfuente={}
@@ -42,12 +43,13 @@ def main():
             d=activos.get(r['documento_id'])
             if not d:clase='sin_revision'
             elif not d['recuperacion_textual']:clase='excluido_recuperacion'
+            elif d.get('saldo_previo_no_certificado'):clase='saldo_previo_no_certificado'
             elif d['groq_extractos']:clase='groq_extractos'
             elif d['local_extractos']:clase='local_exclusivo'
             else:clase='solo_referencia'
             porpermiso[clase]+=1
             pf=porfuente.setdefault(d['fuente_id'] if d else 'sin_revision',Counter());pf[clase]+=1
-            if clase in ('groq_extractos','local_exclusivo') and ventana_admisible(r['texto'],1000 if clase=='groq_extractos' else 400):ventanas[clase]+=1
+            if clase in ('groq_extractos','local_exclusivo','saldo_previo_no_certificado') and ventana_admisible(r['texto'],1000 if clase=='groq_extractos' else 400):ventanas[clase]+=1
         informe['fragmentos_por_permiso']=dict(porpermiso);informe['fragmentos_con_ventana']=dict(ventanas)
         informe['fragmentos_por_fuente']={k:dict(v) for k,v in porfuente.items()}
         for r in db.execute('SELECT documento_id,fuente_id,cobertura_desde,cobertura_hasta,geografia_json FROM documentos WHERE activo=1'):

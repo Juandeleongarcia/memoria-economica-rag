@@ -33,6 +33,25 @@ class Contexto:
         self.permisos={k:v for k,v in self.politica.documentos.items() if v['groq_extractos']}
         self.locales=[]
 
+    def tarjeta_local(self,c,consulta):
+        ref=c['referencia'];d=self.politica.documento(ref['archivo_sha256'],c['documento_id'],ref['fuente_id'])
+        if not d:return {'referencia':ref,'tipo':'referencia_bibliografica','enviado_a_groq':False,'condicion':'Versión no revisada; no mostrar texto ni transmitirlo.'}
+        tarjeta={'referencia':ref,'tipo':'referencia_bibliografica','enviado_a_groq':False,
+            'licencia':d['licencia'],'condicion':d['condicion'],'motivo_bloqueo_remoto':None if d['groq_extractos'] else d['justificacion']}
+        if d['local_extractos'] and d['recuperacion_textual']:
+            t,a,b=extracto(c['texto'],consulta,400)
+            if len(t)>=100 and narrativo_propio(t):
+                tarjeta.update(tipo='extracto_literal_privado',texto=t,fragmento_id=c['fragmento_id'],offset_extracto_inicio=a,offset_extracto_fin=b)
+        return tarjeta
+
+    def buscar_local(self,consulta):
+        """Búsqueda literal/bibliográfica sin interpretación ni generación de LLM."""
+        self.politica.recargar()
+        excluidos=tuple(d['documento_id'] for d in self.politica.documentos.values() if not d['recuperacion_textual'])
+        r=self.recuperador.buscar(consulta,top_k=8,filtros=Filtros(documentos_excluidos=excluidos))
+        return {'resultados':[self.tarjeta_local(c,consulta) for c in r['resultados']],
+            'llamadas_groq':0,'ambito':'Consulta privada local; no es una respuesta generada ni autoriza redistribuir contenido.'}
+
     def recuperar(self, plan, fuentes=()):
         self.politica.recargar()
         self.permisos={k:v for k,v in self.politica.documentos.items() if v['groq_extractos']}
@@ -40,7 +59,7 @@ class Contexto:
         excluidos=tuple(d['documento_id'] for d in self.politica.documentos.values() if not d['recuperacion_textual'])
         # La resolución de nombres de instituciones se realiza antes en el motor.
         fuentes_pedidas = list(fuentes)
-        permitidas = sorted({v['fuente_id'] for v in self.permisos.values() if not fuentes_pedidas or v['fuente_id'] in fuentes_pedidas})
+        permitidas = sorted({v['fuente_id'] for v in self.permisos.values() if not v.get('saldo_previo_no_certificado') and (not fuentes_pedidas or v['fuente_id'] in fuentes_pedidas)})
         if len(plan.territorios)>1:
             consultas=[plan.pregunta_resuelta+' — '+t for t in plan.territorios]
         else:consultas=list(dict.fromkeys([plan.pregunta_resuelta, *plan.documentos]))[:3]
@@ -53,13 +72,7 @@ class Contexto:
             for c in candidatos:
                 ref=c['referencia'];d=self.politica.documento(ref['archivo_sha256'],c['documento_id'],ref['fuente_id'])
                 if not d or d['groq_extractos'] or c['documento_id'] in locales_vistos or len(self.locales)>=4:continue
-                tarjeta={'referencia':ref,'tipo':'referencia_bibliografica','enviado_a_groq':False,
-                    'licencia':d['licencia'],'condicion':d['condicion'],'motivo_bloqueo_remoto':d['justificacion']}
-                if d['local_extractos'] and d['recuperacion_textual']:
-                    t,a,b=extracto(c['texto'],consulta,400)
-                    # Se publica únicamente el literal permitido, no una transformación.
-                    if len(t)>=100 and narrativo_propio(t):
-                        tarjeta.update(tipo='extracto_literal_privado',texto=t,fragmento_id=c['fragmento_id'],offset_extracto_inicio=a,offset_extracto_fin=b)
+                tarjeta=self.tarjeta_local(c,consulta)
                 self.locales.append(tarjeta);locales_vistos.add(c['documento_id'])
             # Buscar también dentro del corpus autorizado aunque los primeros ocho
             # tengan UN permiso: eso no garantiza pertinencia ni diversidad suficiente.
@@ -76,6 +89,8 @@ class Contexto:
                 # No enviar tablas, bibliografías, permisos o extractos de terceros.
                 if not narrativo_propio(texto):continue
                 if consumo.get(sha,0)+len(texto)>permiso['max_caracteres_por_consulta']:continue
+                anteriores=[e['texto'] for e in resultados if e['referencia']['archivo_sha256']==sha]
+                if not self.politica.disponible(permiso,[*anteriores,texto]):continue
                 vistos.add(c['fragmento_id']);consumo[sha]=consumo.get(sha,0)+len(texto)
                 resultados.append({'evidencia_id':'D'+str(c['fragmento_id']), 'fragmento_id':c['fragmento_id'],
                     'texto':texto, 'offset_extracto_inicio':a, 'offset_extracto_fin':b,
