@@ -1,0 +1,166 @@
+{
+  "fecha_utc": "2026-12-08T01:17:28.013043+00:00",
+  "correcto": true,
+  "fallos": [],
+  "modelo": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+  "indice_id": 5388652528538190073,
+  "tipo_indice": "IndexIDMap2(IndexFlatIP)",
+  "dimension": 384,
+  "fragmentos_activos": 78411,
+  "vectores": 78411,
+  "entradas_unicas_objetivo": 78411,
+  "vectores_invalidos": [],
+  "vectores_distintos_de_cache": [],
+  "fragmentos_excluidos": 0,
+  "rango_normas_l2": [
+    0.9999998211860657,
+    1.0000001192092896
+  ],
+  "fragmentos_sin_indexar": 0,
+  "vectores_huerfanos": 0,
+  "errores_fk_tablas_vectoriales": [],
+  "pruebas_busqueda_exacta": [
+    {
+      "fragmento_consulta": 13125852648104,
+      "correcto": true,
+      "similitud_maxima": 0.9999998211860657
+    },
+    {
+      "fragmento_consulta": 617406173509113800,
+      "correcto": true,
+      "similitud_maxima": 0.9999997615814209
+    },
+    {
+      "fragmento_consulta": 1228732607602048214,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 1837888009165547894,
+      "correcto": true,
+      "similitud_maxima": 0.9999997615814209
+    },
+    {
+      "fragmento_consulta": 2455373334976760379,
+      "correcto": true,
+      "similitud_maxima": 1.0000004768371582
+    },
+    {
+      "fragmento_consulta": 3061212766241098994,
+      "correcto": true,
+      "similitud_maxima": 0.9999998807907104
+    },
+    {
+      "fragmento_consulta": 3695091290034394119,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 4302253724421951128,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 4917273275706255653,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    },
+    {
+      "fragmento_consulta": 5531730829494509737,
+      "correcto": true,
+      "similitud_maxima": 0.9999999403953552
+    },
+    {
+      "fragmento_consulta": 6153871278507805358,
+      "correcto": true,
+      "similitud_maxima": 1.000000238418579
+    },
+    {
+      "fragmento_consulta": 6771942419234597321,
+      "correcto": true,
+      "similitud_maxima": 1.000000238418579
+    },
+    {
+      "fragmento_consulta": 7382483408270926045,
+      "correcto": true,
+      "similitud_maxima": 1.000000238418579
+    },
+    {
+      "fragmento_consulta": 8000717178816311100,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 8615477506505481590,
+      "correcto": true,
+      "similitud_maxima": 1.000000238418579
+    },
+    {
+      "fragmento_consulta": 9223367578563639314,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    }
+  ],
+  "ejecuciones_generacion": [
+    {
+      "id": "e74eece1b521489a9e6e996d5e91d14b",
+      "inicio_utc": "2026-12-07T16:14:33.706935+00:00",
+      "fin_utc": "2026-12-07T16:14:55.434900+00:00",
+      "estado": "interrumpida",
+      "generados": 16,
+      "segundos": 27.546093699987978,
+      "configuracion": {
+        "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+        "fragmentos": 78411,
+        "hilos": 8,
+        "lote": 8,
+        "snapshot_sha256": "a7bcdcb0bdc22757e2abf80bed466acb9cb01673c0c5518a854b570113ee6213",
+        "ultimo_cambio_id": 78411
+      },
+      "memoria": {
+        "pico_rss_bytes": 1338048512,
+        "rss_bytes": 1329586176
+      }
+    },
+    {
+      "id": "e623ea77558448199d859560f42af90b",
+      "inicio_utc": "2026-12-07T16:15:23.111815+00:00",
+      "fin_utc": "2026-12-07T20:18:44.062146+00:00",
+      "estado": "embeddings_completos",
+      "generados": 78395,
+      "segundos": 14607.964074100018,
+      "configuracion": {
+        "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+        "fragmentos": 78411,
+        "hilos": 8,
+        "lote": 8,
+        "snapshot_sha256": "a7bcdcb0bdc22757e2abf80bed466acb9cb01673c0c5518a854b570113ee6213",
+        "ultimo_cambio_id": 78411
+      },
+      "memoria": {
+        "pico_rss_bytes": 1390723072,
+        "rss_bytes": 549638144
+      }
+    }
+  ],
+  "generados_persistidos_total": 78411,
+  "segundos_generacion_total": 14635.510167800006,
+  "velocidad_media_produccion_s": 5.357585700873908,
+  "tiempo_generacion_alcance": "Tiempo de pared de ejecuciones con entradas nuevas: incluye preparación, carga y checkpoints; no mide CPU-time ni permite atribuir pausas o diferencias térmicas.",
+  "carga_indice_ms": 125.781,
+  "verificacion_archivos_ms": 160.115,
+  "bytes": {
+    "indice": 121066674,
+    "cache_sqlite": 167510016,
+    "snapshot": 167890944,
+    "pesos_safetensors": 470641600
+  },
+  "segundos_validacion": 42.646,
+  "memoria_validador": {
+    "rss_bytes": 662540288,
+    "pico_rss_bytes": 669847552
+  },
+  "limite": "Validación técnica exhaustiva de vectores e IDs; no certifica relevancia ni suficiencia factual de cada consulta."
+}

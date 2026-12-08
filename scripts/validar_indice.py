@@ -14,11 +14,11 @@ from memoria_economica.rag.ingesta.adquisicion import RAIZ,ahora
 
 
 def main():
-    inicio=time.perf_counter();conf,clave=configuracion_modelo();meta,carpeta=leer_activo();actual,snap=snapshot()
+    inicio=time.perf_counter();conf,clave=configuracion_modelo();t=time.perf_counter();meta,carpeta=leer_activo();hash_ms=(time.perf_counter()-t)*1000;actual,snap=snapshot()
     fallos=[]
     if any(actual[k]!=meta[k] for k in actual):fallos.append('snapshot_desactualizado')
     db=conectar(solo_lectura=True);comprobar_vigencia(db,meta,clave)
-    indice=cargar_faiss(carpeta/'indice.faiss');ids=faiss.vector_to_array(indice.id_map)
+    t=time.perf_counter();indice=cargar_faiss(carpeta/'indice.faiss');carga_ms=(time.perf_counter()-t)*1000;ids=faiss.vector_to_array(indice.id_map)
     esperado=sqlite3.connect(snap);filas=list(esperado.execute('SELECT fragmento_id,entrada_sha,sha_texto FROM fragmentos ORDER BY fragmento_id'));esperado.close()
     if indice.d!=384 or len(ids)!=len(filas) or len(set(map(int,ids)))!=len(ids):fallos.append('dimension_recuento_duplicados')
     if not np.array_equal(ids,np.array([r[0] for r in filas],dtype='int64')):fallos.append('ids_sqlite_faiss')
@@ -55,13 +55,17 @@ def main():
     if not consumidor or consumidor[0]!=meta['ultimo_cambio_id'] or json.loads(consumidor[1])['indice_id']!=meta['indice_id']:fallos.append('cursor_consumidor')
     runs=[dict(r) for r in c.execute('SELECT id,inicio_utc,fin_utc,estado,generados,segundos,configuracion_json,memoria_json FROM ejecuciones')]
     for r in runs:r['configuracion']=json.loads(r.pop('configuracion_json'));r['memoria']=json.loads(r.pop('memoria_json'))
+    positivos=[r for r in runs if r['generados']>0];segundos_generacion=sum(r['segundos'] for r in positivos)
     reporte={'fecha_utc':ahora(),'correcto':not fallos,'fallos':fallos,'modelo':conf['modelo'],'revision':conf['revision'],
         'configuracion_sha256':clave,'indice_id':meta['indice_id'],'tipo_indice':meta['tipo_indice'],'dimension':indice.d,
         'fragmentos_activos':len(filas),'vectores':indice.ntotal,'entradas_unicas_objetivo':len({r[1] for r in filas}),
-        'vectores_invalidos':invalidos,'vectores_distintos_de_cache':distintos,'fragmentos_excluidos':0,'rango_normas_l2':[norma_min,norma_max],
+        'vectores_invalidos':invalidos,'vectores_distintos_de_cache':distintos,'fragmentos_excluidos':0,'rango_normas_l2':[norma_min,norma_max] if len(ids) else None,
         'fragmentos_sin_indexar':len(set(r[0] for r in filas)-set(map(int,ids))),'vectores_huerfanos':len(set(map(int,ids))-set(r[0] for r in filas)),
         'errores_fk_tablas_vectoriales':fk,'pruebas_busqueda_exacta':pruebas_busqueda,'ejecuciones_generacion':runs,
-        'generados_persistidos_total':sum(r['generados'] for r in runs),'segundos_generacion_total':sum(r['segundos'] for r in runs),
+        'generados_persistidos_total':sum(r['generados'] for r in runs),'segundos_generacion_total':segundos_generacion,
+        'velocidad_media_produccion_s':sum(r['generados'] for r in positivos)/segundos_generacion if segundos_generacion else None,
+        'tiempo_generacion_alcance':'Tiempo de pared de ejecuciones con entradas nuevas: incluye preparación, carga y checkpoints; no mide CPU-time ni permite atribuir pausas o diferencias térmicas.',
+        'carga_indice_ms':round(carga_ms,3),'verificacion_archivos_ms':round(hash_ms,3),
         'bytes':{'indice':meta['bytes_indice'],'cache_sqlite':(DIRECTORIO/clave/'embeddings.sqlite3').stat().st_size,
         'snapshot':snap.stat().st_size,'pesos_safetensors':next(f['bytes'] for f in conf['archivos'] if f['archivo']=='model.safetensors')},
         'segundos_validacion':round(time.perf_counter()-inicio,3),'memoria_validador':memoria_proceso(),

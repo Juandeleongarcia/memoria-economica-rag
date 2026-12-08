@@ -115,8 +115,11 @@ automática durante la consulta. Tras actualizar, recrear el objeto recuperador.
 - Fuente e idioma se filtran con metadatos conocidos. Periodo, temas y geografía
   utilizan el **alcance editorial declarado**, no la fecha de publicación ni una
   afirmación de que cada fragmento trate ese lugar/año. Los ámbitos Mundo/Europa
-  permiten compatibilidades amplias explícitas. Metadatos desconocidos se conservan
-  por defecto y quedan señalados. Ampliar relaciones geográficas revisadas cuando
+  permiten compatibilidades amplias explícitas. Metadatos desconocidos o ámbitos
+  no exhaustivos se conservan por defecto y quedan señalados. Solo un campo marcado
+  explícitamente como exhaustivo autoriza descartar por incompatibilidad de alcance;
+  `conservar_desconocidos=False` permite una selección estricta del ámbito declarado,
+  que puede perder contexto relevante. Ampliar relaciones geográficas revisadas cuando
   crezca el corpus; no armonizar fronteras históricas automáticamente.
 - Con filtros, FAISS examina exactamente todos los vectores antes de seleccionar
   candidatos elegibles; no filtra únicamente un top pequeño que podría ocultar
@@ -159,11 +162,13 @@ Desde la raíz del proyecto, con la venv preparada:
 .\.venv\Scripts\python.exe scripts\procesar_corpus.py
 .\.venv\Scripts\python.exe scripts\actualizar_indice.py
 .\.venv\Scripts\python.exe scripts\validar_indice.py
+.\.venv\Scripts\python.exe scripts\verificar_idempotencia_indice.py
 
 # Buscar sin LLM ni red
 .\.venv\Scripts\python.exe scripts\buscar_documentos.py "Bretton Woods" --metodo hibrida --top-k 5
 .\.venv\Scripts\python.exe scripts\buscar_documentos.py "Gran Depresión" --idioma en
 .\.venv\Scripts\python.exe scripts\comprobar_recuperacion.py
+.\.venv\Scripts\python.exe scripts\comprobar_filtros_reales.py
 ```
 
 Cambiar modelo/revisión/protocolo crea otra caché; no mezclar vectores de modelos
@@ -190,6 +195,12 @@ afirmación, cobertura de preguntas mixtas, control de citas, abstención con ev
 parcial, presupuesto de contexto y evaluación conversacional final. Ampliar aliases
 y equivalencias revisadas: existen 9.275 identidades de indicador y solo 12 conceptos
 económicos normalizados; los sinónimos documentales no resuelven esa normalización.
+
+En la revisión del 08/12 se comprobó un falso descarte: `bde_autarquia_exterior`
+declara 1940–1958, pero su página física 7 aporta contexto sobre el Plan de 1959.
+Se corrigió el uso del alcance editorial como filtro excluyente; no se alteraron
+los documentos, las etiquetas originales ni los embeddings. La regresión y los
+ensayos de filtros reales conservan este caso, con un aviso de alcance no exhaustivo.
 
 Fuentes técnicas: [modelo E5 oficial](https://huggingface.co/intfloat/multilingual-e5-small),
 [selección de índice FAISS](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index),

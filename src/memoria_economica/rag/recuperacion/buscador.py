@@ -15,6 +15,7 @@ from ..ingesta.adquisicion import RAIZ
 from .indice import DIRECTORIO,cargar_faiss,leer_activo,comprobar_vigencia,IndiceDesactualizado,ruta_interna
 from .modelo import ModeloE5,configuracion_modelo,sha_entrada
 from .lexico import consulta_fts,normalizar
+from .calidad import priorizar
 
 
 @dataclass(frozen=True)
@@ -28,6 +29,7 @@ class Filtros:
     conservar_desconocidos:bool=True
 
     def __post_init__(self):
+        if type(self.conservar_desconocidos) is not bool:raise ValueError('conservar_desconocidos debe ser booleano')
         if any(v is not None and type(v) is not int for v in (self.desde,self.hasta)):raise ValueError('Los años deben ser enteros')
         if self.desde is not None and self.hasta is not None and self.desde>self.hasta:raise ValueError('Intervalo invertido')
         for valores in (self.idiomas,self.fuentes,self.territorios,self.temas):
@@ -60,11 +62,15 @@ def admite(doc,filtro):
     if filtro.desde is not None or filtro.hasta is not None:
         a,b=doc['cobertura_desde'],doc['cobertura_hasta']
         if a is None or b is None:desconocidos.append('periodo')
-        elif (filtro.desde is not None and b<filtro.desde) or (filtro.hasta is not None and a>filtro.hasta):return False,[]
+        elif (filtro.desde is not None and b<filtro.desde) or (filtro.hasta is not None and a>filtro.hasta):
+            if doc['metadata'].get('cobertura_exhaustiva') is True:return False,[]
+            desconocidos.append('periodo_fuera_alcance_declarado_no_exhaustivo')
     if filtro.temas:
         temas={normalizar(s) for s in doc['metadata'].get('temas',[])}
         if not temas:desconocidos.append('temas')
-        elif not temas.intersection(normalizar(s) for s in filtro.temas):return False,[]
+        elif not temas.intersection(normalizar(s) for s in filtro.temas):
+            if doc['metadata'].get('temas_exhaustivos') is True:return False,[]
+            desconocidos.append('tema_no_catalogado_no_exhaustivo')
     if filtro.territorios:
         geos={territorio_canonico(s) for s in doc['geografia']};pedidos={territorio_canonico(s) for s in filtro.territorios}
         compatibles=bool(geos&pedidos) or 'mundo' in geos or 'mundo' in pedidos
@@ -75,7 +81,8 @@ def admite(doc,filtro):
         elif not compatibles:
             conocidos=set().union(*REGIONES.values())|set(REGIONES)|set(PAISES.values())|{'eeuu','china','india','japon'}
             if not pedidos.issubset(conocidos) and geos.intersection(REGIONES):desconocidos.append('relacion_geografica_sin_revisar')
-            else:return False,[]
+            elif doc['metadata'].get('geografia_exhaustiva') is True:return False,[]
+            else:desconocidos.append('territorio_fuera_alcance_declarado_no_exhaustivo')
     return not desconocidos or filtro.conservar_desconocidos,desconocidos
 
 
@@ -219,19 +226,24 @@ class Recuperador:
                 raise IndiceDesactualizado('La entrada de un fragmento cambió; no corresponde a su embedding')
             if f['documento_id'] not in permitidos:continue
             f.update(r);f['metadatos_filtro_desconocidos']=desconocidos.get(f['documento_id'],[]);completos.append(f)
+        anclas=[]
+        if metodo=='hibrida':completos,anclas=priorizar(consulta,completos)
         resultados=seleccionar_diversos(completos,top_k,self.config['max_por_documento'],self.config['solapamiento_maximo'])
         tiempos['fusion_referencias_diversidad_ms']=(time.perf_counter()-t)*1000;tiempos['total_ms']=(time.perf_counter()-t0)*1000
         advertencias=[]
         if not lex and metodo!='semantica':advertencias.append('Sin apoyo léxico; puede ser recuperación multilingüe válida o un resultado débil. Revisar el texto.')
         if len(normalizar(consulta).split())<3:advertencias.append('Consulta breve o ambigua; puede requerir aclaración.')
-        if desconocidos:advertencias.append('Se conservaron documentos con metadatos desconocidos; no equivalen a coincidencias confirmadas del filtro.')
+        if desconocidos:advertencias.append('Se conservaron documentos con alcance desconocido o no exhaustivo; comprobar la coincidencia del filtro en el fragmento.')
+        if any(f.get('control_contextual',{}).get('anclas_sin_mencionar') for f in resultados):advertencias.append('Algunos candidatos no mencionan todas las anclas de la consulta; su relevancia exige revisión.')
         return {'ruta':'documental','consulta':consulta,'metodo':metodo,'estado':'candidatos_no_validados' if resultados else 'sin_resultados',
             'resultados':resultados,'tiempos_ms':{k:round(v,3) for k,v in tiempos.items()},'expansion_lexica':expansion,
             'diagnostico':{'candidatos_semanticos':len(sem),'candidatos_lexicos':len(lex),'documentos_elegibles':len(permitidos),
                 'similitud_coseno_maxima':sem[0]['puntuacion'] if sem else None,'advertencias':advertencias,
+                'anclas_contextuales':anclas,'documentos_seleccionados':len({f['documento_id'] for f in resultados}),
                 'suficiencia_factual':'pendiente de comprobar afirmaciones frente al contenido; ranking no garantiza evidencia',
                 'abstencion':None if resultados else 'No dispongo de evidencia suficiente para responder'},
             'configuracion':{'top_k':top_k,'candidatos_por_buscador':n,'rrf_k':self.config['rrf_k'],'diversidad_max_por_documento':self.config['max_por_documento']},
             'metricas':{'semantica':'coseno: mayor es mejor','lexica':'BM25 de SQLite: menor es mejor',
                 'puntuacion_rrf':'suma de rangos recíprocos: mayor es mejor; no es probabilidad ni suficiencia'},
+            'ordenacion':'prioridad contextual explicable, después RRF' if metodo=='hibrida' else 'ranking nativo, después diversidad',
             'indice_id':self.meta['indice_id'] if self.meta and metodo!='lexica' else None}

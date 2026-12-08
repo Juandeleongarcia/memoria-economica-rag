@@ -1,0 +1,26 @@
+{
+  "fecha_utc": "2026-12-08T01:20:50.037340+00:00",
+  "correcto": true,
+  "encoder_bloqueado": true,
+  "antes_sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e",
+  "despues_sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e",
+  "actualizacion": {
+    "estado": "completo",
+    "run": "54bf0a4398e940dd9e91d8d49d7a675d",
+    "generados": 0,
+    "invalidos_detectados": 0,
+    "fragmentos": 78411,
+    "indice_id": 5388652528538190073,
+    "segundos": 20.811,
+    "inferencia_segundos": 0.0,
+    "carga_modelo_segundos": 0.0,
+    "fragmentos_s_inferencia": null,
+    "lote": 8,
+    "hilos": 8,
+    "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+    "dimension": 384,
+    "rss_bytes": 350576640,
+    "pico_rss_bytes": 778530816
+  },
+  "segundos": 20.981
+}

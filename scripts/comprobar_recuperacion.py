@@ -36,6 +36,7 @@ def main():
                     'estado':r['estado'],'tiempos_ms':r['tiempos_ms'],'diagnostico':r['diagnostico'],
                     'resultados':[{'fragmento_id':f['fragmento_id'],'documento_id':f['documento_id'],'referencia':f['referencia'],
                         'idioma':f['idioma'],'tokens':f['tokens'],'rangos':f['rangos'],'puntuaciones':f['puntuaciones'],
+                        'control_contextual':f.get('control_contextual'),'prioridad_contextual':f.get('prioridad_contextual'),
                         'puntuacion_rrf':f['puntuacion_rrf']} for f in r['resultados']]})
                 print(cid,metodo,len(r['resultados']),r['tiempos_ms'],flush=True)
     resumen={}

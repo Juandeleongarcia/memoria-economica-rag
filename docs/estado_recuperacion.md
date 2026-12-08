@@ -71,3 +71,35 @@ Se amplía el control para reparar explícitamente un índice corrupto desde la 
 y regenerar solo una entrada de caché inválida. Una repetición sin cambios evita
 incluso escribir el cursor si ya coincide. Los resultados globales de recuperación
 permanecen pendientes hasta que termine el proceso completo activo.
+
+## Reanudación del 08/12/2026
+
+El proceso anterior terminó por su cuenta el 07/12: no había generadores activos
+y no se reinició la inferencia. Caché: 78.411 entradas únicas, cada vector float32
+de 384 dimensiones/1.536 bytes. FAISS activo completo: 78.411 IDs, índice
+`5388652528538190073`, SHA256
+`b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e`.
+
+Validación exhaustiva superada: todas las correspondencias/vectores contrastados,
+sin huérfanos, duplicados ni inválidos; 16 comparaciones de búsqueda exacta con
+NumPy correctas. Informe en `validacion_indice.json`. Las dos ejecuciones de
+producción registran 14.635,510 segundos de pared y 5,358 entradas/s; no confundir
+con el benchmark inicial ni interpretar el tiempo de pared como CPU-time.
+
+La actualización real con encoder bloqueado no genera entradas y conserva hash,
+mtime y tamaño de índice/puntero/caché (`idempotencia_indice.json`). La reconstrucción
+completa de FAISS, también bloqueando el encoder, reutilizó todo y produjo los
+mismos bytes en 20,981 segundos (`reconstruccion_indice.json`). SQLite no se reconstruyó.
+
+La primera comparación real de 14 consultas por tres métodos se ejecutó. La
+lectura de fragmentos detectó bibliografías altas y pasajes de otro país para China.
+Se incorpora una prioridad contextual determinista solo en la modalidad híbrida:
+relega bibliografía/navegación probables y favorece menciones de anclas de la consulta;
+se conservan los rangos/puntuaciones originales. No certifica suficiencia ni fechas.
+La comparación se está repitiendo y la revisión cualitativa final está pendiente.
+
+Se corrigió también un falso descarte temporal real: alcance editorial 1940–1958
+en un documento que contextualiza el Plan de 1959. Los ámbitos no exhaustivos
+permanecen disponibles con avisos; fuente e idioma sí se filtran directamente.
+Pasan las seis comprobaciones de filtros/referencias reales. No se alteró el corpus
+ni se recalculó ningún embedding por estos cambios en recuperación.

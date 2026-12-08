@@ -1,10 +1,12 @@
 """Consulta documental local reproducible, sin Groq ni cálculos numéricos."""
 import argparse
 import json
+import sys
 from memoria_economica.rag.recuperacion.buscador import Recuperador,Filtros
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('consulta')
     p.add_argument('--metodo',choices=['semantica','lexica','hibrida'],default='hibrida');p.add_argument('--top-k',type=int,default=5)
     p.add_argument('--idioma',action='append',default=[]);p.add_argument('--fuente',action='append',default=[])

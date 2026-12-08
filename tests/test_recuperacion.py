@@ -2,6 +2,7 @@
 import unittest
 from memoria_economica.rag.recuperacion.buscador import Filtros,admite,fusion_rrf,seleccionar_diversos
 from memoria_economica.rag.recuperacion.lexico import consulta_fts
+from memoria_economica.rag.recuperacion.calidad import priorizar,rol_texto
 
 
 class Recuperacion(unittest.TestCase):
@@ -20,7 +21,8 @@ class Recuperacion(unittest.TestCase):
         self.assertTrue(admite(d,f)[0]);self.assertEqual(set(admite(d,f)[1]),{'periodo','territorio','temas'})
         self.assertFalse(admite(d,Filtros(desde=1959,conservar_desconocidos=False))[0])
         self.assertFalse(admite(d,Filtros(idiomas=('es',)))[0])
-        d.update(cobertura_desde=2000,cobertura_hasta=2020);self.assertFalse(admite(d,f)[0])
+        d.update(cobertura_desde=2000,cobertura_hasta=2020);self.assertTrue(admite(d,f)[0])
+        d['metadata']['cobertura_exhaustiva']=True;self.assertFalse(admite(d,f)[0]);d['metadata'].pop('cobertura_exhaustiva')
         d['geografia']=['Mundo'];self.assertTrue(admite(d,Filtros(territorios=('España',)))[0])
         d['geografia']=['Europa'];self.assertTrue(admite(d,Filtros(territorios=('Spain',)))[0])
         d['geografia']=['España'];self.assertTrue(admite(d,Filtros(territorios=('Europa',)))[0])
@@ -29,6 +31,15 @@ class Recuperacion(unittest.TestCase):
         with self.assertRaises(ValueError):Filtros(desde=2000,hasta=1900)
         with self.assertRaises(ValueError):Filtros(fuentes='tecnica')
         with self.assertRaises(ValueError):Filtros(desde='1959')
+
+    def test_alcance_editorial_no_descarta_el_contexto_de_1959(self):
+        d={'fuente_id':'ensayo','idioma':'es','cobertura_desde':1940,'cobertura_hasta':1958,
+           'geografia':['España'],'metadata':{'temas':['comercio']}}
+        f=Filtros(desde=1959,hasta=1959,temas=('politica_monetaria',),territorios=('Europa',))
+        ok,avisos=admite(d,f);self.assertTrue(ok)
+        self.assertIn('periodo_fuera_alcance_declarado_no_exhaustivo',avisos)
+        self.assertIn('tema_no_catalogado_no_exhaustivo',avisos)
+        self.assertFalse(admite(d,Filtros(desde=1959,conservar_desconocidos=False))[0])
 
     def test_alias_bilingues_y_operadores_como_texto(self):
         expresion,_=consulta_fts('¿Qué fue la Gran Depresión?');self.assertIn('"great depression"',expresion)
@@ -44,6 +55,16 @@ class Recuperacion(unittest.TestCase):
         self.assertEqual(r[0]['referencias_adicionales'],[{'documento_id':2}])
         r=seleccionar_diversos(cs,1)
         self.assertEqual(len(r),1);self.assertEqual(r[0]['referencias_adicionales'],[{'documento_id':2}])
+
+    def test_prioridad_contextual_no_confunde_otro_pais_con_la_consulta(self):
+        def c(cid,texto,titulo,score):return {'fragmento_id':cid,'texto':texto,'referencia':{'titulo':titulo},'seccion':'','puntuacion_rrf':score}
+        candidatos=[c(1,'Industrialización de otro territorio','Ensayo técnico',0.03),
+                    c(2,'Industrialization in China','Ensayo técnico',0.01),
+                    c(3,'China. University Press\nJournal of Economics\nUnpublished.','Referencias',0.04)]
+        r,anclas=priorizar('Industrialización de China',candidatos)
+        self.assertEqual(r[0]['fragmento_id'],2);self.assertIn('china',anclas)
+        self.assertEqual(r[0]['puntuacion_rrf'],0.01)
+        self.assertEqual(rol_texto('Un párrafo con contenido.'),'contenido')
 
 
 if __name__=='__main__':unittest.main()

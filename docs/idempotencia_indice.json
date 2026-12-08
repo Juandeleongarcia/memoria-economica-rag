@@ -1,0 +1,48 @@
+{
+  "fecha_utc": "2026-12-08T01:18:34.989044+00:00",
+  "correcto": true,
+  "encoder_bloqueado": true,
+  "intentos_de_inferencia": 0,
+  "antes": {
+    "indice": {
+      "bytes": 121066674,
+      "mtime_ns": 1796674731385492700,
+      "sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e"
+    },
+    "puntero": {
+      "bytes": 176,
+      "mtime_ns": 1796674765175781600,
+      "sha256": "7d03811299fe4028876950a71ea71a7f6a526e3cb893b7bd2375ea0e4f83994c"
+    },
+    "cache": {
+      "bytes": 167510016,
+      "mtime_ns": 1796674765256957800,
+      "sha256": "b1ff851283dc11be8404c059f8578d9d2b1454ec1a50e6bcd27401fd250ba475"
+    }
+  },
+  "despues": {
+    "indice": {
+      "bytes": 121066674,
+      "mtime_ns": 1796674731385492700,
+      "sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e"
+    },
+    "puntero": {
+      "bytes": 176,
+      "mtime_ns": 1796674765175781600,
+      "sha256": "7d03811299fe4028876950a71ea71a7f6a526e3cb893b7bd2375ea0e4f83994c"
+    },
+    "cache": {
+      "bytes": 167510016,
+      "mtime_ns": 1796674765256957800,
+      "sha256": "b1ff851283dc11be8404c059f8578d9d2b1454ec1a50e6bcd27401fd250ba475"
+    }
+  },
+  "actualizacion": {
+    "estado": "sin_cambios",
+    "generados": 0,
+    "fragmentos": 78411,
+    "indice_id": 5388652528538190073,
+    "segundos": 6.366
+  },
+  "segundos": 7.305
+}
