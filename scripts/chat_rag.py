@@ -13,7 +13,7 @@ def main():
     parser.add_argument('--pregunta',help='Consulta única; omitir para chat interactivo')
     parser.add_argument('--json',action='store_true',help='Respuesta completa para inspección local')
     args=parser.parse_args()
-    servicio=ServicioRAG();ultima=None
+    servicio=ServicioRAG();ultima=None;sid=None;pregunta_anterior=None
     try:
         print('Preparando recursos locales una vez por proceso…',file=sys.stderr)
         cid=servicio.ejecutar('conversaciones.nueva')['conversacion_id']
@@ -28,7 +28,9 @@ def main():
                 print('Conversación nueva: '+cid);continue
             if pregunta=='/fuentes':
                 print(json.dumps(ultima.referencias if ultima else [],ensure_ascii=False,indent=2));continue
-            ultima=servicio.ejecutar('preguntar',cid,str(uuid4()),pregunta)
+            if not (ultima and ultima.estado in ('limite_uso','error_tecnico') and pregunta==pregunta_anterior):sid=str(uuid4())
+            pregunta_anterior=pregunta
+            ultima=servicio.ejecutar('preguntar',cid,sid,pregunta)
             if args.json:print(ultima.model_dump_json(indent=2))
             else:
                 print(f'\n[{ultima.estado}] {ultima.respuesta}')

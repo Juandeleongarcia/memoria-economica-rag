@@ -14,10 +14,11 @@ from memoria_economica.rag.motor.conversaciones import Conversaciones
 from memoria_economica.rag.motor.contexto import extracto
 from memoria_economica.rag.motor.validacion import validar,aprobar_revision
 from memoria_economica.rag.motor.cuotas import Presupuesto
-from memoria_economica.rag.motor.motor import entrada_prohibida
+from memoria_economica.rag.motor.motor import entrada_prohibida,separar_partes,MotorRAG
 from memoria_economica.rag.motor.servicio import ServicioRAG
 from memoria_economica.rag.motor.catalogo import Catalogo
-from memoria_economica.llm.errores import ErrorLimiteGroq
+from memoria_economica.llm.errores import ErrorLimiteGroq,ErrorSolicitudGroq
+from memoria_economica.llm.cliente import ResultadoGroq
 
 RAIZ=Path(__file__).resolve().parents[1]
 tempfile.tempdir=str(RAIZ/'.cache')
@@ -45,6 +46,7 @@ class TestContratosMotor(unittest.TestCase):
 
     def test_periodo_invalido(self):
         with self.assertRaises(ValidationError):plan(desde='1800')
+        with self.assertRaises(ValidationError):plan(desde='2020-99')
 
     def test_muchos_territorios(self):
         with self.assertRaises(ValidationError):plan(territorios=['ESP']*5)
@@ -100,6 +102,12 @@ class TestContratosMotor(unittest.TestCase):
         self.assertEqual(c.fuentes_solicitadas('PIB según Maddison',['Fuente inventada']),['Maddison'])
         self.assertEqual(c.fuentes_solicitadas('¿Y en Alemania?',[],['Maddison']),['Maddison'])
 
+    def test_fuentes_distintas_en_pregunta_mixta(self):
+        c=Catalogo.__new__(Catalogo)
+        a,b=separar_partes('PIB según Maddison y explica el contexto según el Banco de España','mixta')
+        self.assertEqual(c.fuentes_solicitadas(a,[]),['Maddison'])
+        self.assertEqual(c.fuentes_solicitadas(b,[]),['Banco de España'])
+
     def test_ids_int64_serializados_como_texto(self):
         r=Respuesta(conversacion_id='c',consulta_id='q',pregunta='p',respuesta='r',estado='suficiente',referencias=[{'observacion_id':918304646111016882,'pagina_inicio':8}])
         p=json.loads(r.model_dump_json())
@@ -142,6 +150,51 @@ class TestConversaciones(unittest.TestCase):
         for i in range(23):self.guardar(str(i))
         self.assertEqual(len(self.c.historial(self.cid)),20)
 
+    def test_error_se_registra_sin_cachear_turno(self):
+        sid=str(uuid4());r=Respuesta(conversacion_id=self.cid,consulta_id=str(uuid4()),pregunta='p',respuesta='Cuota',estado='limite_uso',metricas={'tokens_total':0})
+        self.c.guardar(self.cid,sid,'p',None,r)
+        self.assertIsNone(self.c.repetida(self.cid,sid,'p'))
+        self.assertEqual(self.c.db.execute('SELECT estado FROM eventos').fetchone()[0],'limite_uso')
+
+
+class TestReanudacionLLM(unittest.TestCase):
+    def motor(self, cliente):
+        m=MotorRAG.__new__(MotorRAG)
+        m.cliente=cliente;m.presupuesto=Presupuesto();m._pendientes={};m._solicitud=('c','s','h')
+        return m
+
+    def resultado(self):return ResultadoGroq('',plan(),'openai/gpt-oss-120b',.1,10,10,20,{})
+
+    def test_etapa_completada_no_repite_llamada(self):
+        class Cliente:
+            llamadas=0
+            def generar(s,*a,**kw):s.llamadas+=1;return resultado
+        resultado=self.resultado();cliente=Cliente();m=self.motor(cliente)
+        for i in range(2):
+            metricas={'llamadas':[],'reintentos':0}
+            m._llamar('interpretacion',{'pregunta':'ficticia'},'Instrucciones',Plan,metricas)
+        self.assertEqual(cliente.llamadas,1);self.assertTrue(metricas['llamadas'][0]['reutilizada'])
+
+    def test_solo_una_reparacion_de_formato(self):
+        class Cliente:
+            llamadas=0
+            def generar(s,*a,**kw):
+                s.llamadas+=1
+                if s.llamadas==1:
+                    error=ErrorSolicitudGroq('Error ficticio');error.codigo='json_validate_failed';raise error
+                return resultado
+        resultado=self.resultado();cliente=Cliente();m=self.motor(cliente);metricas={'llamadas':[],'reintentos':0}
+        m._llamar('interpretacion',{'pregunta':'ficticia'},'Instrucciones',Plan,metricas)
+        self.assertEqual(cliente.llamadas,2);self.assertEqual(metricas['reintentos'],1)
+
+    def test_error_no_corregible_no_reintenta(self):
+        class Cliente:
+            llamadas=0
+            def generar(s,*a,**kw):s.llamadas+=1;raise ErrorSolicitudGroq('Error ficticio')
+        cliente=Cliente();m=self.motor(cliente)
+        with self.assertRaises(ErrorSolicitudGroq):m._llamar('interpretacion',{'pregunta':'ficticia'},'Instrucciones',Plan,{'llamadas':[],'reintentos':0})
+        self.assertEqual(cliente.llamadas,1)
+
 
 class MotorFalso:
     def __init__(self):self.hilo=threading.get_ident();self.conversaciones=self
@@ -179,6 +232,13 @@ class TestServicioAPI(unittest.TestCase):
             self.assertEqual(c.post('/api/preguntas',json={'pregunta':'hola','conversacion_id':'no','solicitud_id':'no'}).status_code,422)
             self.assertEqual(c.post('/api/conversaciones').status_code,201)
             self.assertTrue(c.get('/api/salud').json()['rag_disponible'])
+
+    def test_errores_no_reflejan_input_ni_nombres_extra(self):
+        s=ServicioRAG(MotorFalso)
+        with TestClient(crear_app(s)) as c:
+            marca='contenido-privado-sintetico'
+            r=c.post('/api/preguntas',json={'pregunta':marca,marca:'dato','conversacion_id':'invalido'})
+            self.assertEqual(r.status_code,422);self.assertNotIn(marca,r.text)
 
 
 if __name__=='__main__':unittest.main()

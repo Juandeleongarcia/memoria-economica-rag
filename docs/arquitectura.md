@@ -2,8 +2,9 @@
 
 Decisión actualizada el 3 de diciembre de 2026: sustituir Streamlit por un frontend
 web personalizado y un backend FastAPI. La preparación inicial del entorno se da
-por finalizada. Esta fase adapta la estructura y valida infraestructura; no
-implementa el asistente ni la interfaz definitiva. El 05/12 se añadió adquisición
+por finalizada. El 08/12/2026 se integró el motor RAG, el chat provisional y la API
+conversacional; la interfaz definitiva sigue pendiente. Véase [motor](motor_rag.md).
+El 05/12 se añadió adquisición
 previa real; consultar `adquisicion.md` y `modelo_datos.md`.
 
 ## Tecnologías adoptadas
@@ -12,12 +13,12 @@ previa real; consultar `adquisicion.md` y `modelo_datos.md`.
 |---|---|---|
 | Navegador | HTML, CSS y JavaScript | Carpetas reservadas; interfaz pendiente |
 | Gráficos | Plotly.js | Acordado; versión, descarga e integración pendientes |
-| Backend | Python 3.13.7, FastAPI, Pydantic y Uvicorn | API mínima de salud |
+| Backend | Python 3.13.7, FastAPI, Pydantic y Uvicorn | API conversacional, evidencia, tablas/gráficos e historial local |
 | Cifras y metadatos | SQLite | Persistencia real, esquema v5, ediciones, procedencia y consultas Decimal |
 | Búsqueda semántica | FAISS CPU | IndexIDMap2/FlatIP persistente, 78.411 vectores/384 dimensiones, validado |
 | Búsqueda léxica | SQLite FTS5 | Índice existente reutilizado, alias bilingües y consultas parametrizadas |
 | Embeddings locales | intfloat/multilingual-e5-small | 78.411 entradas reales, caché reanudable, modelo/revisión/hashes fijados |
-| Generación | GPT-OSS 120B mediante GroqCloud | Cliente modular, catálogo y cuatro generaciones reales correctas; detalle en groq.md |
+| Generación | GPT-OSS 120B mediante GroqCloud | Interpretación, redacción y revisión estructuradas; pruebas reales en pruebas_motor.md |
 | Repositorio | Git y GitHub | Privado: Juandeleongarcia/memoria-economica-rag; rama main |
 
 La interfaz propia permite controlar la conversación, las tablas, las fuentes y
@@ -31,13 +32,13 @@ por lo que se conserva JavaScript sencillo, sin añadir un framework ni compilad
 - `frontend/`: presentación, interacción y futura representación con Plotly.js.
   No contiene credenciales ni consulta Groq directamente.
 - `src/memoria_economica/backend/`: rutas HTTP, validación de entradas y respuestas,
-  estado del servicio y futura coordinación de la lógica RAG.
+  estado del servicio y coordinación del motor en un hilo propietario.
 - `src/memoria_economica/rag/`: adquisición y validación en `ingesta`; lectores,
   normalización, ediciones, documentos, chunking, consultas y cálculos deterministas
   en `almacenamiento`. `recuperacion` implementa E5, FAISS, FTS5, RRF y referencias;
-  su ejecución y validación completas se registran en `estado_recuperacion.md`. La orquestación
-  conversacional sigue pendiente.
-  No depende del navegador ni importa el cliente LLM para procesar el corpus.
+  su ejecución y validación completas se registran en `estado_recuperacion.md`.
+  `motor` integra conversación, contexto, Groq y validación. La ingesta y la
+  recuperación siguen siendo independientes del cliente LLM.
 - `src/memoria_economica/llm/`: cliente del único modelo Groq, carga explícita del
   archivo privado, validación de estructuras y errores saneados. Sustituye el
   marcador vacío anterior `rag/llm/` por este módulo independiente.
@@ -48,7 +49,7 @@ Se prevé que FastAPI sirva el frontend y la API desde el mismo origen. Esto aú
 está implementado: no se monta el repositorio entero como contenido estático ni
 se configura CORS abierto. Solo se deberán publicar recursos de `frontend/`.
 
-## Flujo previsto, no implementado
+## Flujo implementado en API y terminal; frontend pendiente
 
 ```mermaid
 flowchart TD
@@ -82,21 +83,24 @@ representará: no realizará generación libre de cifras ni recuperación extern
 - Preguntas cualitativas, cuantitativas y mixtas.
 - Evidencia parcial y abstención literal cuando corresponda.
 
-No se han implementado estas funcionalidades. El almacenamiento del historial,
-los contratos de conversación, la entrega progresiva de respuestas y la política
-de retención de datos se decidirán en sus fases; no se presupone autenticación.
+Las capacidades del motor se implementan y prueban en API y terminal; el producto
+visual sigue pendiente. Historial privado de veinte turnos, siete días y cien
+conversaciones; sin streaming. Contratos y detalles en `motor_rag.md`.
 
-## Único contrato implementado
+## API implementada
 
 | Ruta | Método | Resultado |
 |---|---|---|
-| `/api/salud` | GET | HTTP 200, estado ok y rag_disponible=false |
-| `/api/openapi.json` | GET | Esquema OpenAPI de la ruta de salud |
+| `/api/salud` | GET | Estado HTTP y preparación actual del motor |
+| `/api/openapi.json` | GET | Contratos de todos los endpoints |
+| `/api/preparar`, `/api/recursos` | POST / GET | Preparación única y recursos |
+| `/api/conversaciones` | POST | Conversación nueva |
+| `/api/preguntas` | POST | Respuesta, evidencia, cálculo, tablas/gráficos y métricas |
 
-La salud indica funcionamiento HTTP, no disponibilidad del RAG ni de Groq, fuentes,
-índices o modelos. No se han creado rutas de chat, gráficos, historial o fuentes.
-Swagger/ReDoc están desactivados en esta base; no se añade una interfaz auxiliar
-que descargue recursos CDN. La API no lee secretos ni crea bases al importarse.
+Las rutas de historial, borrado y referencias/tablas/gráficos de cada consulta
+están documentadas en `motor_rag.md`. La salud no certifica que una futura llamada
+de Groq vaya a funcionar ni que exista cuota. Swagger/ReDoc están desactivados;
+no se descargan recursos CDN. La API no lee secretos ni crea bases al importarse.
 
 ## Seguridad y decisiones pendientes
 
@@ -110,9 +114,9 @@ La fase SQLite se describe en `construccion_sqlite.md`; sus métricas de cierre 
 calculan desde la base, separadas del inventario de adquisición.
 
 Pendientes: confirmar en el panel privado los límites de cuenta no expuestos en
-cabeceras (RPM/TPD), integrar el cliente en el flujo RAG, evaluar respuestas y
+cabeceras (RPM/TPD), evaluar exhaustivamente respuestas y
 curar alias/créditos bibliográficos; ampliación de fuentes y revisión de derechos antes de redistribución;
-contratos de respuesta y gráficos; versión y empaquetado local de Plotly.js;
+versión y empaquetado local de Plotly.js;
 diseño final; evaluación y preparación de la entrega académica.
 
 Se mantienen pruebas pequeñas durante el desarrollo y evaluación exhaustiva al

@@ -4,10 +4,10 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-Preparación inicial finalizada. La arquitectura se ha actualizado a una aplicación
-web personalizada con frontend HTML/CSS/JavaScript y backend FastAPI. Por ahora
-solo existe un endpoint de salud local; el asistente RAG y la interfaz definitiva
-no están implementados. Ya existe un corpus real descargado localmente y auditado:
+El motor RAG está integrado con FastAPI y un chat de terminal. Interpreta preguntas
+con un único GPT-OSS 120B, consulta y calcula localmente y valida afirmaciones y citas.
+La interfaz HTML/CSS/JavaScript definitiva sigue pendiente. Existe un corpus real
+descargado localmente y auditado:
 series internacionales e históricas, documentos PDF y TXT, CSV y XLSX. El catálogo,
 manifiesto y cobertura están en [adquisición](docs/adquisicion.md).
 La adquisición ampliada reúne 443 recursos descargados y 236 obras independientes
@@ -24,10 +24,12 @@ La generación completa está terminada y validada: 78.411 embeddings locales y
 El [estado de recuperación](docs/estado_recuperacion.md), los
 [contratos y comandos](docs/recuperacion.md) y la
 [revisión cualitativa](docs/revision_recuperacion.md) distinguen la validación técnica
-de la suficiencia de evidencia, que deberá comprobar el futuro RAG.
+de la suficiencia de evidencia, comprobada por las capas de validación del motor
+con limitaciones explícitas. Véanse [motor RAG](docs/motor_rag.md),
+[estado de continuidad](docs/estado_motor_rag.md) y [pruebas](docs/pruebas_motor.md).
 Los contratos y comandos están en [construcción SQLite](docs/construccion_sqlite.md).
-El cliente Groq utiliza un único GPT-OSS 120B y está probado con cuatro consultas
-reales; las cuotas observadas y las publicadas se distinguen en `docs/groq.md`.
+El cliente Groq utiliza un único GPT-OSS 120B. Las pruebas iniciales están en
+`docs/groq.md`; las pruebas del RAG completo se documentan por separado.
 Repositorio privado: [memoria-economica-rag](https://github.com/Juandeleongarcia/memoria-economica-rag).
 La rama de trabajo y publicación es `main`.
 
@@ -73,6 +75,8 @@ trabajoRAGjuan/
 │   ├── modelo_e5.json           # Pesos/configuración fijados por hash
 │   ├── recuperacion.json        # Lotes, hilos, top-k, RRF y diversidad
 │   ├── alias_recuperacion.json  # Variantes documentales bilingües
+│   ├── conceptos_motor.json    # Conceptos y equivalencias justificadas
+│   ├── permisos_contexto.json  # Permisos remotos comprobados por SHA
 │   └── referencias_revisadas.json # Créditos contrastados por hash de archivo
 ├── frontend/
 │   ├── README.md                # Alcance y responsabilidades del navegador
@@ -107,13 +111,14 @@ trabajoRAGjuan/
 │   └── cobertura_sqlite.py      # Cobertura incorporada, distinta de descargas
 ├── src/memoria_economica/
 │   ├── backend/
-│   │   └── app.py               # API mínima: GET /api/salud
+│   │   └── app.py               # Conversaciones, preguntas, referencias y datos
 │   ├── llm/                     # Cliente, configuración y errores saneados
 │   └── rag/
 │       ├── almacenamiento/
 │       ├── calculos/
 │       ├── ingesta/             # Adquisición, validación y cobertura reales
-│       └── recuperacion/
+│       ├── recuperacion/
+│       └── motor/               # Interpretación, cálculo, contexto y validación
 ├── tests/test_cliente_groq.py   # Pruebas locales, sin cuota real
 ├── pyproject.toml              # Dependencias directas y paquete local
 └── requirements.lock           # Versiones directas y transitivas
@@ -124,6 +129,29 @@ no debe modificarse. Los módulos de `rag` reservan sus responsabilidades; `rag/
 ya implementa adquisición, validación de formatos y auditoría de cobertura.
 El frontend aún no contiene HTML, CSS ni JavaScript de la aplicación. Plotly.js está
 acordado pero no descargado ni integrado; no se necesita npm en esta fase.
+
+## Probar el asistente
+
+Desde la raíz del proyecto y con los recursos locales ya preparados:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\chat_rag.py
+.\.venv\Scripts\python.exe scripts\chat_rag.py --pregunta "¿Cuál fue el PIB real por habitante de España en 1900 según Maddison?" --json
+.\.venv\Scripts\python.exe -m uvicorn memoria_economica.backend.app:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+```
+
+El chat acepta `/nueva`, `/fuentes` y `/salir`. La API ofrece OpenAPI en
+`http://127.0.0.1:8000/api/openapi.json`. `POST /api/preparar` o la creación de la
+primera conversación carga E5 y FAISS una vez; el endpoint de salud no los carga.
+La clave se introduce únicamente en el `.env` local, nunca en preguntas ni Git.
+No use varios workers ni publique el puerto: el backend está pensado para el equipo
+del alumno. El plan gratuito exige espaciar consultas; se informa de la espera y
+se conserva la misma `solicitud_id` para reanudar etapas sin repetir llamadas.
+
+Las cifras y operaciones se renderizan por código. No se envían series numéricas
+a Groq. Solo 23 documentos cuentan por ahora con permiso de contexto registrado;
+esta restricción reduce la cobertura de respuestas históricas y puede causar
+abstenciones legítimas. Los originales completos permanecen locales.
 
 ## Construir o actualizar la base local
 

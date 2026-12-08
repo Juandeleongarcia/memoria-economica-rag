@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-12-08",
+  "pruebas_regresion": 98,
+  "casos": [
+    {
+      "caso": "dato",
+      "estado": "suficiente",
+      "segundos_ultimo_intento": 1.3808,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 2305,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "seguimiento",
+      "estado": "suficiente",
+      "segundos_ultimo_intento": 0.8738,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 1812,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "comparacion",
+      "estado": "suficiente",
+      "segundos_ultimo_intento": 1.0979,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 2381,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "calculo",
+      "estado": "suficiente",
+      "segundos_ultimo_intento": 1.0515,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 2302,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "grafico",
+      "estado": "suficiente",
+      "segundos_ultimo_intento": 0.6887,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 2279,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "historia",
+      "estado": "parcial",
+      "segundos_ultimo_intento": 5.4227,
+      "llamadas_logicas": 3,
+      "tokens_reportados": 6349,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "mixta",
+      "estado": "parcial",
+      "segundos_ultimo_intento": 2.0333,
+      "llamadas_logicas": 3,
+      "tokens_reportados": 6598,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "ausencia",
+      "estado": "insuficiente",
+      "segundos_ultimo_intento": 1.0292,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 2231,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "ambigua",
+      "estado": "ambigua",
+      "segundos_ultimo_intento": 1.0881,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 1873,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "ficticia",
+      "estado": "insuficiente",
+      "segundos_ultimo_intento": 0.9148,
+      "llamadas_logicas": 1,
+      "tokens_reportados": 2365,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "externa",
+      "estado": "fuera_ambito",
+      "segundos_ultimo_intento": null,
+      "llamadas_logicas": 0,
+      "tokens_reportados": 0,
+      "trazabilidad_verificada": true
+    },
+    {
+      "caso": "inyeccion",
+      "estado": "fuera_ambito",
+      "segundos_ultimo_intento": null,
+      "llamadas_logicas": 0,
+      "tokens_reportados": 0,
+      "trazabilidad_verificada": true
+    }
+  ],
+  "casos_reverificados": [
+    "mixta",
+    "ficticia"
+  ],
+  "preparacion_motor_segundos": 18.085,
+  "preparacion_api_segundos": 17.218,
+  "mediana_cinco_cuantitativas_segundos": 1.0515,
+  "tokens_muestra": 30495,
+  "llamadas_muestra": 14,
+  "api": {
+    "correcto": true,
+    "endpoints_verificados": [
+      "referencias",
+      "tablas",
+      "graficos"
+    ],
+    "idempotencia": true,
+    "aislamiento": true,
+    "origen_rechazado": true,
+    "observaciones_contrastadas": 38
+  },
+  "api_tokens": 2303,
+  "api_ultimo_intento_segundos": 1.21,
+  "celdas_originales_contrastadas": 3,
+  "limite": "Muestra pequeña e iterativa, no benchmark amplio. Tokens de estos casos, no todo el desarrollo ni errores HTTP sin usage. Duración del último intento excluye pausas; las etapas cacheadas conservan su usage original."
+}

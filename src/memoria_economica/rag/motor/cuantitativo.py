@@ -64,6 +64,12 @@ class Cuantitativo:
         return opciones[0], politica
 
     def ejecutar(self, plan):
+        # Todas las lecturas y cálculos de un turno usan la misma edición/snapshot.
+        self.q._db.execute('BEGIN')
+        try:return self._ejecutar(plan)
+        finally:self.q._db.rollback()
+
+    def _ejecutar(self, plan):
         if not plan.territorios or not plan.indicadores:
             raise SeleccionAmbigua('Indique territorio e indicador económico con su definición.')
         if not plan.desde or not plan.hasta:

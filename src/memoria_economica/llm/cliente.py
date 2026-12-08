@@ -48,8 +48,8 @@ class ResultadoGroq:
 class ClienteGroq:
     """Un modelo inmutable por instancia; cada método realiza una única petición.
 
-    El backend futuro deberá ejecutar este cliente síncrono fuera del event loop
-    (ruta síncrona o threadpool). No se integra aún en las rutas de conversación.
+    El backend ejecuta este cliente fuera del event loop, en el hilo propietario
+    del motor. El SDK no reintenta ni cambia de modelo automáticamente.
     """
 
     def __init__(self, configuracion: ConfiguracionGroq, *, transporte: httpx.BaseTransport | None = None):

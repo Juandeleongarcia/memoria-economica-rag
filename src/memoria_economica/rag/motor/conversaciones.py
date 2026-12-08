@@ -21,6 +21,8 @@ class Conversaciones:
           solicitud_id TEXT NOT NULL, hash_pregunta TEXT NOT NULL, pregunta TEXT NOT NULL, plan TEXT, respuesta TEXT NOT NULL, creado REAL NOT NULL,
           UNIQUE(conversacion_id,solicitud_id));
         CREATE INDEX IF NOT EXISTS turnos_conversacion ON turnos(conversacion_id,creado);
+        CREATE TABLE IF NOT EXISTS eventos(evento_id INTEGER PRIMARY KEY,conversacion_id TEXT NOT NULL REFERENCES conversaciones(id) ON DELETE CASCADE,
+          solicitud_id TEXT NOT NULL,estado TEXT NOT NULL,metricas TEXT NOT NULL,creado REAL NOT NULL);
         ''')
         self.purgar()
 
@@ -60,9 +62,15 @@ class Conversaciones:
         if not r:return None
         if r[0]!=hashlib.sha256(pregunta.encode()).hexdigest():raise ValueError('Solicitud reutilizada con otra pregunta')
         respuesta=Respuesta.model_validate_json(r[1]);respuesta.metricas['idempotencia']=True
+        respuesta.metricas['numero_llamadas_red_ultimo_intento']=0
         return respuesta
 
     def guardar(self,cid,sid,pregunta,plan,respuesta):
+        # Registro de intentos y errores, incluso cuando aún no hay turno definitivo.
+        self.db.execute('INSERT INTO eventos(conversacion_id,solicitud_id,estado,metricas,creado) VALUES (?,?,?,?,?)',
+            (cid,sid,respuesta.estado,json.dumps(respuesta.metricas,ensure_ascii=False),time.time()))
+        self.db.execute('DELETE FROM eventos WHERE evento_id NOT IN (SELECT evento_id FROM eventos ORDER BY evento_id DESC LIMIT 1000)')
+        self.db.commit()
         # Errores técnicos/cuota no quedan cacheados: permiten reintentar sin falso éxito.
         if respuesta.estado in ('error_tecnico','limite_uso'):return
         self.db.execute('INSERT INTO turnos VALUES (?,?,?,?,?,?,?,?)', (respuesta.consulta_id,cid,sid,hashlib.sha256(pregunta.encode()).hexdigest(),pregunta,plan.model_dump_json() if plan else None,respuesta.model_dump_json(),time.time()))

@@ -35,6 +35,8 @@ Operacion = ninguna para histórica/fuera_ambito/ambigua sin cálculo; nunca inv
 Para un dato usa valor; evolución o gráfico serie; países comparar; variación porcentual porcentual;
 puntos porcentuales solo niveles en %; CAGR anual compuesto; acumulado en tasas anuales compone tasas.
 En preguntas mixtas pide estadísticas Y búsquedas documentales concretas, máximo dos.
+indicadores contiene SOLO magnitudes medibles: planes, tratados y crisis son acontecimientos.
+Para mixtas documentos contiene SOLO consultas sobre la parte histórica, sin pedir cifras ni mencionar la fuente estadística.
 Fuentes restringe cifras en preguntas mixtas; las búsquedas documentales pueden usar otras fuentes locales.
 fuentes=[] salvo fuente expresamente solicitada por el usuario o heredada de un seguimiento; NO inventes fuentes ni categorías de documentos.
 No inventes causalidad. Si faltan parámetros numéricos esenciales, ambigua y aclaracion concreta.
@@ -63,6 +65,14 @@ No reescribas ni añadas hechos. Una cita literal correcta por sí sola no garan
 
 def json_publico(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
+
+
+def separar_partes(texto,intencion):
+    """Separación conservadora de una cláusula explicativa explícita de una mixta."""
+    if intencion=='mixta':
+        parte=re.search(r'(?i)\b(?:y|además)\s+(?:explica|contextualiza|describe|analiza)\b',texto)
+        if parte:return texto[:parte.start()],texto[parte.start():]
+    return texto,texto
 
 
 def entrada_prohibida(pregunta):
@@ -143,6 +153,8 @@ class MotorRAG:
         repetida=self.conversaciones.repetida(cid,sid,pregunta)
         if repetida:return repetida
         self._solicitud=(cid,sid,hashlib.sha256(pregunta.encode()).hexdigest())
+        if any(k[:2]==(cid,sid) and k[2]!=self._solicitud[2] for k in self._pendientes):
+            raise ValueError('Solicitud pendiente reutilizada con otra pregunta')
         ahora=monotonic()
         self._pendientes={k:v for k,v in self._pendientes.items() if ahora-v['hora']<300}
         while len(self._pendientes)>30:self._pendientes.pop(next(iter(self._pendientes)))
@@ -153,11 +165,22 @@ class MotorRAG:
             metricas['parametros']=plan.model_dump()
             # El modelo no puede autorizar previsiones por sí solo.
             previo=self.conversaciones.anterior(cid)
-            plan.fuentes=self.catalogo.fuentes_solicitadas(pregunta,plan.fuentes,previo['parametros_anteriores'].get('fuentes',[]) if previo else [])
+            pregunta_numerica,pregunta_documental=separar_partes(pregunta,plan.intencion)
+            plan.fuentes=self.catalogo.fuentes_solicitadas(pregunta_numerica,plan.fuentes,previo['parametros_anteriores'].get('fuentes',[]) if previo else [])
+            anterior_doc=separar_partes(previo['pregunta_anterior'],previo['parametros_anteriores'].get('intencion'))[1] if previo else ''
+            fuentes_anteriores_doc=self.catalogo.fuentes_solicitadas(anterior_doc,[]) if anterior_doc else []
+            fuentes_documentales=self.catalogo.fuentes_solicitadas(pregunta_documental,[],fuentes_anteriores_doc)
+            metricas['fuentes_documentales_solicitadas']=fuentes_documentales
             metricas['parametros']=plan.model_dump()
             explicitas=bool(re.search(r'(?i)previsi[oó]n|previsiones|proyecci[oó]n|forecast|estimaci[oó]n futura',pregunta))
             heredadas=bool(previo and previo['parametros_anteriores'].get('incluir_previsiones'))
             plan.incluir_previsiones=plan.incluir_previsiones and (explicitas or heredadas)
+            for territorio in plan.territorios if plan.intencion!='fuera_ambito' else []:
+                try:self.q.territorio(territorio)
+                except EvidenciaInsuficiente:
+                    literal='"'+territorio.replace('"','""')+'"'
+                    mencion=self.q._db.execute('SELECT 1 FROM fragmentos_fts WHERE fragmentos_fts MATCH ? LIMIT 1',(literal,)).fetchone()
+                    if not mencion:raise EvidenciaInsuficiente('No consta el territorio solicitado ni una mención documental local; no se presupone que el acontecimiento exista.')
             if plan.intencion=='fuera_ambito':
                 r.estado='fuera_ambito';r.respuesta='Esta pregunta queda fuera del ámbito de historia económica del corpus local.'
             elif plan.intencion=='ambigua' or plan.aclaracion:
@@ -180,11 +203,15 @@ class MotorRAG:
                     metricas['consulta_calculo_segundos']=round(perf_counter()-t,4)
                 if plan.intencion in ('historica','mixta'):
                     t=perf_counter()
-                    if plan.fuentes and plan.intencion=='historica':
+                    if fuentes_documentales:
                         # Una fuente inexistente no se sustituye silenciosamente por otra.
-                        resueltas=self.catalogo.fuentes_resueltas(plan.fuentes)
+                        resueltas=self.catalogo.fuentes_resueltas(fuentes_documentales)
                     else:resueltas=[]
-                    evidencias,diag=self.contexto.recuperar(plan,fuentes=resueltas)
+                    plan_documental=plan
+                    if plan.intencion=='mixta':
+                        # Separar una cláusula explicativa explícita sin otra llamada al LLM.
+                        plan_documental=plan.model_copy(update={'pregunta_resuelta':separar_partes(plan.pregunta_resuelta,'mixta')[1]})
+                    evidencias,diag=self.contexto.recuperar(plan_documental,fuentes=resueltas)
                     # Entidades no resueltas no se atribuyen a cualquier vecino semántico.
                     for territorio in plan.territorios:
                         try:self.q.territorio(territorio)
@@ -195,11 +222,12 @@ class MotorRAG:
                     r.limitaciones.append('Solo se transmiten extractos narrativos con permiso registrado. Los demás documentos no se utilizan como contexto remoto. La revisión del LLM no garantiza veracidad absoluta.')
                     if evidencias:
                         contexto=contexto_remoto(evidencias)
-                        borrador=self._llamar('generacion',{'pregunta':plan.pregunta_resuelta,'idioma':plan.idioma,'evidencias':contexto},REDACTAR,Borrador,metricas)
+                        alcance='Responde SOLO a la parte histórica/documental. Las cifras y cálculos solicitados ya se resuelven localmente y no debes repetirlos ni exigirlos en estos extractos.' if plan.intencion=='mixta' else 'Responde a la pregunta usando los extractos.'
+                        borrador=self._llamar('generacion',{'pregunta':plan_documental.pregunta_resuelta,'alcance':alcance,'idioma':plan.idioma,'evidencias':contexto},REDACTAR,Borrador,metricas)
                         validas,rechazos=validar(borrador,evidencias)
                         metricas['rechazos_deterministas']=rechazos
                         if validas:
-                            revision=self._llamar('validacion',{'pregunta':plan.pregunta_resuelta,'evidencias':contexto,'afirmaciones':[{'indice':i,**a.model_dump()} for i,a in validas]},REVISAR,Revision,metricas)
+                            revision=self._llamar('validacion',{'pregunta':plan_documental.pregunta_resuelta,'alcance':alcance,'evidencias':contexto,'afirmaciones':[{'indice':i,**a.model_dump()} for i,a in validas]},REVISAR,Revision,metricas)
                             aprobadas=aprobar_revision(validas,revision) if revision.responde_pregunta else []
                             metricas['juicios']=revision.model_dump()
                         else:aprobadas=[]
@@ -245,6 +273,7 @@ class MotorRAG:
         metricas['tokens_salida']=sum(x['tokens_salida'] for x in metricas['llamadas'])
         metricas['tokens_total']=sum(x['tokens_total'] for x in metricas['llamadas'])
         metricas['numero_llamadas']=len(metricas['llamadas'])
+        metricas['numero_llamadas_red_ultimo_intento']=sum(not x.get('reutilizada',False) for x in metricas['llamadas'])+len(metricas.get('errores_http',[]))
         for etapa in ('interpretacion','generacion','validacion'):
             metricas[etapa+'_segundos']=round(sum(x['latencia_segundos'] for x in metricas['llamadas'] if x['etapa']==etapa),4)
         r.limitaciones=list(dict.fromkeys(r.limitaciones));r.metricas=metricas

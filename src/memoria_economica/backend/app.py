@@ -32,7 +32,7 @@ def crear_app(servicio=None) -> FastAPI:
     @aplicacion.exception_handler(RequestValidationError)
     async def entrada_invalida(request,error):
         # FastAPI incluye input por defecto: podría reflejar credenciales pegadas por error.
-        return JSONResponse({'detail':[{'loc':e['loc'],'type':e['type']} for e in error.errors()]},status_code=422)
+        return JSONResponse({'detail':'Entrada no válida: revise campos, UUID y límites de longitud.'},status_code=422)
 
     @aplicacion.middleware('http')
     async def acceso_local(request:Request, call_next):

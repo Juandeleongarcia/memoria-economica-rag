@@ -8,6 +8,16 @@ from ..ingesta.adquisicion import RAIZ
 from ..almacenamiento.tipos import normalizar_nombre
 from ..almacenamiento.consultas import EvidenciaInsuficiente, SeleccionAmbigua
 
+GRUPOS_FUENTES={'banco mundial':'wb_','world bank':'wb_','maddison':'mpd_','mpd':'mpd_',
+    'fred':'fred_','ine':'ine_','gmd':'gmd_','fmi':'imf_','imf':'imf_','weo':'imf_',
+    'jst':'jst_','banco de espana':'bde_','banco de inglaterra':'boe_','bank of england':'boe_',
+    'bis':'bis_','bpi':'bis_','banco de pagos internacionales':'bis_','eurostat':'eurostat_',
+    'ocde':'ocde_','oecd':'ocde_','bce':'ecb_','banco central europeo':'ecb_',
+    'fondo monetario internacional':'imf_','international monetary fund':'imf_',
+    'instituto nacional de estadistica':'ine_',
+    'cepal':'cepal_','oit':'ilo_','ilo':'ilo_','hfs':'hfs_','historical financial statistics':'hfs_',
+    'wid':'wid_','world inequality database':'wid_','our world in data':'owid_','owid':'owid_'}
+
 
 class Catalogo:
     def __init__(self, consultas):
@@ -62,14 +72,12 @@ class Catalogo:
     def fuentes_resueltas(self, textos):
         if not textos:
             return []
-        grupos = {'banco mundial': 'wb_', 'world bank': 'wb_', 'maddison': 'mpd_', 'mpd': 'mpd_',
-                  'fred':'fred_', 'ine':'ine_', 'gmd':'gmd_', 'fmi':'imf_', 'imf':'imf_', 'weo':'imf_', 'jst':'jst_', 'banco de espana':'bde_'}
         resultado = set()
         for texto in textos:
             if texto in self.fuentes:
                 resultado.add(texto)
                 continue
-            prefijo = grupos.get(normalizar_nombre(texto))
+            prefijo = GRUPOS_FUENTES.get(normalizar_nombre(texto))
             coincidencias = {k for k,v in self.fuentes.items() if (prefijo and k.startswith(prefijo)) or normalizar_nombre(texto)==normalizar_nombre(v['nombre'])}
             if not coincidencias:
                 raise EvidenciaInsuficiente('Fuente solicitada no identificada en el corpus local')
@@ -79,7 +87,14 @@ class Catalogo:
     def contexto(self, pregunta):
         # Catálogo conciso. Las identidades nativas adicionales se buscan sin lista fija.
         resumen = '; '.join(k+': '+','.join(v['alias'][:2]) for k,v in self.conceptos.items())
-        return {'conceptos': resumen, 'candidatos_nativos': self.buscar(pregunta)}
+        candidatos=[]
+        for r in self.buscar(pregunta):
+            if r['fuente_id'].startswith(('gmd_','hfs_')):
+                # Identificadores bibliográficos solamente; no transmitir definiciones
+                # ni contenido de las colecciones con condiciones específicas.
+                candidatos.append({k:v for k,v in r.items() if k!='nombre_original'})
+            else:candidatos.append(r|{'nombre_original':r['nombre_original'][:220]})
+        return {'conceptos': resumen, 'candidatos_nativos': candidatos}
 
     def fuentes_solicitadas(self, pregunta, propuestas, anteriores=()):
         """El LLM no puede inventar una preferencia de fuente que no pidió el usuario."""
@@ -87,6 +102,7 @@ class Catalogo:
         alias={'maddison':['Maddison'],'mpd':['Maddison'],'fred':['FRED'],'banco mundial':['Banco Mundial'],
                'world bank':['Banco Mundial'],'fmi':['FMI'],'imf':['FMI'],'weo':['WEO'],'ine':['INE'],
                'jst':['JST'],'gmd':['GMD'],'banco de espana':['Banco de España']}
+        alias.update({k:[k] for k in GRUPOS_FUENTES if k not in alias})
         explicitas=[]
         for a,valores in alias.items():
             if re.search(r'(?<!\w)'+re.escape(a)+r'(?!\w)',n):explicitas.extend(valores)

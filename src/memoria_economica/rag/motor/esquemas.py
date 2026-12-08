@@ -49,6 +49,9 @@ class Plan(Estricto):
         import re
         if valor is not None and not re.fullmatch(r'(?:19|20)\d{2}(?:Q[1-4]|-\d{2}(?:-\d{2})?)?', valor):
             raise ValueError('Periodo fuera del ámbito 1900–2099')
+        if valor is not None:
+            from ..almacenamiento.tipos import periodo_original
+            periodo_original(valor)
         return valor
 
 

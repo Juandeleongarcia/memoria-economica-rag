@@ -1,32 +1,44 @@
 # Estado del motor RAG
 
-## 8 de diciembre de 2026 — fase en curso
+## 8 de diciembre de 2026 — cierre en validación
 
-Punto de partida: commit a0234e9, corpus e índice existentes conservados. No se
-reconstruyen SQLite ni embeddings. Se implementan interpretación estructurada,
-catálogo de indicadores ampliable, consultas y cálculo local, contexto documental
-con permisos revisados, validación, conversación, API y terminal.
+Punto de partida a0234e9. Puntos de control ea9850d y 3f9a69c sincronizados.
+Corpus, SQLite, E5 y FAISS conservados, sin nuevas fuentes ni modelos descargados.
 
-Restricciones: un solo LLM (openai/gpt-oss-120b), recuperación exclusivamente
-local, sin interfaz definitiva, sin nuevas fuentes, sin credenciales en registros.
-Los documentos sin permiso de transmisión comprobado quedan fuera del contexto
-remoto; continúan disponibles en la recuperación local. Las cifras se procesan
-localmente y no se envían automáticamente al LLM.
+Implementados: interpretación estructurada, catálogo (54 entradas, 192 alias,
+84 identidades mapeadas/22.345 series), consultas parametrizadas y Decimal,
+contexto híbrido con permisos por SHA, validación de afirmaciones/citas,
+conversación privada, caché de etapas, cuotas, API y chat de terminal.
 
-## Punto de control ea9850d y correcciones posteriores
+98 pruebas de regresión superadas (66 anteriores y 32 nuevas). Doce casos reales
+reconciliados: catorce llamadas/30.495 tokens; incluye historia, cifras, cálculo,
+mixta, seguimiento, gráfico, ambigüedad, ausencia, ficción, petición externa e
+inyección. Prueba HTTP real: una llamada/2.303 tokens; aislamiento, fuentes,
+tablas/gráficos, idempotencia, conflicto y borrado. Tres celdas del XLSX original
+contrastadas sin float mediante XML y hash del archivo.
 
-Implementados los módulos, API y terminal. 92 pruebas locales superadas (66
-anteriores + 26 nuevas). Verificada salud HTTP real. Verificados numéricamente
-Maddison, seguimiento sobre Alemania, comparación, CAGR y gráfico.
+La estimación inicial de cuota causó una pausa evitable en una mixta: 64,3107 s.
+Ajustada de bytes/3,3 a /3,8 con reserva de salida y headers. Reprueba real:
+5,0941 s, un intento, tres llamadas, 6.476 tokens, fuentes por ruta verificadas.
+La cuota remota sigue pudiendo exigir pausas. No es una promesa de latencia.
 
-La muestra histórica detectó una atribución incorrecta (autarquía frente a reforma)
-y un error HTTP 400 del esquema al no admitir operación sin cálculo. Se corrigieron
-ventanas de frases completas, anclas de atribución, instrucciones de revisión y
-la operación `ninguna`. La prueba histórica corregida recuperó el discurso de
-José Luis Malo de Molina, página 1, y rechazó una tercera afirmación no respaldada.
-La respuesta quedó correctamente marcada como parcial. 23 documentos tienen
-permiso de contexto registrado; no se presume permiso del resto.
+Errores detectados/corregidos: operación sin cálculo ausente (HTTP 400);
+atribución de una motivación del régimen previo a una reforma (ventanas con
+frases completas, anclas y revisión de sujeto/tiempo); mezcla de parte histórica
+y estadística; territorio ficticio tratado como aclaración; repetición tras cuota.
+Las respuestas históricas y mixtas quedaron parciales tras descartar afirmaciones.
+La revisión del mismo LLM no garantiza veracidad; la evaluación humana sigue pendiente.
 
-En curso: muestra real final y prueba HTTP del RAG completo. Pendiente: cierre de
-documentación, registro de resultados y sincronización final. Resultados detallados
-privados en outputs; no publicarlos sin revisar las licencias.
+Solo 23 documentos tienen permiso registrado para contexto remoto. El resto
+continúa local. GMD/HFS no envían cifras ni definiciones completas al proveedor.
+No se ha comprobado ZDR de Groq. Secretos, datos, modelos, índices, textos y
+resultados detallados excluidos de Git. No se modificó enunciado.
+
+Documentación vigente: motor_rag.md, pruebas_motor.md/json y README.
+Resultados completos privados: outputs/motor_real_validado.json,
+reprueba_motor_real.json, mixta_fuentes_real.json, ajuste_presupuesto_real.json,
+api_rag_real.json y contraste_original_motor.json. No publicarlos automáticamente.
+
+Pendiente de esta fase: comprobaciones finales y último commit/push.
+Fases posteriores: frontend definitivo, evaluación conversacional amplia,
+revisión humana y ampliación justificada de equivalencias/permisos.
