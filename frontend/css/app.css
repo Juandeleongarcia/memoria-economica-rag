@@ -11,3 +11,35 @@
 .answer-text{font-size:14px}.user-message{font-size:14px}.source-card blockquote{font-size:13px}table,td.numeric{font-size:11px}.stat span{font-size:11px}.plot{height:375px}
 @media(min-width:1200px){body.sources-open .workspace{margin-right:380px}body.sources-open .chat-page{padding-left:25px;padding-right:25px}}
 @media(max-width:760px){.answer-text,.user-message{font-size:13px}.plot{height:340px}}
+
+/* La cabecera permanece visible incluso en portátiles de poca altura. */
+html,body{height:100%;overflow:hidden}.workspace{height:100dvh;display:flex;flex-direction:column}.topbar{flex:0 0 73px}#contenido{flex:1;min-height:0;overflow:auto}.chat-page{height:100%;max-height:100%;min-height:0;overflow:hidden}.welcome{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;margin:0 auto;padding-top:30px}.composer-area{flex-shrink:0}
+@media(max-width:760px){.topbar{flex-basis:60px}.welcome{padding-top:25px}.chat-page:has(.welcome:not([hidden])){height:100%;min-height:0}.composer-area{margin-top:15px}.composer-note{line-height:1.6}}
+
+@media(max-height:760px) and (min-width:800px){.welcome{padding-top:12px}.suggestion{min-height:62px;padding:9px 13px}.suggestion>span:last-of-type{display:none}.suggestion-category{margin-bottom:3px}.suggestion strong{margin-bottom:0}.knowledge-stats{margin:14px 0;padding:10px 0}.composer-area{margin-top:14px;padding-bottom:16px}}
+
+/* El asistente es el producto principal. Las herramientas viven en el menú inferior. */
+:root{--bg:#fff;--sidebar:#f7f7f8;--soft:#f8f9fa;--hover:#ebedf0;--ink:#1c2a3b;--muted:#75808c}
+:root[data-theme=dark]{--bg:#171c24;--paper:#202730;--sidebar:#12171e;--soft:#1d242e;--hover:#2a323e;--ink:#e7edf5;--muted:#9baabc}
+body{background:var(--bg)}
+.sidebar{padding:25px 14px 14px;border:0;width:256px;transition:transform .18s}
+.brand{padding:0 10px}.brand img{width:31px;height:31px}.brand strong{font-size:18px}
+.new-chat{box-shadow:none;background:transparent;border:0;margin:29px 0 15px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:500}.new-chat:hover{background:var(--hover)}.key{display:none}
+.history-title{margin:8px 11px 6px;font-size:10px;letter-spacing:.025em;font-weight:500}.history-open{font-size:12px;padding:10px 12px;color:var(--ink)}
+.secondary-menu{position:relative;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:12px}
+.secondary-menu summary{list-style:none;padding:11px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;border-radius:8px;color:var(--muted)}
+.secondary-menu summary::-webkit-details-marker{display:none}.secondary-menu summary:hover{background:var(--hover);color:var(--ink)}
+.secondary-menu[open] .navigation{position:absolute;bottom:51px;left:0;right:0;padding:7px;background:var(--paper);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow)}
+.nav-item.active:before{display:none}.nav-item{font-size:12px;padding:10px}.navigation{gap:2px}
+.workspace{margin-left:256px;transition:margin-left .18s}.topbar{border:0;height:64px;flex-basis:64px;padding:0 24px}.breadcrumb{font-size:12px;gap:12px}.breadcrumb strong{color:var(--muted);font-weight:400}.top-actions{gap:8px}
+body.sidebar-collapsed .sidebar{transform:translateX(-100%)}body.sidebar-collapsed .workspace{margin-left:0}
+.chat-page{padding:0 36px;max-width:1020px;height:100%;min-height:0}.welcome{flex:0 0 auto;overflow:visible;margin:0 auto 25px;padding:0;text-align:center;max-width:760px}
+.welcome h1{font-size:clamp(23px,2.4vw,31px);font-weight:500;line-height:1.35;letter-spacing:-.035em;margin:0;color:var(--ink)}
+.chat-page:has(.welcome:not([hidden])){justify-content:center;padding-bottom:12vh;height:100%;min-height:0}.chat-page:has(.welcome:not([hidden])) .messages:empty{display:none}.chat-page:has(.welcome:not([hidden])) .composer-area{margin:0 auto;padding:0;width:100%;max-width:760px}.chat-page:has(.welcome:not([hidden])) .composer-note{display:none}
+.composer-area{width:100%;max-width:800px;margin:0 auto;padding:15px 0 17px}.composer{border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 8px #15223805;background:var(--paper);padding:17px 18px 12px}.composer textarea{font-size:15px;line-height:1.65;padding:0;min-height:46px}.composer-bottom{justify-content:flex-end;margin-top:3px}.send{width:33px;height:33px;border-radius:50%;background:#19364e}.composer-note{font-size:10px;text-align:center;justify-content:center;margin-top:10px}.composer-note span{display:none}
+.messages{max-width:800px;width:100%;margin:auto;padding-top:20px;scroll-padding-bottom:25px}.turn{padding-bottom:32px}.user-message{font-size:15px;background:var(--soft);border:0;border-radius:19px;padding:11px 18px;max-width:85%;margin-bottom:27px}.assistant-label{margin-bottom:17px;font-size:11px}.assistant-label img{width:22px;height:22px}.answer-text{font-size:15px;line-height:1.9;letter-spacing:0}.answer-actions .text-button{border-color:transparent}.answer-actions .text-button:hover{border-color:var(--line)}.processing{font-size:12px}.toast{left:calc(50% + 128px)}body.sidebar-collapsed .toast{left:50%}
+@media(min-width:1200px){body.sources-open .chat-page{padding-left:24px;padding-right:24px}}
+@media(max-width:760px){.sidebar{width:256px;transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}body.sidebar-collapsed .sidebar.open{transform:translateX(0)}.workspace,body.sidebar-collapsed .workspace{margin-left:0}.topbar{height:56px;flex-basis:56px;padding:0 12px}.chat-page{padding:0 17px}.welcome{padding:0;margin-bottom:23px}.welcome h1{font-size:25px}.chat-page:has(.welcome:not([hidden])){padding-bottom:10vh}.composer{padding:15px 15px 11px;border-radius:19px}.composer textarea{font-size:15px}.composer-area{padding-bottom:13px;margin-top:0}.composer-note{font-size:9px}.answer-text,.user-message{font-size:14px}.messages{padding-top:14px}.toast{left:50%}.content-page{padding-top:25px}.engine-status{font-size:9px}.history-item .icon-button{visibility:visible}}
+@media(max-height:520px){.chat-page:has(.welcome:not([hidden])){padding-bottom:0}.welcome{margin-bottom:16px}.welcome h1{font-size:23px}}
+
+.sidebar-close{position:absolute;right:9px;top:24px}

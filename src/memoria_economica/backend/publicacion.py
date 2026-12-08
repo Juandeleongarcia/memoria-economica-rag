@@ -2,6 +2,7 @@
 import re
 from ..rag.motor.permisos import PoliticaPermisos
 from .explorador import exportacion
+from ..rag.almacenamiento.base import conectar
 
 
 def publicar_respuesta(respuesta):
@@ -32,6 +33,25 @@ def publicar_respuesta(respuesta):
     for grafico in r.graficos:
         fs={f.get('fuente_id') for f in grafico.get('puntos',[])}
         grafico['exportable']=bool(fs) and all(exportacion(f) for f in fs)
+    # Etiquetas de catálogo para lectura natural; valores, IDs y cálculos intactos.
+    ids={o.get('indicador_id') for o in r.evidencias_cuantitativas if o.get('indicador_id')}
+    fuentes={o.get('fuente_id') for o in r.evidencias_cuantitativas if o.get('fuente_id')}
+    nombres={}
+    if ids:
+        db=conectar(solo_lectura=True)
+        try:
+            nombres.update((fila[0],fila[1]) for fila in db.execute('SELECT indicador_id,nombre FROM indicadores WHERE indicador_id IN ('+','.join('?'*len(ids))+')',list(ids)))
+            if fuentes:nombres.update((fila[0],fila[1]) for fila in db.execute('SELECT fuente_id,nombre FROM fuentes WHERE fuente_id IN ('+','.join('?'*len(fuentes))+')',list(fuentes)))
+        finally:db.close()
+        def etiquetar(texto):
+            for codigo,nombre in sorted(nombres.items(),key=lambda x:-len(x[0])):
+                texto=re.sub(r'(?<!\w)'+re.escape(codigo)+r'(?!\w)',lambda _:nombre,texto)
+            return texto
+        r.respuesta=etiquetar(r.respuesta)
+        for item in [*r.tablas,*r.graficos]:
+            if 'etiqueta' in item:item['etiqueta']=etiquetar(item['etiqueta'])
+        for o in [*r.evidencias_cuantitativas,*r.referencias]:
+            if o.get('indicador_id') in nombres:o['indicador']=nombres[o['indicador_id']]
     # Algunas aclaraciones antiguas incluían opciones serializadas; conservar
     # explicación comprensible y remitir a los selectores del explorador.
     if r.estado=='ambigua' and re.search(r'\[\s*\{',r.respuesta):

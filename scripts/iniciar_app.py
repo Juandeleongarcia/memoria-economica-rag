@@ -13,6 +13,20 @@ import webbrowser
 RAIZ=Path(__file__).resolve().parents[1]
 
 
+def preparar_motor(url):
+    """Carga única del servicio existente, sin inferencias Groq ni ingesta."""
+    import httpx
+    print('Preparando el motor con los recursos locales…')
+    try:
+        respuesta=httpx.post(url+'/api/preparar',timeout=240,trust_env=False)
+        respuesta.raise_for_status()
+        print('Motor preparado. La aplicación está lista.')
+        return True
+    except httpx.HTTPError:
+        print('No se pudo completar la preparación. Abre la aplicación para reintentarlo; comprueba los recursos locales y .env sin compartir su contenido.')
+        return False
+
+
 def comprobar_recursos():
     if Path(sys.prefix).resolve()!=(RAIZ/'.venv').resolve():raise ValueError('Utiliza el Python de .venv del proyecto.')
     if sys.version_info[:2]!=(3,13):raise ValueError('El proyecto requiere Python 3.13.')
@@ -50,6 +64,7 @@ def main():
             except Exception:existente=False
             if not existente:raise ValueError('El puerto está ocupado por otra aplicación. Utiliza --puerto 8001 o cierra ese servicio.')
             print('La Memoria Económica ya está abierta en '+url+'. Cierra su consola original para detenerla.')
+            preparar_motor(url)
             if not a.sin_navegador:webbrowser.open(url)
             return 0
         terminado=threading.Event()
@@ -58,6 +73,7 @@ def main():
                 if terminado.is_set():return
                 try:
                     if httpx.get(url+'/api/salud',timeout=1,trust_env=False).status_code==200:
+                        preparar_motor(url)
                         if not a.sin_navegador:webbrowser.open(url)
                         return
                 except httpx.HTTPError:pass

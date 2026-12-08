@@ -38,3 +38,22 @@ temas/responsive, launcher nativo y regresión/documentación final. Capturas pr
 en outputs/capturas. Servidor actual lanzado mediante scripts/iniciar_app.py
 --sin-navegador en puerto8000; sin autoreload. Cambios Python posteriores necesitan
 reinicio antes de prueba final. Snapshot inicial preservado en commit d99eeff.
+
+
+Reanudación y cambio de diseño solicitado (08/12/2026, tarde): se conservan los
+commits d99eeff y ee51619 y los cambios locales posteriores. No había servidor
+escuchando en 8000 al reanudar; arrancado el BAT desde la carpeta padre en consola
+visible. Preparación automática añadida también al lanzador (POST idempotente
+local, no consume Groq). No se repiten embeddings, índice, corpus ni ingesta.
+La nueva portada elimina estadísticas, introducción y sugerencias: solo pregunta
+central y compositor. Barra lateral contraíble, historial y menú inferior con
+explorador/biblioteca/proyecto. Diseño revisado en navegador real a 1280×720.
+PNG corregido y descargado realmente: fondo opaco, atribución completa visible
+en imagen 1400×800. CSV MPD descargado y contrastado con Decimal original.
+Ya completadas antes de la pausa: siete consultas reales (cuantitativa,
+seguimiento, comparación, gráfico, histórica, mixta y abstención); conexión/cuota
+reales y reintento; papelera/restauración; búsqueda documental local y explorador.
+144 Python y 8 Node pasan en último registro. Pendiente de cierre: regresión
+tras preparación del BAT, revisión final de nueva interfaz/tema/móvil/historial,
+documentación, seguridad, commit y push. No repetir consultas Groq ya guardadas
+para revisar presentación. Resultados/capturas privados en outputs/.
