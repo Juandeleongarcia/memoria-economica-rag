@@ -1,0 +1,901 @@
+{
+  "version": 1,
+  "conceptos": {
+    "pib_nominal": {
+      "nombre": "PIB nominal",
+      "alias": [
+        "producto interior bruto nominal",
+        "pib corriente",
+        "nominal gdp"
+      ],
+      "identidades": [
+        "pib_nominal"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "pib_real": {
+      "nombre": "PIB real",
+      "alias": [
+        "producto interior bruto real",
+        "pib a precios constantes",
+        "real gdp"
+      ],
+      "identidades": [
+        "pib_real"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "pib_pc_real": {
+      "nombre": "PIB real por habitante",
+      "alias": [
+        "pib per capita",
+        "pib por habitante",
+        "renta por habitante",
+        "real gdp per capita"
+      ],
+      "identidades": [
+        "pib_pc_real"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "pib_crecimiento": {
+      "nombre": "Crecimiento del PIB real",
+      "alias": [
+        "crecimiento economico",
+        "crecimiento del pib",
+        "gdp growth"
+      ],
+      "identidades": [
+        "pib_crecimiento"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "inflacion": {
+      "nombre": "Inflación de precios de consumo",
+      "alias": [
+        "inflacion",
+        "inflacion de consumo",
+        "inflation"
+      ],
+      "identidades": [
+        "inflacion"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "ipc": {
+      "nombre": "Índice de precios de consumo",
+      "alias": [
+        "ipc",
+        "indice de precios al consumo",
+        "cpi"
+      ],
+      "identidades": [
+        "ipc"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "desempleo": {
+      "nombre": "Tasa de desempleo",
+      "alias": [
+        "paro",
+        "desempleo",
+        "tasa de paro",
+        "unemployment"
+      ],
+      "identidades": [
+        "desempleo"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "poblacion": {
+      "nombre": "Población",
+      "alias": [
+        "habitantes",
+        "poblacion total",
+        "population"
+      ],
+      "identidades": [
+        "poblacion"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "deuda_pib": {
+      "nombre": "Deuda pública sobre PIB",
+      "alias": [
+        "deuda publica sobre pib",
+        "deuda publica",
+        "deuda pib"
+      ],
+      "identidades": [
+        "deuda_pib"
+      ],
+      "codigos": [],
+      "justificacion": "Categoría de descubrimiento ya normalizada: exige desambiguar deuda central/general y definición; no se fusionan sectores."
+    },
+    "tipo_oficial": {
+      "nombre": "Tipo de interés oficial",
+      "alias": [
+        "tipo de interes oficial",
+        "tipo oficial",
+        "policy rate"
+      ],
+      "identidades": [
+        "tipo_oficial"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "cuenta_corriente_pib": {
+      "nombre": "Cuenta corriente sobre PIB",
+      "alias": [
+        "cuenta corriente sobre pib",
+        "saldo corriente sobre pib"
+      ],
+      "identidades": [
+        "cuenta_corriente_pib"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "gini": {
+      "nombre": "Coeficiente de Gini",
+      "alias": [
+        "desigualdad",
+        "gini",
+        "indice de gini"
+      ],
+      "identidades": [
+        "gini"
+      ],
+      "codigos": [],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "empleo": {
+      "nombre": "Empleo sobre población mayor de quince años",
+      "alias": [
+        "empleo",
+        "tasa de empleo",
+        "employment ratio"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_sl_emp_totl_sp_zs",
+          "SL.EMP.TOTL.SP.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "productividad": {
+      "nombre": "PIB por persona empleada",
+      "alias": [
+        "productividad",
+        "productividad laboral",
+        "gdp per worker"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_sl_gdp_pcap_em_kd",
+          "SL.GDP.PCAP.EM.KD"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "pobreza_extrema": {
+      "nombre": "Pobreza a tres dólares PPA 2021",
+      "alias": [
+        "pobreza extrema",
+        "pobreza 3 dolares"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_si_pov_dday",
+          "SI.POV.DDAY"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "pobreza_nacional": {
+      "nombre": "Pobreza según umbral nacional",
+      "alias": [
+        "pobreza nacional"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_si_pov_nahc",
+          "SI.POV.NAHC"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "salarios": {
+      "nombre": "Salarios nativos",
+      "alias": [
+        "salario",
+        "salarios",
+        "wages"
+      ],
+      "identidades": [],
+      "codigos": [],
+      "justificacion": "Sin equivalencia general revisada; se muestran códigos y definiciones nativos. No confundir nivel, índice, salario real y participación salarial."
+    },
+    "cuenta_corriente": {
+      "nombre": "Saldo de cuenta corriente",
+      "alias": [
+        "cuenta corriente",
+        "current account"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "CA"
+        ],
+        [
+          "gmd_2026_09",
+          "CA_USD"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "exportaciones": {
+      "nombre": "Exportaciones de bienes y servicios",
+      "alias": [
+        "exportaciones",
+        "exports"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "exports"
+        ],
+        [
+          "gmd_2026_09",
+          "exports_USD"
+        ],
+        [
+          "wb_ne_exp_gnfs_cd",
+          "NE.EXP.GNFS.CD"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "importaciones": {
+      "nombre": "Importaciones de bienes y servicios",
+      "alias": [
+        "importaciones",
+        "imports"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "imports"
+        ],
+        [
+          "gmd_2026_09",
+          "imports_USD"
+        ],
+        [
+          "wb_ne_imp_gnfs_cd",
+          "NE.IMP.GNFS.CD"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "balanza_comercial": {
+      "nombre": "Balanza comercial",
+      "alias": [
+        "saldo comercial",
+        "balanza comercial",
+        "trade balance"
+      ],
+      "identidades": [],
+      "codigos": [],
+      "justificacion": "No confundir con cuenta corriente. Buscar identidad nativa; no derivar restando series incompatibles."
+    },
+    "deuda_central": {
+      "nombre": "Deuda del gobierno central",
+      "alias": [
+        "deuda central"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "cgovdebt"
+        ],
+        [
+          "gmd_2026_09",
+          "cgovdebt_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "deuda_general": {
+      "nombre": "Deuda del gobierno general",
+      "alias": [
+        "deuda general"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "gen_govdebt"
+        ],
+        [
+          "gmd_2026_09",
+          "gen_govdebt_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "deficit_central": {
+      "nombre": "Saldo del gobierno central",
+      "alias": [
+        "deficit central",
+        "superavit central"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "cgovdef"
+        ],
+        [
+          "gmd_2026_09",
+          "cgovdef_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "deficit_general": {
+      "nombre": "Saldo del gobierno general",
+      "alias": [
+        "deficit general",
+        "superavit general"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "gen_govdef"
+        ],
+        [
+          "gmd_2026_09",
+          "gen_govdef_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "gasto_central": {
+      "nombre": "Gasto del gobierno central",
+      "alias": [
+        "gasto central"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "cgovexp"
+        ],
+        [
+          "gmd_2026_09",
+          "cgovexp_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "gasto_general": {
+      "nombre": "Gasto del gobierno general",
+      "alias": [
+        "gasto publico general"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "gen_govexp"
+        ],
+        [
+          "gmd_2026_09",
+          "gen_govexp_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "ingresos_central": {
+      "nombre": "Ingresos del gobierno central",
+      "alias": [
+        "ingresos central"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "cgovrev"
+        ],
+        [
+          "gmd_2026_09",
+          "cgovrev_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "ingresos_general": {
+      "nombre": "Ingresos del gobierno general",
+      "alias": [
+        "ingresos publicos general"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "gen_govrev"
+        ],
+        [
+          "gmd_2026_09",
+          "gen_govrev_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "impuestos_central": {
+      "nombre": "Impuestos del gobierno central",
+      "alias": [
+        "ingresos fiscales central"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "cgovtax"
+        ],
+        [
+          "gmd_2026_09",
+          "cgovtax_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "impuestos_general": {
+      "nombre": "Impuestos del gobierno general",
+      "alias": [
+        "ingresos fiscales general"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "gen_govtax"
+        ],
+        [
+          "gmd_2026_09",
+          "gen_govtax_GDP"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "inversion": {
+      "nombre": "Formación bruta de capital",
+      "alias": [
+        "inversion",
+        "formacion bruta de capital"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "inv"
+        ],
+        [
+          "gmd_2026_09",
+          "inv_USD"
+        ],
+        [
+          "gmd_2026_09",
+          "inv_GDP"
+        ],
+        [
+          "wb_ne_gdi_totl_zs",
+          "NE.GDI.TOTL.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "inversion_fija": {
+      "nombre": "Formación bruta de capital fijo",
+      "alias": [
+        "inversion fija",
+        "formacion bruta de capital fijo"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "finv"
+        ],
+        [
+          "gmd_2026_09",
+          "finv_USD"
+        ],
+        [
+          "gmd_2026_09",
+          "finv_GDP"
+        ],
+        [
+          "wb_ne_gdi_ftot_kd",
+          "NE.GDI.FTOT.KD"
+        ],
+        [
+          "wb_ne_gdi_ftot_zs",
+          "NE.GDI.FTOT.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "consumo": {
+      "nombre": "Consumo final total",
+      "alias": [
+        "consumo total",
+        "consumo"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "cons"
+        ],
+        [
+          "gmd_2026_09",
+          "cons_USD"
+        ],
+        [
+          "gmd_2026_09",
+          "cons_GDP"
+        ],
+        [
+          "wb_ne_con_totl_cd",
+          "NE.CON.TOTL.CD"
+        ],
+        [
+          "wb_ne_con_totl_kd",
+          "NE.CON.TOTL.KD"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "consumo_hogares": {
+      "nombre": "Consumo final de hogares",
+      "alias": [
+        "consumo hogares",
+        "consumo privado"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "hcons"
+        ],
+        [
+          "gmd_2026_09",
+          "hcons_USD"
+        ],
+        [
+          "gmd_2026_09",
+          "hcons_GDP"
+        ],
+        [
+          "wb_ne_con_prvt_kd",
+          "NE.CON.PRVT.KD"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "consumo_publico": {
+      "nombre": "Consumo final del gobierno",
+      "alias": [
+        "consumo publico",
+        "consumo gobierno"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "gcons"
+        ],
+        [
+          "gmd_2026_09",
+          "gcons_USD"
+        ],
+        [
+          "gmd_2026_09",
+          "gcons_GDP"
+        ],
+        [
+          "wb_ne_con_govt_kd",
+          "NE.CON.GOVT.KD"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "tipo_cambio": {
+      "nombre": "Moneda local por dólar estadounidense",
+      "alias": [
+        "tipo de cambio",
+        "cambio dolar",
+        "exchange rate"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "USDfx"
+        ],
+        [
+          "wb_pa_nus_fcrf",
+          "PA.NUS.FCRF"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "tipo_cambio_real": {
+      "nombre": "Índice de cambio efectivo real",
+      "alias": [
+        "tipo de cambio efectivo real",
+        "reer"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "REER"
+        ],
+        [
+          "wb_px_rex_reer",
+          "PX.REX.REER"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "interes_largo": {
+      "nombre": "Tipo de interés a largo plazo",
+      "alias": [
+        "interes largo plazo",
+        "long term interest"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "ltrate"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "interes_corto": {
+      "nombre": "Tipo de interés a corto plazo",
+      "alias": [
+        "interes corto plazo",
+        "short term interest"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "strate"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "m0": {
+      "nombre": "Agregado monetario M0",
+      "alias": [
+        "m0"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "M0"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "m1": {
+      "nombre": "Agregado monetario M1",
+      "alias": [
+        "m1"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "M1"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "m2": {
+      "nombre": "Agregado monetario M2",
+      "alias": [
+        "m2"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "M2"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "m3": {
+      "nombre": "Agregado monetario M3",
+      "alias": [
+        "m3"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "M3"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "m4": {
+      "nombre": "Agregado monetario M4",
+      "alias": [
+        "m4"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "gmd_2026_09",
+          "M4"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "dinero_amplio_pib": {
+      "nombre": "Dinero amplio sobre PIB",
+      "alias": [
+        "oferta monetaria",
+        "dinero amplio"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_fm_lbl_bmny_gd_zs",
+          "FM.LBL.BMNY.GD.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "credito_privado_pib": {
+      "nombre": "Crédito interno al sector privado sobre PIB",
+      "alias": [
+        "credito",
+        "credito privado"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_fs_ast_prvt_gd_zs",
+          "FS.AST.PRVT.GD.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "credito_bancario_pib": {
+      "nombre": "Crédito bancario al sector privado sobre PIB",
+      "alias": [
+        "credito bancario"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_fd_ast_prvt_gd_zs",
+          "FD.AST.PRVT.GD.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "capitalizacion_pib": {
+      "nombre": "Capitalización bursátil sobre PIB",
+      "alias": [
+        "capitalizacion bursatil",
+        "indicadores financieros"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_cm_mkt_lcap_gd_zs",
+          "CM.MKT.LCAP.GD.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "energia": {
+      "nombre": "Uso de energía por habitante",
+      "alias": [
+        "energia",
+        "consumo energetico"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_eg_use_pcap_kg_oe",
+          "EG.USE.PCAP.KG.OE"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "electricidad": {
+      "nombre": "Electricidad por habitante",
+      "alias": [
+        "electricidad"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_eg_use_elec_kh_pc",
+          "EG.USE.ELEC.KH.PC"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "renovables": {
+      "nombre": "Cuota de energía renovable",
+      "alias": [
+        "energias renovables"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_eg_fec_rnew_zs",
+          "EG.FEC.RNEW.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "rentas_petroleo": {
+      "nombre": "Rentas del petróleo sobre PIB",
+      "alias": [
+        "rentas petroleras"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_ny_gdp_petr_rt_zs",
+          "NY.GDP.PETR.RT.ZS"
+        ]
+      ],
+      "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
+    },
+    "materias_primas": {
+      "nombre": "Materias primas nativas",
+      "alias": [
+        "materias primas",
+        "precio del petroleo",
+        "commodities"
+      ],
+      "identidades": [],
+      "codigos": [],
+      "justificacion": "Descubrimiento nativo; no equivale índices agregados a precios físicos ni rentas sobre PIB."
+    }
+  }
+}

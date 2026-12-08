@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "fecha_revision": "2026-12-08",
+  "politica": "Denegar transmisión remota salvo concesión explícita registrada por SHA. Solo texto narrativo propio; excluir citas y material de terceros, tablas, imágenes, listados y páginas legales.",
+  "documentos": {
+    "e9c2aa4ba01f8a2fde6084e9209a869a53e589716f62cfd90e73a0e3c4e67cfd": {
+      "fuente_id": "bde_autarquia_exterior",
+      "documento_id": 253291501649860115,
+      "pagina_permiso": 3,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "50241dd341afac84e9c76c3f92243335b489d0602cdb3e0126acb08527da8b93": {
+      "fuente_id": "bde_patron_oro",
+      "documento_id": 540390737340477313,
+      "pagina_permiso": 3,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "1a0726863eb385bf81b28455f96b6cb5ea46637409ba42be26e7fe07f62775dd": {
+      "fuente_id": "bde_ipc_historico",
+      "documento_id": 801571897741408809,
+      "pagina_permiso": 3,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "696bbe9880f28e72aa7ca4aa5b6913ff8d66561708c6a81e20e998d95ffe8067": {
+      "fuente_id": "bde_gran_banca",
+      "documento_id": 1376675183173726944,
+      "pagina_permiso": 3,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "7ce14cb6f3e76bca9cea1507bf48ba36de9933583586cfd090b0d145b3520dca": {
+      "fuente_id": "bde_ley1921",
+      "documento_id": 2234654695187019761,
+      "pagina_permiso": 4,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "bdf1200f0b06d730e4bf9a797f45e42e13e87bb94030de111c069e1764bf59cd": {
+      "fuente_id": "ilo_salarios_2024",
+      "documento_id": 2414363200145064202,
+      "pagina_permiso": 3,
+      "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "7240487d9f5b53b58f39ff17caab01845e88ffa70ebbade88f27308c69f9a358": {
+      "fuente_id": "bis_anual_2020",
+      "documento_id": 3653258976717370700,
+      "pagina_permiso": 2,
+      "condicion": "Extractos limitados reproducibles/traducibles con atribución; no obra completa.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "865d5853fc0c03310d26cf8b9913c0527526283ebbf68131ebef8bb71ecbe767": {
+      "fuente_id": "wb_china_pobreza",
+      "documento_id": 3672081432899157188,
+      "pagina_permiso": 6,
+      "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa": {
+      "fuente_id": "bde_crisis_cambiarias",
+      "documento_id": 4418234028195495423,
+      "pagina_permiso": 4,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "1928b03f838b0c9bb96913e096ea35c57940947403cabd0fadabd79d7404325c": {
+      "fuente_id": "bde_anual_2009",
+      "documento_id": 4428163852955364204,
+      "pagina_permiso": 4,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "7828e19e35dca7b8cab578fb6c205b19bc1d30f4636f094cafa587fa5b9eef99": {
+      "fuente_id": "bde_anual_2017",
+      "documento_id": 4452624611816006863,
+      "pagina_permiso": 4,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "9fee295105027dddb0ec1720ab0b80695c2028c86525d8ef73506de2c17f8c58": {
+      "fuente_id": "adb_ado_2025",
+      "documento_id": 5146384178819750955,
+      "pagina_permiso": 4,
+      "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "f96bf216b97f1e189a5fe7d9e1f90d8fc29f4ecb23aecda0531979d2347d3b6d": {
+      "fuente_id": "bde_dinero1883",
+      "documento_id": 5229398016455480936,
+      "pagina_permiso": 3,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "2fd9a057cc881e7183fa55c17a337d0ee4dbd866774f9ef2146d6fe9d1071cb0": {
+      "fuente_id": "bde_anual_2005",
+      "documento_id": 5314613563406751071,
+      "pagina_permiso": 3,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "84f8e49b0252ba175ba91980e27bb2c53be890aba6db71fa4299b4c59075ac07": {
+      "fuente_id": "bde_anual_2007",
+      "documento_id": 5815855435062593398,
+      "pagina_permiso": 4,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "aca94cf21fc86437f28066bcc0e92bf73e9c49aac8ae577a4297a6e0ce3e25fe": {
+      "fuente_id": "adb_ado_2015",
+      "documento_id": 6840608913262413937,
+      "pagina_permiso": 3,
+      "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "26b979eb197c903798b65d085ee5541c8e346d552d932c3c138a0c3d5950629f": {
+      "fuente_id": "wb_gep_2026",
+      "documento_id": 6892292357331842614,
+      "pagina_permiso": 6,
+      "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "92a6d8246af2f432504d6b232298c57dbeb532f656ebebaaea800a0ed18b3dae": {
+      "fuente_id": "bde_anual_2010",
+      "documento_id": 7932408939302947320,
+      "pagina_permiso": 4,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "0a7c5d8678be3018d25258bd14b94c4522c355ae859a481cd7cc9fec3dc4efd7": {
+      "fuente_id": "wb_wdr_2020",
+      "documento_id": 8057164543992120504,
+      "pagina_permiso": 4,
+      "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "617df3b96400ba65983821fed34445a6679289e4341832663ab1c401b65ed474": {
+      "fuente_id": "bde_anual_2008",
+      "documento_id": 8277231465509911026,
+      "pagina_permiso": 4,
+      "condicion": "Reproducción docente/no lucrativa con cita de la fuente; proyecto académico local.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "d9546eb17d22bb345cf5d10d538b7bb381cc236c9b6e5e446810b239868c3ba7": {
+      "fuente_id": "bis_anual_2022",
+      "documento_id": 8848427840541628783,
+      "pagina_permiso": 2,
+      "condicion": "Extractos limitados reproducibles/traducibles con atribución; no obra completa.",
+      "max_caracteres_por_consulta": 1800
+    },
+    "5b0c543a99554abae5e17b4d07ab248bb21b3d99e35bccc8835abfdf1212a6bc": {
+      "fuente_id": "adb_ado_2026",
+      "documento_id": 8902555539373944858,
+      "pagina_permiso": 4,
+      "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
+      "max_caracteres_por_consulta": 1800
+    }
+  },
+  "exclusiones_destacadas": {
+    "Federal Reserve History": "Transmisión requiere autorización según términos.",
+    "GMD": "Términos propios prohíben redistribuir; usar cifras y cálculos únicamente en equipo local.",
+    "HFS": "Condiciones específicas de bases de datos; no transmitir al proveedor remoto.",
+    "CEPAL": "No presumir licencia abierta; comprobar cada documento."
+  }
+}

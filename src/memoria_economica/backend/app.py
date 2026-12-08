@@ -1,40 +1,102 @@
-"""Aplicación FastAPI mínima, sin credenciales, corpus ni inicialización del RAG."""
+"""API local del RAG. Sin carga de claves/modelos durante el import."""
+from contextlib import asynccontextmanager
+from uuid import UUID
 
-from typing import Literal
-
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
+from memoria_economica.rag.motor.esquemas import PreguntaAPI, Respuesta
+from memoria_economica.rag.motor.servicio import ServicioRAG, ServicioOcupado, ServicioNoDisponible
 
 
 class EstadoServicio(BaseModel):
-    """Contrato público de salud; no contiene configuración privada."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    estado: Literal["ok"]
-    servicio: Literal["memoria-economica"]
-    rag_disponible: Literal[False]
+    model_config=ConfigDict(extra='forbid')
+    estado: str
+    servicio: str
+    rag_disponible: bool
 
 
-def crear_app() -> FastAPI:
-    """Construye una API mínima sin leer .env ni conectar con servicios externos."""
-    aplicacion = FastAPI(
-        title="La memoria económica",
-        description="Backend inicial. Solo está implementada la comprobación de salud.",
-        version="0.1.0",
-        docs_url=None,
-        redoc_url=None,
-        openapi_url="/api/openapi.json",
-    )
+def crear_app(servicio=None) -> FastAPI:
+    servicio=servicio or ServicioRAG()
 
-    @aplicacion.get("/api/salud", response_model=EstadoServicio, tags=["sistema"])
-    def salud() -> EstadoServicio:
-        """Informa de que el servicio HTTP funciona; no certifica un RAG operativo."""
-        return EstadoServicio(
-            estado="ok", servicio="memoria-economica", rag_disponible=False,
-        )
+    @asynccontextmanager
+    async def ciclo(app):
+        yield
+        servicio.cerrar()
+
+    aplicacion=FastAPI(title='La memoria económica',description='RAG local con evidencia verificable. Abra una conversación antes de preguntar; la preparación inicial carga los recursos una sola vez.',
+        version='0.2.0',docs_url=None,redoc_url=None,openapi_url='/api/openapi.json',lifespan=ciclo)
+    aplicacion.state.servicio=servicio
+
+    @aplicacion.middleware('http')
+    async def acceso_local(request:Request, call_next):
+        host=request.url.hostname
+        origen=request.headers.get('origin')
+        cliente=request.client.host if request.client else ''
+        if host not in ('127.0.0.1','localhost','::1','testserver') or cliente not in ('127.0.0.1','::1','testclient'):
+            return JSONResponse({'detail':'Servicio disponible únicamente en el equipo local.'},status_code=403)
+        if origen:
+            esperado=f'{request.url.scheme}://{request.headers.get("host","")}'
+            if origen!=esperado:
+                return JSONResponse({'detail':'Origen no autorizado.'},status_code=403)
+        if request.headers.get('transfer-encoding'):
+            return JSONResponse({'detail':'Se requiere Content-Length; no se aceptan cuerpos chunked.'},status_code=411)
+        longitud=request.headers.get('content-length','0')
+        if not longitud.isdigit() or int(longitud)>12000:
+            return JSONResponse({'detail':'Cuerpo demasiado grande.'},status_code=413)
+        return await call_next(request)
+
+    @aplicacion.exception_handler(ServicioOcupado)
+    async def ocupado(request,error):return JSONResponse({'detail':'Motor ocupado; reintente más tarde.'},status_code=429,headers={'Retry-After':'5'})
+
+    @aplicacion.exception_handler(ServicioNoDisponible)
+    async def no_disponible(request,error):return JSONResponse({'detail':'Motor no disponible. Compruebe los recursos locales y la configuración sin compartir secretos.'},status_code=503)
+
+    def ejecutar(metodo,*args):
+        try:return servicio.ejecutar(metodo,*args)
+        except KeyError:raise HTTPException(404,'Recurso inexistente en esta conversación') from None
+        except ValueError:raise HTTPException(409,'Solicitud incompatible con el estado o identificador reutilizado') from None
+
+    @aplicacion.get('/api/salud',response_model=EstadoServicio,tags=['sistema'])
+    def salud():return EstadoServicio(estado='ok',servicio='memoria-economica',rag_disponible=servicio.preparado)
+
+    @aplicacion.get('/api/estado',tags=['sistema'])
+    def estado():return {'preparado':servicio.preparado,'error':servicio.error,'ambito':'solo equipo local','preparacion':'POST /api/preparar o crear conversación; carga única por proceso'}
+
+    @aplicacion.post('/api/preparar',tags=['sistema'])
+    def preparar():return ejecutar('preparar')
+
+    @aplicacion.get('/api/recursos',tags=['sistema'])
+    def recursos():return ejecutar('estado')
+
+    @aplicacion.post('/api/conversaciones',status_code=201,tags=['conversaciones'])
+    def nueva():return ejecutar('conversaciones.nueva')
+
+    @aplicacion.get('/api/conversaciones/{cid}',tags=['conversaciones'])
+    def historial(cid:UUID):return {'turnos':ejecutar('conversaciones.historial',str(cid))}
+
+    @aplicacion.delete('/api/conversaciones/{cid}',tags=['conversaciones'])
+    def borrar(cid:UUID):
+        ejecutar('conversaciones.borrar',str(cid));return {'eliminada':True}
+
+    @aplicacion.post('/api/preguntas',response_model=Respuesta,tags=['consultas'])
+    def preguntar(entrada:PreguntaAPI):return ejecutar('preguntar',str(entrada.conversacion_id),str(entrada.solicitud_id),entrada.pregunta)
+
+    def consulta(cid,qid):return ejecutar('conversaciones.recuperar',str(cid),str(qid))
+
+    @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}',response_model=Respuesta,tags=['consultas'])
+    def resultado(cid:UUID,qid:UUID):return consulta(cid,qid)
+
+    @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}/referencias',tags=['consultas'])
+    def referencias(cid:UUID,qid:UUID):return {'referencias':consulta(cid,qid).referencias}
+
+    @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}/tablas',tags=['consultas'])
+    def tablas(cid:UUID,qid:UUID):return {'tablas':consulta(cid,qid).tablas}
+
+    @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}/graficos',tags=['consultas'])
+    def graficos(cid:UUID,qid:UUID):return {'graficos':consulta(cid,qid).graficos}
 
     return aplicacion
 
 
-app = crear_app()
+app=crear_app()

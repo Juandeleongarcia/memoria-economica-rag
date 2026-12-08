@@ -1,0 +1,90 @@
+"""Catálogo superpuesto: no reescribe indicadores, unidades ni observaciones."""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from ..ingesta.adquisicion import RAIZ
+from ..almacenamiento.tipos import normalizar_nombre
+from ..almacenamiento.consultas import EvidenciaInsuficiente, SeleccionAmbigua
+
+
+class Catalogo:
+    def __init__(self, consultas):
+        self.consultas = consultas
+        self.db = consultas._db
+        self.conceptos = json.loads((RAIZ/'config/conceptos_motor.json').read_text(encoding='utf-8'))['conceptos']
+        self.alias = {}
+        for clave, concepto in self.conceptos.items():
+            for alias in [clave, concepto['nombre'], *concepto['alias']]:
+                self.alias.setdefault(normalizar_nombre(alias), set()).add(clave)
+        self.nativos = [dict(r) for r in self.db.execute('SELECT fuente_id,codigo_original,nombre_original,indicador_id FROM codigos_indicadores')]
+        # FTS en RAM solo sobre metadatos: no duplica datos, textos ni vectores.
+        self.fts = sqlite3.connect(':memory:')
+        self.fts.execute("CREATE VIRTUAL TABLE catalogo USING fts5(texto, tokenize='unicode61 remove_diacritics 2')")
+        self.fts.executemany('INSERT INTO catalogo(rowid,texto) VALUES (?,?)',
+            ((i+1, ' '.join((r['codigo_original'], r['nombre_original'], r['fuente_id']))) for i,r in enumerate(self.nativos)))
+        self.ids = {r[0] for r in self.db.execute('SELECT indicador_id FROM indicadores')}
+        self.fuentes = {r['fuente_id']: dict(r) for r in self.db.execute('SELECT fuente_id,nombre,institucion FROM fuentes')}
+
+    def cerrar(self):
+        self.fts.close()
+
+    def buscar(self, texto, limite=8):
+        palabras = [p for p in re.findall(r'\w+', texto) if len(p)>2][:18]
+        if not palabras:
+            return []
+        query = ' OR '.join('"'+p.replace('"','""')+'"' for p in palabras)
+        return [self.nativos[r[0]-1] for r in self.fts.execute('SELECT rowid FROM catalogo WHERE catalogo MATCH ? ORDER BY bm25(catalogo) LIMIT ?', (query, limite))]
+
+    def resolver(self, texto):
+        if texto in self.ids:
+            return [texto], 'Identidad nativa o equivalencia ya revisada en SQLite.'
+        opciones = self.alias.get(normalizar_nombre(texto), set())
+        if len(opciones)>1:
+            raise SeleccionAmbigua('Concepto ambiguo: '+', '.join(sorted(opciones)))
+        if opciones:
+            c = self.conceptos[next(iter(opciones))]
+            ids = {x for x in c.get('identidades', []) if x in self.ids}
+            reglas = {tuple(x) for x in c['codigos']}
+            ids.update(r['indicador_id'] for r in self.nativos if (r['fuente_id'],r['codigo_original']) in reglas)
+            if ids:
+                return sorted(ids), c['justificacion']
+        # Una descripción exacta es utilizable sin inventar equivalencias.
+        exactos = {r['indicador_id'] for r in self.nativos if normalizar_nombre(r['nombre_original'])==normalizar_nombre(texto) or r['codigo_original']==texto}
+        if len(exactos)==1:
+            return sorted(exactos), 'Descripción/código original exacto; sin equivalencia adicional.'
+        candidatos = self.buscar(texto, 4)
+        if candidatos:
+            raise SeleccionAmbigua('Seleccione una definición nativa: '+json.dumps(candidatos,ensure_ascii=False))
+        raise EvidenciaInsuficiente('No se encuentra el indicador en el catálogo local')
+
+    def fuentes_resueltas(self, textos):
+        if not textos:
+            return []
+        grupos = {'banco mundial': 'wb_', 'world bank': 'wb_', 'maddison': 'mpd_', 'mpd': 'mpd_',
+                  'fred':'fred_', 'ine':'ine_', 'gmd':'gmd_', 'fmi':'imf_', 'imf':'imf_', 'weo':'imf_', 'jst':'jst_', 'banco de espana':'bde_'}
+        resultado = set()
+        for texto in textos:
+            if texto in self.fuentes:
+                resultado.add(texto)
+                continue
+            prefijo = grupos.get(normalizar_nombre(texto))
+            coincidencias = {k for k,v in self.fuentes.items() if (prefijo and k.startswith(prefijo)) or normalizar_nombre(texto)==normalizar_nombre(v['nombre'])}
+            if not coincidencias:
+                raise EvidenciaInsuficiente('Fuente solicitada no identificada en el corpus local')
+            resultado.update(coincidencias)
+        return sorted(resultado)
+
+    def contexto(self, pregunta):
+        # Catálogo conciso. Las identidades nativas adicionales se buscan sin lista fija.
+        resumen = '; '.join(k+': '+','.join(v['alias'][:2]) for k,v in self.conceptos.items())
+        return {'conceptos': resumen, 'candidatos_nativos': self.buscar(pregunta)}
+
+    def cobertura(self):
+        ids = set()
+        for clave in self.conceptos:
+            try: ids.update(self.resolver(clave)[0])
+            except (EvidenciaInsuficiente, SeleccionAmbigua): pass
+        return {'conceptos':len(self.conceptos), 'alias':len(self.alias), 'identidades_mapeadas':len(ids),
+                'identidades_buscables':len(self.ids), 'codigos_buscables':len(self.nativos)}

@@ -1,0 +1,47 @@
+"""Chat provisional: /nueva, /fuentes, /salir. No guarda exportaciones públicas."""
+import argparse
+import json
+import sys
+from uuid import uuid4
+from memoria_economica.rag.motor.servicio import ServicioRAG, ServicioNoDisponible
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pregunta',help='Consulta única; omitir para chat interactivo')
+    parser.add_argument('--json',action='store_true',help='Respuesta completa para inspección local')
+    args=parser.parse_args()
+    servicio=ServicioRAG();ultima=None
+    try:
+        print('Preparando recursos locales una vez por proceso…',file=sys.stderr)
+        cid=servicio.ejecutar('conversaciones.nueva')['conversacion_id']
+        print('Conversación: '+cid,file=sys.stderr)
+        while True:
+            try:pregunta=args.pregunta if args.pregunta else input('Tú> ').strip()
+            except (EOFError,KeyboardInterrupt):break
+            if not pregunta:continue
+            if pregunta=='/salir':break
+            if pregunta=='/nueva':
+                cid=servicio.ejecutar('conversaciones.nueva')['conversacion_id'];ultima=None
+                print('Conversación nueva: '+cid);continue
+            if pregunta=='/fuentes':
+                print(json.dumps(ultima.referencias if ultima else [],ensure_ascii=False,indent=2));continue
+            ultima=servicio.ejecutar('preguntar',cid,str(uuid4()),pregunta)
+            if args.json:print(ultima.model_dump_json(indent=2))
+            else:
+                print(f'\n[{ultima.estado}] {ultima.respuesta}')
+                for ref in ultima.referencias:
+                    b=ref.get('referencia',ref)
+                    print(f'  [{ref["evidencia_id"]}] '+str(b.get('titulo',b.get('fuente_nombre',b.get('fuente_id'))))+' — '+str(b.get('url_original','')))
+                if ultima.limitaciones:print('Limitaciones: '+'; '.join(ultima.limitaciones))
+                print('Métricas: '+json.dumps({k:v for k,v in ultima.metricas.items() if k in ('tokens_total','numero_llamadas','total_segundos')},ensure_ascii=False))
+            if args.pregunta:break
+    except ServicioNoDisponible:
+        print('Motor no disponible. Ejecute las comprobaciones de recursos y configuración sin compartir claves.',file=sys.stderr)
+        return 1
+    finally:servicio.cerrar()
+    return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

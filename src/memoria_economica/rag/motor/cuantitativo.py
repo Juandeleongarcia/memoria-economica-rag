@@ -1,0 +1,151 @@
+"""Selección explícita, aritmética Decimal y salidas gráficas sin cifras inventadas."""
+from __future__ import annotations
+
+import json
+from ..almacenamiento.consultas import EvidenciaInsuficiente, SeleccionAmbigua
+from ..almacenamiento.calculos import (variacion, resumen, referencia, compatibles,
+                                      periodos_ausentes, capitalizar_tasas)
+
+FORMULAS = {
+    'absoluta': 'b - a', 'porcentual': '(b / a - 1) × 100',
+    'crecimiento': '(b / a - 1) × 100', 'acumulado': '(b / a - 1) × 100',
+    'puntos_porcentuales': 'b - a (niveles expresados en %)',
+    'cagr': '((b / a) ** (1 / años) - 1) × 100',
+}
+
+
+def segura_observacion(o):
+    """Lista positiva de campos públicos: nunca devuelve rutas locales."""
+    return {**referencia(o), 'periodo_inicio':o['periodo_inicio'], 'periodo_fin':o['periodo_fin'],
+            'fuente_nombre':o['fuente_nombre'], 'indicador_id':o['indicador_id'],
+            'metodologia':o['metodologia'], 'magnitud':o['magnitud']}
+
+
+def _opcion(s):
+    return {k:s[k] for k in ('serie_id','fuente_id','codigo_original','territorio_id','unidad','frecuencia','ajuste_estacional','dimensiones_json')}
+
+
+class Cuantitativo:
+    def __init__(self, consultas, catalogo):
+        self.q = consultas
+        self.catalogo = catalogo
+
+    def seleccionar(self, territorio, indicador, plan):
+        ids, justificacion = self.catalogo.resolver(indicador)
+        fuentes = self.catalogo.fuentes_resueltas(plan.fuentes)
+        opciones = []
+        for identidad in ids:
+            opciones.extend(self.q.fuentes_disponibles(territorio, identidad, frecuencia=plan.frecuencia))
+        if fuentes:
+            opciones = [s for s in opciones if s['fuente_id'] in fuentes]
+        if not opciones:
+            raise EvidenciaInsuficiente('No hay serie para el territorio, concepto y filtros solicitados')
+        politica = justificacion
+        # Decisiones por familias, publicadas y conservadoras. No se concatenan fuentes.
+        if len(opciones)>1 and not fuentes:
+            preferencias = []
+            if ids == ['pib_pc_real']:
+                preferencias = ['mpd_2023']  # fuente real se descubre por prefijo abajo
+                mpd = [s for s in opciones if s['fuente_id'].startswith('mpd_')]
+                if mpd:
+                    opciones = mpd
+                    politica += ' Se prioriza Maddison para PIB real por habitante histórico; PPA y año base de su edición, sin empalmes.'
+            elif any(s['fuente_id'].startswith('wb_') for s in opciones):
+                wb = [s for s in opciones if s['fuente_id'].startswith('wb_')]
+                # Solo si una definición WB, no escoger arbitrariamente entre umbrales/sectores.
+                if len({s['codigo_original'] for s in wb})==1:
+                    opciones = wb
+                    politica += ' Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.'
+        if len(opciones)>1 and all(s['fuente_id']=='ine_paro' for s in opciones):
+            totales = [s for s in opciones if all(json.loads(s['dimensiones_json']).get(k)==v for k,v in {'Sexo':'Ambos sexos','Edad':'Total'}.items())]
+            if totales:
+                opciones = totales
+                politica += ' EPA: ambos sexos y edad total; no se promedian subgrupos.'
+        if len(opciones)!=1:
+            raise SeleccionAmbigua('Existen definiciones/unidades/frecuencias diferentes; especifique una fuente o código. Opciones: '+json.dumps([_opcion(s) for s in opciones[:8]],ensure_ascii=False))
+        return opciones[0], politica
+
+    def ejecutar(self, plan):
+        if not plan.territorios or not plan.indicadores:
+            raise SeleccionAmbigua('Indique territorio e indicador económico con su definición.')
+        if not plan.desde or not plan.hasta:
+            raise SeleccionAmbigua('Indique un año o intervalo concreto; no se presupone que el último dato sea actual.')
+        if plan.desde > plan.hasta:
+            raise SeleccionAmbigua('El intervalo temporal está invertido.')
+        salida = {'observaciones':[], 'calculos':[], 'tablas':[], 'graficos':[], 'limitaciones':[], 'texto':[], 'faltantes':[]}
+        grupos = []
+        for indicador in plan.indicadores:
+            actuales = []
+            for territorio in plan.territorios:
+                try:
+                    seleccion, politica = self.seleccionar(territorio, indicador, plan)
+                    datos = self.q.serie(seleccion['serie_id'], plan.desde, plan.hasta, plan.incluir_previsiones)
+                    if not datos:
+                        raise EvidenciaInsuficiente('Sin datos en el intervalo solicitado (previsiones excluidas por defecto)')
+                    if len(datos)>600:
+                        raise SeleccionAmbigua('Más de 600 puntos por serie: reduzca el intervalo o especifique una frecuencia adecuada; no se agregan ni truncan datos.')
+                    salida['limitaciones'].append(politica)
+                    presentes = [o for o in datos if o['valor_decimal'] is not None]
+                    if not presentes:
+                        raise EvidenciaInsuficiente('No hay valores numéricos disponibles')
+                    if seleccion['frecuencia'] in ('A','Q','M'):
+                        ausentes = periodos_ausentes(datos, plan.desde, plan.hasta, seleccion['frecuencia'])
+                        if ausentes:
+                            salida['faltantes'].append(f'{territorio}, {indicador}: periodos ausentes '+', '.join(ausentes[:40])+(' …' if len(ausentes)>40 else ''))
+                    estados = sorted({o['estado'] for o in presentes})
+                    salida['limitaciones'].append(f'{territorio}: estados originales {", ".join(estados)}. «no_clasificado» no acredita dato observado.')
+                    filas = []
+                    for o in presentes:
+                        public = segura_observacion(o)
+                        public['evidencia_id'] = 'O'+str(o['observacion_id'])
+                        salida['observaciones'].append(public)
+                        filas.append({'evidencia_id':public['evidencia_id'], 'fecha':o['periodo_inicio'], 'periodo':o['periodo_original'], 'valor':o['valor_decimal'], 'valor_original':o['valor_original'], 'unidad':o['unidad'], 'estado':o['estado'], 'fuente_id':o['fuente_id']})
+                    etiqueta = f'{territorio} — {indicador} — {seleccion["fuente_id"]}'
+                    tabla = {'etiqueta':etiqueta, 'serie_id':seleccion['serie_id'], 'columnas':['periodo','valor','unidad','estado','fuente_id'], 'filas':filas,
+                             'unidad':seleccion['unidad'], 'frecuencia':seleccion['frecuencia'], 'seleccion':_opcion(seleccion)}
+                    salida['tablas'].append(tabla)
+                    salida['graficos'].append({'tipo':'barras' if plan.desde==plan.hasta else 'linea', 'etiqueta':etiqueta, 'unidad':seleccion['unidad'], 'puntos':filas, 'conectar_huecos':False, 'interpolacion':False})
+                    actuales.append(presentes)
+                    if plan.operacion in FORMULAS:
+                        if plan.operacion=='acumulado' and presentes[0]['indicador_id'] in ('pib_crecimiento','inflacion'):
+                            if salida['faltantes']:
+                                raise EvidenciaInsuficiente('No se capitalizan tasas con periodos ausentes')
+                            calculo = capitalizar_tasas(presentes)
+                            calculo['formula'] = '(producto(1 + tasa_anual / 100) - 1) × 100'
+                        else:
+                            # Requerir extremos EXACTOS: no sustituir por el primer/último dato disponible.
+                            a = self.q.punto(seleccion['serie_id'], plan.desde, plan.incluir_previsiones)
+                            b = self.q.punto(seleccion['serie_id'], plan.hasta, plan.incluir_previsiones)
+                            calculo = variacion(a,b,plan.operacion)
+                            calculo['formula'] = FORMULAS[plan.operacion]
+                        calculo.update(evidencia_id='C'+str(len(salida['calculos'])+1), etiqueta=etiqueta)
+                        salida['calculos'].append(calculo)
+                    elif plan.operacion in ('media','minimo','maximo'):
+                        calculo = resumen(presentes)
+                        calculo.update(operacion=plan.operacion, evidencia_id='C'+str(len(salida['calculos'])+1), etiqueta=etiqueta,
+                                       formula='suma(x) / n' if plan.operacion=='media' else plan.operacion+'(x)')
+                        calculo['resultado_decimal'] = calculo['media_decimal'] if plan.operacion=='media' else calculo[plan.operacion]['valor_decimal']
+                        salida['calculos'].append(calculo)
+                    # Valores renderizados por código, nunca por el LLM.
+                    if len(filas)<=4:
+                        salida['texto'].extend(f'{territorio}, {indicador}, {r["periodo"]}: {r["valor"]} {r["unidad"]} [{r["evidencia_id"]}].' for r in filas)
+                    else:
+                        salida['texto'].append(f'{etiqueta}: {len(filas)} observaciones; {filas[0]["periodo"]}–{filas[-1]["periodo"]}. Consulte la tabla con valores originales y referencias.')
+                except EvidenciaInsuficiente as e:
+                    salida['faltantes'].append(f'{territorio}, {indicador}: {e.detalle}')
+            grupos.append(actuales)
+        if plan.operacion=='comparar':
+            for grupo in grupos:
+                if len(grupo)>1:
+                    # Comprueba por periodo común sin mezclar ediciones/metodologías.
+                    mapa = [{o['periodo_original']:o for o in g} for g in grupo]
+                    comunes = set.intersection(*(set(m) for m in mapa))
+                    if not comunes:
+                        raise EvidenciaInsuficiente('No hay periodos comunes para comparar')
+                    for p in comunes:
+                        for m in mapa[1:]: compatibles(mapa[0][p],m[p],entre_territorios=True)
+        for c in salida['calculos']:
+            salida['texto'].append(f'{c["etiqueta"]}: {c["operacion"]} = {c["resultado_decimal"]} {c["unidad"]} [{c["evidencia_id"]}]. Fórmula: {c["formula"]}.')
+        if not salida['observaciones']:
+            raise EvidenciaInsuficiente('; '.join(salida['faltantes']))
+        return salida

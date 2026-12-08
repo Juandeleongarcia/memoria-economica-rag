@@ -1,5 +1,5 @@
 # Configuración pública de arquitectura. No guardar credenciales en este archivo.
-# Declarativa: el endpoint de salud no carga este fichero ni implementa el RAG.
+# El endpoint de salud no carga credenciales ni modelos; /api/preparar inicia el motor.
 [web]
 frontend = "html-css-javascript"
 backend = "fastapi"
@@ -22,5 +22,5 @@ dispositivo = "cpu"
 descarga_autorizada = false
 
 [almacenamiento]
-sqlite = "data/processed/economia.sqlite3"
-faiss = "indexes/corpus.faiss"
+sqlite = "data/processed/memoria_economica.sqlite3"
+faiss = "indexes/e5/activo.json"
