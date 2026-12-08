@@ -23,6 +23,7 @@ class Conversaciones:
         CREATE INDEX IF NOT EXISTS turnos_conversacion ON turnos(conversacion_id,creado);
         CREATE TABLE IF NOT EXISTS eventos(evento_id INTEGER PRIMARY KEY,conversacion_id TEXT NOT NULL REFERENCES conversaciones(id) ON DELETE CASCADE,
           solicitud_id TEXT NOT NULL,estado TEXT NOT NULL,metricas TEXT NOT NULL,creado REAL NOT NULL);
+        CREATE TABLE IF NOT EXISTS papelera(conversacion_id TEXT PRIMARY KEY REFERENCES conversaciones(id) ON DELETE CASCADE,eliminada REAL NOT NULL);
         ''')
         self.purgar()
 
@@ -31,6 +32,7 @@ class Conversaciones:
     def purgar(self):
         # Política documentada: siete días y cien conversaciones, veinte turnos cada una.
         self.db.execute('DELETE FROM conversaciones WHERE actualizada<?',(time.time()-7*86400,))
+        self.db.execute('DELETE FROM conversaciones WHERE id IN (SELECT conversacion_id FROM papelera WHERE eliminada<?)',(time.time()-86400,))
         self.db.execute('DELETE FROM conversaciones WHERE id IN (SELECT id FROM conversaciones ORDER BY actualizada DESC LIMIT -1 OFFSET 100)')
         self.db.commit()
 
@@ -41,11 +43,25 @@ class Conversaciones:
         return {'conversacion_id':identificador}
 
     def existe(self, cid):
-        return self.db.execute('SELECT 1 FROM conversaciones WHERE id=?',(cid,)).fetchone() is not None
+        return self.db.execute('SELECT 1 FROM conversaciones WHERE id=? AND id NOT IN (SELECT conversacion_id FROM papelera)',(cid,)).fetchone() is not None
 
     def borrar(self,cid):
         if not self.existe(cid):raise KeyError('Conversación inexistente')
-        self.db.execute('DELETE FROM conversaciones WHERE id=?',(cid,));self.db.commit()
+        self.db.execute('INSERT INTO papelera VALUES(?,?)',(cid,time.time()));self.db.commit()
+
+    def listar(self,papelera=False):
+        self.purgar()
+        filas=self.db.execute('''SELECT c.id,c.creada,c.actualizada,
+          (SELECT pregunta FROM turnos t WHERE t.conversacion_id=c.id ORDER BY creado LIMIT 1) AS titulo,
+          (SELECT count(*) FROM turnos t WHERE t.conversacion_id=c.id) AS turnos
+          FROM conversaciones c WHERE (? AND c.id IN (SELECT conversacion_id FROM papelera)) OR (NOT ? AND c.id NOT IN (SELECT conversacion_id FROM papelera)) ORDER BY c.actualizada DESC LIMIT 100''',(int(papelera),int(papelera)))
+        return [{'conversacion_id':r[0],'creada':r[1],'actualizada':r[2],'titulo':(r[3] or 'Nueva conversación')[:90],'turnos':r[4]} for r in filas]
+
+    def restaurar(self,cid):
+        r=self.db.execute('SELECT eliminada FROM papelera WHERE conversacion_id=?',(cid,)).fetchone()
+        if not r or r[0]<time.time()-86400:raise KeyError('Conversación no recuperable')
+        self.db.execute('DELETE FROM papelera WHERE conversacion_id=?',(cid,));self.db.commit()
+        return {'restaurada':True}
 
     def historial(self,cid):
         if not self.existe(cid):raise KeyError('Conversación inexistente')
@@ -79,6 +95,7 @@ class Conversaciones:
         self.db.commit()
 
     def recuperar(self,cid,qid):
+        if not self.existe(cid):raise KeyError('Conversación inexistente')
         r=self.db.execute('SELECT respuesta FROM turnos WHERE conversacion_id=? AND consulta_id=?',(cid,qid)).fetchone()
         if not r:raise KeyError('Consulta inexistente en esta conversación')
         return Respuesta.model_validate_json(r[0])

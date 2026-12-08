@@ -44,11 +44,11 @@ class Contexto:
                 tarjeta.update(tipo='extracto_literal_privado',texto=t,fragmento_id=c['fragmento_id'],offset_extracto_inicio=a,offset_extracto_fin=b)
         return tarjeta
 
-    def buscar_local(self,consulta):
+    def buscar_local(self,consulta,filtros=None):
         """Búsqueda literal/bibliográfica sin interpretación ni generación de LLM."""
         self.politica.recargar()
         excluidos=tuple(d['documento_id'] for d in self.politica.documentos.values() if not d['recuperacion_textual'])
-        r=self.recuperador.buscar(consulta,top_k=8,filtros=Filtros(documentos_excluidos=excluidos))
+        r=self.recuperador.buscar(consulta,top_k=8,filtros=filtros or Filtros(documentos_excluidos=excluidos))
         return {'resultados':[self.tarjeta_local(c,consulta) for c in r['resultados']],
             'llamadas_groq':0,'ambito':'Consulta privada local; no es una respuesta generada ni autoriza redistribuir contenido.'}
 

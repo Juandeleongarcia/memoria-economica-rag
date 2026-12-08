@@ -6,6 +6,10 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, ConfigDict, Field
+from typing import Literal
+from memoria_economica.rag.recuperacion.buscador import Filtros
+from .publicacion import publicar_respuesta
+from .web import registrar_web
 from memoria_economica.rag.motor.esquemas import PreguntaAPI, Respuesta
 from memoria_economica.rag.motor.servicio import ServicioRAG, ServicioOcupado, ServicioNoDisponible
 
@@ -20,6 +24,11 @@ class EstadoServicio(BaseModel):
 class BusquedaLocal(BaseModel):
     model_config=ConfigDict(extra='forbid')
     pregunta: str = Field(min_length=1,max_length=1600)
+    idioma: Literal['es','en']|None=None
+    territorio: str|None=Field(default=None,max_length=100)
+    fuente: str|None=Field(default=None,max_length=150)
+    desde: int|None=Field(default=None,ge=1900,le=2099)
+    hasta: int|None=Field(default=None,ge=1900,le=2099)
 
 
 def crear_app(servicio=None) -> FastAPI:
@@ -55,7 +64,13 @@ def crear_app(servicio=None) -> FastAPI:
         longitud=request.headers.get('content-length','0')
         if not longitud.isdigit() or int(longitud)>12000:
             return JSONResponse({'detail':'Cuerpo demasiado grande.'},status_code=413)
-        return await call_next(request)
+        respuesta=await call_next(request)
+        respuesta.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        respuesta.headers['X-Content-Type-Options']='nosniff'
+        respuesta.headers['Referrer-Policy']='no-referrer'
+        respuesta.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=()'
+        if request.url.path.startswith('/api/'):respuesta.headers['Cache-Control']='no-store'
+        return respuesta
 
     @aplicacion.exception_handler(ServicioOcupado)
     async def ocupado(request,error):return JSONResponse({'detail':'Motor ocupado; reintente más tarde.'},status_code=429,headers={'Retry-After':'5'})
@@ -91,12 +106,16 @@ def crear_app(servicio=None) -> FastAPI:
         ejecutar('conversaciones.borrar',str(cid));return {'eliminada':True}
 
     @aplicacion.post('/api/preguntas',response_model=Respuesta,tags=['consultas'])
-    def preguntar(entrada:PreguntaAPI):return ejecutar('preguntar',str(entrada.conversacion_id),str(entrada.solicitud_id),entrada.pregunta)
+    def preguntar(entrada:PreguntaAPI):return publicar_respuesta(ejecutar('preguntar',str(entrada.conversacion_id),str(entrada.solicitud_id),entrada.pregunta))
 
     @aplicacion.post('/api/busqueda-local',tags=['consultas'])
-    def busqueda_local(entrada:BusquedaLocal):return ejecutar('buscar_local',entrada.pregunta)
+    def busqueda_local(entrada:BusquedaLocal):
+        if entrada.desde and entrada.hasta and entrada.desde>entrada.hasta:raise HTTPException(422,'Intervalo invertido')
+        if not any((entrada.idioma,entrada.territorio,entrada.fuente,entrada.desde,entrada.hasta)):return ejecutar('buscar_local',entrada.pregunta)
+        filtros=Filtros(idiomas=(entrada.idioma,) if entrada.idioma else (),territorios=(entrada.territorio,) if entrada.territorio else (),fuentes=(entrada.fuente,) if entrada.fuente else (),desde=entrada.desde,hasta=entrada.hasta)
+        return ejecutar('buscar_local',entrada.pregunta,filtros)
 
-    def consulta(cid,qid):return ejecutar('conversaciones.recuperar',str(cid),str(qid))
+    def consulta(cid,qid):return publicar_respuesta(ejecutar('conversaciones.recuperar',str(cid),str(qid)))
 
     @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}',response_model=Respuesta,tags=['consultas'])
     def resultado(cid:UUID,qid:UUID):return consulta(cid,qid)
@@ -113,6 +132,7 @@ def crear_app(servicio=None) -> FastAPI:
     @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}/graficos',tags=['consultas'])
     def graficos(cid:UUID,qid:UUID):return {'graficos':consulta(cid,qid).graficos}
 
+    registrar_web(aplicacion,ejecutar,consulta)
     return aplicacion
 
 

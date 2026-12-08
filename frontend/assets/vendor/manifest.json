@@ -1,0 +1,22 @@
+{
+  "version": "4.3.1",
+  "licencia": "MIT",
+  "repositorio": "https://github.com/plotly/plotly.js",
+  "archivos": {
+    "plotly-basic.min.js": {
+      "url": "https://cdn.plot.ly/plotly-basic-4.3.1.min.js",
+      "bytes": 1193750,
+      "sha256": "ca71d82704e1e7fbc7cd0b8813845b048bbb0f56e4dae66188d2be2dc3f1f9aa"
+    },
+    "plotly-locale-es.js": {
+      "url": "https://raw.githubusercontent.com/plotly/plotly.js/v4.3.1/dist/plotly-locale-es.js",
+      "bytes": 3298,
+      "sha256": "9e6bd4d160fc5759322535efaaf21bdaa7a3472b3b7d2992200f7b63fc976c4c"
+    },
+    "LICENSE.plotly.txt": {
+      "url": "https://raw.githubusercontent.com/plotly/plotly.js/v4.3.1/LICENSE",
+      "bytes": 1086,
+      "sha256": "8c45d9eaf50c2f72dd9c7ab9ef440788ba58a3538484b5c51c1f17d5128752e7"
+    }
+  }
+}

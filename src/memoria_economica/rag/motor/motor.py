@@ -114,9 +114,9 @@ class MotorRAG:
     def cerrar(self):
         self.recuperador.close();self.q.__exit__();self.catalogo.cerrar();self.conversaciones.cerrar();self.cliente.cerrar()
 
-    def buscar_local(self,pregunta):
+    def buscar_local(self,pregunta,filtros=None):
         if not isinstance(pregunta,str) or not 1<=len(pregunta.strip())<=1600 or entrada_prohibida(pregunta):raise ValueError('Consulta local no válida')
-        return self.contexto.buscar_local(pregunta.strip())
+        return self.contexto.buscar_local(pregunta.strip(),filtros)
 
     def estado(self):
         return {'preparado':self.listo, 'modelo':'openai/gpt-oss-120b', 'recuperacion':'FAISS + FTS5 + RRF local',
