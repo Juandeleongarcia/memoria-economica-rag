@@ -20,7 +20,7 @@ class Plan(Estricto):
     hasta: str | None
     acontecimientos: list[str] = Field(max_length=3)
     fuentes: list[str] = Field(max_length=3)
-    operacion: Literal['ninguna', 'valor', 'serie', 'comparar', 'absoluta', 'porcentual', 'puntos_porcentuales', 'crecimiento', 'acumulado', 'cagr', 'media', 'maximo', 'minimo']
+    operacion: Literal['ninguna', 'disponibilidad', 'valor', 'serie', 'comparar', 'absoluta', 'porcentual', 'puntos_porcentuales', 'crecimiento', 'acumulado', 'cagr', 'media', 'maximo', 'minimo']
     frecuencia: Literal['A', 'Q', 'M', 'D', 'IRREGULAR'] | None
     incluir_previsiones: bool
     documentos: list[str] = Field(max_length=3)

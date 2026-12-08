@@ -94,6 +94,11 @@ incluido `no_clasificado`; no se convierte en observado. Se devuelven metodolog�
 escala, moneda, precios, base, PPA, edición, SHA del archivo y celda/fila/columna.
 No se devuelve la ruta local.
 
+La operación `disponibilidad` permite preguntar qué años existen sin inventar
+fechas de entrada. SQL calcula primer/último periodo y conteo de valores vigentes
+desde 1900, excluyendo nulos y previsiones por defecto. Se citan serie y extremos
+con ID de observación, edición y SHA; cobertura no significa continuidad.
+
 Las operaciones usan Decimal y protegen cero/negativos, frecuencia, ajuste,
 dimensiones, edición y definición. CAGR exige extremos positivos y A/Q/M. Los
 puntos porcentuales requieren niveles en %. El acumulado de tasas anuales se

@@ -1,6 +1,6 @@
 # Métricas reales del motor
 
-Fecha: 08/12/2026. **98 pruebas de regresión superadas** (66 anteriores y 32 nuevas).
+Fecha: 08/12/2026. **99 pruebas de regresión superadas** (66 anteriores y 33 nuevas).
 
 Muestra reconciliada de doce casos reales; mixta y ficticia fueron reverificadas después de corregir errores.
 Los textos y cifras detallados permanecen en outputs, excluido de Git.
@@ -34,6 +34,8 @@ Muestra pequeña e iterativa, no benchmark amplio. Tokens de estos casos, no tod
 La pregunta mixta de la tabla reutilizó etapas tras una pausa; el tiempo del último intento no representa el turno completo.
 Otra prueba mixta con fuentes separadas midió 64,3107 s incluyendo pausa y 6.874 tokens con el estimador inicial /3,3.
 Se ajustó la reserva a /3,8 con margen de salida y headers. La cuota remota puede seguir exigiendo pausas.
+Reprueba real tras el ajuste: **5.0941 s**, un intento, 6476 tokens y 3 llamadas; fuentes distintas para cifras y documentos verificadas.
+Consulta real adicional de disponibilidad temporal: 1.2021 s, 2304 tokens; cobertura consultada por SQL sin inventar fechas.
 
 Errores y correcciones: operación sin cálculo ausente en esquema (HTTP 400); atribución del régimen previo
 a una reforma (frases completas, anclas y revisión de sujeto/tiempo); mezcla de parte numérica/documental

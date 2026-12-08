@@ -17,6 +17,9 @@ from memoria_economica.rag.motor.cuotas import Presupuesto
 from memoria_economica.rag.motor.motor import entrada_prohibida,separar_partes,MotorRAG
 from memoria_economica.rag.motor.servicio import ServicioRAG
 from memoria_economica.rag.motor.catalogo import Catalogo
+from memoria_economica.rag.motor.cuantitativo import Cuantitativo
+from types import SimpleNamespace
+import sqlite3
 from memoria_economica.llm.errores import ErrorLimiteGroq,ErrorSolicitudGroq
 from memoria_economica.llm.cliente import ResultadoGroq
 
@@ -53,6 +56,24 @@ class TestContratosMotor(unittest.TestCase):
 
     def test_fechas_no_inventadas(self):
         self.assertIsNone(plan(desde=None).desde)
+
+    def test_disponibilidad_no_exige_inventar_fechas(self):
+        db=sqlite3.connect(':memory:');db.row_factory=sqlite3.Row
+        self.addCleanup(db.close)
+        db.executescript('''CREATE TABLE archivos(archivo_id INTEGER,sha256 TEXT);
+          CREATE TABLE observaciones_vigentes(observacion_id INTEGER,serie_id INTEGER,valor_decimal TEXT,periodo_inicio TEXT,periodo_fin TEXT,periodo_original TEXT,estado TEXT,edicion_id INTEGER,archivo_id INTEGER);
+          INSERT INTO archivos VALUES(1,'hash-ficticio');''')
+        for y,estado,valor in [(1899,'observado','1'),(1900,'observado','2'),(1901,'no_clasificado','3'),(1902,'ausente',None),(1903,'prevision','4')]:
+            db.execute('INSERT INTO observaciones_vigentes VALUES(?,1,?,?,?,?,?,1,1)',(y,valor,f'{y}-01-01',f'{y}-12-31',str(y),estado))
+        db.commit()
+        c=Cuantitativo(SimpleNamespace(_db=db),None)
+        c.seleccionar=lambda *a:({'serie_id':1,'territorio_id':'ESP','indicador_id':'pib_pc_real','fuente_id':'ficticia','fuente_nombre':'Fuente sintética','url_original':'https://example.org','codigo_original':'pc','unidad':'u','frecuencia':'A'},'selección sintética')
+        p=plan(operacion='disponibilidad',desde=None,hasta=None)
+        r=c.ejecutar(p)['observaciones'][0]
+        self.assertEqual(r['observaciones'],2);self.assertEqual(r['desde'],'1900-01-01');self.assertEqual(r['hasta'],'1901-12-31')
+        self.assertEqual(r['extremos'][-1]['estado'],'no_clasificado')
+        r=c.ejecutar(p.model_copy(update={'incluir_previsiones':True}))['observaciones'][0]
+        self.assertEqual(r['observaciones'],3);self.assertEqual(r['hasta'],'1903-12-31')
 
     def test_cita_y_numero_validos(self):
         v,r=validar(borrador(),[{'evidencia_id':'D1','texto':'Documento sintético. El índice pasó a 120 en 2008.'}])

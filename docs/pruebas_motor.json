@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-08",
-  "pruebas_regresion": 98,
+  "pruebas_regresion": 99,
   "casos": [
     {
       "caso": "dato",
@@ -122,6 +122,24 @@
   },
   "api_tokens": 2303,
   "api_ultimo_intento_segundos": 1.21,
+  "reprueba_presupuesto": {
+    "estado": "parcial",
+    "segundos_turno": 5.0941,
+    "intentos": 1,
+    "tokens": 6476,
+    "llamadas": 3,
+    "fuentes_numericas": [
+      "Maddison"
+    ],
+    "fuentes_documentales": [
+      "Banco de España"
+    ]
+  },
+  "disponibilidad": {
+    "estado": "suficiente",
+    "segundos": 1.2021,
+    "tokens": 2304
+  },
   "celdas_originales_contrastadas": 3,
   "limite": "Muestra pequeña e iterativa, no benchmark amplio. Tokens de estos casos, no todo el desarrollo ni errores HTTP sin usage. Duración del último intento excluye pausas; las etapas cacheadas conservan su usage original."
 }

@@ -1,6 +1,6 @@
 # Estado del motor RAG
 
-## 8 de diciembre de 2026 — cierre en validación
+## 8 de diciembre de 2026 — fase completada
 
 Punto de partida a0234e9. Puntos de control ea9850d y 3f9a69c sincronizados.
 Corpus, SQLite, E5 y FAISS conservados, sin nuevas fuentes ni modelos descargados.
@@ -10,7 +10,7 @@ Implementados: interpretación estructurada, catálogo (54 entradas, 192 alias,
 contexto híbrido con permisos por SHA, validación de afirmaciones/citas,
 conversación privada, caché de etapas, cuotas, API y chat de terminal.
 
-98 pruebas de regresión superadas (66 anteriores y 32 nuevas). Doce casos reales
+99 pruebas de regresión superadas (66 anteriores y 33 nuevas). Doce casos reales
 reconciliados: catorce llamadas/30.495 tokens; incluye historia, cifras, cálculo,
 mixta, seguimiento, gráfico, ambigüedad, ausencia, ficción, petición externa e
 inyección. Prueba HTTP real: una llamada/2.303 tokens; aislamiento, fuentes,
@@ -39,6 +39,12 @@ Resultados completos privados: outputs/motor_real_validado.json,
 reprueba_motor_real.json, mixta_fuentes_real.json, ajuste_presupuesto_real.json,
 api_rag_real.json y contraste_original_motor.json. No publicarlos automáticamente.
 
-Pendiente de esta fase: comprobaciones finales y último commit/push.
+La consulta de disponibilidad temporal también fue implementada y probada con
+Groq: metadatos de cobertura calculados localmente sin exigir fechas artificiales.
+Prueba SQL de exclusión de ausentes/previsiones y periodos anteriores a 1900.
+
+Fase de motor y API completada. Sin frontend definitivo ni batería extensa.
+Git: main en el remoto privado existente. Último hash verificable mediante git log;
+no se guarda aquí el hash del propio documento para evitar referencias circulares.
 Fases posteriores: frontend definitivo, evaluación conversacional amplia,
 revisión humana y ampliación justificada de equivalencias/permisos.

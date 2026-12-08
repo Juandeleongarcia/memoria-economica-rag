@@ -33,6 +33,7 @@ Usa conceptos del catálogo o códigos/descripciones nativos exactos. PIB sin no
 Pobreza sin umbral, salarios sin definición, déficit/deuda/gasto sin sector, interés sin clase: aclaración.
 Operacion = ninguna para histórica/fuera_ambito/ambigua sin cálculo; nunca inventes etiquetas de operación.
 Para un dato usa valor; evolución o gráfico serie; países comparar; variación porcentual porcentual;
+Para preguntar por años disponibles/cobertura temporal usa disponibilidad y permite desde/hasta=null.
 puntos porcentuales solo niveles en %; CAGR anual compuesto; acumulado en tasas anuales compone tasas.
 En preguntas mixtas pide estadísticas Y búsquedas documentales concretas, máximo dos.
 indicadores contiene SOLO magnitudes medibles: planes, tratados y crisis son acontecimientos.

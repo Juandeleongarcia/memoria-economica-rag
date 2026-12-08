@@ -72,6 +72,7 @@ class Cuantitativo:
     def _ejecutar(self, plan):
         if not plan.territorios or not plan.indicadores:
             raise SeleccionAmbigua('Indique territorio e indicador económico con su definición.')
+        if plan.operacion=='disponibilidad':return self.disponibilidad(plan)
         if not plan.desde or not plan.hasta:
             raise SeleccionAmbigua('Indique un año o intervalo concreto; no se presupone que el último dato sea actual.')
         if plan.desde > plan.hasta:
@@ -160,4 +161,28 @@ class Cuantitativo:
             salida['texto'].append(f'{c["etiqueta"]}: {c["operacion"]} = {c["resultado_decimal"]} {c["unidad"]} [{c["evidencia_id"]}]. Fórmula: {c["formula"]}.')
         if not salida['observaciones']:
             raise EvidenciaInsuficiente('; '.join(salida['faltantes']))
+        return salida
+
+    def disponibilidad(self,plan):
+        salida={'observaciones':[],'calculos':[],'tablas':[],'graficos':[],'limitaciones':[], 'texto':[],'faltantes':[]}
+        for indicador in plan.indicadores:
+            for territorio in plan.territorios:
+                s,politica=self.seleccionar(territorio,indicador,plan)
+                condicion="o.serie_id=? AND o.valor_decimal IS NOT NULL AND o.periodo_inicio>='1900-01-01' AND (? OR o.estado<>'prevision')"
+                parametros=(s['serie_id'],int(plan.incluir_previsiones))
+                resumen=dict(self.q._db.execute('SELECT count(*) AS observaciones,min(o.periodo_inicio) AS desde,max(o.periodo_fin) AS hasta FROM observaciones_vigentes o WHERE '+condicion,parametros).fetchone())
+                if not resumen['observaciones']:raise EvidenciaInsuficiente('No hay valores vigentes en el ámbito temporal del proyecto')
+                extremos=[]
+                for orden in ('ASC','DESC'):
+                    # Orden proviene de esta tupla fija, nunca del LLM.
+                    r=self.q._db.execute('SELECT o.observacion_id,o.periodo_original,o.edicion_id,o.estado,a.sha256 AS archivo_sha256 FROM observaciones_vigentes o JOIN archivos a USING(archivo_id) WHERE '+condicion+' ORDER BY o.periodo_inicio '+orden+' LIMIT 1',parametros).fetchone()
+                    extremos.append(dict(r))
+                evidencia={'evidencia_id':'S'+str(s['serie_id']),'tipo':'disponibilidad','serie_id':s['serie_id'],
+                    'territorio_id':s['territorio_id'],'indicador_id':s['indicador_id'],'fuente_id':s['fuente_id'],
+                    'fuente_nombre':s['fuente_nombre'],'url_original':s['url_original'],'codigo_original':s['codigo_original'],
+                    'unidad':s['unidad'],'frecuencia':s['frecuencia'],'extremos':extremos,**resumen}
+                salida['observaciones'].append(evidencia)
+                salida['texto'].append(f'{territorio}, {indicador}: {resumen["observaciones"]} observaciones vigentes entre {resumen["desde"]} y {resumen["hasta"]}, frecuencia {s["frecuencia"]} [{evidencia["evidencia_id"]}].')
+                salida['tablas'].append({'etiqueta':'Disponibilidad: '+territorio+' — '+indicador,'columnas':['desde','hasta','observaciones','fuente_id','frecuencia'],'filas':[evidencia]})
+                salida['limitaciones'].extend([politica,'Cobertura desde 1900; el primer/último periodo y el conteo no garantizan continuidad ni clasifican los datos como observados. Previsiones excluidas salvo solicitud explícita.'])
         return salida
