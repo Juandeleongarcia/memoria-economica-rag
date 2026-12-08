@@ -4,6 +4,7 @@ from uuid import UUID
 
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, ConfigDict
 from memoria_economica.rag.motor.esquemas import PreguntaAPI, Respuesta
 from memoria_economica.rag.motor.servicio import ServicioRAG, ServicioOcupado, ServicioNoDisponible
@@ -27,6 +28,11 @@ def crear_app(servicio=None) -> FastAPI:
     aplicacion=FastAPI(title='La memoria económica',description='RAG local con evidencia verificable. Abra una conversación antes de preguntar; la preparación inicial carga los recursos una sola vez.',
         version='0.2.0',docs_url=None,redoc_url=None,openapi_url='/api/openapi.json',lifespan=ciclo)
     aplicacion.state.servicio=servicio
+
+    @aplicacion.exception_handler(RequestValidationError)
+    async def entrada_invalida(request,error):
+        # FastAPI incluye input por defecto: podría reflejar credenciales pegadas por error.
+        return JSONResponse({'detail':[{'loc':e['loc'],'type':e['type']} for e in error.errors()]},status_code=422)
 
     @aplicacion.middleware('http')
     async def acceso_local(request:Request, call_next):

@@ -14,7 +14,7 @@ class Presupuesto:
         while self.ventana and self.ventana[0][0]<ahora-60:self.ventana.popleft()
         # Estimación, NO tokens medidos de GPT-OSS. Incluye esquema, salida y margen.
         schema=json.dumps(esquema.model_json_schema(),ensure_ascii=False) if esquema else ''
-        reserva=(len((pregunta+instrucciones+schema).encode('utf-8'))+1)//2+1100
+        reserva=int(len((pregunta+instrucciones+schema).encode('utf-8'))/3.3)+1100
         if reserva>7800:raise ErrorLimiteGroq(60)
         gastado=sum(x[1] for x in self.ventana)
         if ahora<self.bloqueado_hasta:raise ErrorLimiteGroq(round(self.bloqueado_hasta-ahora,1))

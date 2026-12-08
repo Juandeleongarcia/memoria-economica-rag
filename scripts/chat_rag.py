@@ -8,6 +8,7 @@ from memoria_economica.rag.motor.servicio import ServicioRAG, ServicioNoDisponib
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pregunta',help='Consulta única; omitir para chat interactivo')
     parser.add_argument('--json',action='store_true',help='Respuesta completa para inspección local')

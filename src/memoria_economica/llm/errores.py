@@ -40,4 +40,7 @@ class ErrorServicioGroq(ErrorGroq):
 
 
 class ErrorRespuestaGroq(ErrorGroq):
-    pass
+    def __init__(self,mensaje,*,metricas=None,validacion=None):
+        super().__init__(mensaje)
+        self.metricas=metricas
+        self.validacion=validacion

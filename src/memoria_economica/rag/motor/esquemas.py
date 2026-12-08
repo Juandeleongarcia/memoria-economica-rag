@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Literal
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer
 
 
 class Estricto(BaseModel):
@@ -20,7 +20,7 @@ class Plan(Estricto):
     hasta: str | None
     acontecimientos: list[str] = Field(max_length=3)
     fuentes: list[str] = Field(max_length=3)
-    operacion: Literal['valor', 'serie', 'comparar', 'absoluta', 'porcentual', 'puntos_porcentuales', 'crecimiento', 'acumulado', 'cagr', 'media', 'maximo', 'minimo']
+    operacion: Literal['ninguna', 'valor', 'serie', 'comparar', 'absoluta', 'porcentual', 'puntos_porcentuales', 'crecimiento', 'acumulado', 'cagr', 'media', 'maximo', 'minimo']
     frecuencia: Literal['A', 'Q', 'M', 'D', 'IRREGULAR'] | None
     incluir_previsiones: bool
     documentos: list[str] = Field(max_length=3)
@@ -103,3 +103,14 @@ class Respuesta(Estricto):
     limitaciones: list[str] = Field(default_factory=list)
     metricas: dict = Field(default_factory=dict)
     reintentar_en_segundos: float | None = None
+
+    @model_serializer(mode='wrap',when_used='json')
+    def identificadores_sin_perdida(self,serializar):
+        # Los ID SQLite int64 exceden Number.MAX_SAFE_INTEGER de JavaScript.
+        def convertir(x,clave=''):
+            if isinstance(x,dict):return {k:convertir(v,k) for k,v in x.items()}
+            if isinstance(x,list):return [convertir(v,clave) for v in x]
+            if isinstance(x,int) and not isinstance(x,bool) and (clave.endswith('_id') or clave=='observaciones_utilizadas'):
+                return str(x)
+            return x
+        return convertir(serializar(self))

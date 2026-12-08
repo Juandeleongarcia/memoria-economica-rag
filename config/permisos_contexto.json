@@ -156,6 +156,14 @@
       "pagina_permiso": 4,
       "condicion": "CC BY / CC BY IGO según página indicada; atribución, cambios y ausencia de respaldo institucional; excluir material de terceros.",
       "max_caracteres_por_consulta": 1800
+    },
+    "a76f418baed1127d5f9acc8ba75a4d156d6bdcb595b407c1c06f6af75f48a7e0": {
+      "fuente_id": "bde_estabilizacion1959",
+      "documento_id": 5434486369252857806,
+      "pagina_permiso": null,
+      "url_permiso": "https://www.bde.es/wbe/es/pie/aviso-legal/",
+      "condicion": "Reproducción fiel de extractos con atribución al Banco de España; distinguir la síntesis generada del original. Discurso individual revisado; excluir citas de terceros.",
+      "max_caracteres_por_consulta": 1800
     }
   },
   "exclusiones_destacadas": {

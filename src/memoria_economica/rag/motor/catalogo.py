@@ -81,10 +81,26 @@ class Catalogo:
         resumen = '; '.join(k+': '+','.join(v['alias'][:2]) for k,v in self.conceptos.items())
         return {'conceptos': resumen, 'candidatos_nativos': self.buscar(pregunta)}
 
+    def fuentes_solicitadas(self, pregunta, propuestas, anteriores=()):
+        """El LLM no puede inventar una preferencia de fuente que no pidió el usuario."""
+        n=normalizar_nombre(pregunta)
+        alias={'maddison':['Maddison'],'mpd':['Maddison'],'fred':['FRED'],'banco mundial':['Banco Mundial'],
+               'world bank':['Banco Mundial'],'fmi':['FMI'],'imf':['FMI'],'weo':['WEO'],'ine':['INE'],
+               'jst':['JST'],'gmd':['GMD'],'banco de espana':['Banco de España']}
+        explicitas=[]
+        for a,valores in alias.items():
+            if re.search(r'(?<!\w)'+re.escape(a)+r'(?!\w)',n):explicitas.extend(valores)
+        for propuesta in propuestas:
+            if normalizar_nombre(propuesta) in n:explicitas.append(propuesta)
+        if not explicitas and re.search(r'^(?:y |¿?y |comparalo|comparala|compara con|calcul|¿?puedes calcular|muestra|¿?de donde)',n):
+            explicitas=list(anteriores)
+        return list(dict.fromkeys(explicitas))[:3]
+
     def cobertura(self):
         ids = set()
         for clave in self.conceptos:
             try: ids.update(self.resolver(clave)[0])
             except (EvidenciaInsuficiente, SeleccionAmbigua): pass
         return {'conceptos':len(self.conceptos), 'alias':len(self.alias), 'identidades_mapeadas':len(ids),
-                'identidades_buscables':len(self.ids), 'codigos_buscables':len(self.nativos)}
+                'identidades_buscables':len(self.ids), 'codigos_buscables':len(self.nativos),
+                'identidades_activas':self.db.execute('SELECT count(DISTINCT indicador_id) FROM series WHERE activo=1').fetchone()[0]}

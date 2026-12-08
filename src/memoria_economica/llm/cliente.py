@@ -98,13 +98,22 @@ class ClienteGroq:
             return ErrorServicioGroq("El servicio Groq no está disponible temporalmente.")
         return ErrorSolicitudGroq("Groq rechazó la solicitud. Revisa modelo, parámetros y tamaño del contexto.")
 
+    def _error_publico(self,error):
+        traducido=self._traducir_error(error)
+        traducido.http_status=getattr(error,'status_code',None)
+        cuerpo=getattr(error,'body',None)
+        cuerpo=cuerpo.get('error',cuerpo) if isinstance(cuerpo,dict) else {}
+        codigo=cuerpo.get('code') if isinstance(cuerpo,dict) else None
+        traducido.codigo=codigo if codigo in ('json_validate_failed','json_schema_invalid','context_length_exceeded','rate_limit_exceeded') else 'no_clasificado'
+        return traducido
+
     def listar_modelos(self) -> dict:
         """Catálogo autenticado; visibilidad no garantiza permiso de inferencia."""
         try:
             respuesta = self._sdk.models.with_raw_response.list()
             modelos = respuesta.parse()
         except groq.APIError as error:
-            raise self._traducir_error(error) from None
+            raise self._error_publico(error) from None
         return {
             "http_status": respuesta.status_code,
             "modelos": [{"id": m.id, "activo": getattr(m, "active", None)} for m in modelos.data],
@@ -135,20 +144,25 @@ class ClienteGroq:
             )
             completado = respuesta.parse()
         except groq.APIError as error:
-            raise self._traducir_error(error) from None
+            raise self._error_publico(error) from None
         segundos = round(perf_counter() - inicio, 4)
+        uso=completado.usage
+        metricas_error={'modelo':self.modelo,'latencia_segundos':segundos,
+            'tokens_entrada':uso.prompt_tokens if uso else 0,'tokens_salida':uso.completion_tokens if uso else 0,
+            'tokens_total':uso.total_tokens if uso else 0,'cabeceras_cuota':{k:respuesta.headers[k] for k in CABECERAS_CUOTA if k in respuesta.headers}}
         if completado.model != self.modelo or len(completado.choices) != 1:
             raise ErrorRespuestaGroq("Groq devolvió un modelo o número de respuestas inesperado.")
         opcion = completado.choices[0]
         if opcion.finish_reason != "stop" or opcion.message.tool_calls or getattr(opcion.message, "function_call", None):
-            raise ErrorRespuestaGroq("Respuesta incompleta o intento de herramienta no permitido.")
+            raise ErrorRespuestaGroq("Respuesta incompleta o intento de herramienta no permitido.",metricas=metricas_error)
         texto = opcion.message.content
         if not texto or not texto.strip() or completado.usage is None:
             raise ErrorRespuestaGroq("Groq devolvió una respuesta vacía o sin métricas de consumo.")
         try:
             datos = esquema.model_validate_json(texto) if esquema is not None else None
-        except (ValidationError, ValueError, TypeError):
-            raise ErrorRespuestaGroq("La respuesta no cumple el esquema estructurado solicitado.") from None
+        except (ValidationError, ValueError, TypeError) as error:
+            detalle=[{'loc':list(e['loc']),'tipo':e['type']} for e in error.errors(include_input=False,include_context=False)] if isinstance(error,ValidationError) else None
+            raise ErrorRespuestaGroq("La respuesta no cumple el esquema estructurado solicitado.",metricas=metricas_error,validacion=detalle) from None
         uso = completado.usage
         return ResultadoGroq(
             texto=texto, datos=datos, modelo=self.modelo, segundos=segundos,

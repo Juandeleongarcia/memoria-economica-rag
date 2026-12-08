@@ -43,9 +43,7 @@ class Cuantitativo:
         politica = justificacion
         # Decisiones por familias, publicadas y conservadoras. No se concatenan fuentes.
         if len(opciones)>1 and not fuentes:
-            preferencias = []
             if ids == ['pib_pc_real']:
-                preferencias = ['mpd_2023']  # fuente real se descubre por prefijo abajo
                 mpd = [s for s in opciones if s['fuente_id'].startswith('mpd_')]
                 if mpd:
                     opciones = mpd
@@ -97,6 +95,7 @@ class Cuantitativo:
                     filas = []
                     for o in presentes:
                         public = segura_observacion(o)
+                        public['definicion_unidad']={k:seleccion[k] for k in ('moneda_iso','escala_decimal','precios','anio_base','ajuste_ppa','anio_ppa','unidad_metadatos')}
                         public['evidencia_id'] = 'O'+str(o['observacion_id'])
                         salida['observaciones'].append(public)
                         filas.append({'evidencia_id':public['evidencia_id'], 'fecha':o['periodo_inicio'], 'periodo':o['periodo_original'], 'valor':o['valor_decimal'], 'valor_original':o['valor_original'], 'unidad':o['unidad'], 'estado':o['estado'], 'fuente_id':o['fuente_id']})
@@ -126,6 +125,13 @@ class Cuantitativo:
                                        formula='suma(x) / n' if plan.operacion=='media' else plan.operacion+'(x)')
                         calculo['resultado_decimal'] = calculo['media_decimal'] if plan.operacion=='media' else calculo[plan.operacion]['valor_decimal']
                         salida['calculos'].append(calculo)
+                    if plan.grafico and salida['calculos'] and salida['calculos'][-1]['etiqueta']==etiqueta:
+                        c=salida['calculos'][-1]
+                        salida['graficos'].append({'tipo':'barras','etiqueta':etiqueta+' — '+plan.operacion,
+                            'unidad':c['unidad'],'puntos':[{'evidencia_id':c['evidencia_id'],'periodo':plan.desde+'–'+plan.hasta,
+                            'valor':c['resultado_decimal'],'unidad':c['unidad'],'fuente_id':seleccion['fuente_id'],
+                            'observaciones_utilizadas':[x['observacion_id'] for x in c['referencias']]}],
+                            'conectar_huecos':False,'interpolacion':False})
                     # Valores renderizados por código, nunca por el LLM.
                     if len(filas)<=4:
                         salida['texto'].extend(f'{territorio}, {indicador}, {r["periodo"]}: {r["valor"]} {r["unidad"]} [{r["evidencia_id"]}].' for r in filas)
