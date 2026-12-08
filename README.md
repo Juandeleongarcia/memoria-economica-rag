@@ -6,7 +6,8 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 El motor RAG está integrado con FastAPI y un chat de terminal. Interpreta preguntas
 con un único GPT-OSS 120B, consulta y calcula localmente y valida afirmaciones y citas.
-La interfaz HTML/CSS/JavaScript definitiva sigue pendiente. Existe un corpus real
+La aplicación web HTML/CSS/JavaScript funciona en localhost, con chat minimalista,
+historial, tablas, gráficos y evidencias. Existe un corpus real
 descargado localmente y auditado:
 series internacionales e históricas, documentos PDF y TXT, CSV y XLSX. El catálogo,
 manifiesto y cobertura están en [adquisición](docs/adquisicion.md).
@@ -36,6 +37,47 @@ La rama de trabajo y publicación es `main`.
 Se realizarán comprobaciones pequeñas durante el desarrollo. La evaluación extensa
 se llevará a cabo al finalizar la aplicación, corrigiendo y documentando los errores.
 
+## Abrir la aplicación en Windows
+
+Haz doble clic en `iniciar_app.bat`, situado en la raíz del proyecto. Utiliza el
+entorno `.venv` existente, comprueba los recursos locales, inicia un único servidor,
+prepara automáticamente el motor y abre **http://127.0.0.1:8000/**. El arranque en
+frío puede tardar: espera al mensaje de preparación. No instala dependencias,
+no descarga modelos y no reconstruye SQLite, embeddings ni FAISS.
+
+Mantén abierta la consola del lanzador. Para cerrar el servidor, pulsa **Ctrl+C**
+en esa consola y espera a que termine. Cerrar solo la pestaña no detiene Python.
+Una segunda ejecución reutiliza el servidor existente; no crea otro en el mismo
+puerto. Si el puerto corresponde a otro programa, comunica el conflicto.
+
+Alternativa manual desde PowerShell, en la raíz del proyecto:
+
+```powershell
+& .\.venv\Scripts\python.exe -B scripts\iniciar_app.py
+# Solo comprobar recursos, sin arrancar ni abrir navegador:
+& .\iniciar_app.bat --comprobar
+# Puerto alternativo si 8000 pertenece a otra aplicación:
+& .\iniciar_app.bat --puerto 8001
+```
+
+La clave ya configurada permanece exclusivamente en `.env`. El navegador no la
+recibe. Se necesita conexión con Groq para interpretar y redactar; explorador y
+biblioteca funcionan con recursos locales una vez preparado el motor. Los enlaces
+a originales son opcionales y no constituyen búsqueda web del asistente.
+
+La portada contiene solo «¿Qué quieres investigar hoy?» y el cuadro de preguntas.
+La barra lateral se puede contraer; **Más herramientas** abre explorador,
+biblioteca e información del proyecto, donde se mantienen las estadísticas reales.
+El cuadro pasa a la parte inferior durante una conversación. Enter envía;
+Mayús+Enter inserta una línea. Papelera recuperable durante 24 horas.
+
+CSV y PNG están habilitados inicialmente solo para series Maddison 2023 con
+atribución CC BY 4.0; las demás fuentes requieren revisión específica de exportación.
+No se distribuyen documentos, conversaciones ni artefactos restringidos.
+
+Uso, contratos, permisos y límites: [aplicación web](docs/aplicacion_web.md).
+Resultados verificables: [pruebas web](docs/pruebas_web.md).
+
 ## Tecnologías acordadas
 
 - Python 3.13.7 de 64 bits, con un entorno virtual exclusivo en `.venv`.
@@ -46,7 +88,7 @@ se llevará a cabo al finalizar la aplicación, corrigiendo y documentando los e
 - GroqCloud mediante el SDK oficial `groq`; único LLM `openai/gpt-oss-120b`.
 - FastAPI, Pydantic y Uvicorn para el backend HTTP de Python.
 - HTML, CSS y JavaScript para la interfaz conversacional personalizada.
-- Plotly.js para los gráficos económicos interactivos futuros.
+- Plotly.js Basic 4.3.1 y configuración española, empaquetados localmente con licencia MIT.
 - Git y GitHub para el control de versiones y la entrega.
 
 Python 3.13.7 se utiliza porque ya está instalado y las dependencias seleccionadas
@@ -78,11 +120,13 @@ trabajoRAGjuan/
 │   ├── conceptos_motor.json    # Conceptos y equivalencias justificadas
 │   ├── permisos_contexto.json  # Permisos remotos comprobados por SHA
 │   └── referencias_revisadas.json # Créditos contrastados por hash de archivo
+├── iniciar_app.bat              # Inicio Windows; venv y preparación automáticos
 ├── frontend/
+│   ├── index.html               # Asistente minimalista y herramientas secundarias
 │   ├── README.md                # Alcance y responsabilidades del navegador
-│   ├── css/                     # Estilos futuros
-│   ├── js/                      # Interacción y Plotly.js futuros
-│   └── assets/                  # Recursos estáticos futuros
+│   ├── css/                     # Estilos claros/oscuros y responsive
+│   ├── js/                      # Chat, historial, fuentes y gráficos
+│   └── assets/                  # Logo propio y Plotly local con hashes
 ├── data/
 │   ├── manifests/fuentes.json   # Procedencia, estado, fechas y hashes sin datos
 │   ├── raw/                     # Originales reales; excluidos de Git
@@ -111,7 +155,10 @@ trabajoRAGjuan/
 │   └── cobertura_sqlite.py      # Cobertura incorporada, distinta de descargas
 ├── src/memoria_economica/
 │   ├── backend/
-│   │   └── app.py               # Conversaciones, preguntas, referencias y datos
+│   │   ├── app.py               # Conversaciones, preguntas, referencias y datos
+│   │   ├── web.py               # Rutas web y recursos estáticos permitidos
+│   │   ├── explorador.py        # Lecturas económicas acotadas y exportaciones
+│   │   └── publicacion.py       # Permisos vigentes y representación pública
 │   ├── llm/                     # Cliente, configuración y errores saneados
 │   └── rag/
 │       ├── almacenamiento/
@@ -119,7 +166,7 @@ trabajoRAGjuan/
 │       ├── ingesta/             # Adquisición, validación y cobertura reales
 │       ├── recuperacion/
 │       └── motor/               # Interpretación, cálculo, contexto y validación
-├── tests/test_cliente_groq.py   # Pruebas locales, sin cuota real
+├── tests/                      # 146 pruebas Python y 10 JavaScript, sin cuota real
 ├── pyproject.toml              # Dependencias directas y paquete local
 └── requirements.lock           # Versiones directas y transitivas
 ```
@@ -127,8 +174,8 @@ trabajoRAGjuan/
 La carpeta docente `enunciado` es hermana de este repositorio, queda fuera de Git y
 no debe modificarse. Los módulos de `rag` reservan sus responsabilidades; `rag/ingesta`
 ya implementa adquisición, validación de formatos y auditoría de cobertura.
-El frontend aún no contiene HTML, CSS ni JavaScript de la aplicación. Plotly.js está
-acordado pero no descargado ni integrado; no se necesita npm en esta fase.
+El frontend contiene la aplicación completa y Plotly.js local con hashes y licencia.
+No se necesita npm ni compilación para utilizarla.
 
 ## Probar el asistente
 
@@ -208,9 +255,9 @@ control y distingue resultados definitivos de las mediciones parciales anteriore
 válidos; no reconstruye SQLite ni vuelve a descargar nada. En una ampliación,
 actualizar primero el corpus con `procesar_corpus.py` y después el índice.
 Una copia nueva requiere preparar explícitamente el modelo local; sus pesos,
-caché, snapshots e índices no están en Git. La aplicación futura deberá cargar
-una vez `Recuperador.preparar()` y reutilizar el objeto: la primera carga tarda
-mucho más que las búsquedas calientes. No hay todavía orquestación conversacional.
+caché, snapshots e índices no están en Git. La aplicación carga una vez los recursos
+mediante el servicio RAG y reutiliza el objeto: la primera carga tarda mucho más
+que las búsquedas calientes. La orquestación conversacional ya está implementada.
 
 ## Utilizar el entorno preparado
 
@@ -326,7 +373,7 @@ el modelo ni se activa un nivel de servicio premium.
 
 ## Restricciones del proyecto
 
-- Un único LLM durante el funcionamiento del futuro asistente.
+- Un único LLM durante el funcionamiento del asistente.
 - Recuperación sobre fuentes incorporadas previamente, sin búsqueda web ni APIs
   externas de información durante las consultas.
 - Adquisición de fuentes independiente de la aplicación conversacional.

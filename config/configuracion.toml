@@ -3,7 +3,7 @@
 [web]
 frontend = "html-css-javascript"
 backend = "fastapi"
-graficos = "plotly.js" # Versión e integración JavaScript pendientes.
+graficos = "plotly.js" # Basic 4.3.1 local; hashes en frontend/assets/vendor/manifest.json.
 
 [llm]
 proveedor = "groq"

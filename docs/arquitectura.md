@@ -3,7 +3,8 @@
 Decisión actualizada el 3 de diciembre de 2026: sustituir Streamlit por un frontend
 web personalizado y un backend FastAPI. La preparación inicial del entorno se da
 por finalizada. El 08/12/2026 se integró el motor RAG, el chat provisional y la API
-conversacional; la interfaz definitiva sigue pendiente. Véase [motor](motor_rag.md).
+conversacional; la interfaz web se completó el 08/12 con el posterior rediseño
+minimalista solicitado. Véase [motor](motor_rag.md).
 El 05/12 se añadió adquisición
 previa real; consultar `adquisicion.md` y `modelo_datos.md`.
 
@@ -11,8 +12,8 @@ previa real; consultar `adquisicion.md` y `modelo_datos.md`.
 
 | Capa | Tecnología | Estado |
 |---|---|---|
-| Navegador | HTML, CSS y JavaScript | Carpetas reservadas; interfaz pendiente |
-| Gráficos | Plotly.js | Acordado; versión, descarga e integración pendientes |
+| Navegador | HTML, CSS y JavaScript | Chat, historial y herramientas secundarias operativos |
+| Gráficos | Plotly.js | Basic 4.3.1 MIT local, locale español; sin CDN |
 | Backend | Python 3.13.7, FastAPI, Pydantic y Uvicorn | API conversacional, evidencia, tablas/gráficos e historial local |
 | Cifras y metadatos | SQLite | Persistencia real, esquema v5, ediciones, procedencia y consultas Decimal |
 | Búsqueda semántica | FAISS CPU | IndexIDMap2/FlatIP persistente, 78.411 vectores/384 dimensiones, validado |
@@ -29,7 +30,7 @@ por lo que se conserva JavaScript sencillo, sin añadir un framework ni compilad
 
 ## Separación de responsabilidades
 
-- `frontend/`: presentación, interacción y futura representación con Plotly.js.
+- `frontend/`: presentación, interacción y representación con Plotly.js.
   No contiene credenciales ni consulta Groq directamente.
 - `src/memoria_economica/backend/`: rutas HTTP, validación de entradas y respuestas,
   estado del servicio y coordinación del motor en un hilo propietario.
@@ -45,11 +46,13 @@ por lo que se conserva JavaScript sencillo, sin añadir un framework ni compilad
 - `scripts/`: comprobaciones, adquisición y auditoría independiente del corpus.
 - `config/`: declaraciones públicas; el endpoint de salud no lee configuración ni `.env`.
 
-Se prevé que FastAPI sirva el frontend y la API desde el mismo origen. Esto aún no
-está implementado: no se monta el repositorio entero como contenido estático ni
-se configura CORS abierto. Solo se deberán publicar recursos de `frontend/`.
+FastAPI sirve frontend y API desde el mismo origen con una lista cerrada de
+recursos estáticos, comprobación de rutas resueltas y CSP. No monta el repositorio
+ni habilita CORS. `backend/web.py` registra las rutas, `explorador.py` consulta
+SQLite en solo lectura y `publicacion.py` aplica los permisos actuales antes de
+enviar respuestas y conversaciones guardadas al navegador.
 
-## Flujo implementado en API y terminal; frontend pendiente
+## Flujo implementado en navegador, API y terminal
 
 ```mermaid
 flowchart TD
@@ -71,11 +74,11 @@ previamente y fuera del flujo conversacional. Las consultas no utilizan búsqued
 web, navegación del LLM ni APIs externas de recuperación. La API Groq se limita a
 interpretar y redactar con evidencias aportadas por la aplicación.
 
-Los datos de un gráfico o tabla deberán proceder de consultas y cálculos del
+Los datos de un gráfico o tabla proceden de consultas y cálculos del
 backend con indicador, territorio, periodo, unidad y procedencia. Plotly.js los
-representará: no realizará generación libre de cifras ni recuperación externa.
+representa: no realiza generación libre de cifras ni recuperación externa.
 
-## Funcionalidades de producto planificadas
+## Funcionalidades de producto implementadas
 
 - Conversación personalizada con apariencia profesional y temática económica.
 - Gráficos interactivos, tablas comparativas e historial.
@@ -83,9 +86,11 @@ representará: no realizará generación libre de cifras ni recuperación extern
 - Preguntas cualitativas, cuantitativas y mixtas.
 - Evidencia parcial y abstención literal cuando corresponda.
 
-Las capacidades del motor se implementan y prueban en API y terminal; el producto
-visual sigue pendiente. Historial privado de veinte turnos, siete días y cien
-conversaciones; sin streaming. Contratos y detalles en `motor_rag.md`.
+Las capacidades se presentan en el chat web. El explorador y la biblioteca son
+herramientas secundarias sin llamadas a Groq. Historial privado de veinte turnos,
+siete días y cien conversaciones, con papelera recuperable durante 24 horas; sin
+streaming. Contratos del motor en `motor_rag.md`; ampliaciones web, exportaciones
+y controles en [aplicación web](aplicacion_web.md).
 
 ## API implementada
 
@@ -112,7 +117,7 @@ mediante una capa de permisos, sin reconstruir SQLite ni FAISS.
 ## Seguridad y decisiones pendientes
 
 Se mantienen `.env` y los artefactos locales excluidos de Git. La clave de Groq
-pertenecerá exclusivamente al backend: nunca al HTML, JavaScript o almacenamiento
+pertenece exclusivamente al backend: nunca al HTML, JavaScript o almacenamiento
 del navegador. La clave se carga únicamente al crear el cliente explícitamente.
 El endpoint de salud no la carga ni contacta con Groq. La autenticación y la
 inferencia de GPT-OSS 120B se comprobaron el 05/12/2026 sin habilitar herramientas.
@@ -123,8 +128,8 @@ calculan desde la base, separadas del inventario de adquisición.
 Pendientes: confirmar en el panel privado los límites de cuenta no expuestos en
 cabeceras (RPM/TPD), evaluar exhaustivamente respuestas y
 curar alias/créditos bibliográficos; ampliación de fuentes y revisión de derechos antes de redistribución;
-versión y empaquetado local de Plotly.js;
-diseño final; evaluación y preparación de la entrega académica.
+ampliar las autorizaciones de exportación por fuente; evaluación intensiva
+y preparación posterior de la entrega académica.
 
 Se mantienen pruebas pequeñas durante el desarrollo y evaluación exhaustiva al
 final, con corrección y documentación de errores. No se inicia ahora una batería

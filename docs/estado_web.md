@@ -1,4 +1,42 @@
-# Aplicación web — desarrollo en curso
+# Aplicación web — fase completada
+
+## Estado de cierre — 08/12/2026
+
+Aplicación funcional y rediseño minimalista terminados. Portada blanca con una
+pregunta central y compositor; barra lateral contraíble con historial y menú
+inferior. Chat, tablas, gráficos, evidencias, biblioteca y explorador operativos.
+El lanzador comprueba los recursos, prepara automáticamente el motor y abre el
+navegador; comprobado que reutiliza el mismo PID al ejecutarlo otra vez.
+
+146 pruebas Python y 10 JavaScript correctas. Siete consultas reales anteriores
+conservadas más una nueva consulta de España1901; recarga durante envío y reintento
+idempotente validados con un único turno y sin otra llamada al LLM. Conexión/cuota
+reales, seguimiento, comparación, histórico/mixto parciales, abstención, recuperación,
+borrado/restauración, copia, PNG/CSV, fuentes, temas y móvil comprobados. Consola
+final sin errores/advertencias. Corregido también el cierre del panel de fuentes
+al crear o abrir conversación sin cambiar el hash de navegación.
+
+Documentación vigente: [aplicación](aplicacion_web.md), [pruebas](pruebas_web.md),
+[arquitectura](arquitectura.md) y README. Capturas definitivas privadas en outputs/.
+Servidor del BAT en 127.0.0.1:8000, PID de escucha31916 en la comprobación; se deja
+preparado para el usuario. Ctrl+C en su consola permite cerrarlo. Sin autoreload.
+
+Corpus preservado: SQLite5 / 5.866.487.808bytes / 242documentos / 78.411fragmentos;
+FAISS y registro de permisos conservan sus hashes anteriores. Sin ingesta,
+descargas económicas, regeneración de embeddings ni modificaciones de enunciado.
+Único LLM openai/gpt-oss-120b. Secretos y artefactos restringidos fuera de Git.
+
+Puntos de control sincronizados: d99eeff, ee51619 y 6e26f6a; el commit de cierre
+incluye esta documentación. Próxima fase, únicamente con el usuario: evaluación
+intensiva del RAG. No hay tareas de interfaz pendientes que bloqueen el uso local.
+Persisten las limitaciones de calidad, permisos, almacenamiento, cuotas y ZDR
+registradas en las fuentes de documentación anteriores.
+
+## Registro histórico de puntos de control
+
+Las listas de pendientes siguientes corresponden a checkpoints anteriores y ya
+se han resuelto en el cierre descrito arriba.
+
 
 Punto de partida: e22309e (main sincronizada). Se releen PDF oficial de cuatro
 páginas y metodología, contratos FastAPI, motor y permisos v2. Se conservan corpus,

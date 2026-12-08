@@ -230,3 +230,17 @@ La memoria se mide con `GetProcessMemoryInfo` de Windows mediante ctypes, sin
 añadir psutil. Son working set y pico del proceso, no memoria total del equipo.
 Las latencias frías, las pruebas concurrentes con la carga y las búsquedas calientes
 deben interpretarse por separado. La IO de FAISS usa callbacks para rutas Unicode.
+
+
+## Aplicación web local (08/12/2026)
+
+Se conserva Python3.13.7 y el entorno existente. No se instalan dependencias Python
+ni paquetes npm en esta fase: FastAPI, Uvicorn, httpx y las demás dependencias ya
+están fijadas en el lock. Plotly Basic4.3.1, idioma español y licencia MIT se
+incorporan como recursos JavaScript oficiales locales; sus hashes se verifican
+al arrancar. No se instala Plotly para Python ni se usa CDN en las consultas.
+
+`iniciar_app.bat --comprobar` valida venv, modelo local, SQLite, FAISS, permisos,
+configuración y recursos estáticos sin inferir, descargar o reconstruir. El BAT
+normal prepara el motor automáticamente y abre el navegador. Las pruebas nuevas
+y recorridos reales están en [pruebas web](pruebas_web.md).
