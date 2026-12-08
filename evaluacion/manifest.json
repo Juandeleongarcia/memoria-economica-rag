@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "semilla": "seleccion_estratificada_fija_v1",
+  "total": 280,
+  "desarrollo": 220,
+  "final": 60,
+  "archivos": {
+    "banco_desarrollo.json": "07abf76e851bd24227ffc94e5c50865a2d3d62f7d2303655c2e644c6b3f5d31b",
+    "banco_final.json": "3a8ca2b7569aca5cb7a61d8803cee86c6c0048cc12cb52fc8a77c564127846d3"
+  }
+}

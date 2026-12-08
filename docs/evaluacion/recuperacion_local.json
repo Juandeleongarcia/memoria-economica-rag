@@ -1,0 +1,25 @@
+{
+  "preguntas_con_positivos_conocidos": 30,
+  "llamadas_groq": 0,
+  "alcance": "Solo desarrollo; relevancia asistida desde originales y no exhaustiva. Métricas a nivel de documento; ancla de un aspecto no equivale a completitud.",
+  "metodos": {
+    "hibrida": {
+      "n": 30,
+      "recall_at_8_conocidos": 0.4666666666666667,
+      "mrr_at_8_conocidos": 0.3017063492063492,
+      "ancla_hit_at_8": 0.13333333333333333
+    },
+    "lexica": {
+      "n": 30,
+      "recall_at_8_conocidos": 0.13333333333333333,
+      "mrr_at_8_conocidos": 0.08333333333333333,
+      "ancla_hit_at_8": 0.06666666666666667
+    },
+    "semantica": {
+      "n": 30,
+      "recall_at_8_conocidos": 0.43333333333333335,
+      "mrr_at_8_conocidos": 0.27341269841269844,
+      "ancla_hit_at_8": 0.13333333333333333
+    }
+  }
+}
