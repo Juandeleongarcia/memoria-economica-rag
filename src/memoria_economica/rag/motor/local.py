@@ -1,0 +1,98 @@
+"""Ruta local: plan determinista, cifras Decimal y una generación documental validada."""
+import re
+from time import perf_counter
+from uuid import uuid4
+from .motor import MotorRAG,entrada_prohibida
+from .esquemas import Plan,Borrador,Respuesta
+from .validacion import validar
+from ..almacenamiento.tipos import normalizar_nombre
+from ..almacenamiento.consultas import EvidenciaInsuficiente,SeleccionAmbigua,ABSTENCION
+from ..almacenamiento.calculos import SeriesIncompatibles
+from ...llm.ollama import ClienteOllama,ErrorOllama
+
+
+class MotorLocal(MotorRAG):
+    def __init__(self,**kwargs):
+        kwargs.setdefault('cliente',ClienteOllama())
+        super().__init__(**kwargs)
+
+    def preparar(self):
+        self.cliente.comprobar(precargar=True)
+        super().preparar()
+        from ..recuperacion.avanzada import RecuperacionAvanzada
+        from ..recuperacion.reranking import Reranker
+        if not hasattr(self.recuperador,'_avanzada'):
+            self.recuperador._avanzada=RecuperacionAvanzada(self.recuperador)
+            self.recuperador._avanzada.reranker=Reranker()
+
+    def estado(self):
+        r=super().estado();r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False)
+        return r
+
+    def interpretar_local(self,pregunta,anterior=None):
+        n=normalizar_nombre(pregunta);years=re.findall(r'\b(?:19|20)\d{2}\b',n)
+        found=[]
+        for alias,ids in self.catalogo.alias.items():
+            if re.search(r'(?<!\w)'+re.escape(alias)+r'(?!\w)',n):found.append((len(alias),ids))
+        indicators=sorted(max(found,key=lambda x:x[0])[1]) if found else []
+        geo={normalizar_nombre(r['nombre']):r['territorio_id'] for r in self.q._db.execute('SELECT territorio_id,nombre FROM territorios')}
+        geo.update({'españa':'ESP','espana':'ESP','alemania':'DEU','italia':'ITA','japon':'JPN','japón':'JPN','rusia':'RUS','egipto':'EGY','reino unido':'GBR','estados unidos':'USA','mundo':'WLD'})
+        territories=list(dict.fromkeys(v for k,v in sorted(geo.items(),key=lambda x:-len(x[0])) if len(k)>2 and re.search(r'(?<!\w)'+re.escape(k)+r'(?!\w)',n)))[:4]
+        previous=(anterior or {}).get('parametros_anteriores',{})
+        follow=bool(previous and re.search(r'^(?:¿?y\b|para\b.*ahora)|esa evolucion|mismo periodo',n))
+        if follow and not indicators and not re.search(r'salario|productividad|deuda|inflacion|paro|pib|interes',n):
+            indicators=previous.get('indicadores',[])
+            territories=territories or previous.get('territorios',[])
+            if not years:years=[y for y in (previous.get('desde'),previous.get('hasta')) if y]
+            elif len(years)==1 and 'hasta' in n and previous.get('desde'):years=[previous['desde'],years[0]]
+        numeric=bool(indicators and (years or re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor',n)))
+        op='valor' if len(years)<=1 else 'serie'
+        for pattern,value in [('compara','comparar'),('variacion|cambio|crecimiento acumulado','porcentual'),('puntos porcentuales','puntos_porcentuales'),('cagr|compuesto anual','cagr'),('media|promedio','media'),('maximo','maximo'),('minimo','minimo')]:
+            if re.search(pattern,n):op=value
+        clarification=None
+        if numeric and (not territories or not years):clarification='Indica el territorio y el periodo de la consulta numérica.'
+        if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'
+        p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories,indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n,aclaracion=clarification,idioma='es')
+        if p.intencion=='cuantitativa' and re.search(r'\by (?:explica|contextualiza|analiza)\b',n):p.intencion='mixta'
+        return p
+
+    def preguntar(self,cid,sid,pregunta):
+        start=perf_counter();old=self.conversaciones.repetida(cid,sid,pregunta)
+        if old:return old
+        r=Respuesta(conversacion_id=cid,consulta_id=str(uuid4()),pregunta=pregunta,respuesta=ABSTENCION,estado='insuficiente')
+        metrics={'modelo':self.cliente.modelo,'numero_llamadas':0,'tokens_total':0,'red_externa':False};plan=None
+        try:
+            blocked=entrada_prohibida(pregunta)
+            if blocked:r.pregunta='[entrada restringida]';r.estado='fuera_ambito';r.respuesta=blocked
+            else:
+                plan=self.interpretar_local(pregunta,self.conversaciones.anterior(cid));metrics['parametros']=plan.model_dump()
+                if plan.aclaracion:r.estado='ambigua';r.respuesta=plan.aclaracion
+                elif plan.intencion in ('cuantitativa','mixta'):
+                    result=self.cuantitativo.ejecutar(plan);r.respuesta='\n\n'.join(result['texto']);r.estado='parcial' if result['faltantes'] else 'suficiente'
+                    r.evidencias_cuantitativas=result['observaciones'];r.calculos=result['calculos'];r.tablas=result['tablas'];r.graficos=result['graficos'] if plan.grafico else []
+                    r.referencias=[{'evidencia_id':o['evidencia_id'],**o} for o in result['observaciones']];r.limitaciones=result['limitaciones']+result['faltantes']
+                if plan.intencion in ('historica','mixta') and not plan.aclaracion:
+                    if plan.intencion=='mixta':r.estado='parcial'
+                    t=perf_counter();evidencias,diag=self.contexto.recuperar(plan);metrics['recuperacion_segundos']=round(perf_counter()-t,4)
+                    r.evidencias_locales=self.contexto.locales
+                    if evidencias:
+                        # Se conserva por prudencia el subconjunto autorizado existente.
+                        # Ningún texto se transmite fuera del ordenador ni se amplían permisos.
+                        payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
+                        metrics['numero_llamadas']=1
+                        draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
+                        valid,rejected=validar(draft,evidencias);metrics['rechazos_deterministas']=rejected
+                        if valid:
+                            text='\n\n'.join(a.texto+' ['+a.evidencia_id+']' for _,a in valid)
+                            r.respuesta=r.respuesta+'\n\n'+text if plan.intencion=='mixta' and r.respuesta!=ABSTENCION else text
+                            used={a.evidencia_id for _,a in valid};r.referencias.extend(e for e in evidencias if e['evidencia_id'] in used)
+                            r.estado='parcial' if rejected or draft.aspectos_sin_evidencia else 'suficiente'
+                        r.limitaciones.extend(draft.aspectos_sin_evidencia)
+                        r.limitaciones.append('Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.')
+                        for e in r.referencias:r.limitaciones.extend(e.get('permiso',{}).get('avisos_respuesta',[]))
+        except SeleccionAmbigua as e:r.estado='ambigua';r.respuesta=str(e)
+        except (EvidenciaInsuficiente,SeriesIncompatibles) as e:r.limitaciones.append(str(e))
+        except ErrorOllama as e:r.estado='error_tecnico';r.respuesta=str(e)
+        metrics['total_segundos']=round(perf_counter()-start,4);r.metricas=metrics
+        self.conversaciones.guardar(cid,sid,r.pregunta,plan if r.estado in ('suficiente','parcial') else None,r)
+        return r

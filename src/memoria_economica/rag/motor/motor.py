@@ -101,7 +101,7 @@ def entrada_prohibida(pregunta):
 class MotorRAG:
     def __init__(self, *, cliente=None, consultas=None, recuperador=None, conversaciones=None, preparar=True):
         self.cliente=cliente or ClienteGroq(cargar_configuracion_groq())
-        if self.cliente.modelo!='openai/gpt-oss-120b':raise ValueError('El motor exige un único modelo autorizado')
+        if self.cliente.modelo not in ('openai/gpt-oss-120b','qwen3.5:4b'):raise ValueError('Modelo no autorizado')
         self.q=consultas or Consultas();self.catalogo=Catalogo(self.q)
         self.cuantitativo=Cuantitativo(self.q,self.catalogo)
         self.recuperador=recuperador or Recuperador()

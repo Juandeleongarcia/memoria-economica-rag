@@ -21,6 +21,14 @@
       "autor": "José Luis Malo de Molina",
       "titulo": "La contribución del Banco de España al Plan de Estabilización",
       "fecha_publicacion": "2019-10-03"
+    },
+    "ecb_great_inflation_2010": {
+      "archivo_sha256": "eca6fc96d433ae0055146362ae8c7f7445b744cee112fea6f9fcbc907990fb54",
+      "titulo": "The Great Inflation: lessons for monetary policy",
+      "autor": null,
+      "fecha_publicacion": "2010-05",
+      "pagina": 1,
+      "evidencia": "Monthly Bulletin, May 2010; artículo institucional sin firma individual. Mes confirmado, día desconocido."
     }
   }
 }

@@ -1,18 +1,18 @@
 {
   "estado": "completo",
-  "run": "e623ea77558448199d859560f42af90b",
-  "generados": 78395,
+  "run": "fc44cbc6fe564974b1ef36b06d508d8e",
+  "generados": 0,
   "invalidos_detectados": 0,
-  "fragmentos": 78411,
-  "indice_id": 5388652528538190073,
-  "segundos": 14649.151,
-  "inferencia_segundos": 14227.134,
-  "carga_modelo_segundos": 18.015,
-  "fragmentos_s_inferencia": 5.51,
+  "fragmentos": 78508,
+  "indice_id": 516766061571906298,
+  "segundos": 21.976,
+  "inferencia_segundos": 0.0,
+  "carga_modelo_segundos": 0.0,
+  "fragmentos_s_inferencia": null,
   "lote": 8,
   "hilos": 8,
   "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
   "dimension": 384,
-  "rss_bytes": 827805696,
-  "pico_rss_bytes": 1390723072
+  "rss_bytes": 348672000,
+  "pico_rss_bytes": 778207232
 }

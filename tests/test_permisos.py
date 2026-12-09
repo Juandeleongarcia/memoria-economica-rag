@@ -113,6 +113,15 @@ class TestPermisos(unittest.TestCase):
         with self.assertRaises(PermisoDenegado):self.llamar(m)
         self.assertEqual(c.llamadas,1)
 
+    def test_checkpoint_remoto_revocado_entre_procesos(self):
+        from memoria_economica.evaluacion.checkpoints import instalar
+        c=self.cliente();first=self.motor(c);a=instalar(first,Path(self.tmp.name)/'etapas');a['id']='sintetica'
+        self.llamar(first)
+        self.guardar(decision(groq_extractos=False))
+        second=self.motor(c);a=instalar(second,Path(self.tmp.name)/'etapas');a['id']='sintetica'
+        with self.assertRaises(PermisoDenegado):self.llamar(second)
+        self.assertEqual(c.llamadas,1)
+
     def test_reparacion_no_reenvia_contexto_revocado(self):
         def accion(c):
             self.guardar(decision(groq_extractos=False))
@@ -161,6 +170,22 @@ class TestPermisos(unittest.TestCase):
         with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(rec,config={"activo":False})
         c.recuperar(SimpleNamespace(pregunta_resuelta='crisis',territorios=[],documentos=[]))
         self.assertNotIn('texto',c.locales[0]);self.assertEqual(c.locales[0]['tipo'],'referencia_bibliografica')
+
+    def test_clasificacion_autorizada_global_y_control_individual(self):
+        from test_motor import plan
+        extras={hashlib.sha256(str(i).encode()).hexdigest():decision(fuente_id='fuente_'+str(i),documento_id=i+2) for i in range(200)}
+        self.p.documentos.update(extras);calls=[]
+        def avanzada(*a,**kw):
+            calls.append(kw['filtros'].fuentes)
+            # Un buscador defectuoso no puede autorizar una identidad falsa.
+            falsa=self.f|{'documento_id':9999,'fragmento_id':99}
+            return {'resultados':[falsa,self.f],'tiempos_ms':{}}
+        rec=SimpleNamespace(buscar=lambda *a,**k:{'resultados':[],'tiempos_ms':{}},buscar_avanzado=avanzada)
+        with patch.object(self.p,'recargar'),patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):
+            c=Contexto(rec,config={'activo':True,'top_k_contexto':3,'max_caracteres_extracto':900})
+            evidencias,_=c.recuperar(plan(pregunta_resuelta='crisis crédito'))
+        self.assertEqual(len(calls),1);self.assertEqual(len(calls[0]),201)
+        self.assertEqual([e['fragmento_id'] for e in evidencias],[1])
 
     def test_exclusion_antes_de_recuperar_texto(self):
         self.guardar(decision(groq_extractos=False,local_extractos=False,recuperacion_textual=False));self.p.recargar()

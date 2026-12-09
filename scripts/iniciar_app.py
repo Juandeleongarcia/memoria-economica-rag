@@ -23,7 +23,7 @@ def preparar_motor(url):
         print('Motor preparado. La aplicación está lista.')
         return True
     except httpx.HTTPError:
-        print('No se pudo completar la preparación. Abre la aplicación para reintentarlo; comprueba los recursos locales y .env sin compartir su contenido.')
+        print('No se pudo completar la preparación. Abre la aplicación para reintentarlo; comprueba los recursos locales y que Ollama esté iniciado.')
         return False
 
 
@@ -42,9 +42,20 @@ def comprobar_recursos():
     for nombre,f in manifest['archivos'].items():
         p=(RAIZ/'frontend/assets/vendor'/nombre).resolve()
         if not p.is_relative_to((RAIZ/'frontend/assets/vendor').resolve()) or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=f['sha256']:raise ValueError('La biblioteca local Plotly está ausente o alterada.')
-    from memoria_economica.llm.configuracion import cargar_configuracion_groq
+    from memoria_economica.llm.ollama import ClienteOllama
     from memoria_economica.rag.motor.permisos import PoliticaPermisos
-    if cargar_configuracion_groq().modelo!='openai/gpt-oss-120b':raise ValueError('La configuración debe conservar el único modelo acordado.')
+    client=ClienteOllama()
+    try:client.comprobar()
+    except Exception:
+        import shutil,subprocess,os
+        exe=shutil.which('ollama') or str(Path(os.environ.get('LOCALAPPDATA',''))/'Programs/Ollama/ollama.exe')
+        if not Path(exe).is_file():raise ValueError('No se encuentra Ollama. Inícialo manualmente; no se instalará ni descargará nada.')
+        subprocess.Popen([exe,'serve'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW if sys.platform=='win32' else 0)
+        for _ in range(30):
+            try:client.comprobar();break
+            except Exception:time.sleep(1)
+    try:client.comprobar(precargar=True)
+    finally:client.cerrar()
     PoliticaPermisos()
     return {'correcto':True,'python':sys.version.split()[0],'plotly':manifest['version'],'descargas':False,'reconstrucciones':False}
 
@@ -86,7 +97,7 @@ def main():
         finally:terminado.set()
         return 0
     except ValueError as e:print('No se pudo iniciar: '+str(e));return 1
-    except Exception:print('No se pudo iniciar. Comprueba los recursos locales y la configuración privada de Groq. No compartas la clave ni el archivo .env.');return 1
+    except Exception:print('No se pudo iniciar. Comprueba los recursos locales y el servicio Ollama con qwen3.5:4b.');return 1
 
 
 if __name__=='__main__':raise SystemExit(main())

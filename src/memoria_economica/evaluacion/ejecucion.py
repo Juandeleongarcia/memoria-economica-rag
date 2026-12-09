@@ -17,6 +17,7 @@ def huella_motor():
     paths=[*sorted((RAIZ/'src/memoria_economica/rag').rglob('*.py')),*sorted((RAIZ/'src/memoria_economica/llm').rglob('*.py'))]
     paths += [RAIZ/'config'/n for n in ('conceptos_motor.json','alias_recuperacion.json','recuperacion.json','permisos_contexto.json','configuracion.toml')]
     paths += [RAIZ/'config'/n for n in ('entidades_revisadas.json','productores_revisados.json','ontologia_economica.json','recuperacion_avanzada.json','reranker.json') if (RAIZ/'config'/n).exists()]
+    paths += [RAIZ/'config/referencias_revisadas.json',RAIZ/'indexes/e5/activo.json']
     return {p.relative_to(RAIZ).as_posix():sha(p) for p in paths}
 
 def ordenar(casos):
@@ -43,7 +44,7 @@ def ejecutar(args):
         requested=set(args.ids)
         if requested-{c['id'] for c in cases}:raise ValueError('ID de desarrollo desconocido')
         # Incluir antecedentes de los seguimientos, nunca ejecutar un turno huérfano.
-        groups={c['grupo']:max(x.get('turno',0) for x in cases if x['grupo']==c['grupo'] and x['id'] in requested) for c in cases if c['id'] in requested}
+        groups={c['grupo']:max(x.get('turno',0) for x in cases if x['grupo']==c['grupo'] and x['id'] in requested) for c in cases if c['id'] in requested and c['tipo']=='seguimiento'}
         cases=[c for c in cases if c['id'] in requested or (c['grupo'] in groups and c.get('turno',0)<=groups[c['grupo']])]
     run=SALIDA/args.revision;run.mkdir(exist_ok=True)
     frozen=run/'motor_congelado.json';fingerprint=huella_motor()
@@ -78,6 +79,8 @@ def ejecutar(args):
     cliente=ClienteMedido();conversaciones=Conversaciones(run/'conversaciones.sqlite3')
     print('Preparando una instancia real aislada; no cambia el historial personal.',flush=True)
     motor=MotorRAG(cliente=cliente,conversaciones=conversaciones)
+    from .checkpoints import instalar
+    etapa_activa=instalar(motor,run/'etapas')
     traces=[];buscar=motor.recuperador.buscar
     def buscar_medido(*a,**kw):
         r=buscar(*a,**kw)
@@ -91,6 +94,7 @@ def ejecutar(args):
     completed=0;skips=[];paused=False
     try:
         for case in cases:
+            etapa_activa['id']=case['id']
             target=run/'resultados'/(case['id']+'.json')
             if target.exists():continue
             ref=SALIDA/'referencias'/(case['id']+'.json')

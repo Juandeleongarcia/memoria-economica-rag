@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "fecha": "2026-12-09",
+  "metodo": "Decisiones asistidas contrastadas, no revisión humana independiente ni dictamen jurídico. Identidades individuales; nueva versión exige nueva revisión.",
+  "documentos": [
+    {
+      "fuente_id": "state_dollar_diplo",
+      "documento_id": 4383793035589380279,
+      "archivo_sha256": "90b75f76bb57f7358e534d7be85c1513524de4697d55641b33bb3b9946047f74",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_dawes",
+      "documento_id": 4780589689166247616,
+      "archivo_sha256": "c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_great_depression",
+      "documento_id": 4562095505165785419,
+      "archivo_sha256": "e822caafbaaa0531b7afdfbfe78720329bb61307f944f8471f1d62893a704afb",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_protectionism",
+      "documento_id": 7403090633411442858,
+      "archivo_sha256": "051e6ae244b02a568bae10dbf43d49b2971e1c0639d9ac0d67468f29a2ba4e18",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_lend_lease",
+      "documento_id": 4800398295360447533,
+      "archivo_sha256": "bbc4548d2fd4ce52d17fa9be5d63706926cb1982fe3b7689ea1502b410dbb5ee",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_bretton_woods",
+      "documento_id": 7593366781712797680,
+      "archivo_sha256": "2d12ecc77edf55be8380221f3283f19b1d0f9ab358148693a5810b506ca60f96",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_japan_reconstruction",
+      "documento_id": 4544290457617442033,
+      "archivo_sha256": "2afbbba777f46d08dbce3490686997757bfa8826f1141595d3fa5a3e7732cd80",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_marshall_plan",
+      "documento_id": 1666091199881384508,
+      "archivo_sha256": "ce7ba0e4360753d2c6a29adc02f331c76eecea7b43af88c8346be3d0277e4cfb",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_korean_war",
+      "documento_id": 7896640015610789313,
+      "archivo_sha256": "b1a3ad1db1045a1741a6c7ce5387fe4725fb0a8d38c682bed1cca92775df7b4b",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_nixon_shock",
+      "documento_id": 7929113663584706271,
+      "archivo_sha256": "25549333168113a6805484b6d834390d5d07c5efdf6992e6fddc8f33dd3321be",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_oil_embargo",
+      "documento_id": 636636802027070707,
+      "archivo_sha256": "16d6194bfd0f0bd9493de29c3f508a765fab12f5b937ee9f903bda2f58353362",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_collapse_soviet_union",
+      "documento_id": 3870597033977305879,
+      "archivo_sha256": "2ad477d822db290114ff9d7db517c69d10cb42510281166370f67a5cfad2e478",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_apec",
+      "documento_id": 6575830295929698748,
+      "archivo_sha256": "d29bc4ca7e1163aa2723307cb76da1ebfe49ef09c76dcbaaae3f67b3351e83b8",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_north_south_dialogue",
+      "documento_id": 2643017450975011379,
+      "archivo_sha256": "a2c48c09733163e7e1352cce2cbf72261d126d0be00382795702dae3a51de84b",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "state_mexican_oil",
+      "documento_id": 1804307087956747130,
+      "archivo_sha256": "2536f1ce61a98716ad6670073d20b691383374aff708e00e57828fd29d8dd5dc",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ]
+    },
+    {
+      "fuente_id": "ecb_great_inflation_2010",
+      "documento_id": 2175953250490442167,
+      "archivo_sha256": "eca6fc96d433ae0055146362ae8c7f7445b744cee112fea6f9fcbc907990fb54",
+      "perfil_verificado": "ecb_articulo_institucional_sin_autor",
+      "categoria": "reutilizacion_condicionada",
+      "licencia": "Condiciones de reutilización BCE, artículo institucional",
+      "url_oficial": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "justificacion": "Artículo institucional anónimo del Monthly Bulletin mayo 2010, pp. impresas 99–110. Primera página y cierre no llevan firma de autor; no se aplica a Working/Occasional Papers firmados. Política BCE permite uso gratuito exacto y atribuido; terceros, gráficos y citas ajenas excluidos.",
+      "condicion": "Citar BCE y URL. Declarar síntesis/traducción y normalización de ligaduras del extracto. Reproducción exacta del sentido, sin aval; excluir materiales de terceros.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1,
+        6,
+        12
+      ],
+      "avisos_respuesta": [
+        "Síntesis/traducción propia. Extracción con ligaduras fi/fl normalizadas y contrastadas; original BCE enlazado."
+      ]
+    }
+  ]
+}

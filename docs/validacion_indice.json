@@ -1,16 +1,16 @@
 {
-  "fecha_utc": "2026-12-08T01:44:26.341753+00:00",
+  "fecha_utc": "2026-12-09T17:51:39.502623+00:00",
   "correcto": true,
   "fallos": [],
   "modelo": "intfloat/multilingual-e5-small",
   "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
   "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
-  "indice_id": 5388652528538190073,
+  "indice_id": 516766061571906298,
   "tipo_indice": "IndexIDMap2(IndexFlatIP)",
   "dimension": 384,
-  "fragmentos_activos": 78411,
-  "vectores": 78411,
-  "entradas_unicas_objetivo": 78411,
+  "fragmentos_activos": 78508,
+  "vectores": 78508,
+  "entradas_unicas_objetivo": 78508,
   "vectores_invalidos": [],
   "vectores_distintos_de_cache": [],
   "fragmentos_excluidos": 0,
@@ -28,74 +28,74 @@
       "similitud_maxima": 0.9999998211860657
     },
     {
-      "fragmento_consulta": 617406173509113800,
+      "fragmento_consulta": 617214622251279412,
+      "correcto": true,
+      "similitud_maxima": 1.000000238418579
+    },
+    {
+      "fragmento_consulta": 1228127099351948798,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 1837385124333146315,
       "correcto": true,
       "similitud_maxima": 0.9999997615814209
     },
     {
-      "fragmento_consulta": 1228732607602048214,
-      "correcto": true,
-      "similitud_maxima": 1.0
-    },
-    {
-      "fragmento_consulta": 1837888009165547894,
-      "correcto": true,
-      "similitud_maxima": 0.9999997615814209
-    },
-    {
-      "fragmento_consulta": 2455373334976760379,
-      "correcto": true,
-      "similitud_maxima": 1.0000004768371582
-    },
-    {
-      "fragmento_consulta": 3061212766241098994,
-      "correcto": true,
-      "similitud_maxima": 0.9999998807907104
-    },
-    {
-      "fragmento_consulta": 3695091290034394119,
-      "correcto": true,
-      "similitud_maxima": 1.0
-    },
-    {
-      "fragmento_consulta": 4302253724421951128,
-      "correcto": true,
-      "similitud_maxima": 1.0
-    },
-    {
-      "fragmento_consulta": 4917273275706255653,
+      "fragmento_consulta": 2454792143758763068,
       "correcto": true,
       "similitud_maxima": 1.0000001192092896
     },
     {
-      "fragmento_consulta": 5531730829494509737,
-      "correcto": true,
-      "similitud_maxima": 0.9999999403953552
-    },
-    {
-      "fragmento_consulta": 6153871278507805358,
-      "correcto": true,
-      "similitud_maxima": 1.000000238418579
-    },
-    {
-      "fragmento_consulta": 6771942419234597321,
-      "correcto": true,
-      "similitud_maxima": 1.000000238418579
-    },
-    {
-      "fragmento_consulta": 7382483408270926045,
-      "correcto": true,
-      "similitud_maxima": 1.000000238418579
-    },
-    {
-      "fragmento_consulta": 8000717178816311100,
+      "fragmento_consulta": 3061076776477430568,
       "correcto": true,
       "similitud_maxima": 1.0
     },
     {
-      "fragmento_consulta": 8615477506505481590,
+      "fragmento_consulta": 3694834903869410929,
       "correcto": true,
       "similitud_maxima": 1.000000238418579
+    },
+    {
+      "fragmento_consulta": 4301743023497026947,
+      "correcto": true,
+      "similitud_maxima": 1.000000238418579
+    },
+    {
+      "fragmento_consulta": 4917127732893308283,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    },
+    {
+      "fragmento_consulta": 5531166478544189444,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 6152810961737485758,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 6771774353977780298,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    },
+    {
+      "fragmento_consulta": 7382040218455406608,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    },
+    {
+      "fragmento_consulta": 8000460544788741570,
+      "correcto": true,
+      "similitud_maxima": 1.0
+    },
+    {
+      "fragmento_consulta": 8615194861493825544,
+      "correcto": true,
+      "similitud_maxima": 0.9999998807907104
     },
     {
       "fragmento_consulta": 9223367578563639314,
@@ -163,24 +163,64 @@
         "pico_rss_bytes": 511733760,
         "rss_bytes": 89858048
       }
+    },
+    {
+      "id": "3099dfef14394b6e8793f6293f8e5010",
+      "inicio_utc": "2026-12-09T17:40:04.167266+00:00",
+      "fin_utc": "2026-12-09T17:40:37.979808+00:00",
+      "estado": "embeddings_completos",
+      "generados": 97,
+      "segundos": 38.34869980002986,
+      "configuracion": {
+        "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+        "fragmentos": 78508,
+        "hilos": 8,
+        "lote": 8,
+        "snapshot_sha256": "e1981d157e6534c127f7a0b4e9f943041b19befe4a46a9b9f887ad78c188736c",
+        "ultimo_cambio_id": 78594
+      },
+      "memoria": {
+        "pico_rss_bytes": 1384497152,
+        "rss_bytes": 1363185664
+      }
+    },
+    {
+      "id": "fc44cbc6fe564974b1ef36b06d508d8e",
+      "inicio_utc": "2026-12-09T17:43:31.560319+00:00",
+      "fin_utc": "2026-12-09T17:43:35.666984+00:00",
+      "estado": "embeddings_completos",
+      "generados": 0,
+      "segundos": 13.421265499957372,
+      "configuracion": {
+        "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+        "fragmentos": 78508,
+        "hilos": 8,
+        "lote": 8,
+        "snapshot_sha256": "e1981d157e6534c127f7a0b4e9f943041b19befe4a46a9b9f887ad78c188736c",
+        "ultimo_cambio_id": 78594
+      },
+      "memoria": {
+        "pico_rss_bytes": 511991808,
+        "rss_bytes": 88895488
+      }
     }
   ],
-  "generados_persistidos_total": 78411,
-  "segundos_generacion_total": 14635.510167800006,
-  "velocidad_media_produccion_s": 5.357585700873908,
+  "generados_persistidos_total": 78508,
+  "segundos_generacion_total": 14673.858867600036,
+  "velocidad_media_produccion_s": 5.350194567657054,
   "tiempo_generacion_alcance": "Tiempo de pared de ejecuciones con entradas nuevas: incluye preparación, carga y checkpoints; no mide CPU-time ni permite atribuir pausas o diferencias térmicas.",
-  "carga_indice_ms": 93.894,
-  "verificacion_archivos_ms": 135.976,
+  "carga_indice_ms": 139.447,
+  "verificacion_archivos_ms": 339.605,
   "bytes": {
-    "indice": 121066674,
-    "cache_sqlite": 167510016,
-    "snapshot": 167890944,
+    "indice": 121216442,
+    "cache_sqlite": 167710720,
+    "snapshot": 168165376,
     "pesos_safetensors": 470641600
   },
-  "segundos_validacion": 40.933,
+  "segundos_validacion": 22.988,
   "memoria_validador": {
-    "rss_bytes": 663654400,
-    "pico_rss_bytes": 669913088
+    "rss_bytes": 675287040,
+    "pico_rss_bytes": 681541632
   },
   "limite": "Validación técnica exhaustiva de vectores e IDs; no certifica relevancia ni suficiencia factual de cada consulta."
 }

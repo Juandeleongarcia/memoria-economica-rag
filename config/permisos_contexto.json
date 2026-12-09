@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "fecha_revision": "2026-12-08",
+  "fecha_revision": "2026-12-09",
   "politica": "Denegación por defecto; decisiones individuales por SHA y documento. Ninguna autorización por nombre de institución ni regex. Solo extractos narrativos propios, literales y acotados, sin terceros identificables; nunca documentos completos. Categoría no equivale a permiso remoto.",
   "groq": {
     "condiciones_url": "https://console.groq.com/docs/legal/services-agreement",
@@ -10808,6 +10808,624 @@
         "This translation was not created by The World Bank and should not be considered an official World Bank translation. The World Bank shall not be liable for any content or error in this translation."
       ],
       "base_documental": "Aviso individual y política oficial vinculada"
+    },
+    "90b75f76bb57f7358e534d7be85c1513524de4697d55641b33bb3b9946047f74": {
+      "fuente_id": "state_dollar_diplo",
+      "documento_id": 4383793035589380279,
+      "archivo_sha256": "90b75f76bb57f7358e534d7be85c1513524de4697d55641b33bb3b9946047f74",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Dollar Diplomacy, 1909–1913",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1899-1913/dollar-diplo",
+      "palabras_obra": 178,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "c25bb5c6f10e9be9db2a3073106bfd0dfb7ed1cef35d2dde54ab5edf7b3b19c9"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008": {
+      "fuente_id": "state_dawes",
+      "documento_id": 4780589689166247616,
+      "archivo_sha256": "c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1921-1936/dawes",
+      "palabras_obra": 1022,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "10064af3068269d994d0126181f615c932f5493fd87e6edac7b3fc9b190fdbb1"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "e822caafbaaa0531b7afdfbfe78720329bb61307f944f8471f1d62893a704afb": {
+      "fuente_id": "state_great_depression",
+      "documento_id": 4562095505165785419,
+      "archivo_sha256": "e822caafbaaa0531b7afdfbfe78720329bb61307f944f8471f1d62893a704afb",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "The Great Depression and U.S. Foreign Policy",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1921-1936/great-depression",
+      "palabras_obra": 847,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "fd849fbd1e0e38c3889d333768e0c8dd2dfb37f2214bb665e73061cb239a6661"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "051e6ae244b02a568bae10dbf43d49b2971e1c0639d9ac0d67468f29a2ba4e18": {
+      "fuente_id": "state_protectionism",
+      "documento_id": 7403090633411442858,
+      "archivo_sha256": "051e6ae244b02a568bae10dbf43d49b2971e1c0639d9ac0d67468f29a2ba4e18",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Protectionism in the Interwar Period",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1921-1936/protectionism",
+      "palabras_obra": 696,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "272e3322dc7ba87a9a1d1bbcb4f5ec6cb02193c70f157d83a1765e5db5cb91f5"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "bbc4548d2fd4ce52d17fa9be5d63706926cb1982fe3b7689ea1502b410dbb5ee": {
+      "fuente_id": "state_lend_lease",
+      "documento_id": 4800398295360447533,
+      "archivo_sha256": "bbc4548d2fd4ce52d17fa9be5d63706926cb1982fe3b7689ea1502b410dbb5ee",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Lend-Lease and Military Aid to the Allies in the Early Years of World War II",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1937-1945/lend-lease",
+      "palabras_obra": 902,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "80e3ce0b97a24fb6409b1da6e57fe5c8cdad22d0dff95a3a527f3833763dd5cf"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "2d12ecc77edf55be8380221f3283f19b1d0f9ab358148693a5810b506ca60f96": {
+      "fuente_id": "state_bretton_woods",
+      "documento_id": 7593366781712797680,
+      "archivo_sha256": "2d12ecc77edf55be8380221f3283f19b1d0f9ab358148693a5810b506ca60f96",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Bretton Woods-GATT, 1941–1947",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1937-1945/bretton-woods",
+      "palabras_obra": 1109,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "26763909eb90511380f6f48a6892d67a15063c542558c974cb1103a9ca9edff7"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "2afbbba777f46d08dbce3490686997757bfa8826f1141595d3fa5a3e7732cd80": {
+      "fuente_id": "state_japan_reconstruction",
+      "documento_id": 4544290457617442033,
+      "archivo_sha256": "2afbbba777f46d08dbce3490686997757bfa8826f1141595d3fa5a3e7732cd80",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Occupation and Reconstruction of Japan, 1945–52",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1945-1952/japan-reconstruction",
+      "palabras_obra": 831,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "19fb979fbb3a9b1f658c540327dbfdab97a62cf7b7f7a2f0922ed3bea0c57753"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "ce7ba0e4360753d2c6a29adc02f331c76eecea7b43af88c8346be3d0277e4cfb": {
+      "fuente_id": "state_marshall_plan",
+      "documento_id": 1666091199881384508,
+      "archivo_sha256": "ce7ba0e4360753d2c6a29adc02f331c76eecea7b43af88c8346be3d0277e4cfb",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Marshall Plan, 1948",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1945-1952/marshall-plan",
+      "palabras_obra": 325,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "9b04e82054e1dd8574355a903528c1d2009ab46504bf65cec4de809813a0adf7"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "b1a3ad1db1045a1741a6c7ce5387fe4725fb0a8d38c682bed1cca92775df7b4b": {
+      "fuente_id": "state_korean_war",
+      "documento_id": 7896640015610789313,
+      "archivo_sha256": "b1a3ad1db1045a1741a6c7ce5387fe4725fb0a8d38c682bed1cca92775df7b4b",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Korean War and Japan’s Recovery",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1945-1952/korean-war",
+      "palabras_obra": 626,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "ddb4253cf1cf5513ebd28696e2d150e4ccc335a08d823a7bbafedb5e09842de8"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "25549333168113a6805484b6d834390d5d07c5efdf6992e6fddc8f33dd3321be": {
+      "fuente_id": "state_nixon_shock",
+      "documento_id": 7929113663584706271,
+      "archivo_sha256": "25549333168113a6805484b6d834390d5d07c5efdf6992e6fddc8f33dd3321be",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Nixon and the End of the Bretton Woods System, 1971–1973",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1969-1976/nixon-shock",
+      "palabras_obra": 757,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "75ba7537f99dda53c8a0478afb27063d8c9b3a1f8f6ab107fa93441f0e02cbb7"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "16d6194bfd0f0bd9493de29c3f508a765fab12f5b937ee9f903bda2f58353362": {
+      "fuente_id": "state_oil_embargo",
+      "documento_id": 636636802027070707,
+      "archivo_sha256": "16d6194bfd0f0bd9493de29c3f508a765fab12f5b937ee9f903bda2f58353362",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Oil Embargo, 1973–1974",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1969-1976/oil-embargo",
+      "palabras_obra": 926,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "c4349f07c24539b0ed20ec032a840231859cb861f4425e99bbde068d4720e0be"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "2ad477d822db290114ff9d7db517c69d10cb42510281166370f67a5cfad2e478": {
+      "fuente_id": "state_collapse_soviet_union",
+      "documento_id": 3870597033977305879,
+      "archivo_sha256": "2ad477d822db290114ff9d7db517c69d10cb42510281166370f67a5cfad2e478",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "The Collapse of the Soviet Union",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+      "palabras_obra": 1293,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "ad6f3551eb1a4eef2ca0a18f6d598b1beb0fd82ad5c7884a295fdc330d788ba5"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "d29bc4ca7e1163aa2723307cb76da1ebfe49ef09c76dcbaaae3f67b3351e83b8": {
+      "fuente_id": "state_apec",
+      "documento_id": 6575830295929698748,
+      "archivo_sha256": "d29bc4ca7e1163aa2723307cb76da1ebfe49ef09c76dcbaaae3f67b3351e83b8",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Asia Pacific Economic Cooperation (APEC), 1989",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1989-1992/apec",
+      "palabras_obra": 625,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "4150da03203443444572db8b031d6cc133aa929d98865af9017788e3412fafcf"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "a2c48c09733163e7e1352cce2cbf72261d126d0be00382795702dae3a51de84b": {
+      "fuente_id": "state_north_south_dialogue",
+      "documento_id": 2643017450975011379,
+      "archivo_sha256": "a2c48c09733163e7e1352cce2cbf72261d126d0be00382795702dae3a51de84b",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "The North-South Dialogue and Economic Diplomacy",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1977-1980/north-south-dialogue",
+      "palabras_obra": 766,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "bd4cba5a0bf55217f4dee66ab13d8d2fc21613fe95a0344383d4382f24b14321"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "2536f1ce61a98716ad6670073d20b691383374aff708e00e57828fd29d8dd5dc": {
+      "fuente_id": "state_mexican_oil",
+      "documento_id": 1804307087956747130,
+      "archivo_sha256": "2536f1ce61a98716ad6670073d20b691383374aff708e00e57828fd29d8dd5dc",
+      "perfil_verificado": "state_milestones_cc0_individual",
+      "categoria": "dominio_publico",
+      "licencia": "CC0 1.0, colección oficial Milestones",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "justificacion": "Artículo textual individual perteneciente a la colección oficial Milestones, cuyo repositorio dedica esta obra a CC0. Selector editorial excluye menú; imágenes no descargadas. Citas y terceros identificables excluidos del envío.",
+      "condicion": "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1
+      ],
+      "avisos_respuesta": [
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "titulo": "Mexican Expropriation of Foreign Oil, 1938",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1937-1945/mexican-oil",
+      "palabras_obra": 953,
+      "paginas_obra": 1,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "7c0f5b253f914d6cfe698e0a60207a89108328fbf96f5ebc5c428f807bafb5f6"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
+    },
+    "eca6fc96d433ae0055146362ae8c7f7445b744cee112fea6f9fcbc907990fb54": {
+      "fuente_id": "ecb_great_inflation_2010",
+      "documento_id": 2175953250490442167,
+      "archivo_sha256": "eca6fc96d433ae0055146362ae8c7f7445b744cee112fea6f9fcbc907990fb54",
+      "perfil_verificado": "ecb_articulo_institucional_sin_autor",
+      "categoria": "reutilizacion_condicionada",
+      "licencia": "Condiciones de reutilización BCE, artículo institucional",
+      "url_oficial": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "justificacion": "Artículo institucional anónimo del Monthly Bulletin mayo 2010, pp. impresas 99–110. Primera página y cierre no llevan firma de autor; no se aplica a Working/Occasional Papers firmados. Política BCE permite uso gratuito exacto y atribuido; terceros, gráficos y citas ajenas excluidos.",
+      "condicion": "Citar BCE y URL. Declarar síntesis/traducción y normalización de ligaduras del extracto. Reproducción exacta del sentido, sin aval; excluir materiales de terceros.",
+      "groq_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "paginas_muestreadas": [
+        1,
+        6,
+        12
+      ],
+      "avisos_respuesta": [
+        "Síntesis/traducción propia. Extracción con ligaduras fi/fl normalizadas y contrastadas; original BCE enlazado."
+      ],
+      "titulo": "The Great Inflation: lessons for monetary policy",
+      "institucion": "Banco Central Europeo",
+      "url_original": "https://www.ecb.europa.eu/pub/pdf/other/mopo_strat_art1.pdf",
+      "palabras_obra": 7512,
+      "paginas_obra": 12,
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "b7755093f343142cd172fe5cf63b421570a8917cccc972b84ec8f57a64dd225d"
+        },
+        {
+          "pagina": 6,
+          "sha256_texto": "52039b7baac8b76f1ea52a5f58cad1610ee9700a7a9a1cacf786ab88c4164e21"
+        },
+        {
+          "pagina": 12,
+          "sha256_texto": "151f3f71ed33d4bcc25e1fda0a4347ce241950258a771e8fbe6ce1c072e7c749"
+        }
+      ],
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-09",
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "alcance": "Proyecto académico no comercial. Solo narrativa propia y extractos acotados, sin tablas, imágenes, citas de terceros ni obra completa."
     }
   }
 }

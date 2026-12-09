@@ -1,48 +1,48 @@
 {
-  "fecha_utc": "2026-12-08T01:44:33.309417+00:00",
+  "fecha_utc": "2026-12-09T17:54:55.302808+00:00",
   "correcto": true,
   "encoder_bloqueado": true,
   "intentos_de_inferencia": 0,
   "antes": {
     "indice": {
-      "bytes": 121066674,
-      "mtime_ns": 1796692843935131800,
-      "sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e"
+      "bytes": 121216442,
+      "mtime_ns": 1796838219674405100,
+      "sha256": "c5d780fb63fb4c3bf963cc264c0bd82e418578d3c916e6c88584397a089dd95e"
     },
     "puntero": {
       "bytes": 176,
-      "mtime_ns": 1796692849862645300,
-      "sha256": "06c838b09555f19c15e9d8207e3aad11fae0a1fee408f927d5d88c334f0fb39a"
+      "mtime_ns": 1796838224166813300,
+      "sha256": "73daa4b5098eaa3290d9b15bac91db0f25e55654d6d0236b6390d726da3254ac"
     },
     "cache": {
-      "bytes": 167510016,
-      "mtime_ns": 1796692849874581900,
-      "sha256": "76272c663ac84be884b521818222036c23554c00515847ea6f66b71a480ae066"
+      "bytes": 167710720,
+      "mtime_ns": 1796838224224403400,
+      "sha256": "6396be4518e71fe1de8af5ab45a5d0e7584434b558cc6bb6f7c95ee284896f85"
     }
   },
   "despues": {
     "indice": {
-      "bytes": 121066674,
-      "mtime_ns": 1796692843935131800,
-      "sha256": "b75009a26b5fbbea50eecbffd9e15f600f9611244a8991327e5a6a5f5c8bb67e"
+      "bytes": 121216442,
+      "mtime_ns": 1796838219674405100,
+      "sha256": "c5d780fb63fb4c3bf963cc264c0bd82e418578d3c916e6c88584397a089dd95e"
     },
     "puntero": {
       "bytes": 176,
-      "mtime_ns": 1796692849862645300,
-      "sha256": "06c838b09555f19c15e9d8207e3aad11fae0a1fee408f927d5d88c334f0fb39a"
+      "mtime_ns": 1796838224166813300,
+      "sha256": "73daa4b5098eaa3290d9b15bac91db0f25e55654d6d0236b6390d726da3254ac"
     },
     "cache": {
-      "bytes": 167510016,
-      "mtime_ns": 1796692849874581900,
-      "sha256": "76272c663ac84be884b521818222036c23554c00515847ea6f66b71a480ae066"
+      "bytes": 167710720,
+      "mtime_ns": 1796838224224403400,
+      "sha256": "6396be4518e71fe1de8af5ab45a5d0e7584434b558cc6bb6f7c95ee284896f85"
     }
   },
   "actualizacion": {
     "estado": "sin_cambios",
     "generados": 0,
-    "fragmentos": 78411,
-    "indice_id": 5388652528538190073,
-    "segundos": 4.459
+    "fragmentos": 78508,
+    "indice_id": 516766061571906298,
+    "segundos": 10.493
   },
-  "segundos": 5.065
+  "segundos": 11.105
 }

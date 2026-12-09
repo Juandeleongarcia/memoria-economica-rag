@@ -140,6 +140,8 @@ class PoliticaPermisos:
             autor=d.get('autor_atribucion') or ref.get('autor') or ref.get('autores') or d['institucion']
             canon={'id':eid,'texto':t,'titulo':d['titulo'],'fuente':d['fuente_id'],
                 'atribucion':autor,'url':d['url_original'],'licencia':d['licencia'],'condiciones':d['condicion']}
+            # Contexto editorial canónico, obtenido de SQLite, nunca del payload.
+            if f.get('seccion'):canon['seccion']=f['seccion']
             if 'avisos_respuesta' in d:canon['avisos_respuesta']=d['avisos_respuesta']
             salida.append(canon);reservas.append((d,t))
         if reservar:self.reservar(reservas)

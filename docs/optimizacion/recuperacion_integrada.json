@@ -1,0 +1,22 @@
+{
+  "qrels_sha256": "d0e90453ef34115d314899ba178fa7eb6b1b3f3fb4b0052e1fff07bc99d914ed",
+  "preguntas": 38,
+  "corpus": "78.508 fragmentos, después de ampliación; qrels previos no incluyen los nuevos positivos",
+  "llamadas_groq": 0,
+  "variantes": {
+    "seleccionada": {
+      "n": 38,
+      "recall_at8_conocidos": 0.6842105263157895,
+      "mrr_at8": 0.43994360902255636,
+      "ancla_hit_at8": 0.15789473684210525,
+      "latencia_ms": {
+        "n": 38,
+        "mediana": 1632.576,
+        "p95_rango_mas_proximo": 23482.371,
+        "minimo": 816.104,
+        "maximo": 37902.984
+      }
+    }
+  },
+  "limite": "Desarrollo con positivos conocidos asistidos no exhaustivos; no certifica fidelidad generativa ni generalización. Primera consulta incluye carga local."
+}

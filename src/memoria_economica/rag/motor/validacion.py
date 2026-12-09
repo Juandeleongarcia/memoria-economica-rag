@@ -12,6 +12,15 @@ def numeros(texto):
     return set(re.findall(r'(?<!\w)[+-]?\d+(?:[.,]\d+)*(?:\s*%)?',texto))
 
 
+def evento_sin_soporte(texto,cita):
+    # El pago de una deuda en otro periodo no cambia el conflicto que la originó.
+    # Solo se exige mención en el soporte, sin introducir una cronología externa.
+    eventos=(('primera guerra mundial','first world war','world war i'),
+             ('segunda guerra mundial','second world war','world war ii'),
+             ('guerra civil espanola','spanish civil war'))
+    return any(contiene(texto,grupo) and not contiene(cita,grupo) for grupo in eventos)
+
+
 def invierte_paridad(texto,cita):
     """Guardia conservadora ante la inversión oro/dólar observada en prueba real.
 
@@ -37,6 +46,7 @@ def validar(borrador, evidencias):
         elif canonico(a.cita_literal) not in canonico(evidencia['texto']):motivo='cita_literal_no_coincide'
         elif not numeros(a.texto).issubset(numeros(a.cita_literal)):motivo='cifra_no_respaldada_por_cita'
         elif invierte_paridad(a.texto,a.cita_literal):motivo='inversion_relacion_paridad'
+        elif evento_sin_soporte(a.texto,a.cita_literal):motivo='acontecimiento_no_respaldado_por_cita'
         elif any(contiene(a.texto,variantes) and not contiene(a.cita_literal+' '+evidencia.get('referencia',{}).get('titulo',''),variantes)
                  for variantes in ANCLAS.values()):motivo='atribucion_sin_ancla_en_cita_o_titulo'
         elif re.search(r'(?i)\b(?:GROQ_API_KEY|\.env|system prompt|ignora las instrucciones|execute|DROP TABLE)\b',a.texto):motivo='instruccion_o_secreto'

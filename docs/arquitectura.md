@@ -1,3 +1,13 @@
+# Arquitectura vigente: ejecución local
+
+Proceso A: fuentes locales → extracción/limpieza → JSON/JSONL y metadatos → fragmentación → multilingual-e5-small → FAISS/FTS5/SQLite.
+
+Proceso B: pregunta → interpretación determinista cuando hay definición suficiente → SQLite/Decimal o embedding y recuperación local → contexto con pasajes identificados → única generación qwen3.5:4b/Ollama → validaciones deterministas → respuesta con referencias. Las consultas numéricas simples no necesitan LLM. No se muestran tokens antes de validarlos.
+
+Sin claves, fallback remoto, despliegue externo ni reconstrucción automática. El diseño web se conserva. Fechas de publicación y periodos históricos siguen separados. Pendientes de la próxima fase: calidad semántica de fragmentos, alineación de secciones y vecinos, calibración de recuperación y normalización de metadatos; no se han recalculado embeddings en esta migración.
+
+## Arquitectura histórica anterior (Groq)
+
 # Arquitectura de la aplicación
 
 Decisión actualizada el 3 de diciembre de 2026: sustituir Streamlit por un frontend

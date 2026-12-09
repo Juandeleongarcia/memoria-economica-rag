@@ -42,6 +42,14 @@ class TestInterpretacion(TestCase):
             'Muestra ahora el salario de Canadá.',self.previous())
         self.assertEqual(p.indicadores,[]);self.assertEqual(p.intencion,'ambigua')
 
+    def test_historia_mundial_no_exige_pais(self):
+        p,_=ajustar_plan(plan(intencion='ambigua',indicadores=[],acontecimientos=['reconstrucción'],aclaracion='Especifique un país'),'¿Cómo afectó la reconstrucción a las economías?')
+        self.assertEqual(p.intencion,'historica');self.assertIsNone(p.aclaracion)
+
+    def test_dato_no_se_sustituye_por_disponibilidad(self):
+        p,_=ajustar_plan(plan(operacion='disponibilidad'),'¿Cuánto era el PIB real por habitante de Canadá en 1920?')
+        self.assertEqual(p.operacion,'valor')
+
 
 class TestProcedencia(TestCase):
     def catalog(self):
@@ -53,6 +61,40 @@ class TestProcedencia(TestCase):
 
     def test_portal_exclusivo_no_se_sustituye(self):
         self.assertEqual(self.catalog().fuentes_resueltas(['OIT'],pregunta='Solo descargas del portal OIT'),['ilo_directo'])
+
+
+class TestFundamentacion(TestCase):
+    def test_deuda_no_se_traslada_a_otra_guerra(self):
+        from memoria_economica.rag.motor.validacion import evento_sin_soporte
+        self.assertTrue(evento_sin_soporte('Financió la Segunda Guerra Mundial.','Se amortizó la deuda de la Guerra Civil española.'))
+        self.assertFalse(evento_sin_soporte('Financió la Segunda Guerra Mundial.','It financed the Second World War.'))
+
+    def test_desconocido_no_admite_fecha_inventada(self):
+        from memoria_economica.rag.almacenamiento.esquema_metadatos import Fecha
+        from pydantic import ValidationError
+        with self.assertRaises(ValidationError):Fecha(valor='1973',estado='desconocida',procedencia='sin evidencia')
+
+
+class TestEtapasPersistentes(TestCase):
+    def test_otro_proceso_reutiliza_solo_payload_identico(self):
+        from pathlib import Path
+        import tempfile
+        from test_motor import TestReanudacionLLM
+        from memoria_economica.evaluacion.checkpoints import instalar
+        from memoria_economica.rag.motor.esquemas import Plan
+        helper=TestReanudacionLLM();result=helper.resultado()
+        class Cliente:
+            llamadas=0
+            def generar(self,*a,**kw):self.llamadas+=1;return result
+        with tempfile.TemporaryDirectory() as tmp:
+            c=Cliente()
+            for i in range(2):
+                m=helper.motor(c);active=instalar(m,Path(tmp));active['id']='sintetica'
+                metrics={'llamadas':[],'reintentos':0}
+                m._llamar('interpretacion',{'pregunta':'ficticia'},'Instrucciones',Plan,metrics)
+            self.assertEqual(c.llamadas,1);self.assertTrue(metrics['llamadas'][0]['reutilizada'])
+            m._llamar('interpretacion',{'pregunta':'otra'},'Instrucciones',Plan,{'llamadas':[],'reintentos':0})
+            self.assertEqual(c.llamadas,2)
 
 
 class TestCuotas(TestCase):

@@ -1,7 +1,7 @@
 """Un único hilo propietario de SQLite, E5, FAISS y Groq por proceso."""
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from threading import BoundedSemaphore
-from .motor import MotorRAG
+from .local import MotorLocal as MotorRAG
 
 
 class ServicioOcupado(Exception):pass

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "activo": true,
-  "candidatos": 120,
+  "candidatos": 160,
   "max_rerank": 64,
   "reranker": true,
   "metadatos": false,

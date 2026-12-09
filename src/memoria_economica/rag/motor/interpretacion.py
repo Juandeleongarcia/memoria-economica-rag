@@ -4,7 +4,10 @@ from ..almacenamiento.tipos import normalizar_nombre
 
 
 def ajustar_plan(plan, pregunta, anterior=None):
-    n=normalizar_nombre(pregunta);changes=[]
+    n=normalizar_nombre(pregunta).lstrip('¿¡ ');changes=[]
+    if plan.intencion=='ambigua' and not plan.indicadores and plan.acontecimientos and re.match(r'^(?:como|por que|que (?:factores|caracterizo|papel|consecuencias|efectos|desequilibrios|relacion))\b',n) and not re.search(r'\b(?:cuanto|cuantos|cifra|valor|tasa|nivel)\b',n):
+        plan.intencion='historica';plan.aclaracion=None;plan.operacion='ninguna'
+        changes.append('explicacion_historica_con_tema_explicito_no_exige_pais')
     previous=(anterior or {}).get('parametros_anteriores',{})
     follow=bool(previous and re.search(r'^(?:y\b|para\b.*\bahora\b|pon\b|muestra\b|calcula\b|compara\b)|\b(?:esa evolucion|manteniendo|mismo indicador|definicion anterior)\b',n))
     numeric=plan.intencion in ('cuantitativa','mixta') or (follow and previous.get('intencion') in ('cuantitativa','mixta'))
@@ -24,6 +27,8 @@ def ajustar_plan(plan, pregunta, anterior=None):
             changes.append('intervalo_del_ultimo_resultado_valido')
         if re.search(r'\b(?:tabla|grafico)\b',n):plan.operacion='serie'
     if numeric:
+        if plan.operacion=='disponibilidad' and re.search(r'\b(?:cuanto|cual fue|cual era)\b',n) and not re.search(r'\b(?:disponible|disponibles|cobertura|disponibilidad)\b',n):
+            plan.operacion='valor';changes.append('dato_solicitado_no_es_inventario_temporal')
         if 'puntos porcentuales' in n:plan.operacion='puntos_porcentuales';changes.append('operacion_explicita_pp')
         elif re.search(r'\b(?:cambio|variacion|aumento|reduccion|caida)\b.*\bporcentual\b',n):
             plan.operacion='porcentual';changes.append('operacion_explicita_porcentual')

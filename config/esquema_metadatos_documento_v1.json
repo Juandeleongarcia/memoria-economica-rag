@@ -1,0 +1,302 @@
+{
+  "$defs": {
+    "Calidad": {
+      "additionalProperties": false,
+      "properties": {
+        "autor": {
+          "title": "Autor",
+          "type": "string"
+        },
+        "geografia_y_temas": {
+          "title": "Geografia Y Temas",
+          "type": "string"
+        },
+        "campos_desconocidos": {
+          "title": "Campos Desconocidos",
+          "type": "string"
+        }
+      },
+      "required": [
+        "autor",
+        "geografia_y_temas",
+        "campos_desconocidos"
+      ],
+      "title": "Calidad",
+      "type": "object"
+    },
+    "Fecha": {
+      "additionalProperties": false,
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor"
+        },
+        "estado": {
+          "enum": [
+            "confirmada",
+            "desconocida"
+          ],
+          "title": "Estado",
+          "type": "string"
+        },
+        "procedencia": {
+          "title": "Procedencia",
+          "type": "string"
+        }
+      },
+      "required": [
+        "valor",
+        "estado",
+        "procedencia"
+      ],
+      "title": "Fecha",
+      "type": "object"
+    },
+    "Fuente": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "archivo_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Archivo Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "archivo_sha256"
+      ],
+      "title": "Fuente",
+      "type": "object"
+    },
+    "Periodo": {
+      "additionalProperties": false,
+      "properties": {
+        "desde": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Desde"
+        },
+        "hasta": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hasta"
+        },
+        "exhaustivo": {
+          "const": false,
+          "title": "Exhaustivo",
+          "type": "boolean"
+        },
+        "procedencia": {
+          "title": "Procedencia",
+          "type": "string"
+        }
+      },
+      "required": [
+        "desde",
+        "hasta",
+        "exhaustivo",
+        "procedencia"
+      ],
+      "title": "Periodo",
+      "type": "object"
+    },
+    "Permisos": {
+      "additionalProperties": false,
+      "properties": {
+        "registro_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Registro Sha256",
+          "type": "string"
+        },
+        "groq_extractos": {
+          "title": "Groq Extractos",
+          "type": "boolean"
+        },
+        "recuperacion_textual": {
+          "title": "Recuperacion Textual",
+          "type": "boolean"
+        },
+        "nota": {
+          "title": "Nota",
+          "type": "string"
+        }
+      },
+      "required": [
+        "registro_sha256",
+        "groq_extractos",
+        "recuperacion_textual",
+        "nota"
+      ],
+      "title": "Permisos",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "documento_id": {
+      "title": "Documento Id",
+      "type": "string"
+    },
+    "titulo": {
+      "title": "Titulo",
+      "type": "string"
+    },
+    "autor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Autor"
+    },
+    "institucion": {
+      "title": "Institucion",
+      "type": "string"
+    },
+    "fecha_publicacion": {
+      "$ref": "#/$defs/Fecha"
+    },
+    "periodo_historico": {
+      "$ref": "#/$defs/Periodo"
+    },
+    "acontecimientos": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Acontecimientos"
+    },
+    "paises_regiones": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Paises Regiones"
+    },
+    "conceptos": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Conceptos"
+    },
+    "indicadores": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Indicadores"
+    },
+    "idioma": {
+      "title": "Idioma",
+      "type": "string"
+    },
+    "secciones": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Secciones"
+    },
+    "fuente_original": {
+      "$ref": "#/$defs/Fuente"
+    },
+    "permisos": {
+      "$ref": "#/$defs/Permisos"
+    },
+    "calidad": {
+      "$ref": "#/$defs/Calidad"
+    }
+  },
+  "required": [
+    "version",
+    "documento_id",
+    "titulo",
+    "autor",
+    "institucion",
+    "fecha_publicacion",
+    "periodo_historico",
+    "acontecimientos",
+    "paises_regiones",
+    "conceptos",
+    "indicadores",
+    "idioma",
+    "secciones",
+    "fuente_original",
+    "permisos",
+    "calidad"
+  ],
+  "title": "DocumentoV1",
+  "type": "object"
+}

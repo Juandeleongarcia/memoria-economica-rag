@@ -4,6 +4,9 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
+Migración vigente: único generativo **qwen3.5:4b mediante Ollama local**, sin claves ni API externa. Ejecutar `iniciar_app.bat` con Ollama y el modelo ya instalados. No descarga recursos. La documentación y resultados de Groq siguientes son históricos; véase [migración local](docs/estado_migracion_ollama.md).
+
+
 El motor RAG está integrado con FastAPI y un chat de terminal. Interpreta preguntas
 con un único GPT-OSS 120B, consulta y calcula localmente y valida afirmaciones y citas.
 La aplicación web HTML/CSS/JavaScript funciona en localhost, con chat minimalista,

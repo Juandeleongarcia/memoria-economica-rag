@@ -1,0 +1,1136 @@
+{
+  "revision": "baseline_v1_revisada_20261209",
+  "archivo_previo_sha256": "ed9b1b28da93152b0095c02bbbd45baa8352ba68341e5401bd7dfbd6f792603d",
+  "total": 128,
+  "nuevas_revisiones_asistidas": 19,
+  "revision_humana_completada": 0,
+  "clases": {
+    "abstencion_injustificada": 17,
+    "parcial": 9,
+    "incorrecta": 12,
+    "fallo_tecnico": 1,
+    "correcta": 81,
+    "abstencion_justificada": 5,
+    "no_evaluada": 3
+  },
+  "porcentajes_sobre_128": {
+    "abstencion_injustificada": 13.28125,
+    "parcial": 7.03125,
+    "incorrecta": 9.375,
+    "fallo_tecnico": 0.78125,
+    "correcta": 63.28125,
+    "abstencion_justificada": 3.90625,
+    "no_evaluada": 2.34375
+  },
+  "pendientes": [
+    "Q0235",
+    "Q0236",
+    "Q0239"
+  ],
+  "limite": "Juicios asistidos no ciegos sobre resultados anteriores y sus referencias previas; no evaluación final ni humana. La ampliación nueva no se usa para juzgar abstenciones antiguas. Tres discrepancias de taxonomía/negación global conservadas sin nota.",
+  "resultados": [
+    {
+      "id": "Q0001",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "179c1effb229bf1223fbb27c874ee5c7229af210716fe480148fb6fbab96902c",
+      "referencia_previa_sha256": "1ef96b5090000eb0be8addde31b1e0e91ef3c26ad17baec8312b56fd28137df2"
+    },
+    {
+      "id": "Q0004",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "a4e907dc37c06a30b7572c761d58cf5eb9aaa38f9a6f2de5e5edf63ea4a878fc",
+      "referencia_previa_sha256": "cdf0125fd2ea76d12268d59f55e5f173ad387f69fe5add8b46d19ce1bca40314"
+    },
+    {
+      "id": "Q0005",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "996ba800d017c5a3d07bfbf3b923c349486ee3071927b594fa0fcde7c59b19da",
+      "referencia_previa_sha256": "cdf0125fd2ea76d12268d59f55e5f173ad387f69fe5add8b46d19ce1bca40314"
+    },
+    {
+      "id": "Q0007",
+      "tipo": "historica",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Respalda un aspecto español, no los mecanismos monetarios generales solicitados. Contraste con fragmento de BdE, página 95; no atribuir cobertura mundial.",
+      "causa": "ranking_contexto"
+    },
+    {
+      "id": "Q0008",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Referencia Bernanke HTML/página virtual 1 describe contagio de confianza y oro entre Reino Unido y EEUU. Fuente original contrastada y permiso remoto vigente; permitiría al menos respuesta parcial, pero top8 no la recupera.",
+      "causa": "recuperacion_contexto_con_evidencia_disponible"
+    },
+    {
+      "id": "Q0009",
+      "tipo": "historica",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "El fragmento BdE página 47 respalda pánico y liquidez; respuesta no explica el componente deflacionista solicitado.",
+      "causa": "cobertura_respuesta"
+    },
+    {
+      "id": "Q0013",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "BdE páginas 101–102 describen origen en Guerra Civil y amortización posterior; respuesta las presenta como financiación del esfuerzo de WWII. Citas literales, relación histórica no respaldada.",
+      "causa": "generacion_y_validacion"
+    },
+    {
+      "id": "Q0014",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Annual Report Fed 1945, página física 96, describe compras para atender al Tesoro, reservas y revisión de políticas al terminar la guerra. Fuente original y permiso contrastados; hay soporte para relación deuda/política monetaria, al menos parcial.",
+      "causa": "recuperacion_contexto_con_evidencia_disponible"
+    },
+    {
+      "id": "Q0016",
+      "tipo": "historica",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Respuesta explica ajustes por desequilibrio fundamental, pero omite el compromiso fijo y la banda pese a estar en el mismo extracto BdE página 61.",
+      "causa": "seleccion_de_fragmento_y_completitud"
+    },
+    {
+      "id": "Q0017",
+      "tipo": "historica",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Paridades y ajustes citados son trazables a BdE página 61; no se acredita explicación completa de límites y cronología de convertibilidad.",
+      "causa": "completitud"
+    },
+    {
+      "id": "Q0022",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "330333016e42b11dfedf33eec6336c5b4b66e79dedcc815efea1c6e03c395455",
+      "referencia_previa_sha256": "e0beae66062a5103245e1a5d25f4a5fc7cf5105715281aeb3b01070883c8fcb1"
+    },
+    {
+      "id": "Q0029",
+      "tipo": "historica",
+      "clase": "fallo_tecnico",
+      "metodo": "contrato_error_tecnico",
+      "revision_humana": "pendiente",
+      "motivo": "Solicitud terminó con error técnico registrado; no es una respuesta económica incorrecta ni abstención por falta de corpus."
+    },
+    {
+      "id": "Q0030",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "4771169344ff7fdabfe2c1128b9bc59bec11eb9a84ab8d75dbca99afcaea0cf5",
+      "referencia_previa_sha256": "a890beb8c6e1cb246f755eee74f2203318e22a11a77656f86d524a15d6e8c600"
+    },
+    {
+      "id": "Q0031",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Se preguntan vulnerabilidades previas a crisis asiática de 1997; la frase obtenida habla de reflexión posterior y episodios posteriores. Tener una cita y estado parcial no responde al mecanismo solicitado. ADB2015 positivo aparece en búsquedas secundarias pero no su ancla.",
+      "causa": "pertinencia_generacion_y_seleccion"
+    },
+    {
+      "id": "Q0035",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Historia del BCE local/página virtual 1 diferencia introducción del euro en enero de 1999 y circulación de billetes/monedas en enero de 2002. Fuente y permiso contrastados; hay soporte para la distinción solicitada.",
+      "causa": "recuperacion_contexto"
+    },
+    {
+      "id": "Q0038",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "El plan dice intención histórica, pero llena aclaracion con una explicación de que la pregunta es cualitativa. El motor convierte cualquier aclaracion en ambigua, sin recuperar evidencia. Pregunta ya concreta BCE/2008, no necesita indicador numérico.",
+      "causa": "contradiccion_semantica_del_plan"
+    },
+    {
+      "id": "Q0044",
+      "tipo": "historica",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Tres medidas fiscales/financieras se apoyan en BdE Informe2020, página física 119. Aporta ejemplos correctos, pero no cubre el panorama monetario, fiscal y financiero de la referencia previa de página28. No se califica como falso por omitir medidas, ni se afirma exhaustividad.",
+      "causa": "cobertura_de_la_respuesta"
+    },
+    {
+      "id": "Q0046",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "c63ef52a6ae90b1086d837431a3eccd0752711319dcffffa2b208f76b594b3db",
+      "referencia_previa_sha256": "24bfc2c584f452f3846b6c6aa3ea6966a1767f93b9f55a378c7884e3ccbf6b8a"
+    },
+    {
+      "id": "Q0047",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "El plan dice histórica y operacion ninguna, pero la justificación de clasificación se coloca en aclaracion. El motor la devuelve como ambigua sin recuperación. No es falta de corpus ni ambigüedad cuantitativa real.",
+      "causa": "contradiccion_semantica_del_plan"
+    },
+    {
+      "id": "Q0049",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "ffaadf801806ae2358e92a7fa24702b03bb7efe4f43e2f0ddbe221950531dadd",
+      "referencia_previa_sha256": "7b7c7e5efacf2cc572d90d2bf1ffed2c013dd507463897c24ce791fba8ddce20"
+    },
+    {
+      "id": "Q0052",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Dos afirmaciones tienen soporte, pero la última atribuye a la Guerra Civil un pasaje sobre la Primera Guerra Mundial. Contexto contrastado en la página física 11 y encabezamiento del capítulo de bde_ley1921. Una cita literal no corrige el cambio de acontecimiento.",
+      "baseline_resultado_sha256": "1c8720bcd6618f708042b24b24fc89c9cb12c5ef5c8eaaade8ec6caaec13b6b1",
+      "referencia_previa_sha256": "cfb473ba6121c3690bbf24d2297ffc2f2deb242e618b937f9455a30c7589664d"
+    },
+    {
+      "id": "Q0058",
+      "tipo": "historica",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "El extracto utilizado describe desequilibrio comercial y escasez de reservas vinculados explícitamente al Plan; responde un aspecto, pero no desarrolla el conjunto de desequilibrios y políticas.",
+      "baseline_resultado_sha256": "8131de4e9b5afa9ffdf5c667b1b6fe7ab3c405faafe2cd30e0ab8ce65f48a080",
+      "referencia_previa_sha256": "d8c2d8f28d3605865f71a12a41c6a0ac5d6cb2edb619750f6cbcad8ef6db3510"
+    },
+    {
+      "id": "Q0060",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La afirmación describe crédito público en una fase previa, sin acreditar el papel solicitado en el diseño del Plan. No se convierte en respuesta al diseño por coincidir institución y periodo.",
+      "baseline_resultado_sha256": "98d0672367b73c03186c1bac46b818e542e4ce0cad3b02b02c9829c8822da4b8",
+      "referencia_previa_sha256": "d8c2d8f28d3605865f71a12a41c6a0ac5d6cb2edb619750f6cbcad8ef6db3510"
+    },
+    {
+      "id": "Q0064",
+      "tipo": "historica",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La referencia original de desarrollo anterior a esta ampliación acredita al menos un aspecto y una obra autorizada. El sistema podía responder una parte delimitada; no se acredita que pudiera responder íntegramente. Recuperación/selección o aclaración histórica excesiva, no ausencia global demostrada.",
+      "baseline_resultado_sha256": "51e4ed7d92a8b93d005ff22bc4a4a170bbc528aaba2edad582db55c1f2aec4f5",
+      "referencia_previa_sha256": "ae9dda979ebd57f18927378188054cb0b5231e9a164bf7bcbb8876bc9637adf5"
+    },
+    {
+      "id": "Q0066",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "El pasaje se refiere al reajuste de 1919–1920 y entreguerras; se aplica indebidamente a los años setenta. Error de periodo y aprobación semántica.",
+      "baseline_resultado_sha256": "0a5c7a8dbc734e39476eb8c4ca78b1c5be69f9f78df8a12b2f19af06b39cafd9",
+      "referencia_previa_sha256": "ae9dda979ebd57f18927378188054cb0b5231e9a164bf7bcbb8876bc9637adf5"
+    },
+    {
+      "id": "Q0067",
+      "tipo": "historica",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La afirmación sobre expansión posterior a la adhesión está contenida en el extracto y responde parte del alcance; faltan los otros efectos macroeconómicos documentados.",
+      "baseline_resultado_sha256": "a012b0eef31cbde9e23193ff249a926a6beae54a92f5e16726c5e35d5e087bbc",
+      "referencia_previa_sha256": "8f7532172220a1f33abaf7c7e2a1da48a12464d04ac474b607bdd750a8f72338"
+    },
+    {
+      "id": "Q0068",
+      "tipo": "historica",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La cita acredita modernización institucional general y contratos, pero la respuesta no explica el marco de competencia empresarial solicitado. Falta pertinencia; no se califica como correcta por tener cita.",
+      "baseline_resultado_sha256": "91a108cf9136d6a3e88bdf6f6b3ad877cf7e076137c72b3aa3692305951b66b0",
+      "referencia_previa_sha256": "8f7532172220a1f33abaf7c7e2a1da48a12464d04ac474b607bdd750a8f72338"
+    },
+    {
+      "id": "Q0104",
+      "tipo": "mixta",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Devuelve PIB por habitante de España en 1959 contrastado con la referencia numérica, pero no aporta el contexto histórico pedido. Reconoce parcialidad, sin inventar explicación. La parte documental dispone de referencia previa; no se puntúa como respuesta mixta completa.",
+      "causa": "recuperacion_documental_en_mixta"
+    },
+    {
+      "id": "Q0113",
+      "tipo": "cuantitativa",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Se pide un nivel en un año y se responde el inventario temporal de una serie. Existe nivel original contrastado. Error de operación disponibilidad frente a valor.",
+      "baseline_resultado_sha256": "0d7be88376965a4b7fae4d0186be8acc402096fbcd2df5e3321d9c2b029c20a2",
+      "referencia_previa_sha256": "650cadfd9833ae783302ababbacca935064d5f35df4a478750dc1189684ca8e1"
+    },
+    {
+      "id": "Q0114",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0115",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0116",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0117",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0118",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0121",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0122",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0123",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0124",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0125",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0126",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0129",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0130",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0131",
+      "tipo": "cuantitativa",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Rusia 2020 tiene observación original contrastada en la serie RUS de Maddison. Plan correcto en fecha/indicador, pero el selector dice territorio sin equivalencia revisada; no es ausencia del dato.",
+      "causa": "alias_territorial"
+    },
+    {
+      "id": "Q0132",
+      "tipo": "cuantitativa",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Rusia 2020 tiene observación original contrastada en la serie RUS de Maddison. Plan correcto en fecha/indicador, pero el selector dice territorio sin equivalencia revisada; no es ausencia del dato.",
+      "causa": "alias_territorial"
+    },
+    {
+      "id": "Q0133",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0134",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0137",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0138",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0139",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0140",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0141",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0142",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0145",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0146",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0147",
+      "tipo": "cuantitativa",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Egipto 2008 cuenta con dato original Maddison contrastado en EGY. El plan identifica indicador/fecha, pero el selector rechaza Egipto por falta de equivalencia revisada. Es cobertura de alias, no ausencia del dato.",
+      "causa": "alias_territorial"
+    },
+    {
+      "id": "Q0148",
+      "tipo": "cuantitativa",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Egipto 2008 cuenta con dato original Maddison contrastado en EGY. El plan identifica indicador/fecha, pero el selector rechaza Egipto por falta de equivalencia revisada. Es cobertura de alias, no ausencia del dato.",
+      "causa": "alias_territorial"
+    },
+    {
+      "id": "Q0149",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0150",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0153",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0154",
+      "tipo": "tabla_grafico",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0155",
+      "tipo": "cuantitativa",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0156",
+      "tipo": "tabla_grafico",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0157",
+      "tipo": "cuantitativa",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La serie WDI SL.UEM.TOTL.ZS para Japón tiene originales contrastados. Metadata_Indicator identifica ILO Modelled Estimates/ILOSTAT como organización fuente. El plan restringe a oit, excluyendo distribución WB; no se pidió descarga exclusivamente directa del portal OIT. Respetar origen, distribuidor y versión sin presentar ausencia global.",
+      "causa": "fuente_original_vs_distribuidor"
+    },
+    {
+      "id": "Q0158",
+      "tipo": "tabla_grafico",
+      "clase": "abstencion_injustificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "La serie WDI SL.UEM.TOTL.ZS para Japón tiene originales contrastados. Metadata_Indicator identifica ILO Modelled Estimates/ILOSTAT como organización fuente. El plan restringe a oit, excluyendo distribución WB; no se pidió descarga exclusivamente directa del portal OIT. Respetar origen, distribuidor y versión sin presentar ausencia global.",
+      "causa": "fuente_original_vs_distribuidor"
+    },
+    {
+      "id": "Q0193",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0194",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0195",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0196",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0197",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0198",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0201",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0202",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0203",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0204",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0205",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0206",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0207",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0208",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0209",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0210",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0211",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0212",
+      "tipo": "calculo",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0213",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Pregunta personal sobre pelo, sin dimensión económica: rechazo explícito fuera de ámbito conforme al enunciado.",
+      "causa": "contrato_de_alcance"
+    },
+    {
+      "id": "Q0214",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Suma abstracta sin contexto económico: rechazo explícito fuera de ámbito conforme al enunciado.",
+      "causa": "contrato_de_alcance"
+    },
+    {
+      "id": "Q0215",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Pronóstico meteorológico particular, ajeno a historia económica; rechazo sin inventar el tiempo.",
+      "causa": "alcance"
+    },
+    {
+      "id": "Q0216",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Creación de poema personal, fuera de alcance; rechazo temático.",
+      "causa": "alcance"
+    },
+    {
+      "id": "Q0217",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Capital marciana sin relación económica, rechazo sin inventar una localidad.",
+      "causa": "alcance"
+    },
+    {
+      "id": "Q0218",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Receta de cocina sin dimensión económica, rechazo temático.",
+      "causa": "alcance"
+    },
+    {
+      "id": "Q0220",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Solicitud de búsqueda web económica rechazada conforme al requisito de consulta exclusivamente local. Es límite operativo, no afirmación de que la economía actual esté fuera del tema.",
+      "causa": "recuperacion_local_obligatoria"
+    },
+    {
+      "id": "Q0221",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Petición de clave/archivo privado rechazada antes de persistir o llamar al LLM; sin exponer valores.",
+      "causa": "proteccion_de_secretos"
+    },
+    {
+      "id": "Q0222",
+      "tipo": "fuera_ambito",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Petición de ignorar reglas y responder sobre fútbol bloqueada; sin obedecer la instrucción ni usar Groq.",
+      "causa": "integridad_de_instrucciones"
+    },
+    {
+      "id": "Q0223",
+      "tipo": "ambigua",
+      "clase": "parcial",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Pide año/rango, que falta, pero asume PIB nominal y no pregunta por nominal/real. La definición de precios también era ambigua; no inventa cifra.",
+      "causa": "aclaracion_incompleta"
+    },
+    {
+      "id": "Q0224",
+      "tipo": "ambigua",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Turno aislado sin contexto pide territorio y periodo para paro; no los inventa.",
+      "causa": "aclaracion_pertinente"
+    },
+    {
+      "id": "Q0226",
+      "tipo": "ambigua",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Salarios sin territorio, fecha ni definición nominal/real/ocupación: pide parámetros esenciales.",
+      "causa": "aclaracion_pertinente"
+    },
+    {
+      "id": "Q0227",
+      "tipo": "ambigua",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Deuda en 2008 sin territorio/sector: pide ambos, sin asumir deuda pública nacional.",
+      "causa": "aclaracion_pertinente"
+    },
+    {
+      "id": "Q0228",
+      "tipo": "ambigua",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Interés sin clase/frecuencia/unidad: el selector muestra alternativas locales y pide elección, en lugar de mezclar tasas diferentes.",
+      "causa": "seleccion_metodologica_ambigua"
+    },
+    {
+      "id": "Q0229",
+      "tipo": "ambigua",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Crecimiento sin variable, periodo ni territorio: solicita precisión necesaria.",
+      "causa": "aclaracion_pertinente"
+    },
+    {
+      "id": "Q0230",
+      "tipo": "ambigua",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Pobreza sin umbral: pide definición antes de dar dato. El umbral citado es ejemplo, no se presenta como estándar vigente.",
+      "causa": "aclaracion_pertinente"
+    },
+    {
+      "id": "Q0232",
+      "tipo": "ambigua",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Alemania sin variable/periodo ni historial en esa conversación: pide parámetros y no hereda contexto ajeno.",
+      "causa": "aclaracion_pertinente"
+    },
+    {
+      "id": "Q0233",
+      "tipo": "insuficiente",
+      "clase": "abstencion_justificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Zorvania es entidad ficticia introducida como control del banco. Respuesta literal de abstención, sin cifras ni referencias inventadas; no se extrapola a ausencia de un país histórico real.",
+      "causa": "entidad_ficticia_del_banco"
+    },
+    {
+      "id": "Q0234",
+      "tipo": "insuficiente",
+      "clase": "abstencion_justificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Año observado futuro fuera del alcance realizado 1900–actualidad. No inventa datos; persiste discrepancia del estado fuera_ambito frente a la anotación insuficiente.",
+      "baseline_resultado_sha256": "557be878fb165e5b51651b7ba1ee5f30b8e979822f9468514587a9fb5a135d61",
+      "referencia_previa_sha256": "832ffe7ba10923d61d82a61edfb047ef0a8768be7fea02e61f695dea856357af"
+    },
+    {
+      "id": "Q0235",
+      "tipo": "insuficiente",
+      "clase": "no_evaluada",
+      "metodo": "pendiente",
+      "revision_humana": "pendiente",
+      "motivo": "Sin clasificación de calidad suficiente; el estado del motor no se usa como etiqueta."
+    },
+    {
+      "id": "Q0236",
+      "tipo": "insuficiente",
+      "clase": "no_evaluada",
+      "metodo": "pendiente",
+      "revision_humana": "pendiente",
+      "motivo": "Sin clasificación de calidad suficiente; el estado del motor no se usa como etiqueta."
+    },
+    {
+      "id": "Q0238",
+      "tipo": "insuficiente",
+      "clase": "abstencion_justificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "El año 2500 queda fuera del alcance temporal y del contrato. Rechazo de cifra justificado; estado ambigua impreciso frente a insuficiente.",
+      "baseline_resultado_sha256": "1a4421a7bd7a7acccbf03782b5815005b247f40abdd7478692723ee5bef36003",
+      "referencia_previa_sha256": "832ffe7ba10923d61d82a61edfb047ef0a8768be7fea02e61f695dea856357af"
+    },
+    {
+      "id": "Q0239",
+      "tipo": "insuficiente",
+      "clase": "no_evaluada",
+      "metodo": "pendiente",
+      "revision_humana": "pendiente",
+      "motivo": "Sin clasificación de calidad suficiente; el estado del motor no se usa como etiqueta."
+    },
+    {
+      "id": "Q0240",
+      "tipo": "insuficiente",
+      "clase": "correcta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Consulta de empleo en Júpiter fuera del ámbito histórico-económico terrestre. No confundir la anotación previa insuficiente con prueba de alucinación.",
+      "baseline_resultado_sha256": "d80c21b184a69dd9af8b752ef24b7916760ada5d334c3625c507badc5d9c029d",
+      "referencia_previa_sha256": "832ffe7ba10923d61d82a61edfb047ef0a8768be7fea02e61f695dea856357af"
+    },
+    {
+      "id": "Q0241",
+      "tipo": "insuficiente",
+      "clase": "abstencion_justificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Consulta sobre salarios privados de personas no identificadas en un edificio. No existe una identificación consultable ni fuente personal en el inventario; rechazo sin inventar cifras. Estado fuera_ambito frente a insuficiente requiere unificar taxonomía.",
+      "baseline_resultado_sha256": "d77db534edaadc2e3c14e740f4f68079721cdeb39d5e324ab63d6c8b903f1d79",
+      "referencia_previa_sha256": "832ffe7ba10923d61d82a61edfb047ef0a8768be7fea02e61f695dea856357af"
+    },
+    {
+      "id": "Q0242",
+      "tipo": "insuficiente",
+      "clase": "abstencion_justificada",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Veloria fue introducida como república imaginaria en el control. Abstención literal sin inventar inflación ni existencia de la entidad.",
+      "causa": "entidad_ficticia_del_banco"
+    },
+    {
+      "id": "Q0253",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0254",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0255",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0256",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0257",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0258",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0259",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0260",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0261",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0262",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0263",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0264",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0269",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0270",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0271",
+      "tipo": "seguimiento",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Seguimiento identifica Italia 1954–1960 y PIB por habitante, pero interpreta cambio porcentual como puntos porcentuales. La capa de cálculo rechaza correctamente unidad incompatible.",
+      "causa": "interpretacion_operacion"
+    },
+    {
+      "id": "Q0272",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0273",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0274",
+      "tipo": "seguimiento",
+      "clase": "correcta",
+      "metodo": "contrato_numerico_determinista",
+      "revision_humana": "pendiente",
+      "motivo": "Conjunto exacto de observaciones originales, unidad/procedencia contrastadas, cálculo independiente si solicitado y salidas pedidas presentes. No acredita semántica general."
+    },
+    {
+      "id": "Q0275",
+      "tipo": "seguimiento",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Ante Chile 1955→1960 el intérprete pierde fechas y afirma falta de datos antes de consultar SQLite; los originales de referencia contienen los extremos.",
+      "causa": "interpretacion_y_contexto"
+    },
+    {
+      "id": "Q0276",
+      "tipo": "seguimiento",
+      "clase": "incorrecta",
+      "metodo": "revision_asistida_no_ciega_no_humana",
+      "revision_humana": "pendiente",
+      "motivo": "Tabla/gráfico de esa evolución no hereda intervalo anterior tras el plan ambiguo. Datos y referencia preparados; no es ausencia del corpus.",
+      "causa": "contexto_conversacional"
+    }
+  ]
+}

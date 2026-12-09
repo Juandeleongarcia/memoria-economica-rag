@@ -43,5 +43,5 @@
   ],
   "verificado_utc": "2026-12-09T16:51:59.231332+00:00",
   "tipo": "clasificador_cross_encoder_no_generativo",
-  "activo": false
+  "activo": true
 }

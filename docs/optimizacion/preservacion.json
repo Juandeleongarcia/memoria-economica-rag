@@ -1,0 +1,11 @@
+{
+  "baseline_resultados": 128,
+  "resultados_alterados": [],
+  "vectores_anteriores": 78411,
+  "ids_anteriores_conservados": true,
+  "vectores_anteriores_identicos_bit_a_bit": true,
+  "vectores_actuales": 78508,
+  "vectores_nuevos": 97,
+  "inferencia": false,
+  "finales_ejecutados": 0
+}
