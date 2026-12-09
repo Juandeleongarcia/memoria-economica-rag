@@ -5,6 +5,7 @@ import json
 import re
 import sqlite3
 from statistics import median
+from math import ceil
 from .referencias import RAIZ,banco,guardar,Originales
 
 SALIDA=RAIZ/'outputs/evaluacion_intensiva'
@@ -20,6 +21,13 @@ def relevancia(ids,positivos,k=8):
 def calificar_control(esperado,estado):
     if esperado not in ('fuera_ambito','ambigua','insuficiente'):return None
     return esperado==estado
+
+
+def distribucion(valores):
+    xs=sorted(v for v in valores if v is not None)
+    return {'n':len(xs),'mediana':median(xs) if xs else None,
+            'p95_rango_mas_proximo':xs[ceil(.95*len(xs))-1] if xs else None,
+            'minimo':min(xs) if xs else None,'maximo':max(xs) if xs else None}
 
 def informe(revision='baseline_v1'):
     cases={c['id']:c for c in banco('desarrollo')+banco('final')}
@@ -109,6 +117,17 @@ def informe(revision='baseline_v1'):
     calls=[]
     if (run/'llamadas.jsonl').exists():calls=[json.loads(line) for line in (run/'llamadas.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     report['llamadas_reales_registradas']=len(calls);report['tokens_reales_registrados']=sum(c['tokens_total'] for c in calls)
+    report['calculos_con_oraculo']={'n':sum(x.get('calculo_contra_oraculo') is not None for x in summary),
+        'coinciden':sum(x.get('calculo_contra_oraculo') is True for x in summary),
+        'sin_coincidencia_o_sin_calculo':sum(x.get('calculo_contra_oraculo') is False for x in summary),
+        'nota':'La ausencia o diferencia de cálculo exige revisar interpretación y parámetros; no demuestra fallo del algoritmo.'}
+    report['latencias_segundos']={'ultimo_intento':distribucion(x['latencia_ultimo_intento'] for x in summary),
+        'pared_con_esperas':distribucion(x['latencia_pared_con_esperas'] for x in summary),
+        'llamada_remota':distribucion(c.get('latencia_segundos') for c in calls),
+        'etapas_ultimo_intento':{stage:distribucion(x['etapas_segundos'][stage] for x in summary)
+            for stage in ('interpretacion','consulta_calculo','recuperacion','generacion','validacion')},
+        'limite':'No incluye arranque de E5. El último intento puede reutilizar etapas cacheadas; pared incluye esperas de cuota.'}
+    report['evaluacion_independiente_humana_completada']=0
     report['limite_tokens']='Usage de llamadas exitosas/rechazadas con usage: no cuenta dos veces caché ni estima tokens de errores sin usage.'
     guardar(run/'informe_automatico.json',report)
     guardar(run/'registro_unificado.json',unified)

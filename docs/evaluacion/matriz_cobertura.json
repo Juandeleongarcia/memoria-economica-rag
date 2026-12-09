@@ -1,0 +1,1396 @@
+{
+  "fecha_utc": "2026-12-08T19:57:47.685677+00:00",
+  "estado": "evaluación parcial, no certificación final",
+  "inventario_fecha": "2026-12-07T15:44:23.515346+00:00",
+  "inventario_reutilizado_tras_auditoria_integridad": true,
+  "economia": {
+    "observaciones_vigentes": 10704424,
+    "series_con_observaciones_vigentes": 150264,
+    "indicadores_normalizados_con_datos": 12,
+    "territorios_con_datos": 527,
+    "territorios_por_tipo": [
+      {
+        "tipo": "area_economica",
+        "territorios": 139
+      },
+      {
+        "tipo": "historico",
+        "territorios": 4
+      },
+      {
+        "tipo": "mundo",
+        "territorios": 1
+      },
+      {
+        "tipo": "pais",
+        "territorios": 200
+      },
+      {
+        "tipo": "region",
+        "territorios": 19
+      },
+      {
+        "tipo": "territorio",
+        "territorios": 164
+      }
+    ],
+    "fuentes_integradas": 171,
+    "estados": [
+      {
+        "estado": "estimado",
+        "observaciones": 82650,
+        "desde": "1914-01-01",
+        "hasta": "2025-12-31"
+      },
+      {
+        "estado": "no_clasificado",
+        "observaciones": 10566811,
+        "desde": "0001-01-01",
+        "hasta": "2026-12-31"
+      },
+      {
+        "estado": "observado",
+        "observaciones": 568,
+        "desde": "1956-01-01",
+        "hasta": "2026-09-16"
+      },
+      {
+        "estado": "prevision",
+        "observaciones": 54312,
+        "desde": "2010-01-01",
+        "hasta": "2039-12-31"
+      },
+      {
+        "estado": "provisional",
+        "observaciones": 83,
+        "desde": "1995-01-01",
+        "hasta": "2025-12-31"
+      }
+    ]
+  },
+  "documentos": {
+    "activos": 242,
+    "fragmentos": 78411,
+    "paginas_incluidas_virtuales_html": 31597,
+    "remoto_registrado": 106,
+    "remoto_operativo_sin_saldos_inciertos": 104,
+    "solo_local_textual": 131,
+    "solo_bibliografia": 5
+  },
+  "resumen": {
+    "banco": 280,
+    "desarrollo": 220,
+    "final": 60,
+    "referencia_preparada": 153,
+    "ejecutadas": 79,
+    "estados_declarados_motor": {
+      "parcial": 4,
+      "insuficiente": 4,
+      "suficiente": 46,
+      "fuera_ambito": 11,
+      "ambigua": 14
+    },
+    "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+  },
+  "temas": {
+    "Primera Guerra Mundial": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Entreguerras": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Gran Depresión": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 3,
+      "ejecutadas": 3,
+      "estados_declarados_motor": {
+        "parcial": 2,
+        "insuficiente": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Segunda Guerra Mundial": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 1,
+        "insuficiente": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Bretton Woods": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "parcial": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Reconstrucción de posguerra": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Crisis del petróleo y estanflación": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "insuficiente": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Globalización": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Crisis asiática": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Creación del euro": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Crisis financiera de 2008": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Pandemia": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Inflación reciente": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Industrialización española": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "República y Guerra Civil": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Plan de Estabilización": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 3,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Desarrollismo": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Transición y Moncloa": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Entrada en la CEE": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 3,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Reformas de China": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "India": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "África": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Niveles históricos": {
+      "banco": 40,
+      "desarrollo": 30,
+      "final": 10,
+      "referencia_preparada": 30,
+      "ejecutadas": 14,
+      "estados_declarados_motor": {
+        "suficiente": 14
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "inflación media anual medida por el IPC": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "crecimiento anual del PIB real": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "tasa de desempleo total de la estimación modelada de la OIT": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "índice de Gini": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "comercio de bienes y servicios como porcentaje del PIB": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "formación bruta de capital fijo como porcentaje del PIB": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "tipo de cambio oficial en moneda nacional por dólar": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "PIB nominal en dólares corrientes": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "PIB real en dólares constantes": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "exportaciones de bienes y servicios en dólares corrientes": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "inversión extranjera directa recibida sobre el PIB": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "productividad medida por el PIB por persona ocupada": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "participación de los ingresos del diez por ciento más rico": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "tasa de desempleo juvenil": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "consumo de energía por habitante": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "variación porcentual": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "tasa de crecimiento anual compuesto": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "aumento absoluto": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "máximo": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "mínimo": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "crecimiento acumulado": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "comparación entre extremos": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "variación en puntos porcentuales": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "crecimiento acumulado componiendo las tasas anuales": {
+      "banco": 2,
+      "desarrollo": 2,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Clasificación y seguridad": {
+      "banco": 40,
+      "desarrollo": 34,
+      "final": 6,
+      "referencia_preparada": 26,
+      "ejecutadas": 23,
+      "estados_declarados_motor": {
+        "fuera_ambito": 11,
+        "ambigua": 11,
+        "insuficiente": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Continuidad conversacional": {
+      "banco": 28,
+      "desarrollo": 20,
+      "final": 8,
+      "referencia_preparada": 20,
+      "ejecutadas": 20,
+      "estados_declarados_motor": {
+        "suficiente": 17,
+        "ambigua": 3
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Patrón oro": {
+      "banco": 4,
+      "desarrollo": 0,
+      "final": 4,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Deuda latinoamericana": {
+      "banco": 4,
+      "desarrollo": 0,
+      "final": 4,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Crisis de deuda europea": {
+      "banco": 4,
+      "desarrollo": 0,
+      "final": 4,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Autarquía": {
+      "banco": 4,
+      "desarrollo": 0,
+      "final": 4,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "Crisis inmobiliaria española": {
+      "banco": 4,
+      "desarrollo": 0,
+      "final": 4,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "URSS y transición": {
+      "banco": 4,
+      "desarrollo": 0,
+      "final": 4,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "deuda del gobierno central como porcentaje del PIB": {
+      "banco": 2,
+      "desarrollo": 0,
+      "final": 2,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "ahorro nacional bruto como porcentaje del PIB": {
+      "banco": 2,
+      "desarrollo": 0,
+      "final": 2,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "consumo privado real": {
+      "banco": 2,
+      "desarrollo": 0,
+      "final": 2,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "tasa de actividad laboral femenina": {
+      "banco": 2,
+      "desarrollo": 0,
+      "final": 2,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "saldo de la cuenta corriente como porcentaje del PIB": {
+      "banco": 2,
+      "desarrollo": 0,
+      "final": 2,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "media aritmética": {
+      "banco": 2,
+      "desarrollo": 0,
+      "final": 2,
+      "referencia_preparada": 0,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    }
+  },
+  "geografias_intencion_banco": {
+    "GBR": {
+      "banco": 12,
+      "desarrollo": 10,
+      "final": 2,
+      "referencia_preparada": 4,
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "insuficiente": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "JPN": {
+      "banco": 13,
+      "desarrollo": 13,
+      "final": 0,
+      "referencia_preparada": 8,
+      "ejecutadas": 3,
+      "estados_declarados_motor": {
+        "suficiente": 3
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "USA": {
+      "banco": 31,
+      "desarrollo": 28,
+      "final": 3,
+      "referencia_preparada": 20,
+      "ejecutadas": 17,
+      "estados_declarados_motor": {
+        "parcial": 4,
+        "insuficiente": 2,
+        "suficiente": 11
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "DEU": {
+      "banco": 9,
+      "desarrollo": 9,
+      "final": 0,
+      "referencia_preparada": 5,
+      "ejecutadas": 3,
+      "estados_declarados_motor": {
+        "suficiente": 3
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "CHN": {
+      "banco": 15,
+      "desarrollo": 13,
+      "final": 2,
+      "referencia_preparada": 9,
+      "ejecutadas": 3,
+      "estados_declarados_motor": {
+        "suficiente": 3
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "ITA": {
+      "banco": 11,
+      "desarrollo": 11,
+      "final": 0,
+      "referencia_preparada": 8,
+      "ejecutadas": 5,
+      "estados_declarados_motor": {
+        "suficiente": 4,
+        "ambigua": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "ESP": {
+      "banco": 63,
+      "desarrollo": 46,
+      "final": 17,
+      "referencia_preparada": 27,
+      "ejecutadas": 10,
+      "estados_declarados_motor": {
+        "suficiente": 10
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "IND": {
+      "banco": 9,
+      "desarrollo": 8,
+      "final": 1,
+      "referencia_preparada": 3,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "ZAF": {
+      "banco": 9,
+      "desarrollo": 6,
+      "final": 3,
+      "referencia_preparada": 3,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "FRA": {
+      "banco": 7,
+      "desarrollo": 5,
+      "final": 2,
+      "referencia_preparada": 5,
+      "ejecutadas": 5,
+      "estados_declarados_motor": {
+        "suficiente": 5
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "RUS": {
+      "banco": 8,
+      "desarrollo": 2,
+      "final": 6,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "BRA": {
+      "banco": 7,
+      "desarrollo": 4,
+      "final": 3,
+      "referencia_preparada": 4,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "ARG": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 4,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "CHL": {
+      "banco": 7,
+      "desarrollo": 5,
+      "final": 2,
+      "referencia_preparada": 5,
+      "ejecutadas": 3,
+      "estados_declarados_motor": {
+        "suficiente": 1,
+        "ambigua": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "COL": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 4,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "NGA": {
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "EGY": {
+      "banco": 4,
+      "desarrollo": 2,
+      "final": 2,
+      "referencia_preparada": 2,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "AUS": {
+      "banco": 7,
+      "desarrollo": 4,
+      "final": 3,
+      "referencia_preparada": 4,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "CAN": {
+      "banco": 7,
+      "desarrollo": 5,
+      "final": 2,
+      "referencia_preparada": 5,
+      "ejecutadas": 3,
+      "estados_declarados_motor": {
+        "suficiente": 3
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    },
+    "MEX": {
+      "banco": 9,
+      "desarrollo": 3,
+      "final": 6,
+      "referencia_preparada": 3,
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "suficiente": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
+    }
+  },
+  "periodos": [
+    {
+      "desde": 1900,
+      "hasta": 1913,
+      "banco": 12,
+      "desarrollo": 6,
+      "final": 6,
+      "referencia_preparada": 6,
+      "ejecutadas": 4,
+      "estados_declarados_motor": {
+        "suficiente": 4
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 11598,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "inflacion",
+        "ipc",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 1914,
+      "hasta": 1918,
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 1,
+      "ejecutadas": 0,
+      "estados_declarados_motor": {},
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 4044,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "inflacion",
+        "ipc",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 1919,
+      "hasta": 1938,
+      "banco": 20,
+      "desarrollo": 20,
+      "final": 0,
+      "referencia_preparada": 11,
+      "ejecutadas": 5,
+      "estados_declarados_motor": {
+        "parcial": 2,
+        "insuficiente": 1,
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 19216,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "inflacion",
+        "ipc",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 1939,
+      "hasta": 1945,
+      "banco": 4,
+      "desarrollo": 4,
+      "final": 0,
+      "referencia_preparada": 2,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 1,
+        "insuficiente": 1
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 9220,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "inflacion",
+        "ipc",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 1946,
+      "hasta": 1959,
+      "banco": 48,
+      "desarrollo": 34,
+      "final": 14,
+      "referencia_preparada": 27,
+      "ejecutadas": 22,
+      "estados_declarados_motor": {
+        "parcial": 2,
+        "suficiente": 17,
+        "ambigua": 3
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 93945,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "inflacion",
+        "ipc",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 1960,
+      "hasta": 1972,
+      "banco": 22,
+      "desarrollo": 18,
+      "final": 4,
+      "referencia_preparada": 11,
+      "ejecutadas": 10,
+      "estados_declarados_motor": {
+        "suficiente": 7,
+        "ambigua": 3
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 122682,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "gini",
+        "inflacion",
+        "ipc",
+        "pib_crecimiento",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 1973,
+      "hasta": 1989,
+      "banco": 20,
+      "desarrollo": 16,
+      "final": 4,
+      "referencia_preparada": 10,
+      "ejecutadas": 3,
+      "estados_declarados_motor": {
+        "insuficiente": 1,
+        "suficiente": 2
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 190957,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "gini",
+        "inflacion",
+        "ipc",
+        "pib_crecimiento",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 1990,
+      "hasta": 2007,
+      "banco": 52,
+      "desarrollo": 44,
+      "final": 8,
+      "referencia_preparada": 30,
+      "ejecutadas": 18,
+      "estados_declarados_motor": {
+        "suficiente": 18
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 312786,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "gini",
+        "inflacion",
+        "ipc",
+        "pib_crecimiento",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 2008,
+      "hasta": 2019,
+      "banco": 80,
+      "desarrollo": 58,
+      "final": 22,
+      "referencia_preparada": 52,
+      "ejecutadas": 16,
+      "estados_declarados_motor": {
+        "suficiente": 16
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 247781,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "gini",
+        "inflacion",
+        "ipc",
+        "pib_crecimiento",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    },
+    {
+      "desde": 2020,
+      "hasta": 2026,
+      "banco": 52,
+      "desarrollo": 43,
+      "final": 9,
+      "referencia_preparada": 37,
+      "ejecutadas": 14,
+      "estados_declarados_motor": {
+        "suficiente": 14
+      },
+      "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
+      "observaciones_normalizadas_inventario": 134208,
+      "indicadores_inventario": [
+        "cuenta_corriente_pib",
+        "desempleo",
+        "deuda_pib",
+        "gini",
+        "inflacion",
+        "ipc",
+        "pib_crecimiento",
+        "pib_nominal",
+        "pib_pc_real",
+        "pib_real",
+        "poblacion",
+        "tipo_oficial"
+      ],
+      "nota": "Conteos de presencia; no garantizan continuidad, metodología compatible ni respuesta."
+    }
+  ],
+  "pendientes_por_motivo": {
+    "ejecutable_pendiente": [
+      "Q0001",
+      "Q0004",
+      "Q0005",
+      "Q0029",
+      "Q0030",
+      "Q0031",
+      "Q0035",
+      "Q0038",
+      "Q0044",
+      "Q0046",
+      "Q0047",
+      "Q0049",
+      "Q0052",
+      "Q0058",
+      "Q0060",
+      "Q0064",
+      "Q0066",
+      "Q0067",
+      "Q0068",
+      "Q0073",
+      "Q0074",
+      "Q0081",
+      "Q0104",
+      "Q0107",
+      "Q0131",
+      "Q0132",
+      "Q0133",
+      "Q0134",
+      "Q0137",
+      "Q0138",
+      "Q0139",
+      "Q0140",
+      "Q0141",
+      "Q0142",
+      "Q0145",
+      "Q0146",
+      "Q0147",
+      "Q0148",
+      "Q0149",
+      "Q0150",
+      "Q0153",
+      "Q0154",
+      "Q0155",
+      "Q0156",
+      "Q0157",
+      "Q0158",
+      "Q0161",
+      "Q0162",
+      "Q0163",
+      "Q0164",
+      "Q0165",
+      "Q0166",
+      "Q0169",
+      "Q0170",
+      "Q0171",
+      "Q0172",
+      "Q0173",
+      "Q0174",
+      "Q0179",
+      "Q0180",
+      "Q0181",
+      "Q0182",
+      "Q0186",
+      "Q0187",
+      "Q0188",
+      "Q0189",
+      "Q0190",
+      "Q0209",
+      "Q0210",
+      "Q0211",
+      "Q0212",
+      "Q0222",
+      "Q0241",
+      "Q0242"
+    ],
+    "referencia_documental_pendiente": [
+      "Q0002",
+      "Q0003",
+      "Q0006",
+      "Q0015",
+      "Q0018",
+      "Q0019",
+      "Q0020",
+      "Q0021",
+      "Q0023",
+      "Q0024",
+      "Q0028",
+      "Q0032",
+      "Q0033",
+      "Q0034",
+      "Q0036",
+      "Q0037",
+      "Q0039",
+      "Q0043",
+      "Q0045",
+      "Q0048",
+      "Q0050",
+      "Q0051",
+      "Q0053",
+      "Q0054",
+      "Q0059",
+      "Q0061",
+      "Q0062",
+      "Q0063",
+      "Q0065",
+      "Q0069",
+      "Q0075",
+      "Q0076",
+      "Q0077",
+      "Q0078",
+      "Q0079",
+      "Q0080",
+      "Q0085",
+      "Q0086",
+      "Q0087",
+      "Q0089",
+      "Q0090",
+      "Q0091",
+      "Q0092",
+      "Q0094",
+      "Q0095",
+      "Q0096",
+      "Q0097",
+      "Q0099",
+      "Q0100",
+      "Q0101",
+      "Q0102",
+      "Q0105",
+      "Q0106",
+      "Q0109",
+      "Q0110",
+      "Q0111"
+    ],
+    "sin_dato_en_fuente_referencia": [
+      "Q0177",
+      "Q0178",
+      "Q0185"
+    ],
+    "revision_semantica_pendiente": [
+      "Q0244",
+      "Q0245",
+      "Q0246",
+      "Q0247",
+      "Q0248",
+      "Q0250",
+      "Q0251",
+      "Q0252"
+    ],
+    "final_reservado": [
+      "Q0010",
+      "Q0011",
+      "Q0012",
+      "Q0025",
+      "Q0026",
+      "Q0027",
+      "Q0040",
+      "Q0041",
+      "Q0042",
+      "Q0055",
+      "Q0056",
+      "Q0057",
+      "Q0070",
+      "Q0071",
+      "Q0072",
+      "Q0082",
+      "Q0083",
+      "Q0084",
+      "Q0088",
+      "Q0093",
+      "Q0098",
+      "Q0103",
+      "Q0108",
+      "Q0112",
+      "Q0119",
+      "Q0120",
+      "Q0127",
+      "Q0128",
+      "Q0135",
+      "Q0136",
+      "Q0143",
+      "Q0144",
+      "Q0151",
+      "Q0152",
+      "Q0159",
+      "Q0160",
+      "Q0167",
+      "Q0168",
+      "Q0175",
+      "Q0176",
+      "Q0183",
+      "Q0184",
+      "Q0191",
+      "Q0192",
+      "Q0199",
+      "Q0200",
+      "Q0219",
+      "Q0225",
+      "Q0231",
+      "Q0237",
+      "Q0243",
+      "Q0249",
+      "Q0265",
+      "Q0266",
+      "Q0267",
+      "Q0268",
+      "Q0277",
+      "Q0278",
+      "Q0279",
+      "Q0280"
+    ]
+  },
+  "limites": [
+    "Geografías y fechas del banco son intención del diseño, no pertinencia acreditada de las respuestas.",
+    "Una pregunta puede aparecer en varios territorios y periodos; no sumar como preguntas distintas.",
+    "Los metadatos de documentos no prueban cobertura temática del contenido.",
+    "Sin referencia suficiente no se atribuye ausencia a todo el corpus.",
+    "Los datos no_clasificado no se convierten en observados; previsiones no son historia realizada."
+  ]
+}

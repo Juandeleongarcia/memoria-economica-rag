@@ -3,7 +3,7 @@
   "total_banco": 280,
   "desarrollo": 220,
   "final": 60,
-  "ejecutadas": 26,
+  "ejecutadas": 79,
   "pendientes": [
     "Q0001",
     "Q0002",
@@ -11,17 +11,11 @@
     "Q0004",
     "Q0005",
     "Q0006",
-    "Q0009",
-    "Q0013",
-    "Q0014",
     "Q0015",
-    "Q0016",
-    "Q0017",
     "Q0018",
     "Q0019",
     "Q0020",
     "Q0021",
-    "Q0022",
     "Q0023",
     "Q0024",
     "Q0028",
@@ -91,16 +85,6 @@
     "Q0109",
     "Q0110",
     "Q0111",
-    "Q0117",
-    "Q0118",
-    "Q0121",
-    "Q0122",
-    "Q0123",
-    "Q0124",
-    "Q0125",
-    "Q0126",
-    "Q0129",
-    "Q0130",
     "Q0131",
     "Q0132",
     "Q0133",
@@ -147,36 +131,11 @@
     "Q0188",
     "Q0189",
     "Q0190",
-    "Q0197",
-    "Q0198",
-    "Q0201",
-    "Q0202",
-    "Q0203",
-    "Q0204",
-    "Q0205",
-    "Q0206",
-    "Q0207",
-    "Q0208",
     "Q0209",
     "Q0210",
     "Q0211",
     "Q0212",
-    "Q0216",
-    "Q0217",
-    "Q0218",
-    "Q0220",
-    "Q0221",
     "Q0222",
-    "Q0227",
-    "Q0228",
-    "Q0229",
-    "Q0230",
-    "Q0232",
-    "Q0235",
-    "Q0236",
-    "Q0238",
-    "Q0239",
-    "Q0240",
     "Q0241",
     "Q0242",
     "Q0244",
@@ -187,18 +146,6 @@
     "Q0250",
     "Q0251",
     "Q0252",
-    "Q0261",
-    "Q0262",
-    "Q0263",
-    "Q0264",
-    "Q0269",
-    "Q0270",
-    "Q0271",
-    "Q0272",
-    "Q0273",
-    "Q0274",
-    "Q0275",
-    "Q0276",
     "Q0010",
     "Q0011",
     "Q0012",
@@ -261,87 +208,95 @@
     "Q0280"
   ],
   "estados": {
-    "parcial": 1,
-    "insuficiente": 2,
-    "suficiente": 16,
-    "fuera_ambito": 4,
-    "ambigua": 3
+    "parcial": 4,
+    "insuficiente": 4,
+    "suficiente": 46,
+    "fuera_ambito": 11,
+    "ambigua": 14
   },
   "por_categoria": {
     "historica": {
-      "n": 2,
+      "n": 8,
       "estados": {
-        "parcial": 1,
-        "insuficiente": 1
+        "parcial": 4,
+        "insuficiente": 3,
+        "suficiente": 1
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 3.52775
+      "latencia_mediana_ultimo_intento": 3.67195
     },
     "cuantitativa": {
-      "n": 4,
+      "n": 14,
       "estados": {
-        "suficiente": 4
+        "suficiente": 14
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 1.1118000000000001
+      "latencia_mediana_ultimo_intento": 1.08165
     },
     "calculo": {
-      "n": 4,
+      "n": 14,
       "estados": {
-        "suficiente": 4
+        "suficiente": 14
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 1.0432
+      "latencia_mediana_ultimo_intento": 0.9556
     },
     "fuera_ambito": {
-      "n": 3,
+      "n": 8,
       "estados": {
-        "fuera_ambito": 3
+        "fuera_ambito": 8
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 0.7868
+      "latencia_mediana_ultimo_intento": 0.81985
     },
     "ambigua": {
-      "n": 3,
+      "n": 8,
       "estados": {
+        "ambigua": 8
+      },
+      "fallos_deterministas": 0,
+      "latencia_mediana_ultimo_intento": 0.7271
+    },
+    "insuficiente": {
+      "n": 7,
+      "estados": {
+        "insuficiente": 1,
+        "fuera_ambito": 3,
         "ambigua": 3
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 0.9143
-    },
-    "insuficiente": {
-      "n": 2,
-      "estados": {
-        "insuficiente": 1,
-        "fuera_ambito": 1
-      },
-      "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 1.5780500000000002
+      "latencia_mediana_ultimo_intento": 0.9665
     },
     "seguimiento": {
-      "n": 8,
+      "n": 20,
       "estados": {
-        "suficiente": 8
+        "suficiente": 17,
+        "ambigua": 3
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 1.05615
+      "latencia_mediana_ultimo_intento": 1.1031
     }
   },
   "clasificacion_contra_anotaciones_previas": [
     {
       "esperado": "ambigua",
       "obtenido": "ambigua",
-      "n": 3
+      "n": 8
     },
     {
       "esperado": "fuera_ambito",
       "obtenido": "fuera_ambito",
+      "n": 8
+    },
+    {
+      "esperado": "insuficiente",
+      "obtenido": "ambigua",
       "n": 3
     },
     {
       "esperado": "insuficiente",
       "obtenido": "fuera_ambito",
-      "n": 1
+      "n": 3
     },
     {
       "esperado": "insuficiente",
@@ -349,18 +304,86 @@
       "n": 1
     }
   ],
-  "celdas_contrastadas": 133,
-  "celdas_correctas": 133,
-  "extractos_contrastados": 1,
-  "extractos_literales_correctos": 1,
+  "celdas_contrastadas": 384,
+  "celdas_correctas": 384,
+  "extractos_contrastados": 6,
+  "extractos_literales_correctos": 6,
   "recuperacion_positivos_conocidos": {
-    "n": 2,
-    "recall_at_8": 0.0,
-    "mrr_at_8": 0.0,
+    "n": 8,
+    "recall_at_8": 0.25,
+    "mrr_at_8": 0.25,
     "limite": "Documentos positivos conocidos de desarrollo, anotados desde fuentes originales; etiquetas no exhaustivas. No mide fidelidad ni completitud."
   },
   "revision_humana": "pendiente; no se atribuye al usuario ninguna revisión ni al mismo LLM independencia",
-  "llamadas_reales_registradas": 31,
-  "tokens_reales_registrados": 67766,
+  "llamadas_reales_registradas": 90,
+  "tokens_reales_registrados": 201133,
+  "calculos_con_oraculo": {
+    "n": 17,
+    "coinciden": 15,
+    "sin_coincidencia_o_sin_calculo": 2,
+    "nota": "La ausencia o diferencia de cálculo exige revisar interpretación y parámetros; no demuestra fallo del algoritmo."
+  },
+  "latencias_segundos": {
+    "ultimo_intento": {
+      "n": 77,
+      "mediana": 1.0469,
+      "p95_rango_mas_proximo": 3.6823,
+      "minimo": 0.5491,
+      "maximo": 6.6298
+    },
+    "pared_con_esperas": {
+      "n": 79,
+      "mediana": 3.193,
+      "p95_rango_mas_proximo": 63.854,
+      "minimo": 0.001,
+      "maximo": 66.858
+    },
+    "llamada_remota": {
+      "n": 90,
+      "mediana": 0.98645,
+      "p95_rango_mas_proximo": 1.3898,
+      "minimo": 0.518,
+      "maximo": 2.02
+    },
+    "etapas_ultimo_intento": {
+      "interpretacion": {
+        "n": 77,
+        "mediana": 0.9887,
+        "p95_rango_mas_proximo": 1.3677,
+        "minimo": 0.5449,
+        "maximo": 2.02
+      },
+      "consulta_calculo": {
+        "n": 45,
+        "mediana": 0.0104,
+        "p95_rango_mas_proximo": 0.0638,
+        "minimo": 0.0004,
+        "maximo": 0.0957
+      },
+      "recuperacion": {
+        "n": 8,
+        "mediana": 1.6756,
+        "p95_rango_mas_proximo": 5.6615,
+        "minimo": 1.0329,
+        "maximo": 5.6615
+      },
+      "generacion": {
+        "n": 77,
+        "mediana": 0,
+        "p95_rango_mas_proximo": 1.3401,
+        "minimo": 0,
+        "maximo": 1.5128
+      },
+      "validacion": {
+        "n": 77,
+        "mediana": 0,
+        "p95_rango_mas_proximo": 0.7955,
+        "minimo": 0,
+        "maximo": 1.1581
+      }
+    },
+    "limite": "No incluye arranque de E5. El último intento puede reutilizar etapas cacheadas; pared incluye esperas de cuota."
+  },
+  "evaluacion_independiente_humana_completada": 0,
   "limite_tokens": "Usage de llamadas exitosas/rechazadas con usage: no cuenta dos veces caché ni estima tokens de errores sin usage."
 }

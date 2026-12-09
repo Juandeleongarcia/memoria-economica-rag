@@ -1,5 +1,18 @@
 # Evaluación intensiva — punto de control, fase en curso
 
+## Reanudación del 09/12/2026
+
+Estado recuperado: 79 resultados terminales de desarrollo, 201 pendientes. Se han
+guardado sus SHA-256 privados en `baseline_v1/conservacion_79.json` y se ha
+comprobado que el motor/configuración siguen coincidiendo con la huella congelada.
+No queda ningún ejecutor de evaluación activo; los dos procesos de la aplicación
+personal se conservan. El corte anterior fue HTTP 429 TPD en Q0029, 08/12 a las
+19:57:15 UTC. Reanudar solo IDs sin resultado; 60 finales siguen reservados.
+
+El bloque anterior terminó con 156 pruebas Python (12,380 s) y 10 JavaScript
+correctas. Sus informes pendientes se han recuperado sin repetir consultas. La
+sincronización de este punto de control precede al siguiente lote real autorizado.
+
 08/12/2026. Partida: `4af053b`. Diseño, motor, único LLM y permisos productivos
 sin modificar. La fase NO está terminada y no debe presentarse como evaluación
 completa. Leer este archivo y los resultados privados antes de reanudar.

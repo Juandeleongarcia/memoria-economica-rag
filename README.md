@@ -34,8 +34,18 @@ El cliente Groq utiliza un único GPT-OSS 120B. Las pruebas iniciales están en
 Repositorio privado: [memoria-economica-rag](https://github.com/Juandeleongarcia/memoria-economica-rag).
 La rama de trabajo y publicación es `main`.
 
-Se realizarán comprobaciones pequeñas durante el desarrollo. La evaluación extensa
-se llevará a cabo al finalizar la aplicación, corrigiendo y documentando los errores.
+La evaluación intensiva está **en curso y es parcial**: banco congelado de 280
+preguntas (220 desarrollo/60 finales), consultas reales persistidas y diagnóstico
+separado de tests de software. Se han detectado problemas de ranking, contexto y
+fundamentación histórica; las comprobaciones técnicas no certifican calidad global.
+Véanse [protocolo y comandos](evaluacion/README.md),
+[punto de continuación](docs/estado_evaluacion.md),
+[diagnóstico](docs/evaluacion/diagnostico.md),
+[matriz actual](docs/evaluacion/matriz_cobertura.json),
+[fuentes candidatas verificadas](docs/evaluacion/fuentes_candidatas.md) y
+[plan de mejora](docs/evaluacion/plan_mejora.md).
+Las respuestas/extractos y conversaciones de evaluación permanecen en `outputs/`,
+excluidos de Git. No se ha modificado el diseño ni aplicado aún la optimización.
 
 ## Abrir la aplicación en Windows
 

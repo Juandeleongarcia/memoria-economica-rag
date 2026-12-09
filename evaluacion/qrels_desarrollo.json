@@ -358,6 +358,30 @@
         "3799791937782726069"
       ],
       "exhaustiva": false
+    },
+    "Q0104": {
+      "documento_id": "5434486369252857806",
+      "pagina": 2,
+      "archivo_sha256": "a76f418baed1127d5f9acc8ba75a4d156d6bdcb595b407c1c06f6af75f48a7e0",
+      "qrels_documentos_positivos_conocidos": [
+        "5434486369252857806"
+      ],
+      "fragmentos_con_ancla": [
+        "6246225718478551688"
+      ],
+      "exhaustiva": false
+    },
+    "Q0107": {
+      "documento_id": "2890736073674828720",
+      "pagina": 2,
+      "archivo_sha256": "a840724e03ca092470af24ad33fabed8d915fe2018e0a05dade4693399d7a133",
+      "qrels_documentos_positivos_conocidos": [
+        "2890736073674828720"
+      ],
+      "fragmentos_con_ancla": [
+        "7024621276740558894"
+      ],
+      "exhaustiva": false
     }
   }
 }

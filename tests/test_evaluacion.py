@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from memoria_economica.evaluacion.referencias import banco,calcular,guardar,Originales,sha
-from memoria_economica.evaluacion.metricas import relevancia,calificar_control
+from memoria_economica.evaluacion.metricas import relevancia,calificar_control,distribucion
 from memoria_economica.evaluacion.ejecucion import ordenar
 
 RAIZ=Path(__file__).resolve().parents[1]
@@ -40,6 +40,12 @@ class TestEvaluacion(unittest.TestCase):
         r=relevancia(['4','2','2','9'],['2','8'])
         self.assertEqual(r['recall_positivos_conocidos'],.5);self.assertEqual(r['reciprocal_rank'],.5)
         self.assertEqual(relevancia(['4'],['2'])['reciprocal_rank'],0)
+
+    def test_latencias_no_inventan_observaciones_ausentes(self):
+        self.assertEqual(distribucion([None])['n'],0)
+        self.assertIsNone(distribucion([])['p95_rango_mas_proximo'])
+        r=distribucion([0,None,1,2,100])
+        self.assertEqual((r['n'],r['mediana'],r['p95_rango_mas_proximo']),(4,1.5,100))
 
     def test_no_puntua_semantica_desde_estado_suficiente(self):
         self.assertIsNone(calificar_control('premisa_falsa','suficiente'))
