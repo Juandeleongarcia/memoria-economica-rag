@@ -7,6 +7,11 @@ from memoria_economica.rag.motor.esquemas import Borrador
 
 
 class TestOllama(unittest.TestCase):
+    def test_factor_no_es_causa_categorica(self):
+        from memoria_economica.rag.motor.local import causalidad_categorica_sin_cita
+        from types import SimpleNamespace
+        self.assertTrue(causalidad_categorica_sin_cita(SimpleNamespace(texto='El colapso fue causado por la guerra.',cita_literal='The initial factor was the war.')))
+        self.assertFalse(causalidad_categorica_sin_cita(SimpleNamespace(texto='El documento señala la guerra como un factor.',cita_literal='The initial factor was the war.')))
     def test_sin_razonamiento_sin_herramientas_sin_claves(self):
         def responder(request):
             self.assertEqual(request.url.host,'127.0.0.1')

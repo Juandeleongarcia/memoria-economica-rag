@@ -11,7 +11,7 @@ como contenido estático.
 - `assets/logo.svg`: identidad propia.
 - `assets/vendor/`: Plotly Basic 4.3.1, idioma español, licencia MIT y hashes.
 
-No hay CDN, llamadas a Groq, claves ni cálculos económicos en el navegador.
+No hay CDN, llamadas a servicios externos, claves ni cálculos económicos en el navegador.
 Solo se representan resultados deterministas del backend. Los valores conservan
 sus cadenas decimales originales en tablas/CSV; Plotly usa números para dibujar.
 El backend decide qué textos se muestran y qué tablas/gráficos se pueden exportar.

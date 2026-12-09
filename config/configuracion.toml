@@ -12,12 +12,12 @@ endpoint = "http://127.0.0.1:11434"
 contexto_tokens = 4096
 think = false
 keep_alive = -1
-timeout_segundos = 30
+timeout_segundos = 120
 conexion_segundos = 10
-max_tokens_salida = 1024
+max_tokens_salida = 256
 max_caracteres_entrada = 12000
 temperatura = 0
-razonamiento = "low"
+razonamiento = "desactivado"
 
 [embeddings]
 modelo = "intfloat/multilingual-e5-small"

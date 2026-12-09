@@ -1,0 +1,189 @@
+{
+  "consultas_unicas": 8,
+  "ejecuciones": 12,
+  "modelo": "qwen3.5:4b",
+  "destino_llm": "http://127.0.0.1:11434",
+  "think": false,
+  "contexto": 4096,
+  "primeras_cinco_secuenciales_segundos": 128.9342,
+  "resultados": [
+    {
+      "version": "inicial",
+      "caso": "01",
+      "estado_motor": "parcial",
+      "segundos": 78.5629,
+      "recuperacion_segundos": 33.8034,
+      "generacion_segundos": 44.6604,
+      "llamadas": 1,
+      "tokens": 1000,
+      "rechazos": [
+        {
+          "indice": 0,
+          "motivo": "cita_literal_no_coincide"
+        }
+      ]
+    },
+    {
+      "version": "inicial",
+      "caso": "02",
+      "estado_motor": "insuficiente",
+      "segundos": 50.092,
+      "recuperacion_segundos": 10.9859,
+      "generacion_segundos": 39.0472,
+      "llamadas": 1,
+      "tokens": 1072,
+      "rechazos": [
+        {
+          "indice": 0,
+          "motivo": "cifra_no_respaldada_por_cita"
+        },
+        {
+          "indice": 1,
+          "motivo": "cita_literal_no_coincide"
+        }
+      ]
+    },
+    {
+      "version": "inicial",
+      "caso": "03",
+      "estado_motor": "suficiente",
+      "segundos": 0.1135,
+      "recuperacion_segundos": 0,
+      "generacion_segundos": 0,
+      "llamadas": 0,
+      "tokens": 0,
+      "rechazos": []
+    },
+    {
+      "version": "inicial",
+      "caso": "04",
+      "estado_motor": "suficiente",
+      "segundos": 0.0985,
+      "recuperacion_segundos": 0,
+      "generacion_segundos": 0,
+      "llamadas": 0,
+      "tokens": 0,
+      "rechazos": []
+    },
+    {
+      "version": "inicial",
+      "caso": "05",
+      "estado_motor": "suficiente",
+      "segundos": 0.0673,
+      "recuperacion_segundos": 0,
+      "generacion_segundos": 0,
+      "llamadas": 0,
+      "tokens": 0,
+      "rechazos": []
+    },
+    {
+      "version": "inicial",
+      "caso": "06",
+      "estado_motor": "insuficiente",
+      "segundos": 49.5512,
+      "recuperacion_segundos": 8.9549,
+      "generacion_segundos": 40.5487,
+      "llamadas": 1,
+      "tokens": 1052,
+      "rechazos": [
+        {
+          "indice": 0,
+          "motivo": "cita_literal_no_coincide"
+        },
+        {
+          "indice": 1,
+          "motivo": "cita_literal_no_coincide"
+        }
+      ]
+    },
+    {
+      "version": "inicial",
+      "caso": "07",
+      "estado_motor": "insuficiente",
+      "segundos": 43.8963,
+      "recuperacion_segundos": 8.9223,
+      "generacion_segundos": 34.9139,
+      "llamadas": 1,
+      "tokens": 1017,
+      "rechazos": [
+        {
+          "indice": 0,
+          "motivo": "cita_literal_no_coincide"
+        },
+        {
+          "indice": 1,
+          "motivo": "cita_literal_no_coincide"
+        }
+      ]
+    },
+    {
+      "version": "inicial",
+      "caso": "08",
+      "estado_motor": "suficiente",
+      "segundos": 0.1198,
+      "recuperacion_segundos": 0,
+      "generacion_segundos": 0,
+      "llamadas": 0,
+      "tokens": 0,
+      "rechazos": []
+    },
+    {
+      "version": "pasajes",
+      "caso": "01",
+      "estado_motor": "suficiente",
+      "segundos": 91.3448,
+      "recuperacion_segundos": 33.0745,
+      "generacion_segundos": 58.1411,
+      "llamadas": 1,
+      "tokens": 1634,
+      "rechazos": []
+    },
+    {
+      "version": "pasajes",
+      "caso": "02",
+      "estado_motor": "suficiente",
+      "segundos": 52.4076,
+      "recuperacion_segundos": 2.5976,
+      "generacion_segundos": 49.714,
+      "llamadas": 1,
+      "tokens": 1706,
+      "rechazos": []
+    },
+    {
+      "version": "compacta",
+      "caso": "01",
+      "estado_motor": "suficiente",
+      "segundos": 53.8393,
+      "recuperacion_segundos": 26.9249,
+      "generacion_segundos": 26.743,
+      "llamadas": 1,
+      "tokens": 799,
+      "rechazos": []
+    },
+    {
+      "version": "compacta",
+      "caso": "02",
+      "estado_motor": "suficiente",
+      "segundos": 30.4282,
+      "recuperacion_segundos": 2.624,
+      "generacion_segundos": 27.6891,
+      "llamadas": 1,
+      "tokens": 849,
+      "rechazos": []
+    }
+  ],
+  "memoria_muestra": {
+    "ollama_asignada_bytes": 3146734631,
+    "llama_server_rss_bytes": 4216061952,
+    "python_rss_bytes": 2647597056,
+    "python_privada_bytes": 6750597120,
+    "ram_libre_muestra_kib": 1099044
+  },
+  "limites": [
+    "Estados del motor no equivalen a calificaciones independientes. No se afirma calidad histórica completa.",
+    "Comparaciones repetidas aprovechan caché de ranking; no acreditan latencia ante preguntas nuevas.",
+    "La carga de E5 se trasladó posteriormente al arranque: estos tiempos de primera consulta incluyen su carga diferida.",
+    "Las consultas numéricas se resuelven sin LLM. Ninguna consulta Groq ejecutada en la migración.",
+    "El cliente LLM solo tiene URL loopback y trust_env=False; comprobación de código y transporte, no captura global de red del ordenador."
+  ]
+}

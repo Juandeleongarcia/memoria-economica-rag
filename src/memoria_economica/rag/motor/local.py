@@ -11,6 +11,10 @@ from ..almacenamiento.calculos import SeriesIncompatibles
 from ...llm.ollama import ClienteOllama,ErrorOllama
 
 
+def causalidad_categorica_sin_cita(afirmacion):
+    return bool(re.search(r'causad[oa]|caus[oó]|provoc[oó]',afirmacion.texto,re.I) and not re.search(r'caused|provoked|causad|caus[oó]|provoc[oó]',afirmacion.cita_literal,re.I))
+
+
 class MotorLocal(MotorRAG):
     def __init__(self,**kwargs):
         kwargs.setdefault('cliente',ClienteOllama())
@@ -19,6 +23,9 @@ class MotorLocal(MotorRAG):
     def preparar(self):
         self.cliente.comprobar(precargar=True)
         super().preparar()
+        from ..recuperacion.modelo import ModeloE5
+        if self.recuperador.modelo is None:self.recuperador.modelo=ModeloE5(hilos=8)
+        self.recuperador.modelo.consulta('economía')
         from ..recuperacion.avanzada import RecuperacionAvanzada
         from ..recuperacion.reranking import Reranker
         if not hasattr(self.recuperador,'_avanzada'):
@@ -71,6 +78,7 @@ class MotorLocal(MotorRAG):
                     result=self.cuantitativo.ejecutar(plan);r.respuesta='\n\n'.join(result['texto']);r.estado='parcial' if result['faltantes'] else 'suficiente'
                     r.evidencias_cuantitativas=result['observaciones'];r.calculos=result['calculos'];r.tablas=result['tablas'];r.graficos=result['graficos'] if plan.grafico else []
                     r.referencias=[{'evidencia_id':o['evidencia_id'],**o} for o in result['observaciones']];r.limitaciones=result['limitaciones']+result['faltantes']
+                    r.referencias.extend({'evidencia_id':c['evidencia_id'],'tipo':'calculo_determinista','formula':c['formula'],'resultado_decimal':c['resultado_decimal'],'unidad':c['unidad'],'observaciones_utilizadas':c['referencias']} for c in result['calculos'])
                 if plan.intencion in ('historica','mixta') and not plan.aclaracion:
                     if plan.intencion=='mixta':r.estado='parcial'
                     t=perf_counter();evidencias,diag=self.contexto.recuperar(plan);metrics['recuperacion_segundos']=round(perf_counter()-t,4)
@@ -82,11 +90,15 @@ class MotorLocal(MotorRAG):
                         metrics['numero_llamadas']=1
                         draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
                         valid,rejected=validar(draft,evidencias);metrics['rechazos_deterministas']=rejected
+                        for i,a in valid:
+                            if causalidad_categorica_sin_cita(a):rejected.append({'indice':i,'motivo':'causalidad_categorica_no_literal'})
+                        valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a)]
                         if valid:
                             text='\n\n'.join(a.texto+' ['+a.evidencia_id+']' for _,a in valid)
                             r.respuesta=r.respuesta+'\n\n'+text if plan.intencion=='mixta' and r.respuesta!=ABSTENCION else text
                             used={a.evidencia_id for _,a in valid};r.referencias.extend(e for e in evidencias if e['evidencia_id'] in used)
-                            r.estado='parcial' if rejected or draft.aspectos_sin_evidencia else 'suficiente'
+                            # No certificar completitud semántica con una mera cita literal.
+                            r.estado='parcial'
                         r.limitaciones.extend(draft.aspectos_sin_evidencia)
                         r.limitaciones.append('Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.')
                         for e in r.referencias:r.limitaciones.extend(e.get('permiso',{}).get('avisos_respuesta',[]))
