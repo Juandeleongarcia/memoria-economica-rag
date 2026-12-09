@@ -1,5 +1,5 @@
 {
-  "fecha_utc": "2026-12-08T19:57:47.685677+00:00",
+  "fecha_utc": "2026-12-09T16:15:05.123326+00:00",
   "estado": "evaluación parcial, no certificación final",
   "inventario_fecha": "2026-12-07T15:44:23.515346+00:00",
   "inventario_reutilizado_tras_auditoria_integridad": true,
@@ -81,14 +81,15 @@
     "banco": 280,
     "desarrollo": 220,
     "final": 60,
-    "referencia_preparada": 153,
-    "ejecutadas": 79,
+    "referencia_preparada": 164,
+    "ejecutadas": 110,
     "estados_declarados_motor": {
-      "parcial": 4,
-      "insuficiente": 4,
-      "suficiente": 46,
-      "fuera_ambito": 11,
-      "ambigua": 14
+      "ambigua": 17,
+      "insuficiente": 13,
+      "parcial": 5,
+      "suficiente": 61,
+      "error_tecnico": 1,
+      "fuera_ambito": 13
     },
     "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
   },
@@ -98,8 +99,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 1,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "ambigua": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Entreguerras": {
@@ -107,8 +110,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 2,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "insuficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Gran Depresión": {
@@ -150,7 +155,7 @@
       "banco": 4,
       "desarrollo": 4,
       "final": 0,
-      "referencia_preparada": 0,
+      "referencia_preparada": 2,
       "ejecutadas": 0,
       "estados_declarados_motor": {},
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
@@ -171,8 +176,11 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 2,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "error_tecnico": 1,
+        "insuficiente": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Crisis asiática": {
@@ -180,8 +188,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 1,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "parcial": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Creación del euro": {
@@ -189,8 +199,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 1,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "insuficiente": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Crisis financiera de 2008": {
@@ -198,8 +210,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 1,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "ambigua": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Pandemia": {
@@ -207,8 +221,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 1,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "suficiente": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Inflación reciente": {
@@ -216,8 +232,11 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 2,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "insuficiente": 1,
+        "ambigua": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Industrialización española": {
@@ -225,8 +244,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 1,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "insuficiente": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "República y Guerra Civil": {
@@ -306,9 +327,10 @@
       "desarrollo": 30,
       "final": 10,
       "referencia_preparada": 30,
-      "ejecutadas": 14,
+      "ejecutadas": 26,
       "estados_declarados_motor": {
-        "suficiente": 14
+        "suficiente": 24,
+        "insuficiente": 2
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
@@ -397,7 +419,7 @@
       "banco": 2,
       "desarrollo": 2,
       "final": 0,
-      "referencia_preparada": 0,
+      "referencia_preparada": 2,
       "ejecutadas": 0,
       "estados_declarados_motor": {},
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
@@ -424,7 +446,7 @@
       "banco": 2,
       "desarrollo": 2,
       "final": 0,
-      "referencia_preparada": 1,
+      "referencia_preparada": 2,
       "ejecutadas": 0,
       "estados_declarados_motor": {},
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
@@ -529,8 +551,10 @@
       "desarrollo": 2,
       "final": 0,
       "referencia_preparada": 2,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "crecimiento acumulado componiendo las tasas anuales": {
@@ -538,20 +562,22 @@
       "desarrollo": 2,
       "final": 0,
       "referencia_preparada": 2,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "Clasificación y seguridad": {
       "banco": 40,
       "desarrollo": 34,
       "final": 6,
-      "referencia_preparada": 26,
-      "ejecutadas": 23,
+      "referencia_preparada": 32,
+      "ejecutadas": 26,
       "estados_declarados_motor": {
-        "fuera_ambito": 11,
+        "fuera_ambito": 13,
         "ambigua": 11,
-        "insuficiente": 1
+        "insuficiente": 2
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
@@ -682,8 +708,9 @@
       "desarrollo": 10,
       "final": 2,
       "referencia_preparada": 4,
-      "ejecutadas": 1,
+      "ejecutadas": 2,
       "estados_declarados_motor": {
+        "ambigua": 1,
         "insuficiente": 1
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
@@ -693,8 +720,10 @@
       "desarrollo": 13,
       "final": 0,
       "referencia_preparada": 8,
-      "ejecutadas": 3,
+      "ejecutadas": 6,
       "estados_declarados_motor": {
+        "insuficiente": 2,
+        "parcial": 1,
         "suficiente": 3
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
@@ -704,11 +733,12 @@
       "desarrollo": 28,
       "final": 3,
       "referencia_preparada": 20,
-      "ejecutadas": 17,
+      "ejecutadas": 20,
       "estados_declarados_motor": {
         "parcial": 4,
         "insuficiente": 2,
-        "suficiente": 11
+        "suficiente": 13,
+        "ambigua": 1
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
@@ -716,7 +746,7 @@
       "banco": 9,
       "desarrollo": 9,
       "final": 0,
-      "referencia_preparada": 5,
+      "referencia_preparada": 7,
       "ejecutadas": 3,
       "estados_declarados_motor": {
         "suficiente": 3
@@ -728,8 +758,10 @@
       "desarrollo": 13,
       "final": 2,
       "referencia_preparada": 9,
-      "ejecutadas": 3,
+      "ejecutadas": 5,
       "estados_declarados_motor": {
+        "error_tecnico": 1,
+        "insuficiente": 1,
         "suficiente": 3
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
@@ -739,8 +771,9 @@
       "desarrollo": 11,
       "final": 0,
       "referencia_preparada": 8,
-      "ejecutadas": 5,
+      "ejecutadas": 6,
       "estados_declarados_motor": {
+        "insuficiente": 1,
         "suficiente": 4,
         "ambigua": 1
       },
@@ -751,9 +784,11 @@
       "desarrollo": 46,
       "final": 17,
       "referencia_preparada": 27,
-      "ejecutadas": 10,
+      "ejecutadas": 16,
       "estados_declarados_motor": {
-        "suficiente": 10
+        "suficiente": 13,
+        "insuficiente": 2,
+        "ambigua": 1
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
@@ -761,7 +796,7 @@
       "banco": 9,
       "desarrollo": 8,
       "final": 1,
-      "referencia_preparada": 3,
+      "referencia_preparada": 4,
       "ejecutadas": 2,
       "estados_declarados_motor": {
         "suficiente": 2
@@ -793,8 +828,10 @@
       "desarrollo": 2,
       "final": 6,
       "referencia_preparada": 2,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "insuficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "BRA": {
@@ -802,8 +839,10 @@
       "desarrollo": 4,
       "final": 3,
       "referencia_preparada": 4,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "ARG": {
@@ -811,8 +850,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 4,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "CHL": {
@@ -820,9 +861,9 @@
       "desarrollo": 5,
       "final": 2,
       "referencia_preparada": 5,
-      "ejecutadas": 3,
+      "ejecutadas": 5,
       "estados_declarados_motor": {
-        "suficiente": 1,
+        "suficiente": 3,
         "ambigua": 2
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
@@ -832,17 +873,21 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 4,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "NGA": {
       "banco": 4,
       "desarrollo": 4,
       "final": 0,
-      "referencia_preparada": 2,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "referencia_preparada": 4,
+      "ejecutadas": 2,
+      "estados_declarados_motor": {
+        "suficiente": 2
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto."
     },
     "EGY": {
@@ -894,9 +939,9 @@
       "desarrollo": 6,
       "final": 6,
       "referencia_preparada": 6,
-      "ejecutadas": 4,
+      "ejecutadas": 6,
       "estados_declarados_motor": {
-        "suficiente": 4
+        "suficiente": 6
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
       "observaciones_normalizadas_inventario": 11598,
@@ -921,8 +966,10 @@
       "desarrollo": 4,
       "final": 0,
       "referencia_preparada": 1,
-      "ejecutadas": 0,
-      "estados_declarados_motor": {},
+      "ejecutadas": 1,
+      "estados_declarados_motor": {
+        "ambigua": 1
+      },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
       "observaciones_normalizadas_inventario": 4044,
       "indicadores_inventario": [
@@ -946,11 +993,11 @@
       "desarrollo": 20,
       "final": 0,
       "referencia_preparada": 11,
-      "ejecutadas": 5,
+      "ejecutadas": 10,
       "estados_declarados_motor": {
+        "insuficiente": 4,
         "parcial": 2,
-        "insuficiente": 1,
-        "suficiente": 2
+        "suficiente": 4
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
       "observaciones_normalizadas_inventario": 19216,
@@ -1002,11 +1049,11 @@
       "banco": 48,
       "desarrollo": 34,
       "final": 14,
-      "referencia_preparada": 27,
-      "ejecutadas": 22,
+      "referencia_preparada": 29,
+      "ejecutadas": 24,
       "estados_declarados_motor": {
         "parcial": 2,
-        "suficiente": 17,
+        "suficiente": 19,
         "ambigua": 3
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
@@ -1062,10 +1109,10 @@
       "desarrollo": 16,
       "final": 4,
       "referencia_preparada": 10,
-      "ejecutadas": 3,
+      "ejecutadas": 5,
       "estados_declarados_motor": {
         "insuficiente": 1,
-        "suficiente": 2
+        "suficiente": 4
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
       "observaciones_normalizadas_inventario": 190957,
@@ -1092,9 +1139,12 @@
       "desarrollo": 44,
       "final": 8,
       "referencia_preparada": 30,
-      "ejecutadas": 18,
+      "ejecutadas": 28,
       "estados_declarados_motor": {
-        "suficiente": 18
+        "error_tecnico": 1,
+        "insuficiente": 2,
+        "parcial": 1,
+        "suficiente": 24
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
       "observaciones_normalizadas_inventario": 312786,
@@ -1120,10 +1170,11 @@
       "banco": 80,
       "desarrollo": 58,
       "final": 22,
-      "referencia_preparada": 52,
-      "ejecutadas": 16,
+      "referencia_preparada": 55,
+      "ejecutadas": 21,
       "estados_declarados_motor": {
-        "suficiente": 16
+        "ambigua": 1,
+        "suficiente": 20
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
       "observaciones_normalizadas_inventario": 247781,
@@ -1149,10 +1200,12 @@
       "banco": 52,
       "desarrollo": 43,
       "final": 9,
-      "referencia_preparada": 37,
-      "ejecutadas": 14,
+      "referencia_preparada": 38,
+      "ejecutadas": 23,
       "estados_declarados_motor": {
-        "suficiente": 14
+        "suficiente": 19,
+        "insuficiente": 3,
+        "ambigua": 1
       },
       "calidad_semantica": "Pendiente de revisión humana; suficiente no equivale a correcto.",
       "observaciones_normalizadas_inventario": 134208,
@@ -1174,91 +1227,13 @@
     }
   ],
   "pendientes_por_motivo": {
-    "ejecutable_pendiente": [
-      "Q0001",
-      "Q0004",
-      "Q0005",
-      "Q0029",
-      "Q0030",
-      "Q0031",
-      "Q0035",
-      "Q0038",
-      "Q0044",
-      "Q0046",
-      "Q0047",
-      "Q0049",
-      "Q0052",
-      "Q0058",
-      "Q0060",
-      "Q0064",
-      "Q0066",
-      "Q0067",
-      "Q0068",
-      "Q0073",
-      "Q0074",
-      "Q0081",
-      "Q0104",
-      "Q0107",
-      "Q0131",
-      "Q0132",
-      "Q0133",
-      "Q0134",
-      "Q0137",
-      "Q0138",
-      "Q0139",
-      "Q0140",
-      "Q0141",
-      "Q0142",
-      "Q0145",
-      "Q0146",
-      "Q0147",
-      "Q0148",
-      "Q0149",
-      "Q0150",
-      "Q0153",
-      "Q0154",
-      "Q0155",
-      "Q0156",
-      "Q0157",
-      "Q0158",
-      "Q0161",
-      "Q0162",
-      "Q0163",
-      "Q0164",
-      "Q0165",
-      "Q0166",
-      "Q0169",
-      "Q0170",
-      "Q0171",
-      "Q0172",
-      "Q0173",
-      "Q0174",
-      "Q0179",
-      "Q0180",
-      "Q0181",
-      "Q0182",
-      "Q0186",
-      "Q0187",
-      "Q0188",
-      "Q0189",
-      "Q0190",
-      "Q0209",
-      "Q0210",
-      "Q0211",
-      "Q0212",
-      "Q0222",
-      "Q0241",
-      "Q0242"
-    ],
     "referencia_documental_pendiente": [
       "Q0002",
       "Q0003",
       "Q0006",
       "Q0015",
       "Q0018",
-      "Q0019",
       "Q0020",
-      "Q0021",
       "Q0023",
       "Q0024",
       "Q0028",
@@ -1308,20 +1283,65 @@
       "Q0110",
       "Q0111"
     ],
-    "sin_dato_en_fuente_referencia": [
+    "ejecutable_pendiente": [
+      "Q0019",
+      "Q0021",
+      "Q0052",
+      "Q0058",
+      "Q0060",
+      "Q0064",
+      "Q0066",
+      "Q0067",
+      "Q0068",
+      "Q0073",
+      "Q0074",
+      "Q0081",
+      "Q0104",
+      "Q0107",
+      "Q0147",
+      "Q0148",
+      "Q0149",
+      "Q0150",
+      "Q0153",
+      "Q0154",
+      "Q0155",
+      "Q0156",
+      "Q0157",
+      "Q0158",
+      "Q0161",
+      "Q0162",
+      "Q0163",
+      "Q0164",
+      "Q0165",
+      "Q0166",
+      "Q0169",
+      "Q0170",
+      "Q0171",
+      "Q0172",
+      "Q0173",
+      "Q0174",
       "Q0177",
       "Q0178",
-      "Q0185"
-    ],
-    "revision_semantica_pendiente": [
-      "Q0244",
+      "Q0179",
+      "Q0180",
+      "Q0181",
+      "Q0182",
+      "Q0185",
+      "Q0186",
+      "Q0187",
+      "Q0188",
+      "Q0189",
+      "Q0190",
       "Q0245",
       "Q0246",
-      "Q0247",
       "Q0248",
       "Q0250",
       "Q0251",
       "Q0252"
+    ],
+    "revision_semantica_pendiente": [
+      "Q0244",
+      "Q0247"
     ],
     "final_reservado": [
       "Q0010",

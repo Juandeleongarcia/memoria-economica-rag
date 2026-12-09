@@ -1,5 +1,50 @@
 # Diagnóstico de la línea base
 
+## Continuación del 09/12/2026
+
+El motor y los permisos permanecen congelados. Hallazgos nuevos contrastados:
+
+- **Q0131/Q0132, Rusia 2020:** PIB por habitante y población tienen originales
+  Maddison contrastados. Plan con territorio/indicador/fecha adecuados; selector
+  rechaza «Rusia» como territorio sin equivalencia revisada. Es alias territorial,
+  no ausencia de observaciones ni error aritmético. No equiparar Rusia y URSS.
+- **Q0029, cadenas globales de valor:** error técnico HTTP 400
+  `json_validate_failed` en generación, después del reintento de formato permitido.
+  Se conserva el resultado y no se repite bajo la misma configuración. Consumo de
+  esos errores sin usage no conocido. No es abstención ni carencia documental.
+  Además, el intérprete transforma `pregunta_resuelta` en una afirmación explicativa
+  no contrastada. Propuesta: conservar pregunta original inmutable para generación
+  y validación y limitar la consulta expandida a conceptos, sin darla por evidencia.
+- **Q0031, crisis asiática:** la frase sobre reflexión posterior y episodios
+  posteriores no identifica las vulnerabilidades previas solicitadas. Una cita
+  trazable y la etiqueta «parcial» no la convierten en respuesta pertinente. El
+  documento ADB positivo aparece en lotes secundarios, sin recuperar el ancla.
+- **Q0004, Japón de entreguerras:** el documento positivo sí aparece (rango 8 de
+  búsqueda inicial y 4/5 de una autorizada), sin el fragmento con ancla. Esto
+  permite separar documento relevante de pasaje apropiado. Q0005 no recupera
+  ese positivo en ninguna de sus nueve búsquedas registradas.
+- **Esperas:** distinguir HTTP 429 remoto de presupuesto local. `Presupuesto`
+  estima entrada/esquema/salida y mantiene por 60 s un remaining leído, sin usar
+  su reset ni recuperar progresivamente saldo. La ventana local suma usage total,
+  incluso tokens de prompt que Groq podría excluir por caché. Los intentos sin
+  429 remoto registrado pueden proceder de esa cautela local. Mejorar estimación,
+  medición y lectura de cabeceras manteniendo márgenes y respetando todo 429;
+  no desactivar el control durante la línea base para obtener tiempos mejores.
+- **Q0038/Q0047:** el plan tiene `intencion=historica`, pero `aclaracion` contiene
+  una explicación de la clasificación, sin pedir al usuario un dato faltante. El
+  motor usa `plan.intencion=='ambigua' or plan.aclaracion` y responde `ambigua`
+  sin recuperar. Es contradicción semántica entre campos, aunque el JSON cumpla
+  tipos. Validar ese contrato cruzado y separar justificación interna de petición
+  de precisión; no exigir cifras para una pregunta histórica. El prompt ya lo
+  solicita, lo que demuestra que añadir instrucciones por sí solo no garantiza
+  cumplimiento. No se ha aplicado el arreglo durante esta medición congelada.
+
+La tabla de calidad de `calidad_provisional.json` combina contratos numéricos
+estrictos con revisiones asistidas expresas (`evaluacion/revisiones_asistidas.json`).
+Se vinculan al SHA del resultado. No hay revisión humana independiente completada.
+Los porcentajes incluyen una clase separada sin evaluar y otra de fallo técnico;
+no se calculan contando automáticamente «suficiente» como correcto.
+
 08/12/2026. **Evaluación parcial**; motor/configuración productivos sin cambios.
 Este análisis es asistido por Codex leyendo respuestas, trazas, código y originales;
 no se atribuye al usuario una revisión humana que no ha realizado. Las métricas

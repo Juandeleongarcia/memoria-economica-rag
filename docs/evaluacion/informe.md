@@ -1,8 +1,8 @@
 # Informe de evaluación intensiva — bloque parcial
 
-Generado: 2026-12-08T19:59:05.947134+00:00
+Generado: 2026-12-09T16:15:05.350172+00:00
 
-**La fase no está completada.** El lote se detuvo ante el límite diario real de Groq.
+**La fase no está completada.** Lote reanudado o interrumpido sin cierre nuevo; comprobar procesos antes de continuar.
 No se afirma una puntuación global, evaluación humana completa ni rendimiento final.
 
 ## Alcance y materiales
@@ -23,11 +23,11 @@ positivas conocidas no exhaustivas. Las respuestas finales no se usan para ajust
 
 ## Ejecución y cuotas
 
-- Preguntas terminadas: **79 / 280**, todas de desarrollo.
-- Pendientes: **201**; IDs completos en [métricas](metricas_baseline.json) y motivos en [matriz](matriz_cobertura.json).
-- Llamadas con usage registrado: 90; tokens totales reportados: 201,133.
-- Punto de interrupción: **Q0029**, 2026-12-08T19:57:15.497041+00:00; motivo: cuota_diaria.
-- HTTP 429 TPD real; reintento indicado por servidor conservado en el checkpoint privado. No se reinicia automáticamente.
+- Resultados terminales guardados: **110 / 280**, todos de desarrollo; incluyen 1 errores técnicos, que no son respuestas económicas.
+- Pendientes: **170**; IDs completos en [métricas](metricas_baseline.json) y motivos en [matriz](matriz_cobertura.json).
+- Llamadas con usage registrado: 131; tokens totales reportados: 291,491.
+- Punto de interrupción: **Q0147**, 2026-12-09T16:14:49.528998+00:00; motivo: limite_uso.
+- El primer bloque se detuvo por HTTP 429 TPD real. El bloque del 09/12 reanuda sin repetir los 79 resultados previos. La última razón de pausa está en el checkpoint.
 - Único GPT-OSS-120B, solo extractos que permite el registro, sin búsqueda web/económica durante consultas ni servicios de pago.
 
 La autorización expresa del usuario cubre las 280 preguntas con esas condiciones. Los tokens del usage
@@ -40,46 +40,46 @@ El registro distingue llamadas nuevas de etapas reutilizadas; consumo de errores
 
 | Categoría | n | Estados declarados por el motor | Mediana último intento (s) |
 |---|---:|---|---:|
-| historica | 8 | parcial: 4, insuficiente: 3, suficiente: 1 | 3.6719 |
-| cuantitativa | 14 | suficiente: 14 | 1.0817 |
-| calculo | 14 | suficiente: 14 | 0.9556 |
-| fuera_ambito | 8 | fuera_ambito: 8 | 0.8198 |
+| historica | 20 | ambigua: 3, insuficiente: 9, parcial: 5, suficiente: 2, error_tecnico: 1 | 3.8227 |
+| cuantitativa | 26 | suficiente: 24, insuficiente: 2 | 1.0915 |
+| calculo | 18 | suficiente: 18 | 0.9173 |
+| fuera_ambito | 9 | fuera_ambito: 9 | 0.8198 |
 | ambigua | 8 | ambigua: 8 | 0.7271 |
-| insuficiente | 7 | insuficiente: 1, fuera_ambito: 3, ambigua: 3 | 0.9665 |
+| insuficiente | 9 | insuficiente: 2, fuera_ambito: 4, ambigua: 3 | 0.9665 |
 | seguimiento | 20 | suficiente: 17, ambigua: 3 | 1.1031 |
 
 Estos estados **no son calificaciones**. En particular existe un falso suficiente confirmado (Q0013).
-La muestra ejecutada está dominada por PIB/población, cálculos y seguimientos; no representa todos los indicadores.
-Las mixtas, premisas falsas y la partición final siguen pendientes de ejecución.
+La selección ejecutada no acredita cobertura de todos los indicadores. Consultar categorías y pendientes reales.
+La partición final sigue reservada hasta cerrar desarrollo y las mejoras.
 
 ## Comprobaciones automáticas y revisión
 
-- 384/384 celdas retornadas contrastadas con originales, unidad y procedencia (repeticiones entre consultas incluidas).
-- 6/6 extractos de referencias usados coinciden literalmente con su fragmento local.
-- Oráculos de cálculo: 15 coinciden; 2 no llegan al cálculo esperado (Q0271/Q0275, interpretación/contexto).
+- 478/478 celdas retornadas contrastadas con originales, unidad y procedencia (repeticiones entre consultas incluidas).
+- 8/8 extractos de referencias usados coinciden literalmente con su fragmento local.
+- Oráculos de cálculo: 19 coinciden; 2 no llegan al cálculo esperado (Q0271/Q0275, interpretación/contexto).
 - Sin citas colgantes ni errores deterministas detectados por el evaluador. Esto no acredita fidelidad semántica: Q0013 pasa esos controles.
-- Clasificación: ocho controles de fuera de ámbito y ocho ambiguos coinciden con su anotación; seis de siete controles de insuficiencia discrepan. Revisar taxonomía y etiquetas antes de computar accuracy.
+- Clasificación contra anotaciones previas: consultar matriz de confusión del JSON. Revisar taxonomía y etiquetas debatibles antes de computar accuracy.
 - Revisión humana independiente completada: **0**. El mismo GPT no se contabiliza como evaluador independiente.
 
 La recuperación local sin Groq compara **32 preguntas × 3 métodos = 96 búsquedas**:
 
 | Método | Recall@8 de documentos positivos conocidos | MRR@8 | Ancla específica en top8 |
 |---|---:|---:|---:|
-| hibrida | 0.5000 | 0.3219 | 0.1250 |
-| lexica | 0.1562 | 0.1094 | 0.0625 |
-| semantica | 0.4688 | 0.3188 | 0.1250 |
+| hibrida | 0.4706 | 0.3030 | 0.1176 |
+| lexica | 0.1471 | 0.1029 | 0.0588 |
+| semantica | 0.4412 | 0.3001 | 0.1176 |
 
 Son positivos conocidos no exhaustivos de desarrollo; métricas de documento, no respuesta completa.
-En las ocho históricas del lote real, la primera búsqueda del motor obtiene Recall conocido/MRR 0,25.
+En 17 casos con búsqueda y gold del lote real, consultar el Recall/MRR de la primera búsqueda en el JSON.
 La comparación local anterior usa la pregunta original, sin interpretación Groq: son protocolos diferentes.
 
 ## Latencias observadas
 
 | Medición | n | Mediana (s) | P95 (s, rango más próximo) |
 |---|---:|---:|---:|
-| ultimo_intento | 77 | 1.0469 | 3.6823 |
-| pared_con_esperas | 79 | 3.1930 | 63.8540 |
-| llamada_remota | 90 | 0.9865 | 1.3898 |
+| ultimo_intento | 107 | 1.0825 | 5.2544 |
+| pared_con_esperas | 110 | 2.6450 | 64.9880 |
+| llamada_remota | 131 | 1.0036 | 1.7758 |
 
 No incluye carga inicial de E5. El último intento puede reutilizar etapas cacheadas;
 tiempo de pared incluye esperas de cuota. Etapas y límites de estas mediciones están en el JSON.
@@ -88,18 +88,17 @@ tiempo de pared incluye esperas de cuota. Etapas y límites de estas mediciones 
 
 | Motivo | Preguntas |
 |---|---:|
-| ejecutable_pendiente | 74 |
-| referencia_documental_pendiente | 56 |
-| sin_dato_en_fuente_referencia | 3 |
-| revision_semantica_pendiente | 8 |
+| referencia_documental_pendiente | 54 |
+| ejecutable_pendiente | 54 |
+| revision_semantica_pendiente | 2 |
 | final_reservado | 60 |
 
 Los IDs completos están desglosados por estos motivos en la matriz; no se atribuyen todos a cuota.
-Hay 153 referencias preparadas de desarrollo: 79 ejecutadas y 74 listas pendientes.
-Faltan referencias suficientes para 67 casos de desarrollo: 56 documentales/mixtos,
-ocho premisas con revisión semántica y tres sin dato en su fuente canónica (sin demostrar ausencia global).
+Hay 54 casos listos pendientes de ejecución; el resto se desglosa por motivo en la tabla.
+Se han preparado seis controles adicionales desde originales o demostraciones lógicas explícitas,
+y tres vacíos contrastados en CSV originales WDI. Estos vacíos son de la fuente concreta, no de todo el corpus.
 Los 60 finales están reservados; preparar referencias antes de ejecutarlos sin ajustar con sus respuestas.
-El primer siguiente del checkpoint es Q0029; al reanudar, las referencias preparadas después de haber
+El siguiente ID del último checkpoint es Q0147; al reanudar, las referencias preparadas después de haber
 pasado por ellas también se incorporan. Todos los resultados terminales se omiten, no se repiten.
 
 ## Entregables y estado técnico
@@ -110,7 +109,7 @@ pasado por ellas también se incorporan. Todos los resultados terminales se omit
 - [Fuentes candidatas y licencias oficiales](fuentes_candidatas.md).
 - [Plan de optimización, ampliación e incrementalidad](plan_mejora.md).
 - [HTTP local real](http_local.json): aplicación y API correctas; /api/openapi.json es la ruta vigente.
-- Regresiones: **156 pruebas Python** correctas (12,380 s), **10 pruebas JavaScript** correctas (225 ms).
+- Regresiones anteriores: 156 Python y 10 JavaScript correctas. Comprobaciones actualizadas en `comprobaciones.json` cuando exista.
 - Resultados completos privados: `outputs/evaluacion_intensiva/baseline_v1/registro_unificado.json`
   con esperado/obtenido, evidencias, trazas, cifras, tiempos, tokens y necesidad de revisión.
 - `.env`, `.env.txt`, datos, índices, modelos y resultados/extractos siguen fuera de Git.
@@ -119,3 +118,23 @@ pasado por ellas también se incorporan. Todos los resultados terminales se omit
 Recomendación: terminar este desarrollo con quota y referencias suficientes, corregir primero
 interpretación/contexto y respaldo de afirmaciones, mejorar ranking y alias, después adquirir
 selectivamente. No presentar aún la calidad general del asistente como validada.
+
+## Calidad provisional de respuestas, separada del estado del motor
+
+Denominador: resultados terminales guardados. Se combinan contratos numéricos estrictos
+con revisiones asistidas expresas vinculadas a la huella del resultado; no revisión humana
+independiente. Los casos no acreditados siguen sin evaluar, no se transforman en errores.
+
+| Clase | n | % de resultados guardados |
+|---|---:|---:|
+| correcta | 60 | 54.55 |
+| parcial | 5 | 4.55 |
+| incorrecta | 7 | 6.36 |
+| abstencion_justificada | 2 | 1.82 |
+| abstencion_injustificada | 5 | 4.55 |
+| fallo_tecnico | 1 | 0.91 |
+| no_evaluada | 30 | 27.27 |
+
+Calificados provisionalmente: 80; revisión humana completada: 0.
+Detalle y métodos: [calidad provisional](calidad_provisional.json).
+Consumo por bloque, categoría y distinción de esperas: [coste](coste.json).

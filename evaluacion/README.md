@@ -44,9 +44,14 @@ Una referencia que respalda un aspecto no es una respuesta causal exhaustiva.
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\evaluar_rag.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\preparar_referencias_evaluacion.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\anotar_referencias_documentales_evaluacion.py
+& .\.venv\Scripts\python.exe -X utf8 -B scripts\preparar_referencias_controles.py
+& .\.venv\Scripts\python.exe -X utf8 -B scripts\preparar_referencias_ausencias.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\evaluar_recuperacion_local.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\informe_evaluacion.py
+& .\.venv\Scripts\python.exe -X utf8 -B scripts\calificar_evaluacion.py
+& .\.venv\Scripts\python.exe -X utf8 -B scripts\coste_evaluacion.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\matriz_evaluacion.py
+& .\.venv\Scripts\python.exe -X utf8 -B scripts\resumir_evaluacion.py
 
 # Solo tras comprobar que no sigue activo otro ejecutor y que la cuota permite continuar:
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\evaluar_rag.py --ejecutar
@@ -58,6 +63,17 @@ No regenerar el banco. Los preparadores no validan por sí mismos hechos no leí
 completar las referencias pendientes desde los originales antes de ejecutar esos IDs.
 El script documental materializa únicamente anotaciones expresas ya contrastadas.
 Revisar el alcance de cada ancla y no convertir una búsqueda por título en un gold.
+
+Desde el 09/12: los controles cronológicos contrastan originales; los matemáticos
+usan contraejemplos formales explícitos, no datos históricos simulados. Tres vacíos
+WDI se contrastan con sus celdas CSV originales; son ausencia en la fuente
+canónica, no demostración de ausencia global ni aprobación automática de abstención.
+El calificador combina reglas numéricas estrictas con revisiones asistidas
+expresas vinculadas al SHA del resultado. Publica porcentajes con denominador y
+clases `no_evaluada` y `fallo_tecnico`. No convierte `suficiente` en acierto ni
+certifica con cifras una explicación mixta. Toda revisión humana sigue pendiente.
+El informe de coste diferencia usage, tokens contados por proveedor y esperas sin
+429 remoto registrado (posible presupuesto local). Consultar sus límites de medida.
 
 Resultados privados en `outputs/evaluacion_intensiva/baseline_v1/`: un JSON atómico
 por pregunta, intentos, UUIDs, conversaciones aisladas, llamadas reales con usage y

@@ -3,13 +3,10 @@
   "total_banco": 280,
   "desarrollo": 220,
   "final": 60,
-  "ejecutadas": 79,
+  "ejecutadas": 110,
   "pendientes": [
-    "Q0001",
     "Q0002",
     "Q0003",
-    "Q0004",
-    "Q0005",
     "Q0006",
     "Q0015",
     "Q0018",
@@ -19,24 +16,15 @@
     "Q0023",
     "Q0024",
     "Q0028",
-    "Q0029",
-    "Q0030",
-    "Q0031",
     "Q0032",
     "Q0033",
     "Q0034",
-    "Q0035",
     "Q0036",
     "Q0037",
-    "Q0038",
     "Q0039",
     "Q0043",
-    "Q0044",
     "Q0045",
-    "Q0046",
-    "Q0047",
     "Q0048",
-    "Q0049",
     "Q0050",
     "Q0051",
     "Q0052",
@@ -85,18 +73,6 @@
     "Q0109",
     "Q0110",
     "Q0111",
-    "Q0131",
-    "Q0132",
-    "Q0133",
-    "Q0134",
-    "Q0137",
-    "Q0138",
-    "Q0139",
-    "Q0140",
-    "Q0141",
-    "Q0142",
-    "Q0145",
-    "Q0146",
     "Q0147",
     "Q0148",
     "Q0149",
@@ -131,13 +107,6 @@
     "Q0188",
     "Q0189",
     "Q0190",
-    "Q0209",
-    "Q0210",
-    "Q0211",
-    "Q0212",
-    "Q0222",
-    "Q0241",
-    "Q0242",
     "Q0244",
     "Q0245",
     "Q0246",
@@ -208,43 +177,47 @@
     "Q0280"
   ],
   "estados": {
-    "parcial": 4,
-    "insuficiente": 4,
-    "suficiente": 46,
-    "fuera_ambito": 11,
-    "ambigua": 14
+    "ambigua": 17,
+    "insuficiente": 13,
+    "parcial": 5,
+    "suficiente": 61,
+    "error_tecnico": 1,
+    "fuera_ambito": 13
   },
   "por_categoria": {
     "historica": {
-      "n": 8,
+      "n": 20,
       "estados": {
-        "parcial": 4,
-        "insuficiente": 3,
-        "suficiente": 1
+        "ambigua": 3,
+        "insuficiente": 9,
+        "parcial": 5,
+        "suficiente": 2,
+        "error_tecnico": 1
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 3.67195
+      "latencia_mediana_ultimo_intento": 3.8226500000000003
     },
     "cuantitativa": {
-      "n": 14,
+      "n": 26,
       "estados": {
-        "suficiente": 14
+        "suficiente": 24,
+        "insuficiente": 2
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 1.08165
+      "latencia_mediana_ultimo_intento": 1.09145
     },
     "calculo": {
-      "n": 14,
+      "n": 18,
       "estados": {
-        "suficiente": 14
+        "suficiente": 18
       },
       "fallos_deterministas": 0,
-      "latencia_mediana_ultimo_intento": 0.9556
+      "latencia_mediana_ultimo_intento": 0.91725
     },
     "fuera_ambito": {
-      "n": 8,
+      "n": 9,
       "estados": {
-        "fuera_ambito": 8
+        "fuera_ambito": 9
       },
       "fallos_deterministas": 0,
       "latencia_mediana_ultimo_intento": 0.81985
@@ -258,10 +231,10 @@
       "latencia_mediana_ultimo_intento": 0.7271
     },
     "insuficiente": {
-      "n": 7,
+      "n": 9,
       "estados": {
-        "insuficiente": 1,
-        "fuera_ambito": 3,
+        "insuficiente": 2,
+        "fuera_ambito": 4,
         "ambigua": 3
       },
       "fallos_deterministas": 0,
@@ -286,7 +259,7 @@
     {
       "esperado": "fuera_ambito",
       "obtenido": "fuera_ambito",
-      "n": 8
+      "n": 9
     },
     {
       "esperado": "insuficiente",
@@ -296,90 +269,90 @@
     {
       "esperado": "insuficiente",
       "obtenido": "fuera_ambito",
-      "n": 3
+      "n": 4
     },
     {
       "esperado": "insuficiente",
       "obtenido": "insuficiente",
-      "n": 1
+      "n": 2
     }
   ],
-  "celdas_contrastadas": 384,
-  "celdas_correctas": 384,
-  "extractos_contrastados": 6,
-  "extractos_literales_correctos": 6,
+  "celdas_contrastadas": 478,
+  "celdas_correctas": 478,
+  "extractos_contrastados": 8,
+  "extractos_literales_correctos": 8,
   "recuperacion_positivos_conocidos": {
-    "n": 8,
-    "recall_at_8": 0.25,
-    "mrr_at_8": 0.25,
+    "n": 17,
+    "recall_at_8": 0.29411764705882354,
+    "mrr_at_8": 0.2034313725490196,
     "limite": "Documentos positivos conocidos de desarrollo, anotados desde fuentes originales; etiquetas no exhaustivas. No mide fidelidad ni completitud."
   },
   "revision_humana": "pendiente; no se atribuye al usuario ninguna revisión ni al mismo LLM independencia",
-  "llamadas_reales_registradas": 90,
-  "tokens_reales_registrados": 201133,
+  "llamadas_reales_registradas": 131,
+  "tokens_reales_registrados": 291491,
   "calculos_con_oraculo": {
-    "n": 17,
-    "coinciden": 15,
+    "n": 21,
+    "coinciden": 19,
     "sin_coincidencia_o_sin_calculo": 2,
     "nota": "La ausencia o diferencia de cálculo exige revisar interpretación y parámetros; no demuestra fallo del algoritmo."
   },
   "latencias_segundos": {
     "ultimo_intento": {
-      "n": 77,
-      "mediana": 1.0469,
-      "p95_rango_mas_proximo": 3.6823,
+      "n": 107,
+      "mediana": 1.0825,
+      "p95_rango_mas_proximo": 5.2544,
       "minimo": 0.5491,
-      "maximo": 6.6298
+      "maximo": 14.9426
     },
     "pared_con_esperas": {
-      "n": 79,
-      "mediana": 3.193,
-      "p95_rango_mas_proximo": 63.854,
+      "n": 110,
+      "mediana": 2.645,
+      "p95_rango_mas_proximo": 64.988,
       "minimo": 0.001,
-      "maximo": 66.858
+      "maximo": 128.836
     },
     "llamada_remota": {
-      "n": 90,
-      "mediana": 0.98645,
-      "p95_rango_mas_proximo": 1.3898,
-      "minimo": 0.518,
-      "maximo": 2.02
+      "n": 131,
+      "mediana": 1.0036,
+      "p95_rango_mas_proximo": 1.7758,
+      "minimo": 0.385,
+      "maximo": 4.2691
     },
     "etapas_ultimo_intento": {
       "interpretacion": {
-        "n": 77,
-        "mediana": 0.9887,
-        "p95_rango_mas_proximo": 1.3677,
+        "n": 107,
+        "mediana": 0.9984,
+        "p95_rango_mas_proximo": 1.6607,
         "minimo": 0.5449,
         "maximo": 2.02
       },
       "consulta_calculo": {
-        "n": 45,
-        "mediana": 0.0104,
-        "p95_rango_mas_proximo": 0.0638,
+        "n": 61,
+        "mediana": 0.0109,
+        "p95_rango_mas_proximo": 0.0637,
         "minimo": 0.0004,
         "maximo": 0.0957
       },
       "recuperacion": {
-        "n": 8,
-        "mediana": 1.6756,
-        "p95_rango_mas_proximo": 5.6615,
-        "minimo": 1.0329,
-        "maximo": 5.6615
+        "n": 17,
+        "mediana": 1.6761,
+        "p95_rango_mas_proximo": 13.7307,
+        "minimo": 0.9415,
+        "maximo": 13.7307
       },
       "generacion": {
-        "n": 77,
+        "n": 107,
         "mediana": 0,
-        "p95_rango_mas_proximo": 1.3401,
+        "p95_rango_mas_proximo": 1.3501,
         "minimo": 0,
-        "maximo": 1.5128
+        "maximo": 1.9063
       },
       "validacion": {
-        "n": 77,
+        "n": 107,
         "mediana": 0,
-        "p95_rango_mas_proximo": 0.7955,
+        "p95_rango_mas_proximo": 0.8852,
         "minimo": 0,
-        "maximo": 1.1581
+        "maximo": 4.2691
       }
     },
     "limite": "No incluye arranque de E5. El último intento puede reutilizar etapas cacheadas; pared incluye esperas de cuota."

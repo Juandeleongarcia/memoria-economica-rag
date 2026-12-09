@@ -1,0 +1,141 @@
+{
+  "fecha_utc": "2026-12-09T16:15:04.812766+00:00",
+  "acumulado": {
+    "llamadas_con_usage": 131,
+    "tokens_entrada": 257973,
+    "tokens_salida": 33518,
+    "tokens_total": 291491,
+    "latencia_llamada_segundos": {
+      "n": 131,
+      "mediana": 1.0036,
+      "p95_rango_mas_proximo": 1.7758,
+      "minimo": 0.385,
+      "maximo": 4.2691
+    }
+  },
+  "bloque_20261209": {
+    "inicio_contraste_utc": "2026-12-09T15:55:52.514405+00:00",
+    "resultados_anteriores": 79,
+    "resultados_nuevos": 31,
+    "llamadas_con_usage": 41,
+    "tokens_entrada": 79264,
+    "tokens_salida": 11094,
+    "tokens_total": 90358,
+    "latencia_llamada_segundos": {
+      "n": 41,
+      "mediana": 1.0901,
+      "p95_rango_mas_proximo": 1.9063,
+      "minimo": 0.385,
+      "maximo": 4.2691
+    },
+    "espera_acumulada_guardada_resultados_nuevos_segundos": 933.3
+  },
+  "por_categoria_usage": {
+    "fuera_ambito": {
+      "llamadas_con_usage": 6,
+      "tokens_entrada": 9690,
+      "tokens_salida": 970,
+      "tokens_total": 10660,
+      "latencia_llamada_segundos": {
+        "n": 6,
+        "mediana": 0.81525,
+        "p95_rango_mas_proximo": 0.9954,
+        "minimo": 0.5745,
+        "maximo": 0.9954
+      }
+    },
+    "ambigua": {
+      "llamadas_con_usage": 8,
+      "tokens_entrada": 13630,
+      "tokens_salida": 1720,
+      "tokens_total": 15350,
+      "latencia_llamada_segundos": {
+        "n": 8,
+        "mediana": 0.7233499999999999,
+        "p95_rango_mas_proximo": 1.3555,
+        "minimo": 0.5449,
+        "maximo": 1.3555
+      }
+    },
+    "cuantitativa": {
+      "llamadas_con_usage": 26,
+      "tokens_entrada": 54525,
+      "tokens_salida": 6327,
+      "tokens_total": 60852,
+      "latencia_llamada_segundos": {
+        "n": 26,
+        "mediana": 1.07005,
+        "p95_rango_mas_proximo": 1.7258,
+        "minimo": 0.6528,
+        "maximo": 1.8771
+      }
+    },
+    "calculo": {
+      "llamadas_con_usage": 18,
+      "tokens_entrada": 38075,
+      "tokens_salida": 4735,
+      "tokens_total": 42810,
+      "latencia_llamada_segundos": {
+        "n": 18,
+        "mediana": 0.9081,
+        "p95_rango_mas_proximo": 2.02,
+        "minimo": 0.7771,
+        "maximo": 2.02
+      }
+    },
+    "seguimiento": {
+      "llamadas_con_usage": 20,
+      "tokens_entrada": 41990,
+      "tokens_salida": 5038,
+      "tokens_total": 47028,
+      "latencia_llamada_segundos": {
+        "n": 20,
+        "mediana": 1.07695,
+        "p95_rango_mas_proximo": 1.3677,
+        "minimo": 0.8152,
+        "maximo": 1.5032
+      }
+    },
+    "insuficiente": {
+      "llamadas_con_usage": 9,
+      "tokens_entrada": 18044,
+      "tokens_salida": 1976,
+      "tokens_total": 20020,
+      "latencia_llamada_segundos": {
+        "n": 9,
+        "mediana": 0.9167,
+        "p95_rango_mas_proximo": 1.8893,
+        "minimo": 0.5742,
+        "maximo": 1.8893
+      }
+    },
+    "historica": {
+      "llamadas_con_usage": 44,
+      "tokens_entrada": 82019,
+      "tokens_salida": 12752,
+      "tokens_total": 94771,
+      "latencia_llamada_segundos": {
+        "n": 44,
+        "mediana": 1.068,
+        "p95_rango_mas_proximo": 1.9063,
+        "minimo": 0.385,
+        "maximo": 4.2691
+      }
+    }
+  },
+  "intentos_limitados": {
+    "sin_429_remoto_registrado_presupuesto_local_posible": 79,
+    "tpd": 1
+  },
+  "espera_maxima_guardada_por_uuid_suma_segundos": 3151.1,
+  "errores_http_en_resultados_terminales": {
+    "400:json_validate_failed": 4
+  },
+  "limites": [
+    "Usage no equivale a contador de cuota: Groq excluye tokens de prompt cacheados; ese detalle no se registró.",
+    "Error de red o HTTP sin usage no tiene consumo de tokens conocido. No es factura.",
+    "La suma de esperas máximas por UUID es cota inferior si la misma pregunta se interrumpe en varios procesos/días.",
+    "Intentos sin 429 remoto registrado pueden proceder del presupuesto local conservador; no atribuirlos todos a Groq.",
+    "No sumar errores_http de todos los intentos: una etapa cacheada puede conservar el mismo error."
+  ]
+}

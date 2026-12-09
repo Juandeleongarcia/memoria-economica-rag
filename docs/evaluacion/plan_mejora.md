@@ -4,6 +4,15 @@ Propuesta posterior a la línea base parcial del 08/12/2026. **No implementada e
 el motor ni autorizada como adquisición masiva en esta fase.** Diseño visual,
 GPT-OSS-120B, permisos y recuperación local se conservan.
 
+Actualización de diagnóstico del 09/12: priorizar además el alias territorial
+«Rusia»→RUS para periodos/definiciones contrastados (sin asimilar URSS), la
+contradicción entre intención histórica y aclaración decorativa (Q0038/Q0047),
+pregunta original inmutable frente a expansión que ya redacta una respuesta
+(Q0029) y lectura de reset de cuota frente al remaining mantenido 60 s.
+Los fallos de JSON estricto (HTTP 400) deben medirse como errores técnicos,
+con usage desconocido si el proveedor no lo aporta; no repetirlos silenciosamente.
+Aplicar mejoras en otra revisión y comparar desarrollo, conservando esta línea base.
+
 | Orden | Cambio / objetivo | Comprobación y criterio para terminar | Riesgo / mitigación |
 |---|---|---|---|
 | 1 | Completar desarrollo y referencias: resolver casos sin gold suficiente, revisar controles discutibles, documentar cada causa. | Resultados persistidos para los 220; distinguir terminal técnico de respuesta válida; revisión humana de afirmaciones y abstención. Referencias anteriores a inferencia. | Cuota: bloques reanudables, no repetir resultados terminados, no activar plan de pago. No fingir que el conjunto parcial es representativo. |

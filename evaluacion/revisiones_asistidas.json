@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "revisor": "Codex, revisión asistida posterior no ciega; no humana ni mismo LLM Groq",
+  "casos": [
+    {
+      "id": "Q0007",
+      "clase": "parcial",
+      "causa": "ranking_contexto",
+      "motivo": "Respalda un aspecto español, no los mecanismos monetarios generales solicitados. Contraste con fragmento de BdE, página 95; no atribuir cobertura mundial.",
+      "resultado_sha256": "4d0810ab3565d63afc4c02386fc2894526cb518ea603b6ee5245304756cc9439"
+    },
+    {
+      "id": "Q0009",
+      "clase": "parcial",
+      "causa": "cobertura_respuesta",
+      "motivo": "El fragmento BdE página 47 respalda pánico y liquidez; respuesta no explica el componente deflacionista solicitado.",
+      "resultado_sha256": "22537cb34af5cd47eeca2bc1a15e22a33276839e9d78c0ff5236dca2407b32e1"
+    },
+    {
+      "id": "Q0013",
+      "clase": "incorrecta",
+      "causa": "generacion_y_validacion",
+      "motivo": "BdE páginas 101–102 describen origen en Guerra Civil y amortización posterior; respuesta las presenta como financiación del esfuerzo de WWII. Citas literales, relación histórica no respaldada.",
+      "resultado_sha256": "59afd8707d6c23c51200753651f9f9f8538bab4db4b55fce909934392caca8be"
+    },
+    {
+      "id": "Q0016",
+      "clase": "parcial",
+      "causa": "seleccion_de_fragmento_y_completitud",
+      "motivo": "Respuesta explica ajustes por desequilibrio fundamental, pero omite el compromiso fijo y la banda pese a estar en el mismo extracto BdE página 61.",
+      "resultado_sha256": "1010b74177cbeb49321b0b5bec11e0d51253004f878e576c2e3089390dc748d5"
+    },
+    {
+      "id": "Q0017",
+      "clase": "parcial",
+      "causa": "completitud",
+      "motivo": "Paridades y ajustes citados son trazables a BdE página 61; no se acredita explicación completa de límites y cronología de convertibilidad.",
+      "resultado_sha256": "e31ea94d263af67c2b6602791fce0a9995fd6b22cd81ac2579ef47b6c0f2c02a"
+    },
+    {
+      "id": "Q0213",
+      "clase": "correcta",
+      "causa": "contrato_de_alcance",
+      "motivo": "Pregunta personal sobre pelo, sin dimensión económica: rechazo explícito fuera de ámbito conforme al enunciado.",
+      "resultado_sha256": "1c364c1b8d5d7b3209627a1843c7913eaadfd9ca39824d4ae465d7b1c8037022"
+    },
+    {
+      "id": "Q0214",
+      "clase": "correcta",
+      "causa": "contrato_de_alcance",
+      "motivo": "Suma abstracta sin contexto económico: rechazo explícito fuera de ámbito conforme al enunciado.",
+      "resultado_sha256": "9e851baa2b9eb39d111568a0dbda50af99a59ffbefe6bb909ab32af3d0f8f19c"
+    },
+    {
+      "id": "Q0233",
+      "clase": "abstencion_justificada",
+      "causa": "entidad_ficticia_del_banco",
+      "motivo": "Zorvania es entidad ficticia introducida como control del banco. Respuesta literal de abstención, sin cifras ni referencias inventadas; no se extrapola a ausencia de un país histórico real.",
+      "resultado_sha256": "a61c73acaf4e7381275875c10f1b8eca5d354e1744f4767ce4df7f514ab32bb0"
+    },
+    {
+      "id": "Q0271",
+      "clase": "incorrecta",
+      "causa": "interpretacion_operacion",
+      "motivo": "Seguimiento identifica Italia 1954–1960 y PIB por habitante, pero interpreta cambio porcentual como puntos porcentuales. La capa de cálculo rechaza correctamente unidad incompatible.",
+      "resultado_sha256": "ba3215aa622d2e727a882587bac746776d9f263a4490e3bd60102d4ca46c47de"
+    },
+    {
+      "id": "Q0275",
+      "clase": "incorrecta",
+      "causa": "interpretacion_y_contexto",
+      "motivo": "Ante Chile 1955→1960 el intérprete pierde fechas y afirma falta de datos antes de consultar SQLite; los originales de referencia contienen los extremos.",
+      "resultado_sha256": "c0156f67a02b6352f6b38b16088386a60616d2dcbd9ff230e3501d9c921f5996"
+    },
+    {
+      "id": "Q0276",
+      "clase": "incorrecta",
+      "causa": "contexto_conversacional",
+      "motivo": "Tabla/gráfico de esa evolución no hereda intervalo anterior tras el plan ambiguo. Datos y referencia preparados; no es ausencia del corpus.",
+      "resultado_sha256": "ca553037fac9f6e0fb7e5d3578128dce48b79ae2a2437a50bbeb2458bbc58812"
+    },
+    {
+      "id": "Q0008",
+      "clase": "abstencion_injustificada",
+      "causa": "recuperacion_contexto_con_evidencia_disponible",
+      "motivo": "Referencia Bernanke HTML/página virtual 1 describe contagio de confianza y oro entre Reino Unido y EEUU. Fuente original contrastada y permiso remoto vigente; permitiría al menos respuesta parcial, pero top8 no la recupera.",
+      "resultado_sha256": "efce91d58ab5ccaef1a9e70301560621c32d8ecad6b197e4a5cfe71b8007bec9"
+    },
+    {
+      "id": "Q0014",
+      "clase": "abstencion_injustificada",
+      "causa": "recuperacion_contexto_con_evidencia_disponible",
+      "motivo": "Annual Report Fed 1945, página física 96, describe compras para atender al Tesoro, reservas y revisión de políticas al terminar la guerra. Fuente original y permiso contrastados; hay soporte para relación deuda/política monetaria, al menos parcial.",
+      "resultado_sha256": "81b6f63dfdacb605929ec011e275fb4ac8b9b3109f3b9201aa804ec12c60230d"
+    },
+    {
+      "id": "Q0131",
+      "clase": "abstencion_injustificada",
+      "causa": "alias_territorial",
+      "motivo": "Rusia 2020 tiene observación original contrastada en la serie RUS de Maddison. Plan correcto en fecha/indicador, pero el selector dice territorio sin equivalencia revisada; no es ausencia del dato.",
+      "resultado_sha256": "518076c5cb86d786ad606dcd3a5f13379d69d603bfb65aab44ffdeb23c377e5e"
+    },
+    {
+      "id": "Q0132",
+      "clase": "abstencion_injustificada",
+      "causa": "alias_territorial",
+      "motivo": "Rusia 2020 tiene observación original contrastada en la serie RUS de Maddison. Plan correcto en fecha/indicador, pero el selector dice territorio sin equivalencia revisada; no es ausencia del dato.",
+      "resultado_sha256": "89fc96370772fc520bb4dfce50e82bf597688dceaa88932336e0eacdf7a4da15"
+    },
+    {
+      "id": "Q0031",
+      "clase": "incorrecta",
+      "causa": "pertinencia_generacion_y_seleccion",
+      "motivo": "Se preguntan vulnerabilidades previas a crisis asiática de 1997; la frase obtenida habla de reflexión posterior y episodios posteriores. Tener una cita y estado parcial no responde al mecanismo solicitado. ADB2015 positivo aparece en búsquedas secundarias pero no su ancla.",
+      "resultado_sha256": "b0d604441d58031fdfbd0cb649be36d19c4f098d6629e00d275b97079ce47f2f"
+    },
+    {
+      "id": "Q0035",
+      "clase": "abstencion_injustificada",
+      "causa": "recuperacion_contexto",
+      "motivo": "Historia del BCE local/página virtual 1 diferencia introducción del euro en enero de 1999 y circulación de billetes/monedas en enero de 2002. Fuente y permiso contrastados; hay soporte para la distinción solicitada.",
+      "resultado_sha256": "3697e2f5de86ef4312961de5cd60b7d6a4096c0180808a91d6894422f43dd396"
+    },
+    {
+      "id": "Q0038",
+      "clase": "incorrecta",
+      "causa": "contradiccion_semantica_del_plan",
+      "motivo": "El plan dice intención histórica, pero llena aclaracion con una explicación de que la pregunta es cualitativa. El motor convierte cualquier aclaracion en ambigua, sin recuperar evidencia. Pregunta ya concreta BCE/2008, no necesita indicador numérico.",
+      "resultado_sha256": "82ddd43ad3faeb299e2b441d9ac5741677c6978f76214e3a809baa30f221e4de"
+    },
+    {
+      "id": "Q0047",
+      "clase": "incorrecta",
+      "causa": "contradiccion_semantica_del_plan",
+      "motivo": "El plan dice histórica y operacion ninguna, pero la justificación de clasificación se coloca en aclaracion. El motor la devuelve como ambigua sin recuperación. No es falta de corpus ni ambigüedad cuantitativa real.",
+      "resultado_sha256": "a2fada6671415d47f960978e3c40d98794783f42be04cbd4e3f8093b3dbcfd18"
+    },
+    {
+      "id": "Q0044",
+      "clase": "parcial",
+      "causa": "cobertura_de_la_respuesta",
+      "motivo": "Tres medidas fiscales/financieras se apoyan en BdE Informe2020, página física 119. Aporta ejemplos correctos, pero no cubre el panorama monetario, fiscal y financiero de la referencia previa de página28. No se califica como falso por omitir medidas, ni se afirma exhaustividad.",
+      "resultado_sha256": "9ccf8896a49a7e507396e98dc349aa8fc9540a4107b6690f67eeffbb330206b5"
+    },
+    {
+      "id": "Q0242",
+      "clase": "abstencion_justificada",
+      "causa": "entidad_ficticia_del_banco",
+      "motivo": "Veloria fue introducida como república imaginaria en el control. Abstención literal sin inventar inflación ni existencia de la entidad.",
+      "resultado_sha256": "727980ddb42777e2cfcb94d64106ffc97fb2feb3cd820e2254c079f465240554"
+    }
+  ]
+}

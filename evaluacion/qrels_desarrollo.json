@@ -359,6 +359,30 @@
       ],
       "exhaustiva": false
     },
+    "Q0019": {
+      "documento_id": "1510023826093834115",
+      "pagina": 183,
+      "archivo_sha256": "f3bc13aef3bc3cb4c03d5146fffbf2cc7c009a35da3f40685ac1af01585678d6",
+      "qrels_documentos_positivos_conocidos": [
+        "1510023826093834115"
+      ],
+      "fragmentos_con_ancla": [
+        "3473944490611650880"
+      ],
+      "exhaustiva": false
+    },
+    "Q0021": {
+      "documento_id": "1510023826093834115",
+      "pagina": 183,
+      "archivo_sha256": "f3bc13aef3bc3cb4c03d5146fffbf2cc7c009a35da3f40685ac1af01585678d6",
+      "qrels_documentos_positivos_conocidos": [
+        "1510023826093834115"
+      ],
+      "fragmentos_con_ancla": [
+        "3473944490611650880"
+      ],
+      "exhaustiva": false
+    },
     "Q0104": {
       "documento_id": "5434486369252857806",
       "pagina": 2,

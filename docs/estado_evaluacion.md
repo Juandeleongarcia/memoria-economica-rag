@@ -2,6 +2,19 @@
 
 ## Reanudación del 09/12/2026
 
+Checkpoint intermedio: 110 resultados (31 nuevos), originales 79 sin cambios y
+ninguna referencia usada alterada. 161 regresiones Python y 10 frontend correctas.
+Motor productivo intacto. Ejecutándose el lote de desarrollo, log
+`.cache/evaluacion_reanudada_20261209.log`. Los agregados actuales pueden ser más
+recientes que esta nota: leer `docs/evaluacion/metricas_baseline.json`,
+`calidad_provisional.json`, `coste.json` y `matriz_cobertura.json`.
+Hay 164 referencias de desarrollo preparadas: se añadieron seis controles,
+tres ausencias acotadas contrastadas con CSV y dos referencias de reconstrucción.
+54 referencias documentales/mixtas y dos premisas siguen pendientes. Los 60 finales
+siguen reservados. La comparación local creció de 32 a 34 preguntas (102 búsquedas);
+no se modificó el sistema para favorecerlas. La nota de calidad es provisional:
+contratos numéricos estrictos y revisiones asistidas expresas, sin revisión humana.
+
 Estado recuperado: 79 resultados terminales de desarrollo, 201 pendientes. Se han
 guardado sus SHA-256 privados en `baseline_v1/conservacion_79.json` y se ha
 comprobado que el motor/configuración siguen coincidiendo con la huella congelada.

@@ -9,9 +9,16 @@ def main():
     metrics=json.loads((folder/'metricas_baseline.json').read_text(encoding='utf-8'))
     matrix=json.loads((folder/'matriz_cobertura.json').read_text(encoding='utf-8'))
     continuation=json.loads((RAIZ/'outputs/evaluacion_intensiva/baseline_v1/continuacion.json').read_text(encoding='utf-8'))
+    run=RAIZ/'outputs/evaluacion_intensiva/baseline_v1'
+    state=json.loads((run/'estado_ejecucion.json').read_text(encoding='utf-8'))
+    latest=max((p.stat().st_mtime for p in (run/'intentos').rglob('*.json')),default=0)
+    closed=(run/'estado_ejecucion.json').stat().st_mtime>=latest
+    stop='Lote detenido por cuota registrada.' if closed and state['pausa_por_cuota'] else 'Lote cerrado con referencias pendientes.' if closed else 'Lote reanudado o interrumpido sin cierre nuevo; comprobar procesos antes de continuar.'
+    quality=json.loads((folder/'calidad_provisional.json').read_text(encoding='utf-8')) if (folder/'calidad_provisional.json').exists() else None
+    refs=matrix['pendientes_por_motivo']
     lines=['# Informe de evaluación intensiva — bloque parcial', '',
         'Generado: '+datetime.now(timezone.utc).isoformat(), '',
-        '**La fase no está completada.** El lote se detuvo ante el límite diario real de Groq.',
+        '**La fase no está completada.** '+stop,
         'No se afirma una puntuación global, evaluación humana completa ni rendimiento final.', '',
         '## Alcance y materiales', '',
         'Se releyeron las cuatro páginas del enunciado, toda la metodología y todos los archivos del ZIP.',
@@ -26,11 +33,11 @@ def main():
         'Referencia original contrastada antes de ejecutar; las anotaciones documentales son asistidas,',
         'positivas conocidas no exhaustivas. Las respuestas finales no se usan para ajustar.', '',
         '## Ejecución y cuotas', '',
-        f"- Preguntas terminadas: **{metrics['ejecutadas']} / 280**, todas de desarrollo.",
+        f"- Resultados terminales guardados: **{metrics['ejecutadas']} / 280**, todos de desarrollo; incluyen {metrics['estados'].get('error_tecnico',0)} errores técnicos, que no son respuestas económicas.",
         f"- Pendientes: **{len(metrics['pendientes'])}**; IDs completos en [métricas](metricas_baseline.json) y motivos en [matriz](matriz_cobertura.json).",
         f"- Llamadas con usage registrado: {metrics['llamadas_reales_registradas']}; tokens totales reportados: {metrics['tokens_reales_registrados']:,}.",
         f"- Punto de interrupción: **{continuation['siguiente']}**, {continuation['fecha_utc']}; motivo: {continuation['motivo']}.",
-        '- HTTP 429 TPD real; reintento indicado por servidor conservado en el checkpoint privado. No se reinicia automáticamente.',
+        '- El primer bloque se detuvo por HTTP 429 TPD real. El bloque del 09/12 reanuda sin repetir los 79 resultados previos. La última razón de pausa está en el checkpoint.',
         '- Único GPT-OSS-120B, solo extractos que permite el registro, sin búsqueda web/económica durante consultas ni servicios de pago.', '',
         'La autorización expresa del usuario cubre las 280 preguntas con esas condiciones. Los tokens del usage',
         'no equivalen exactamente al contador de cuota: la [documentación Groq](https://console.groq.com/docs/rate-limits)',
@@ -45,14 +52,14 @@ def main():
         latency=row['latencia_mediana_ultimo_intento']
         lines.append(f"| {category} | {row['n']} | {states} | {latency:.4f} |")
     lines += ['', 'Estos estados **no son calificaciones**. En particular existe un falso suficiente confirmado (Q0013).',
-        'La muestra ejecutada está dominada por PIB/población, cálculos y seguimientos; no representa todos los indicadores.',
-        'Las mixtas, premisas falsas y la partición final siguen pendientes de ejecución.', '',
+        'La selección ejecutada no acredita cobertura de todos los indicadores. Consultar categorías y pendientes reales.',
+        'La partición final sigue reservada hasta cerrar desarrollo y las mejoras.', '',
         '## Comprobaciones automáticas y revisión', '',
         f"- {metrics['celdas_correctas']}/{metrics['celdas_contrastadas']} celdas retornadas contrastadas con originales, unidad y procedencia (repeticiones entre consultas incluidas).",
         f"- {metrics['extractos_literales_correctos']}/{metrics['extractos_contrastados']} extractos de referencias usados coinciden literalmente con su fragmento local.",
         f"- Oráculos de cálculo: {metrics['calculos_con_oraculo']['coinciden']} coinciden; {metrics['calculos_con_oraculo']['sin_coincidencia_o_sin_calculo']} no llegan al cálculo esperado (Q0271/Q0275, interpretación/contexto).",
         '- Sin citas colgantes ni errores deterministas detectados por el evaluador. Esto no acredita fidelidad semántica: Q0013 pasa esos controles.',
-        '- Clasificación: ocho controles de fuera de ámbito y ocho ambiguos coinciden con su anotación; seis de siete controles de insuficiencia discrepan. Revisar taxonomía y etiquetas antes de computar accuracy.',
+        '- Clasificación contra anotaciones previas: consultar matriz de confusión del JSON. Revisar taxonomía y etiquetas debatibles antes de computar accuracy.',
         '- Revisión humana independiente completada: **0**. El mismo GPT no se contabiliza como evaluador independiente.', '',
         'La recuperación local sin Groq compara **32 preguntas × 3 métodos = 96 búsquedas**:', '',
         '| Método | Recall@8 de documentos positivos conocidos | MRR@8 | Ancla específica en top8 |',
@@ -61,7 +68,7 @@ def main():
     for method,row in retrieval['metodos'].items():
         lines.append(f"| {method} | {row['recall_at_8_conocidos']:.4f} | {row['mrr_at_8_conocidos']:.4f} | {row['ancla_hit_at_8']:.4f} |")
     lines += ['', 'Son positivos conocidos no exhaustivos de desarrollo; métricas de documento, no respuesta completa.',
-        'En las ocho históricas del lote real, la primera búsqueda del motor obtiene Recall conocido/MRR 0,25.',
+        f"En {metrics['recuperacion_positivos_conocidos']['n']} casos con búsqueda y gold del lote real, consultar el Recall/MRR de la primera búsqueda en el JSON.",
         'La comparación local anterior usa la pregunta original, sin interpretación Groq: son protocolos diferentes.', '',
         '## Latencias observadas', '',
         '| Medición | n | Mediana (s) | P95 (s, rango más próximo) |',
@@ -75,11 +82,11 @@ def main():
         '| Motivo | Preguntas |', '|---|---:|']
     for reason,ids in matrix['pendientes_por_motivo'].items():lines.append(f'| {reason} | {len(ids)} |')
     lines += ['', 'Los IDs completos están desglosados por estos motivos en la matriz; no se atribuyen todos a cuota.',
-        'Hay 153 referencias preparadas de desarrollo: 79 ejecutadas y 74 listas pendientes.',
-        'Faltan referencias suficientes para 67 casos de desarrollo: 56 documentales/mixtos,',
-        'ocho premisas con revisión semántica y tres sin dato en su fuente canónica (sin demostrar ausencia global).',
+        f"Hay {len(refs.get('ejecutable_pendiente',[]))} casos listos pendientes de ejecución; el resto se desglosa por motivo en la tabla.",
+        'Se han preparado seis controles adicionales desde originales o demostraciones lógicas explícitas,',
+        'y tres vacíos contrastados en CSV originales WDI. Estos vacíos son de la fuente concreta, no de todo el corpus.',
         'Los 60 finales están reservados; preparar referencias antes de ejecutarlos sin ajustar con sus respuestas.',
-        'El primer siguiente del checkpoint es Q0029; al reanudar, las referencias preparadas después de haber',
+        f"El siguiente ID del último checkpoint es {continuation['siguiente']}; al reanudar, las referencias preparadas después de haber",
         'pasado por ellas también se incorporan. Todos los resultados terminales se omiten, no se repiten.', '',
         '## Entregables y estado técnico', '',
         '- [Protocolo, banco, rúbrica y comandos](../../evaluacion/README.md).',
@@ -88,7 +95,7 @@ def main():
         '- [Fuentes candidatas y licencias oficiales](fuentes_candidatas.md).',
         '- [Plan de optimización, ampliación e incrementalidad](plan_mejora.md).',
         '- [HTTP local real](http_local.json): aplicación y API correctas; /api/openapi.json es la ruta vigente.',
-        '- Regresiones: **156 pruebas Python** correctas (12,380 s), **10 pruebas JavaScript** correctas (225 ms).',
+        '- Regresiones anteriores: 156 Python y 10 JavaScript correctas. Comprobaciones actualizadas en `comprobaciones.json` cuando exista.',
         '- Resultados completos privados: `outputs/evaluacion_intensiva/baseline_v1/registro_unificado.json`',
         '  con esperado/obtenido, evidencias, trazas, cifras, tiempos, tokens y necesidad de revisión.',
         '- `.env`, `.env.txt`, datos, índices, modelos y resultados/extractos siguen fuera de Git.',
@@ -96,6 +103,16 @@ def main():
         'Recomendación: terminar este desarrollo con quota y referencias suficientes, corregir primero',
         'interpretación/contexto y respaldo de afirmaciones, mejorar ranking y alias, después adquirir',
         'selectivamente. No presentar aún la calidad general del asistente como validada.', '']
+    if quality:
+        lines += ['## Calidad provisional de respuestas, separada del estado del motor', '',
+            'Denominador: resultados terminales guardados. Se combinan contratos numéricos estrictos',
+            'con revisiones asistidas expresas vinculadas a la huella del resultado; no revisión humana',
+            'independiente. Los casos no acreditados siguen sin evaluar, no se transforman en errores.', '',
+            '| Clase | n | % de resultados guardados |', '|---|---:|---:|']
+        for label,row in quality['clases'].items():lines.append(f"| {label} | {row['n']} | {row['porcentaje_sobre_ejecutadas']:.2f} |")
+        lines += ['',f"Calificados provisionalmente: {quality['calificadas_provisionalmente']}; revisión humana completada: 0.",
+            'Detalle y métodos: [calidad provisional](calidad_provisional.json).',
+            'Consumo por bloque, categoría y distinción de esperas: [coste](coste.json).', '']
     (folder/'informe.md').write_text('\n'.join(lines),encoding='utf-8')
     print('Informe parcial generado desde agregados; sin respuestas ni extractos.')
 

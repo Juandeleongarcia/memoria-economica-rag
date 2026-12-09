@@ -1,0 +1,15 @@
+{
+  "fecha_utc": "2026-12-09T16:14:46.635830+00:00",
+  "python": {
+    "pruebas": 161,
+    "segundos": 8.65,
+    "correcto": true
+  },
+  "javascript": {
+    "pruebas": 10,
+    "correcto": true,
+    "registro": ".cache/frontend_20261209.log"
+  },
+  "sin_groq_en_regresiones": true,
+  "interfaz_y_motor_productivos_sin_cambios": true
+}
