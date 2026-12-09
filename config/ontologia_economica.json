@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "nota": "Sinónimos editoriales multilingües para búsqueda, sin equivalencias estadísticas ni afirmaciones causales. Ninguna referencia a IDs del banco o golds.",
+  "conceptos": [
+    {
+      "id": "concepto_0",
+      "alias": [
+        "Gran Depresión",
+        "Great Depression",
+        "crisis de 1929",
+        "crash of 1929"
+      ],
+      "terminos": [
+        "Great Depression",
+        "crisis de 1929",
+        "crash of 1929"
+      ]
+    },
+    {
+      "id": "concepto_1",
+      "alias": [
+        "Bretton Woods",
+        "sistema de Bretton Woods"
+      ],
+      "terminos": [
+        "sistema de Bretton Woods"
+      ]
+    },
+    {
+      "id": "concepto_2",
+      "alias": [
+        "Plan de Estabilización",
+        "stabilization plan",
+        "stabilisation plan",
+        "estabilización de 1959"
+      ],
+      "terminos": [
+        "stabilization plan",
+        "stabilisation plan",
+        "estabilización de 1959"
+      ]
+    },
+    {
+      "id": "concepto_3",
+      "alias": [
+        "crisis del petróleo",
+        "oil crisis",
+        "oil shock",
+        "crisis petrolera"
+      ],
+      "terminos": [
+        "oil crisis",
+        "oil shock",
+        "crisis petrolera"
+      ]
+    },
+    {
+      "id": "concepto_4",
+      "alias": [
+        "crisis financiera de 2008",
+        "global financial crisis",
+        "Great Recession",
+        "Gran Recesión",
+        "crisis de 2008"
+      ],
+      "terminos": [
+        "global financial crisis",
+        "Great Recession",
+        "Gran Recesión",
+        "crisis de 2008"
+      ]
+    },
+    {
+      "id": "concepto_5",
+      "alias": [
+        "industrialización",
+        "industrialization",
+        "industrialisation"
+      ],
+      "terminos": [
+        "industrialization",
+        "industrialisation"
+      ]
+    },
+    {
+      "id": "concepto_6",
+      "alias": [
+        "crisis de deuda latinoamericana",
+        "Latin American debt crisis",
+        "deuda latinoamericana"
+      ],
+      "terminos": [
+        "Latin American debt crisis",
+        "deuda latinoamericana"
+      ]
+    },
+    {
+      "id": "concepto_7",
+      "alias": [
+        "política monetaria",
+        "monetary policy"
+      ],
+      "terminos": [
+        "monetary policy"
+      ]
+    },
+    {
+      "id": "concepto_8",
+      "alias": [
+        "patrón oro",
+        "gold standard"
+      ],
+      "terminos": [
+        "gold standard"
+      ]
+    },
+    {
+      "id": "concepto_9",
+      "alias": [
+        "estanflación",
+        "stagflation"
+      ],
+      "terminos": [
+        "stagflation"
+      ]
+    },
+    {
+      "id": "concepto_10",
+      "alias": [
+        "reconstrucción de posguerra",
+        "postwar reconstruction",
+        "post-war reconstruction"
+      ],
+      "terminos": [
+        "postwar reconstruction",
+        "post-war reconstruction"
+      ]
+    },
+    {
+      "id": "concepto_11",
+      "alias": [
+        "PIB",
+        "GDP",
+        "producto interior bruto",
+        "gross domestic product"
+      ],
+      "terminos": [
+        "GDP",
+        "producto interior bruto",
+        "gross domestic product"
+      ]
+    },
+    {
+      "id": "concepto_12",
+      "alias": [
+        "inflación",
+        "inflation"
+      ],
+      "terminos": [
+        "inflation"
+      ]
+    },
+    {
+      "id": "concepto_13",
+      "alias": [
+        "desempleo",
+        "unemployment",
+        "paro"
+      ],
+      "terminos": [
+        "unemployment",
+        "paro"
+      ]
+    },
+    {
+      "id": "concepto_14",
+      "alias": [
+        "deuda pública",
+        "public debt",
+        "government debt"
+      ],
+      "terminos": [
+        "public debt",
+        "government debt"
+      ]
+    },
+    {
+      "id": "concepto_15",
+      "alias": [
+        "tipos de interés",
+        "interest rates"
+      ],
+      "terminos": [
+        "interest rates"
+      ]
+    },
+    {
+      "id": "concepto_16",
+      "alias": [
+        "BCE",
+        "ECB",
+        "Banco Central Europeo",
+        "European Central Bank"
+      ],
+      "terminos": [
+        "ECB",
+        "Banco Central Europeo",
+        "European Central Bank"
+      ]
+    },
+    {
+      "id": "concepto_17",
+      "alias": [
+        "FMI",
+        "IMF",
+        "Fondo Monetario Internacional",
+        "International Monetary Fund"
+      ],
+      "terminos": [
+        "IMF",
+        "Fondo Monetario Internacional",
+        "International Monetary Fund"
+      ]
+    },
+    {
+      "id": "concepto_18",
+      "alias": [
+        "UE",
+        "EU",
+        "Unión Europea",
+        "European Union"
+      ],
+      "terminos": [
+        "EU",
+        "Unión Europea",
+        "European Union"
+      ]
+    },
+    {
+      "id": "concepto_19",
+      "alias": [
+        "España",
+        "Spain",
+        "Spanish"
+      ],
+      "terminos": [
+        "Spain",
+        "Spanish"
+      ]
+    },
+    {
+      "id": "concepto_20",
+      "alias": [
+        "EEUU",
+        "Estados Unidos",
+        "United States",
+        "USA",
+        "U.S."
+      ],
+      "terminos": [
+        "Estados Unidos",
+        "United States",
+        "USA",
+        "U.S."
+      ]
+    },
+    {
+      "id": "concepto_21",
+      "alias": [
+        "Reino Unido",
+        "United Kingdom",
+        "UK",
+        "Britain"
+      ],
+      "terminos": [
+        "United Kingdom",
+        "UK",
+        "Britain"
+      ]
+    },
+    {
+      "id": "concepto_22",
+      "alias": [
+        "Alemania",
+        "Germany",
+        "German"
+      ],
+      "terminos": [
+        "Germany",
+        "German"
+      ]
+    },
+    {
+      "id": "concepto_23",
+      "alias": [
+        "China",
+        "Chinese"
+      ],
+      "terminos": [
+        "Chinese"
+      ]
+    },
+    {
+      "id": "concepto_24",
+      "alias": [
+        "Japón",
+        "Japan",
+        "Japanese"
+      ],
+      "terminos": [
+        "Japan",
+        "Japanese"
+      ]
+    },
+    {
+      "id": "concepto_25",
+      "alias": [
+        "India",
+        "Indian"
+      ],
+      "terminos": [
+        "Indian"
+      ]
+    },
+    {
+      "id": "concepto_26",
+      "alias": [
+        "URSS",
+        "USSR",
+        "Unión Soviética",
+        "Soviet Union"
+      ],
+      "terminos": [
+        "USSR",
+        "Unión Soviética",
+        "Soviet Union"
+      ]
+    },
+    {
+      "id": "concepto_27",
+      "alias": [
+        "América Latina",
+        "Latin America",
+        "Latinoamérica"
+      ],
+      "terminos": [
+        "Latin America",
+        "Latinoamérica"
+      ]
+    },
+    {
+      "id": "concepto_28",
+      "alias": [
+        "Primera Guerra Mundial",
+        "First World War",
+        "World War I",
+        "war finance"
+      ],
+      "terminos": [
+        "First World War",
+        "World War I",
+        "war finance"
+      ]
+    },
+    {
+      "id": "concepto_29",
+      "alias": [
+        "Segunda Guerra Mundial",
+        "Second World War",
+        "World War II",
+        "wartime finance"
+      ],
+      "terminos": [
+        "Second World War",
+        "World War II",
+        "wartime finance"
+      ]
+    },
+    {
+      "id": "concepto_30",
+      "alias": [
+        "entreguerras",
+        "interwar period",
+        "interwar banking"
+      ],
+      "terminos": [
+        "interwar period",
+        "interwar banking"
+      ]
+    },
+    {
+      "id": "concepto_31",
+      "alias": [
+        "hiperinflación",
+        "hyperinflation"
+      ],
+      "terminos": [
+        "hyperinflation"
+      ]
+    },
+    {
+      "id": "concepto_32",
+      "alias": [
+        "New Deal",
+        "Nuevo Trato"
+      ],
+      "terminos": [
+        "Nuevo Trato"
+      ]
+    },
+    {
+      "id": "concepto_33",
+      "alias": [
+        "Plan Marshall",
+        "Marshall Plan",
+        "European Recovery Program"
+      ],
+      "terminos": [
+        "Marshall Plan",
+        "European Recovery Program"
+      ]
+    },
+    {
+      "id": "concepto_34",
+      "alias": [
+        "reconstrucción europea",
+        "European reconstruction",
+        "postwar payments reserves"
+      ],
+      "terminos": [
+        "European reconstruction",
+        "postwar payments reserves"
+      ]
+    },
+    {
+      "id": "concepto_35",
+      "alias": [
+        "crisis asiática",
+        "Asian financial crisis",
+        "currency banking capital flows"
+      ],
+      "terminos": [
+        "Asian financial crisis",
+        "currency banking capital flows"
+      ]
+    },
+    {
+      "id": "concepto_36",
+      "alias": [
+        "globalización",
+        "globalization",
+        "global value chains"
+      ],
+      "terminos": [
+        "globalization",
+        "global value chains"
+      ]
+    },
+    {
+      "id": "concepto_37",
+      "alias": [
+        "cadenas globales de valor",
+        "global value chains"
+      ],
+      "terminos": [
+        "global value chains"
+      ]
+    },
+    {
+      "id": "concepto_38",
+      "alias": [
+        "desarrollismo",
+        "Spanish development",
+        "tourism remittances foreign capital"
+      ],
+      "terminos": [
+        "Spanish development",
+        "tourism remittances foreign capital"
+      ]
+    },
+    {
+      "id": "concepto_39",
+      "alias": [
+        "euro",
+        "single currency",
+        "banknotes and coins",
+        "monetary union"
+      ],
+      "terminos": [
+        "single currency",
+        "banknotes and coins",
+        "monetary union"
+      ]
+    },
+    {
+      "id": "concepto_40",
+      "alias": [
+        "URSS",
+        "USSR",
+        "Soviet Union"
+      ],
+      "terminos": [
+        "USSR",
+        "Soviet Union"
+      ]
+    },
+    {
+      "id": "concepto_41",
+      "alias": [
+        "reformas de China",
+        "China economic reforms"
+      ],
+      "terminos": [
+        "China economic reforms"
+      ]
+    },
+    {
+      "id": "concepto_42",
+      "alias": [
+        "cuellos de botella",
+        "supply bottlenecks"
+      ],
+      "terminos": [
+        "supply bottlenecks"
+      ]
+    },
+    {
+      "id": "concepto_43",
+      "alias": [
+        "energía",
+        "energy"
+      ],
+      "terminos": [
+        "energy"
+      ]
+    },
+    {
+      "id": "concepto_44",
+      "alias": [
+        "convertibilidad",
+        "convertibility"
+      ],
+      "terminos": [
+        "convertibility"
+      ]
+    },
+    {
+      "id": "concepto_45",
+      "alias": [
+        "paridades",
+        "exchange rate parities"
+      ],
+      "terminos": [
+        "exchange rate parities"
+      ]
+    },
+    {
+      "id": "concepto_46",
+      "alias": [
+        "pánico bancario",
+        "banking panic",
+        "bank run"
+      ],
+      "terminos": [
+        "banking panic",
+        "bank run"
+      ]
+    },
+    {
+      "id": "concepto_47",
+      "alias": [
+        "financiación",
+        "finance",
+        "funding",
+        "credit"
+      ],
+      "terminos": [
+        "finance",
+        "funding",
+        "credit"
+      ]
+    }
+  ]
+}

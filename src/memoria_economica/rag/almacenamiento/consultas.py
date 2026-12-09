@@ -7,6 +7,7 @@ from contextlib import AbstractContextManager
 
 from .base import BASE_PREDETERMINADA,conectar
 from .tipos import normalizar_nombre,periodo_original
+from ..ingesta.adquisicion import RAIZ
 
 ABSTENCION='No dispongo de evidencia suficiente para responder'
 
@@ -26,6 +27,13 @@ class Consultas(AbstractContextManager):
     def territorio(self,texto):
         r=self._db.execute('SELECT territorio_id FROM territorios WHERE territorio_id=?',(texto,)).fetchone()
         if r:return r[0]
+        # Equivalencias de nombres revisadas; no une series ni fronteras históricas.
+        path=RAIZ/'config/entidades_revisadas.json'
+        aliases=json.loads(path.read_text(encoding='utf-8'))['territorios'] if path.exists() else {}
+        name=normalizar_nombre(str(texto))
+        if name in aliases:
+            canonical=aliases[name]['territorio_id']
+            if self._db.execute('SELECT 1 FROM territorios WHERE territorio_id=?',(canonical,)).fetchone():return canonical
         opciones={r[0] for r in self._db.execute('SELECT territorio_id FROM alias_globales_territorios WHERE alias=?',(normalizar_nombre(texto),))}
         if not opciones:
             opciones={r[0] for r in self._db.execute('SELECT DISTINCT territorio_id FROM alias_territorios WHERE lower(codigo_original)=lower(?)',(str(texto),))}

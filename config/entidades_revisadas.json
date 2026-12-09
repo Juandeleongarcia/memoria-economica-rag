@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "territorios": {
+    "rusia": {
+      "territorio_id": "RUS",
+      "nombre_original": "Russian Federation",
+      "base": "Código ISO3 de territorio nacional del catálogo Banco Mundial incorporado; traducción del nombre, sin equivalencia con URSS ni cambios de fronteras."
+    },
+    "federacion de rusia": {
+      "territorio_id": "RUS",
+      "nombre_original": "Russian Federation",
+      "base": "Código ISO3 de territorio nacional del catálogo Banco Mundial incorporado; traducción del nombre, sin equivalencia con URSS ni cambios de fronteras."
+    },
+    "federacion rusa": {
+      "territorio_id": "RUS",
+      "nombre_original": "Russian Federation",
+      "base": "Código ISO3 de territorio nacional del catálogo Banco Mundial incorporado; traducción del nombre, sin equivalencia con URSS ni cambios de fronteras."
+    },
+    "egipto": {
+      "territorio_id": "EGY",
+      "nombre_original": "Egypt, Arab Rep.",
+      "base": "Código ISO3 de territorio nacional del catálogo Banco Mundial incorporado; traducción del nombre, sin equivalencia con URSS ni cambios de fronteras."
+    },
+    "republica arabe de egipto": {
+      "territorio_id": "EGY",
+      "nombre_original": "Egypt, Arab Rep.",
+      "base": "Código ISO3 de territorio nacional del catálogo Banco Mundial incorporado; traducción del nombre, sin equivalencia con URSS ni cambios de fronteras."
+    }
+  }
+}

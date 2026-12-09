@@ -32,7 +32,7 @@ class Cuantitativo:
 
     def seleccionar(self, territorio, indicador, plan):
         ids, justificacion = self.catalogo.resolver(indicador)
-        fuentes = self.catalogo.fuentes_resueltas(plan.fuentes)
+        fuentes = self.catalogo.fuentes_resueltas(plan.fuentes,pregunta=plan.pregunta_resuelta)
         opciones = []
         for identidad in ids:
             opciones.extend(self.q.fuentes_disponibles(territorio, identidad, frecuencia=plan.frecuencia))

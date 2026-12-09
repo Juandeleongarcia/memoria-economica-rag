@@ -54,7 +54,7 @@ class TextoPrincipal(HTMLParser):
 
     def __init__(self, etiqueta: str):
         super().__init__(convert_charrefs=True)
-        self.etiqueta = etiqueta
+        self.etiqueta,_,self.identificador = etiqueta.partition('#')
         self.pila: list[str] = []
         self.inicio: int | None = None
         self.omitidos = 0
@@ -66,7 +66,7 @@ class TextoPrincipal(HTMLParser):
                 self.partes.append("\n")
             return
         self.pila.append(tag)
-        if self.inicio is None and tag == self.etiqueta:
+        if self.inicio is None and tag == self.etiqueta and (not self.identificador or dict(attrs).get('id')==self.identificador):
             self.inicio = len(self.pila)
         if self.inicio is not None:
             if tag in {"script", "style", "nav", "noscript"}:

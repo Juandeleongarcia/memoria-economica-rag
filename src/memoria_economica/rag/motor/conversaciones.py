@@ -69,7 +69,7 @@ class Conversaciones:
 
     def anterior(self,cid):
         # Solo el plan del último turno exitoso y pregunta. Nunca la prosa del asistente.
-        r=self.db.execute('SELECT pregunta,plan FROM turnos WHERE conversacion_id=? AND plan IS NOT NULL ORDER BY creado DESC LIMIT 1',(cid,)).fetchone()
+        r=self.db.execute("SELECT pregunta,plan FROM turnos WHERE conversacion_id=? AND plan IS NOT NULL AND json_extract(respuesta,'$.estado') IN ('suficiente','parcial') ORDER BY creado DESC LIMIT 1",(cid,)).fetchone()
         return {'pregunta_anterior':r[0], 'parametros_anteriores':json.loads(r[1])} if r else None
 
     def repetida(self,cid,sid,pregunta):

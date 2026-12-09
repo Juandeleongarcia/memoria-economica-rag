@@ -16,6 +16,7 @@ def fecha():return datetime.now(timezone.utc).isoformat()
 def huella_motor():
     paths=[*sorted((RAIZ/'src/memoria_economica/rag').rglob('*.py')),*sorted((RAIZ/'src/memoria_economica/llm').rglob('*.py'))]
     paths += [RAIZ/'config'/n for n in ('conceptos_motor.json','alias_recuperacion.json','recuperacion.json','permisos_contexto.json','configuracion.toml')]
+    paths += [RAIZ/'config'/n for n in ('entidades_revisadas.json','productores_revisados.json','ontologia_economica.json','recuperacion_avanzada.json','reranker.json') if (RAIZ/'config'/n).exists()]
     return {p.relative_to(RAIZ).as_posix():sha(p) for p in paths}
 
 def ordenar(casos):
@@ -37,6 +38,13 @@ def ejecutar(args):
     from ..rag.motor.motor import MotorRAG
     from ..rag.motor.conversaciones import Conversaciones
     cases=ordenar(banco(args.particion));SALIDA.mkdir(parents=True,exist_ok=True)
+    if getattr(args,'ids',None):
+        if args.particion!='desarrollo':raise ValueError('La comparación seleccionada solo admite desarrollo')
+        requested=set(args.ids)
+        if requested-{c['id'] for c in cases}:raise ValueError('ID de desarrollo desconocido')
+        # Incluir antecedentes de los seguimientos, nunca ejecutar un turno huérfano.
+        groups={c['grupo']:max(x.get('turno',0) for x in cases if x['grupo']==c['grupo'] and x['id'] in requested) for c in cases if c['id'] in requested}
+        cases=[c for c in cases if c['id'] in requested or (c['grupo'] in groups and c.get('turno',0)<=groups[c['grupo']])]
     run=SALIDA/args.revision;run.mkdir(exist_ok=True)
     frozen=run/'motor_congelado.json';fingerprint=huella_motor()
     if frozen.exists():
@@ -132,7 +140,7 @@ def ejecutar(args):
     finally:motor.cerrar()
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--ejecutar',action='store_true');p.add_argument('--revision',default='baseline_v1');p.add_argument('--particion',choices=['desarrollo','final'],default='desarrollo');p.add_argument('--final-congelado',action='store_true');p.add_argument('--max-espera',type=float,default=90)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--ejecutar',action='store_true');p.add_argument('--revision',default='baseline_v1');p.add_argument('--particion',choices=['desarrollo','final'],default='desarrollo');p.add_argument('--final-congelado',action='store_true');p.add_argument('--max-espera',type=float,default=90);p.add_argument('--ids',nargs='+',help='Comparación reducida de desarrollo con antecedentes necesarios')
     a=p.parse_args()
     if not a.revision.replace('_','').isalnum():raise ValueError('Nombre de revisión no válido')
     ejecutar(a)

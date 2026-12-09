@@ -1,0 +1,61 @@
+{
+  "qrels_sha256": "d0e90453ef34115d314899ba178fa7eb6b1b3f3fb4b0052e1fff07bc99d914ed",
+  "preguntas": 38,
+  "corpus": "Mismo corpus previo a ampliación, 78.411 fragmentos",
+  "llamadas_groq": 0,
+  "variantes": {
+    "metadatos_sin_reranker": {
+      "n": 38,
+      "recall_at8_conocidos": 0.5263157894736842,
+      "mrr_at8": 0.29107142857142854,
+      "ancla_hit_at8": 0.10526315789473684,
+      "latencia_ms": {
+        "n": 38,
+        "mediana": 1649.2305000000001,
+        "p95_rango_mas_proximo": 2604.747,
+        "minimo": 838.096,
+        "maximo": 21665.929
+      }
+    },
+    "rerank_diversidad": {
+      "n": 38,
+      "recall_at8_conocidos": 0.6578947368421053,
+      "mrr_at8": 0.4285087719298246,
+      "ancla_hit_at8": 0.13157894736842105,
+      "latencia_ms": {
+        "n": 38,
+        "mediana": 1255.6755,
+        "p95_rango_mas_proximo": 2986.585,
+        "minimo": 768.203,
+        "maximo": 4605.949
+      }
+    },
+    "rerank_expandida": {
+      "n": 38,
+      "recall_at8_conocidos": 0.6578947368421053,
+      "mrr_at8": 0.4033208020050125,
+      "ancla_hit_at8": 0.13157894736842105,
+      "latencia_ms": {
+        "n": 38,
+        "mediana": 8226.64,
+        "p95_rango_mas_proximo": 10422.682,
+        "minimo": 6790.5,
+        "maximo": 10600.42
+      }
+    },
+    "rerank_pregunta": {
+      "n": 38,
+      "recall_at8_conocidos": 0.6578947368421053,
+      "mrr_at8": 0.43468045112781956,
+      "ancla_hit_at8": 0.13157894736842105,
+      "latencia_ms": {
+        "n": 38,
+        "mediana": 1355.4845,
+        "p95_rango_mas_proximo": 3886.429,
+        "minimo": 737.535,
+        "maximo": 4121.527
+      }
+    }
+  },
+  "limite": "Desarrollo con positivos conocidos asistidos no exhaustivos; no certifica fidelidad generativa ni generalización. Primera consulta incluye carga local."
+}

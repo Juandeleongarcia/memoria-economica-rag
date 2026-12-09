@@ -227,6 +227,11 @@
       "nombre": "European Bank for Reconstruction and Development",
       "url": "https://www.ebrd.com/home/news-and-events/publications/economics/transition-reports.html",
       "condiciones": "Acceso público para consulta académica; respetar derechos de autores/editor y versión depositada. No se presupone licencia abierta ni se redistribuyen originales."
+    },
+    "state_milestones_cc0": {
+      "nombre": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "url": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "condiciones": "Dedicación mundial CC0 de esta colección. No implica aval institucional; imágenes y material de terceros fuera del corpus. Colección retirada/no actualizada; contrastar interpretaciones con otras fuentes."
     }
   },
   "fuentes": [
@@ -14446,6 +14451,586 @@
           "finanzas_publicas"
         ]
       }
+    },
+    {
+      "id": "state_dollar_diplo",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Dollar Diplomacy, 1909–1913",
+      "url": "https://history.state.gov/milestones/1899-1913/dollar-diplo",
+      "formato": "HTML",
+      "archivo": "state_dollar_diplo.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#dollar-diplo",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1900–1913",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "financiacion"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1900,
+          1913
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "financiacion"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_dawes",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+      "url": "https://history.state.gov/milestones/1921-1936/dawes",
+      "formato": "HTML",
+      "archivo": "state_dawes.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#dawes",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1918–1936",
+      "cobertura_geografica_declarada": "Europa; EEUU",
+      "eventos": [
+        "deuda_reparaciones"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1918,
+          1936
+        ],
+        "regiones": [
+          "Europa",
+          "EEUU"
+        ],
+        "temas": [
+          "deuda_reparaciones"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_great_depression",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "The Great Depression and U.S. Foreign Policy",
+      "url": "https://history.state.gov/milestones/1921-1936/great-depression",
+      "formato": "HTML",
+      "archivo": "state_great_depression.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#great-depression",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1929–1939",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "gran_depresion"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1929,
+          1939
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "gran_depresion"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_protectionism",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Protectionism in the Interwar Period",
+      "url": "https://history.state.gov/milestones/1921-1936/protectionism",
+      "formato": "HTML",
+      "archivo": "state_protectionism.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#protectionism",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1921–1936",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "comercio"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1921,
+          1936
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "comercio"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_lend_lease",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Lend-Lease and Military Aid to the Allies in the Early Years of World War II",
+      "url": "https://history.state.gov/milestones/1937-1945/lend-lease",
+      "formato": "HTML",
+      "archivo": "state_lend_lease.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#lend-lease",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1939–1945",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "segunda_guerra_mundial"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1939,
+          1945
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "segunda_guerra_mundial"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_bretton_woods",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Bretton Woods-GATT, 1941–1947",
+      "url": "https://history.state.gov/milestones/1937-1945/bretton-woods",
+      "formato": "HTML",
+      "archivo": "state_bretton_woods.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#bretton-woods",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1941–1947",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "bretton_woods"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1941,
+          1947
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "bretton_woods"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_japan_reconstruction",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Occupation and Reconstruction of Japan, 1945–52",
+      "url": "https://history.state.gov/milestones/1945-1952/japan-reconstruction",
+      "formato": "HTML",
+      "archivo": "state_japan_reconstruction.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#japan-reconstruction",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1945–1952",
+      "cobertura_geografica_declarada": "Japón",
+      "eventos": [
+        "reconstruccion"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1945,
+          1952
+        ],
+        "regiones": [
+          "Japón"
+        ],
+        "temas": [
+          "reconstruccion"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_marshall_plan",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Marshall Plan, 1948",
+      "url": "https://history.state.gov/milestones/1945-1952/marshall-plan",
+      "formato": "HTML",
+      "archivo": "state_marshall_plan.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#marshall-plan",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1945–1952",
+      "cobertura_geografica_declarada": "Europa",
+      "eventos": [
+        "plan_marshall"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1945,
+          1952
+        ],
+        "regiones": [
+          "Europa"
+        ],
+        "temas": [
+          "plan_marshall"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_korean_war",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Korean War and Japan’s Recovery",
+      "url": "https://history.state.gov/milestones/1945-1952/korean-war",
+      "formato": "HTML",
+      "archivo": "state_korean_war.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#korean-war",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1950–1953",
+      "cobertura_geografica_declarada": "Japón; Asia",
+      "eventos": [
+        "reconstruccion"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1950,
+          1953
+        ],
+        "regiones": [
+          "Japón",
+          "Asia"
+        ],
+        "temas": [
+          "reconstruccion"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_nixon_shock",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Nixon and the End of the Bretton Woods System, 1971–1973",
+      "url": "https://history.state.gov/milestones/1969-1976/nixon-shock",
+      "formato": "HTML",
+      "archivo": "state_nixon_shock.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#nixon-shock",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1971–1973",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "bretton_woods"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1971,
+          1973
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "bretton_woods"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_oil_embargo",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Oil Embargo, 1973–1974",
+      "url": "https://history.state.gov/milestones/1969-1976/oil-embargo",
+      "formato": "HTML",
+      "archivo": "state_oil_embargo.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#oil-embargo",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1973–1974",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "crisis_petroleo"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1973,
+          1974
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "crisis_petroleo"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_collapse_soviet_union",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "The Collapse of the Soviet Union",
+      "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+      "formato": "HTML",
+      "archivo": "state_collapse_soviet_union.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#collapse-soviet-union",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1989–1992",
+      "cobertura_geografica_declarada": "URSS; Europa",
+      "eventos": [
+        "transicion_sovietica"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1989,
+          1992
+        ],
+        "regiones": [
+          "URSS",
+          "Europa"
+        ],
+        "temas": [
+          "transicion_sovietica"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_apec",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Asia Pacific Economic Cooperation (APEC), 1989",
+      "url": "https://history.state.gov/milestones/1989-1992/apec",
+      "formato": "HTML",
+      "archivo": "state_apec.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#apec",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1989–1992",
+      "cobertura_geografica_declarada": "Asia",
+      "eventos": [
+        "integracion_comercial"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1989,
+          1992
+        ],
+        "regiones": [
+          "Asia"
+        ],
+        "temas": [
+          "integracion_comercial"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_north_south_dialogue",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "The North-South Dialogue and Economic Diplomacy",
+      "url": "https://history.state.gov/milestones/1977-1980/north-south-dialogue",
+      "formato": "HTML",
+      "archivo": "state_north_south_dialogue.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#north-south-dialogue",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1977–1980",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "desarrollo"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1977,
+          1980
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "desarrollo"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "state_mexican_oil",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Mexican Expropriation of Foreign Oil, 1938",
+      "url": "https://history.state.gov/milestones/1937-1945/mexican-oil",
+      "formato": "HTML",
+      "archivo": "state_mexican_oil.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "extraer_txt": "div#mexican-oil",
+      "indicadores": [],
+      "unidades": "Contexto documental; no datos armonizados",
+      "metodologia": "Texto editorial institucional CC0 de Milestones. Colección retirada: conservar perspectiva/limitaciones; no asumir consenso histórico ni actualidad. No descargar imágenes.",
+      "cobertura_temporal_declarada": "1937–1945",
+      "cobertura_geografica_declarada": "México",
+      "eventos": [
+        "recursos_naturales"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1937,
+          1945
+        ],
+        "regiones": [
+          "México"
+        ],
+        "temas": [
+          "recursos_naturales"
+        ]
+      },
+      "aporte_nuevo": "Síntesis específica del episodio: complementar informes extensos existentes con mecanismos y cronología directamente localizables.",
+      "permiso_origen": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md"
+    },
+    {
+      "id": "ecb_great_inflation_2010",
+      "institucion_id": "ecb",
+      "institucion": "Banco Central Europeo",
+      "nombre": "The Great Inflation: lessons for monetary policy",
+      "url": "https://www.ecb.europa.eu/pub/pdf/other/mopo_strat_art1.pdf",
+      "formato": "PDF",
+      "archivo": "ecb_great_inflation_2010.pdf",
+      "tipo": "documental",
+      "licencia_id": "ecb",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Contexto original, sin cálculos desde PDF",
+      "metodologia": "Artículo institucional del Monthly Bulletin, mayo 2010. Comprobar primera página y excepciones de terceros antes del permiso remoto.",
+      "cobertura_temporal_declarada": "1965–1985",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "estanflacion",
+        "crisis_petroleo",
+        "politica_monetaria"
+      ],
+      "lote": "optimizacion_estrategica_20261209",
+      "matriz": {
+        "periodo": [
+          1965,
+          1985
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "inflacion",
+          "politica_monetaria"
+        ]
+      },
+      "aporte_nuevo": "Análisis dirigido de mecanismos de la Gran Inflación, oferta, política monetaria y diferencias entre países."
     }
   ]
 }

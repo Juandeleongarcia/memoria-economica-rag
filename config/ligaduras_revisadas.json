@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "fuente_id": "ecb_great_inflation_2010",
+  "archivo_sha256": "eca6fc96d433ae0055146362ae8c7f7445b744cee112fea6f9fcbc907990fb54",
+  "mapa": {
+    "/g190": "fi",
+    "/g191": "fl"
+  },
+  "revision_visual": {
+    "fecha": "2026-12-09",
+    "paginas_pdf": [
+      1,
+      6,
+      12
+    ],
+    "ejemplos": "identifies, firmly, Inflation, fiscal, reaffirmation contrastados contra render Poppler. No se validan tablas ni cifras."
+  },
+  "limite": "Corrección tipográfica del texto extraído, no modificación del PDF ni resumen. No aplicar a otro archivo."
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "activo": true,
+  "candidatos": 120,
+  "max_rerank": 64,
+  "reranker": true,
+  "metadatos": false,
+  "vecinos": true,
+  "top_k_contexto": 3,
+  "max_caracteres_extracto": 900
+}

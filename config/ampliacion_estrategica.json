@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "lote": "optimizacion_estrategica_20261209",
+  "fuentes": [
+    "state_dollar_diplo",
+    "state_dawes",
+    "state_great_depression",
+    "state_protectionism",
+    "state_lend_lease",
+    "state_bretton_woods",
+    "state_japan_reconstruction",
+    "state_marshall_plan",
+    "state_korean_war",
+    "state_nixon_shock",
+    "state_oil_embargo",
+    "state_collapse_soviet_union",
+    "state_apec",
+    "state_north_south_dialogue",
+    "state_mexican_oil",
+    "ecb_great_inflation_2010"
+  ],
+  "nota": "Adquisición independiente del asistente. Registro de contexto requiere revisión individual posterior a descarga; ninguna autorización por esta lista."
+}

@@ -36,6 +36,8 @@ class Catalogo:
             ((i+1, ' '.join((r['codigo_original'], r['nombre_original'], r['fuente_id']))) for i,r in enumerate(self.nativos)))
         self.ids = {r[0] for r in self.db.execute('SELECT indicador_id FROM indicadores')}
         self.fuentes = {r['fuente_id']: dict(r) for r in self.db.execute('SELECT fuente_id,nombre,institucion FROM fuentes')}
+        p=RAIZ/'config/productores_revisados.json'
+        self.productores=json.loads(p.read_text(encoding='utf-8'))['productores'] if p.exists() else {}
 
     def cerrar(self):
         self.fts.close()
@@ -69,7 +71,7 @@ class Catalogo:
             raise SeleccionAmbigua('Seleccione una definición nativa: '+json.dumps(candidatos,ensure_ascii=False))
         raise EvidenciaInsuficiente('No se encuentra el indicador en el catálogo local')
 
-    def fuentes_resueltas(self, textos):
+    def fuentes_resueltas(self, textos, pregunta=None):
         if not textos:
             return []
         resultado = set()
@@ -82,18 +84,27 @@ class Catalogo:
             if not coincidencias:
                 raise EvidenciaInsuficiente('Fuente solicitada no identificada en el corpus local')
             resultado.update(coincidencias)
+            # Un productor original puede distribuirse en otro portal. Una petición
+            # explícita de portal/descarga exclusiva conserva el filtro estricto.
+            strict=bool(pregunta and re.search(r'\b(?:portal|descarg|exclusiv|solo|solamente)\w*\b',normalizar_nombre(pregunta)))
+            if pregunta and not strict and prefijo in self.productores:
+                resultado.update(r['fuente_id'] for r in self.productores[prefijo] if r['fuente_id'] in self.fuentes)
         return sorted(resultado)
 
     def contexto(self, pregunta):
         # Catálogo conciso. Las identidades nativas adicionales se buscan sin lista fija.
         resumen = '; '.join(k+': '+','.join(v['alias'][:2]) for k,v in self.conceptos.items())
         candidatos=[]
-        for r in self.buscar(pregunta):
+        vistos=set()
+        for r in self.buscar(pregunta,16):
+            if r['indicador_id'] in vistos:continue
+            vistos.add(r['indicador_id'])
             if r['fuente_id'].startswith(('gmd_','hfs_')):
                 # Identificadores bibliográficos solamente; no transmitir definiciones
                 # ni contenido de las colecciones con condiciones específicas.
                 candidatos.append({k:v for k,v in r.items() if k!='nombre_original'})
-            else:candidatos.append(r|{'nombre_original':r['nombre_original'][:220]})
+            else:candidatos.append(r|{'nombre_original':r['nombre_original'][:160]})
+            if len(candidatos)>=4:break
         return {'conceptos': resumen, 'candidatos_nativos': candidatos}
 
     def fuentes_solicitadas(self, pregunta, propuestas, anteriores=()):

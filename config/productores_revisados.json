@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "productores": {
+    "ilo_": [
+      {
+        "fuente_id": "wb_nv_srv_empl_kd",
+        "codigo_original": "NV.SRV.EMPL.KD",
+        "organizacion_original": "World Development Indicators database, World Bank (WB);\nILOSTAT database, International Labour Organization (ILO)",
+        "archivo_sha256": "fb14dbe5b082430a80281756b336d4b10429e566c63a7e85ca0c95b72ec0d6e4",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_nv_srv_empl_kd/1eb127d83579e8dd/extraidos/Metadata_Indicator_API_NV.SRV.EMPL.KD_DS2_EN_csv_v2_286764.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_tlf_cact_fe_zs",
+        "codigo_original": "SL.TLF.CACT.FE.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "3b497e445767f81d1a5fe1dc601d6b1fa7c892a7b018669f3bca428dda53b82a",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_tlf_cact_fe_zs/f79e772d65c6caea/extraidos/Metadata_Indicator_API_SL.TLF.CACT.FE.ZS_DS2_EN_csv_v2_286222.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_tlf_cact_zs",
+        "codigo_original": "SL.TLF.CACT.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "4d4e52094688eb0f60192ccdf5e38409b37c4dd6b2cbec6ec821f755527f85b5",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_tlf_cact_zs/ed5a6e8be2ec6a52/extraidos/Metadata_Indicator_API_SL.TLF.CACT.ZS_DS2_EN_csv_v2_263103.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_nv_ind_empl_kd",
+        "codigo_original": "NV.IND.EMPL.KD",
+        "organizacion_original": "World Development Indicators database, World Bank (WB);\nILOSTAT database, International Labour Organization (ILO)",
+        "archivo_sha256": "1c67680e560de56ddb747ee9fac1bfa20c371b8084952645f437c96cee65cd89",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_nv_ind_empl_kd/4e58573f4a446157/extraidos/Metadata_Indicator_API_NV.IND.EMPL.KD_DS2_EN_csv_v2_304126.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_ind_empl_zs",
+        "codigo_original": "SL.IND.EMPL.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "cc1c3af0346946066f668ae81248444df0d7ddfbb88ca8e7e1d4bdcad9a539de",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_ind_empl_zs/a4f04beff7dc967f/extraidos/Metadata_Indicator_API_SL.IND.EMPL.ZS_DS2_EN_csv_v2_279526.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_uem_totl_ne_zs",
+        "codigo_original": "SL.UEM.TOTL.NE.ZS",
+        "organizacion_original": "Labour Force Statistics database (LFS), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: September 28, 2026",
+        "archivo_sha256": "44ebfc66891dce68a4d2c6755cf7dacec241daf6cd8d5f4962609a326d9dabd1",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_uem_totl_ne_zs/687499284385c297/extraidos/Metadata_Indicator_API_SL.UEM.TOTL.NE.ZS_DS2_EN_csv_v2_303557.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_emp_self_zs",
+        "codigo_original": "SL.EMP.SELF.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "e5839365ed19c2872ea2cb713c19b1b84ac49d75aa4e49ce7e742201f0532253",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_emp_self_zs/d0fdc26c2447ba60/extraidos/Metadata_Indicator_API_SL.EMP.SELF.ZS_DS2_EN_csv_v2_304134.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_uem_totl_zs",
+        "codigo_original": "SL.UEM.TOTL.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "5b900123a63fec9ed00d96e5e20cacdcb17b05234529e88b61a81cb10265e90a",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_uem_totl_zs/0e1e6aa11153d9cd/extraidos/Metadata_Indicator_API_SL.UEM.TOTL.ZS_DS2_EN_csv_v2_263178.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_agr_empl_zs",
+        "codigo_original": "SL.AGR.EMPL.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "266f51b795e417250eef96333af7d3a6ade5b44011023706edef3649ee02f37c",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_agr_empl_zs/5a3e1a1f93e16d55/extraidos/Metadata_Indicator_API_SL.AGR.EMPL.ZS_DS2_EN_csv_v2_279524.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_emp_totl_sp_zs",
+        "codigo_original": "SL.EMP.TOTL.SP.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "84e06a974e785171f048bb5e90f60809b353c0e5e3aa9dc1030cb9e2f24b1101",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_emp_totl_sp_zs/a05525cefced282f/extraidos/Metadata_Indicator_API_SL.EMP.TOTL.SP.ZS_DS2_EN_csv_v2_263118.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_srv_empl_zs",
+        "codigo_original": "SL.SRV.EMPL.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "65e1a31434d4fe886d6dede43dbae20745a640eea87955079324701ada6b894d",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_srv_empl_zs/c28deba48fe6b42c/extraidos/Metadata_Indicator_API_SL.SRV.EMPL.ZS_DS2_EN_csv_v2_279528.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_gdp_pcap_em_kd",
+        "codigo_original": "SL.GDP.PCAP.EM.KD",
+        "organizacion_original": "Staff estimates, World Bank (WB), note: Estimates are based on employment, population, GDP, and PPP data obtained from International Labour Organization, United Nations Population Division, Eurostat, OECD, and World Bank., type: estimates based on external database;\nInternational Labour Organization (ILO);\nUnited Nations (UN), publisher: UN Population Division;\nEurostat (ESTAT);\nOrganisation for Economic Co-operation and Development (OECD);\nWorld Development Indicators database, World Bank (WB)",
+        "archivo_sha256": "52a6f8d4228b6ed464abf706da944ef0deeb4e8ea3e58e451f0ba1ff0f762cb9",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_gdp_pcap_em_kd/e4c6705583733dc1/extraidos/Metadata_Indicator_API_SL.GDP.PCAP.EM.KD_DS2_EN_csv_v2_281257.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_uem_1524_zs",
+        "codigo_original": "SL.UEM.1524.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "e53ed80d1730ffb767ae264435010797a81b52100ad7cba17b069cd5286ebb31",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_uem_1524_zs/ef021354f61a98aa/extraidos/Metadata_Indicator_API_SL.UEM.1524.ZS_DS2_EN_csv_v2_287696.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_nv_agr_empl_kd",
+        "codigo_original": "NV.AGR.EMPL.KD",
+        "organizacion_original": "World Development Indicators database, World Bank (WB);\nILOSTAT database, International Labour Organization (ILO)",
+        "archivo_sha256": "ecb0824e09c7374cfe9d03d197dc862cdeef4d71313327c8cee2dfd6b89a1780",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_nv_agr_empl_kd/c54ba2f0409bcd6e/extraidos/Metadata_Indicator_API_NV.AGR.EMPL.KD_DS2_EN_csv_v2_293903.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      },
+      {
+        "fuente_id": "wb_sl_emp_work_zs",
+        "codigo_original": "SL.EMP.WORK.ZS",
+        "organizacion_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+        "archivo_sha256": "faeb84ec8bf9553c31df0cd6a527a745c5464b2b51b51e0b69ced9353a3dac58",
+        "ruta_metadatos": "data/raw/wb/cuantitativa/wb_sl_emp_work_zs/5e5555be91bc19ef/extraidos/Metadata_Indicator_API_SL.EMP.WORK.ZS_DS2_EN_csv_v2_304135.csv",
+        "justificacion": "Productor OIT explícito en metadato original; distribuidor Banco Mundial identificado por fuente_id. No armoniza versiones."
+      }
+    ]
+  }
+}

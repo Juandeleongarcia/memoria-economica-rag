@@ -35,6 +35,7 @@ class ResultadoGroq:
     tokens_salida: int
     tokens_total: int
     cuotas: dict[str, str]
+    tokens_entrada_cache: int | None = None
 
     def metricas(self) -> dict:
         """Solo valores públicos, sin cabeceras de autorización ni SDK crudo."""
@@ -42,6 +43,7 @@ class ResultadoGroq:
             "modelo": self.modelo, "latencia_segundos": self.segundos,
             "tokens_entrada": self.tokens_entrada, "tokens_salida": self.tokens_salida,
             "tokens_total": self.tokens_total, "cabeceras_cuota": self.cuotas,
+            "tokens_entrada_cache": self.tokens_entrada_cache,
         }
 
 
@@ -164,9 +166,13 @@ class ClienteGroq:
             detalle=[{'loc':list(e['loc']),'tipo':e['type']} for e in error.errors(include_input=False,include_context=False)] if isinstance(error,ValidationError) else None
             raise ErrorRespuestaGroq("La respuesta no cumple el esquema estructurado solicitado.",metricas=metricas_error,validacion=detalle) from None
         uso = completado.usage
+        details=getattr(uso,'prompt_tokens_details',None)
+        cached=details.get('cached_tokens') if isinstance(details,dict) else getattr(details,'cached_tokens',None)
+        cached=cached if type(cached) is int and 0<=cached<=uso.prompt_tokens else None
         return ResultadoGroq(
             texto=texto, datos=datos, modelo=self.modelo, segundos=segundos,
             tokens_entrada=uso.prompt_tokens, tokens_salida=uso.completion_tokens,
             tokens_total=uso.total_tokens,
             cuotas={k: respuesta.headers[k] for k in CABECERAS_CUOTA if k in respuesta.headers},
+            tokens_entrada_cache=cached,
         )

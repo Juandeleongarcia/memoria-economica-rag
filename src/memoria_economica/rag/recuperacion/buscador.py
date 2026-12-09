@@ -36,7 +36,7 @@ class Filtros:
         if any(v is not None and type(v) is not int for v in (self.desde,self.hasta)):raise ValueError('Los años deben ser enteros')
         if self.desde is not None and self.hasta is not None and self.desde>self.hasta:raise ValueError('Intervalo invertido')
         for valores in (self.idiomas,self.fuentes,self.territorios,self.temas):
-            if not isinstance(valores,(tuple,list)) or len(valores)>100 or any(not isinstance(v,str) or not v.strip() or len(v)>200 for v in valores):
+            if not isinstance(valores,(tuple,list)) or len(valores)>(1000 if valores is self.fuentes else 100) or any(not isinstance(v,str) or not v.strip() or len(v)>200 for v in valores):
                 raise ValueError('Filtros deben ser listas acotadas de textos no vacíos')
 
 
@@ -211,17 +211,19 @@ class Recuperador:
             if r['fragmento_id'] in resultado:resultado[r['fragmento_id']]['referencia']['paginas_offsets'].append(dict(r))
         return resultado
 
-    def buscar(self,consulta,metodo='hibrida',top_k=None,candidatos=None,filtros=None):
+    def buscar(self,consulta,metodo='hibrida',top_k=None,candidatos=None,filtros=None,diversidad=True):
         # Cola, textos y citas pertenecen al mismo snapshot de lectura.
-        self.db.execute('BEGIN')
-        try:return self._buscar(consulta,metodo,top_k,candidatos,filtros)
-        finally:self.db.rollback()
+        owned=not self.db.in_transaction
+        if owned:self.db.execute('BEGIN')
+        try:return self._buscar(consulta,metodo,top_k,candidatos,filtros,diversidad)
+        finally:
+            if owned:self.db.rollback()
 
-    def _buscar(self,consulta,metodo='hibrida',top_k=None,candidatos=None,filtros=None):
+    def _buscar(self,consulta,metodo='hibrida',top_k=None,candidatos=None,filtros=None,diversidad=True):
         if metodo not in ('semantica','lexica','hibrida'):raise ValueError('Método desconocido')
         if not isinstance(consulta,str) or not consulta.strip() or len(consulta)>6000 or '\x00' in consulta:raise ValueError('Consulta vacía o inválida')
         top_k=top_k if top_k is not None else self.config['top_k'];n=candidatos if candidatos is not None else self.config['candidatos_por_buscador']
-        if type(top_k) is not int or type(n) is not int or not 1<=top_k<=50 or not top_k<=n<=400:raise ValueError('top_k/candidatos fuera de rango')
+        if type(diversidad) is not bool or type(top_k) is not int or type(n) is not int or not 1<=top_k<=(50 if diversidad else 400) or not top_k<=n<=400:raise ValueError('top_k/candidatos fuera de rango')
         t0=time.perf_counter();permitidos,desconocidos=self._elegibles(filtros or Filtros());tiempos={};sem=[];lex=[];expansion={}
         if metodo!='lexica':
             t=time.perf_counter();self._vectorial();tiempos['preparacion_vectorial_ms']=(time.perf_counter()-t)*1000
@@ -257,7 +259,7 @@ class Recuperador:
             f.update(r);f['metadatos_filtro_desconocidos']=desconocidos.get(f['documento_id'],[]);completos.append(f)
         anclas=[]
         if metodo=='hibrida':completos,anclas=priorizar(consulta,completos)
-        resultados=seleccionar_diversos(completos,top_k,self.config['max_por_documento'],self.config['solapamiento_maximo'])
+        resultados=seleccionar_diversos(completos,top_k,self.config['max_por_documento'],self.config['solapamiento_maximo']) if diversidad else completos[:top_k]
         tiempos['fusion_referencias_diversidad_ms']=(time.perf_counter()-t)*1000;tiempos['total_ms']=(time.perf_counter()-t0)*1000
         advertencias=[]
         if not lex and metodo!='semantica':advertencias.append('Sin apoyo léxico; puede ser recuperación multilingüe válida o un resultado débil. Revisar el texto.')
@@ -277,3 +279,8 @@ class Recuperador:
                 'puntuacion_rrf':'suma de rangos recíprocos: mayor es mejor; no es probabilidad ni suficiencia'},
             'ordenacion':'prioridad contextual explicable, después RRF' if metodo=='hibrida' else 'ranking nativo, después diversidad',
             'indice_id':self.meta['indice_id'] if self.meta and metodo!='lexica' else None}
+
+    def buscar_avanzado(self,consulta,top_k=8,filtros=None):
+        from .avanzada import RecuperacionAvanzada
+        if not hasattr(self,'_avanzada'):self._avanzada=RecuperacionAvanzada(self)
+        return self._avanzada.buscar(consulta,top_k=top_k,filtros=filtros)

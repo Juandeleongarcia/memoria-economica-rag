@@ -149,7 +149,7 @@ class TestPermisos(unittest.TestCase):
         self.guardar(decision(groq_extractos=False));self.p.recargar()
         candidato=self.f|{'referencia':self.f['referencia']}
         rec=SimpleNamespace(buscar=lambda *a,**kw:{'resultados':[candidato],'tiempos_ms':{}})
-        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(rec)
+        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(rec,config={"activo":False})
         plan=SimpleNamespace(pregunta_resuelta='crisis crédito',territorios=[],documentos=[])
         remotas,_=c.recuperar(plan)
         self.assertFalse(remotas);self.assertEqual(c.locales[0]['texto'],TEXTO)
@@ -158,7 +158,7 @@ class TestPermisos(unittest.TestCase):
     def test_sin_permiso_local_solo_bibliografia(self):
         self.guardar(decision(groq_extractos=False,local_extractos=False));self.p.recargar()
         rec=SimpleNamespace(buscar=lambda *a,**kw:{'resultados':[self.f],'tiempos_ms':{}})
-        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(rec)
+        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(rec,config={"activo":False})
         c.recuperar(SimpleNamespace(pregunta_resuelta='crisis',territorios=[],documentos=[]))
         self.assertNotIn('texto',c.locales[0]);self.assertEqual(c.locales[0]['tipo'],'referencia_bibliografica')
 
@@ -167,7 +167,7 @@ class TestPermisos(unittest.TestCase):
         def buscar(*a,**kw):
             self.assertIn(1,kw['filtros'].documentos_excluidos)
             return {'resultados':[],'tiempos_ms':{}}
-        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(SimpleNamespace(buscar=buscar))
+        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(SimpleNamespace(buscar=buscar),config={"activo":False})
         c.recuperar(SimpleNamespace(pregunta_resuelta='Obra sintética',territorios=[],documentos=[]))
         self.assertFalse(admite({'documento_id':1},Filtros(documentos_excluidos=(1,)))[0])
 
@@ -209,7 +209,7 @@ class TestPermisos(unittest.TestCase):
     def test_busqueda_local_no_llama_llm(self):
         self.guardar(decision(groq_extractos=False));self.p.recargar()
         rec=SimpleNamespace(buscar=lambda *a,**kw:{'resultados':[self.f],'tiempos_ms':{}})
-        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(rec)
+        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):c=Contexto(rec,config={"activo":False})
         m=MotorRAG.__new__(MotorRAG);m.contexto=c
         # No hay cliente LLM: la ruta debe funcionar igualmente sin llamarlo.
         r=m.buscar_local('crisis crédito')
@@ -222,7 +222,7 @@ class TestPermisos(unittest.TestCase):
         f2={'documento_id':2,'fragmento_id':2,'texto':privado,'sha256_texto':hashlib.sha256(privado.encode()).hexdigest(),
             'referencia':{'archivo_sha256':sha2,'documento_id':2,'fuente_id':'privada','titulo':'Obra privada'}}
         rec=SimpleNamespace(buscar=lambda *a,**kw:{'resultados':[f2,self.f],'tiempos_ms':{}},_filas=self.rec._filas)
-        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):contexto=Contexto(rec)
+        with patch('memoria_economica.rag.motor.contexto.PoliticaPermisos',return_value=self.p):contexto=Contexto(rec,config={"activo":False})
         enviados=[]
         class Cliente:
             def generar(s,texto,**kw):
