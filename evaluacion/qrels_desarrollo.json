@@ -383,6 +383,42 @@
       ],
       "exhaustiva": false
     },
+    "Q0061": {
+      "documento_id": "4418234028195495423",
+      "pagina": 90,
+      "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+      "qrels_documentos_positivos_conocidos": [
+        "4418234028195495423"
+      ],
+      "fragmentos_con_ancla": [
+        "8669476895672429639"
+      ],
+      "exhaustiva": false
+    },
+    "Q0062": {
+      "documento_id": "4418234028195495423",
+      "pagina": 90,
+      "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+      "qrels_documentos_positivos_conocidos": [
+        "4418234028195495423"
+      ],
+      "fragmentos_con_ancla": [
+        "8669476895672429639"
+      ],
+      "exhaustiva": false
+    },
+    "Q0063": {
+      "documento_id": "4418234028195495423",
+      "pagina": 90,
+      "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+      "qrels_documentos_positivos_conocidos": [
+        "4418234028195495423"
+      ],
+      "fragmentos_con_ancla": [
+        "8669476895672429639"
+      ],
+      "exhaustiva": false
+    },
     "Q0104": {
       "documento_id": "5434486369252857806",
       "pagina": 2,
@@ -404,6 +440,18 @@
       ],
       "fragmentos_con_ancla": [
         "7024621276740558894"
+      ],
+      "exhaustiva": false
+    },
+    "Q0105": {
+      "documento_id": "4418234028195495423",
+      "pagina": 90,
+      "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+      "qrels_documentos_positivos_conocidos": [
+        "4418234028195495423"
+      ],
+      "fragmentos_con_ancla": [
+        "8669476895672429639"
       ],
       "exhaustiva": false
     }

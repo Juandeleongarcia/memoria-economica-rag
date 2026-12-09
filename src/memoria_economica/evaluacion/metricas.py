@@ -126,7 +126,7 @@ def informe(revision='baseline_v1'):
         'llamada_remota':distribucion(c.get('latencia_segundos') for c in calls),
         'etapas_ultimo_intento':{stage:distribucion(x['etapas_segundos'][stage] for x in summary)
             for stage in ('interpretacion','consulta_calculo','recuperacion','generacion','validacion')},
-        'limite':'No incluye arranque de E5. El último intento puede reutilizar etapas cacheadas; pared incluye esperas de cuota.'}
+        'limite':'No incluye arranque de E5. El último intento puede reutilizar etapas cacheadas; pared incluye esperas de cuota. Carga de desarrollo con tareas locales concurrentes, no benchmark exclusivo.'}
     report['evaluacion_independiente_humana_completada']=0
     report['limite_tokens']='Usage de llamadas exitosas/rechazadas con usage: no cuenta dos veces caché ni estima tokens de errores sin usage.'
     guardar(run/'informe_automatico.json',report)

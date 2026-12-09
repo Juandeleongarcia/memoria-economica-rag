@@ -24,6 +24,8 @@ calculador productivo. No asumir que una definición alternativa legítima es er
 Las documentales proceden de lectura asistida y contraste de páginas físicas/HTML;
 sus qrels son positivos conocidos no exhaustivos, no etiquetas humanas completas.
 Una referencia que respalda un aspecto no es una respuesta causal exhaustiva.
+Las referencias/oráculos no se insertan en el corpus ni se envían en los prompts:
+el motor recibe únicamente la pregunta y su conversación de evaluación.
 
 ## Qué se puede medir
 
@@ -47,6 +49,8 @@ Una referencia que respalda un aspecto no es una respuesta causal exhaustiva.
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\preparar_referencias_controles.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\preparar_referencias_ausencias.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\evaluar_recuperacion_local.py
+# Experimento posterior solo de desarrollo; no se activa en el RAG:
+& .\.venv\Scripts\python.exe -X utf8 -B scripts\diagnosticar_expansion_local.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\informe_evaluacion.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\calificar_evaluacion.py
 & .\.venv\Scripts\python.exe -X utf8 -B scripts\coste_evaluacion.py

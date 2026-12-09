@@ -34,10 +34,10 @@ def main():
               'revision_humana_requerida':True,'criterio':'Soporte de al menos un aspecto, no respuesta completa ni juicio causal global.'}
             guardar(RAIZ/'outputs/evaluacion_intensiva/referencias'/(qid+'.json'),g);done.append(qid)
             qrels[qid]={k:g[k] for k in ('documento_id','pagina','archivo_sha256','qrels_documentos_positivos_conocidos','fragmentos_con_ancla','exhaustiva')}
-    # Dos mixtas cuentan con contraste numérico y contexto nacional/temporal
+    # Estas mixtas cuentan con contraste numérico y contexto nacional/temporal
     # efectivamente leído. No extrapolar el resto de anotaciones a otras geografías.
     annotations=json.loads((RAIZ/'evaluacion/anotaciones_documentales_desarrollo.json').read_text(encoding='utf-8'))
-    for theme in ('estabilizacion','cee'):
+    for theme in ('estabilizacion','cee','desarrollismo'):
         case=next(c for c in cases.values() if c['tipo']=='mixta' and c['grupo']==theme)
         ann=next(a for a in annotations if a['tema']==theme)
         numerical=RAIZ/'outputs/evaluacion_intensiva/referencias'/(case['id']+'.json')

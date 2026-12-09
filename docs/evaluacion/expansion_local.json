@@ -1,0 +1,17 @@
+{
+  "n_parejas": 16,
+  "llamadas_groq": 0,
+  "original_hibrida": {
+    "recall_conocidos_at8": 0.125,
+    "mrr_at8": 0.015625,
+    "ancla_hit_at8": 0.0
+  },
+  "expandida_hibrida": {
+    "recall_conocidos_at8": 0.5,
+    "mrr_at8": 0.15848214285714285,
+    "ancla_hit_at8": 0.0625
+  },
+  "mejora_documento": 6,
+  "empeora_documento": 0,
+  "limite": "Experimento posterior al diagnóstico, solo desarrollo. Glosario manual conceptual, sin títulos/IDs/anclas de gold en consulta. No modifica producción ni valida respuestas ni generalización."
+}

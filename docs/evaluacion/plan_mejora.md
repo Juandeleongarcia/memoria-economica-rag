@@ -13,6 +13,13 @@ Los fallos de JSON estricto (HTTP 400) deben medirse como errores técnicos,
 con usage desconocido si el proveedor no lo aporta; no repetirlos silenciosamente.
 Aplicar mejoras en otra revisión y comparar desarrollo, conservando esta línea base.
 
+Añadir a la prioridad de resolución de entidades el productor original frente al
+distribuidor: OIT/ILOSTAT dentro de WDI (Q0157/Q0158) no equivale a una descarga
+directa OIT distinta. La metodología y la revisión permanecen explícitas.
+Un experimento local pareado de glosario bilingüe mejora documentos conocidos en
+seis de 16 casos de desarrollo, pero solo encuentra una ancla: respalda probarlo
+junto a selección de pasajes, no afirmar que el RAG ya ha mejorado. No se activó.
+
 | Orden | Cambio / objetivo | Comprobación y criterio para terminar | Riesgo / mitigación |
 |---|---|---|---|
 | 1 | Completar desarrollo y referencias: resolver casos sin gold suficiente, revisar controles discutibles, documentar cada causa. | Resultados persistidos para los 220; distinguir terminal técnico de respuesta válida; revisión humana de afirmaciones y abstención. Referencias anteriores a inferencia. | Cuota: bloques reanudables, no repetir resultados terminados, no activar plan de pago. No fingir que el conjunto parcial es representativo. |

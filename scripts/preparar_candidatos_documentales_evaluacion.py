@@ -24,8 +24,14 @@ def normal(s):return ''.join(c for c in unicodedata.normalize('NFKD',s.casefold(
 def main():
     db=sqlite3.connect((RAIZ/'data/processed/memoria_economica.sqlite3').as_uri()+'?mode=ro',uri=True);db.row_factory=sqlite3.Row
     policies=PoliticaPermisos();groups={c['grupo']:c for c in banco('desarrollo') if c['tipo']=='historica'};out={}
+    annotations=RAIZ/'evaluacion/anotaciones_documentales_desarrollo.json'
+    overrides={a['tema']:a['documento_id'] for a in json.loads(annotations.read_text(encoding='utf-8')) if a.get('documento_id')} if annotations.exists() else {}
     for theme,c in groups.items():
-        title=c['referencia']['titulo_busqueda'];doc=db.execute('SELECT d.*,a.ruta_local,a.sha256,a.formato FROM documentos d JOIN archivos a USING(archivo_id) WHERE d.activo=1 AND d.titulo LIKE ? ORDER BY d.documento_id LIMIT 1',('%'+title+'%',)).fetchone()
+        title=c['referencia']['titulo_busqueda']
+        if theme in overrides:
+            doc=db.execute('SELECT d.*,a.ruta_local,a.sha256,a.formato FROM documentos d JOIN archivos a USING(archivo_id) WHERE d.activo=1 AND d.documento_id=?',(int(overrides[theme]),)).fetchone()
+        else:
+            doc=db.execute('SELECT d.*,a.ruta_local,a.sha256,a.formato FROM documentos d JOIN archivos a USING(archivo_id) WHERE d.activo=1 AND d.titulo LIKE ? ORDER BY d.documento_id LIMIT 1',('%'+title+'%',)).fetchone()
         if not doc:out[theme]={'estado':'sin_titulo_coincidente'};continue
         pol=policies.documento(doc['sha256'],doc['documento_id'],doc['fuente_id'])
         meta={'documento_id':str(doc['documento_id']),'titulo':doc['titulo'],'fuente_id':doc['fuente_id'],'archivo_sha256':doc['sha256'],'ruta_local':doc['ruta_local'],'permiso_remoto':pol['groq_extractos'] if pol else False}

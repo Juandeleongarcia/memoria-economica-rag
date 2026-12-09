@@ -1,25 +1,25 @@
 {
-  "preguntas_con_positivos_conocidos": 34,
+  "preguntas_con_positivos_conocidos": 38,
   "llamadas_groq": 0,
   "alcance": "Solo desarrollo; relevancia asistida desde originales y no exhaustiva. Métricas a nivel de documento; ancla de un aspecto no equivale a completitud.",
   "metodos": {
     "hibrida": {
-      "n": 34,
-      "recall_at_8_conocidos": 0.47058823529411764,
-      "mrr_at_8_conocidos": 0.30297619047619045,
-      "ancla_hit_at_8": 0.11764705882352941
+      "n": 38,
+      "recall_at_8_conocidos": 0.47368421052631576,
+      "mrr_at_8_conocidos": 0.2851190476190476,
+      "ancla_hit_at_8": 0.13157894736842105
     },
     "lexica": {
-      "n": 34,
-      "recall_at_8_conocidos": 0.14705882352941177,
-      "mrr_at_8_conocidos": 0.10294117647058823,
-      "ancla_hit_at_8": 0.058823529411764705
+      "n": 38,
+      "recall_at_8_conocidos": 0.13157894736842105,
+      "mrr_at_8_conocidos": 0.09210526315789473,
+      "ancla_hit_at_8": 0.05263157894736842
     },
     "semantica": {
-      "n": 34,
-      "recall_at_8_conocidos": 0.4411764705882353,
-      "mrr_at_8_conocidos": 0.30007002801120447,
-      "ancla_hit_at_8": 0.11764705882352941
+      "n": 38,
+      "recall_at_8_conocidos": 0.4473684210526316,
+      "mrr_at_8_conocidos": 0.2825187969924812,
+      "ancla_hit_at_8": 0.13157894736842105
     }
   }
 }

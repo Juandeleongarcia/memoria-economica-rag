@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-09T16:15:04.812766+00:00",
+  "fecha_utc": "2026-12-09T16:36:47.597165+00:00",
   "acumulado": {
-    "llamadas_con_usage": 131,
-    "tokens_entrada": 257973,
-    "tokens_salida": 33518,
-    "tokens_total": 291491,
+    "llamadas_con_usage": 165,
+    "tokens_entrada": 327117,
+    "tokens_salida": 43469,
+    "tokens_total": 370586,
     "latencia_llamada_segundos": {
-      "n": 131,
-      "mediana": 1.0036,
-      "p95_rango_mas_proximo": 1.7758,
+      "n": 165,
+      "mediana": 1.0173,
+      "p95_rango_mas_proximo": 2.1729,
       "minimo": 0.385,
       "maximo": 4.2691
     }
@@ -16,19 +16,19 @@
   "bloque_20261209": {
     "inicio_contraste_utc": "2026-12-09T15:55:52.514405+00:00",
     "resultados_anteriores": 79,
-    "resultados_nuevos": 31,
-    "llamadas_con_usage": 41,
-    "tokens_entrada": 79264,
-    "tokens_salida": 11094,
-    "tokens_total": 90358,
+    "resultados_nuevos": 49,
+    "llamadas_con_usage": 75,
+    "tokens_entrada": 148408,
+    "tokens_salida": 21045,
+    "tokens_total": 169453,
     "latencia_llamada_segundos": {
-      "n": 41,
-      "mediana": 1.0901,
-      "p95_rango_mas_proximo": 1.9063,
+      "n": 75,
+      "mediana": 1.1276,
+      "p95_rango_mas_proximo": 2.9649,
       "minimo": 0.385,
       "maximo": 4.2691
     },
-    "espera_acumulada_guardada_resultados_nuevos_segundos": 933.3
+    "espera_acumulada_guardada_resultados_nuevos_segundos": 1757.5
   },
   "por_categoria_usage": {
     "fuera_ambito": {
@@ -58,16 +58,16 @@
       }
     },
     "cuantitativa": {
-      "llamadas_con_usage": 26,
-      "tokens_entrada": 54525,
-      "tokens_salida": 6327,
-      "tokens_total": 60852,
+      "llamadas_con_usage": 33,
+      "tokens_entrada": 68725,
+      "tokens_salida": 8023,
+      "tokens_total": 76748,
       "latencia_llamada_segundos": {
-        "n": 26,
-        "mediana": 1.07005,
-        "p95_rango_mas_proximo": 1.7258,
+        "n": 33,
+        "mediana": 1.0585,
+        "p95_rango_mas_proximo": 1.8771,
         "minimo": 0.6528,
-        "maximo": 1.8771
+        "maximo": 2.2652
       }
     },
     "calculo": {
@@ -110,24 +110,50 @@
       }
     },
     "historica": {
-      "llamadas_con_usage": 44,
-      "tokens_entrada": 82019,
-      "tokens_salida": 12752,
-      "tokens_total": 94771,
+      "llamadas_con_usage": 64,
+      "tokens_entrada": 122337,
+      "tokens_salida": 18514,
+      "tokens_total": 140851,
       "latencia_llamada_segundos": {
-        "n": 44,
-        "mediana": 1.068,
-        "p95_rango_mas_proximo": 1.9063,
+        "n": 64,
+        "mediana": 1.1014,
+        "p95_rango_mas_proximo": 2.9649,
         "minimo": 0.385,
         "maximo": 4.2691
+      }
+    },
+    "mixta": {
+      "llamadas_con_usage": 4,
+      "tokens_entrada": 8531,
+      "tokens_salida": 1733,
+      "tokens_total": 10264,
+      "latencia_llamada_segundos": {
+        "n": 4,
+        "mediana": 2.314,
+        "p95_rango_mas_proximo": 2.6934,
+        "minimo": 1.2999,
+        "maximo": 2.6934
+      }
+    },
+    "tabla_grafico": {
+      "llamadas_con_usage": 3,
+      "tokens_entrada": 6095,
+      "tokens_salida": 760,
+      "tokens_total": 6855,
+      "latencia_llamada_segundos": {
+        "n": 3,
+        "mediana": 1.2105,
+        "p95_rango_mas_proximo": 1.2899,
+        "minimo": 0.7473,
+        "maximo": 1.2899
       }
     }
   },
   "intentos_limitados": {
-    "sin_429_remoto_registrado_presupuesto_local_posible": 79,
-    "tpd": 1
+    "sin_429_remoto_registrado_presupuesto_local_posible": 104,
+    "tpd": 2
   },
-  "espera_maxima_guardada_por_uuid_suma_segundos": 3151.1,
+  "espera_maxima_guardada_por_uuid_suma_segundos": 4090.9,
   "errores_http_en_resultados_terminales": {
     "400:json_validate_failed": 4
   },
@@ -136,6 +162,8 @@
     "Error de red o HTTP sin usage no tiene consumo de tokens conocido. No es factura.",
     "La suma de esperas máximas por UUID es cota inferior si la misma pregunta se interrumpe en varios procesos/días.",
     "Intentos sin 429 remoto registrado pueden proceder del presupuesto local conservador; no atribuirlos todos a Groq.",
-    "No sumar errores_http de todos los intentos: una etapa cacheada puede conservar el mismo error."
+    "No sumar errores_http de todos los intentos: una etapa cacheada puede conservar el mismo error.",
+    "Los errores HTTP listados son registros conservados, no un conteo completo de SDK: el último fallo de reparación puede no añadir otra entrada. No inferir requests totales solo desde usage.",
+    "El usage incluye etapas completadas de preguntas aún interrumpidas; no dividirlo por resultados como coste exclusivo de respuestas terminadas."
   ]
 }

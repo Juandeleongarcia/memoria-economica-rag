@@ -8,6 +8,7 @@ def main():
     folder=RAIZ/'docs/evaluacion'
     metrics=json.loads((folder/'metricas_baseline.json').read_text(encoding='utf-8'))
     matrix=json.loads((folder/'matriz_cobertura.json').read_text(encoding='utf-8'))
+    retrieval=json.loads((folder/'recuperacion_local.json').read_text(encoding='utf-8'))
     continuation=json.loads((RAIZ/'outputs/evaluacion_intensiva/baseline_v1/continuacion.json').read_text(encoding='utf-8'))
     run=RAIZ/'outputs/evaluacion_intensiva/baseline_v1'
     state=json.loads((run/'estado_ejecucion.json').read_text(encoding='utf-8'))
@@ -61,10 +62,9 @@ def main():
         '- Sin citas colgantes ni errores deterministas detectados por el evaluador. Esto no acredita fidelidad semántica: Q0013 pasa esos controles.',
         '- Clasificación contra anotaciones previas: consultar matriz de confusión del JSON. Revisar taxonomía y etiquetas debatibles antes de computar accuracy.',
         '- Revisión humana independiente completada: **0**. El mismo GPT no se contabiliza como evaluador independiente.', '',
-        'La recuperación local sin Groq compara **32 preguntas × 3 métodos = 96 búsquedas**:', '',
+        f"La recuperación local sin Groq compara **{retrieval['preguntas_con_positivos_conocidos']} preguntas × 3 métodos = {3*retrieval['preguntas_con_positivos_conocidos']} búsquedas**:", '',
         '| Método | Recall@8 de documentos positivos conocidos | MRR@8 | Ancla específica en top8 |',
         '|---|---:|---:|---:|']
-    retrieval=json.loads((folder/'recuperacion_local.json').read_text(encoding='utf-8'))
     for method,row in retrieval['metodos'].items():
         lines.append(f"| {method} | {row['recall_at_8_conocidos']:.4f} | {row['mrr_at_8_conocidos']:.4f} | {row['ancla_hit_at_8']:.4f} |")
     lines += ['', 'Son positivos conocidos no exhaustivos de desarrollo; métricas de documento, no respuesta completa.',
@@ -76,7 +76,8 @@ def main():
     for name in ('ultimo_intento','pared_con_esperas','llamada_remota'):
         row=metrics['latencias_segundos'][name]
         lines.append(f"| {name} | {row['n']} | {row['mediana']:.4f} | {row['p95_rango_mas_proximo']:.4f} |")
-    lines += ['', 'No incluye carga inicial de E5. El último intento puede reutilizar etapas cacheadas;',
+    lines += ['', 'Mediciones bajo carga de desarrollo con tareas locales concurrentes, no benchmark exclusivo.',
+        'No incluye carga inicial de E5. El último intento puede reutilizar etapas cacheadas;',
         'tiempo de pared incluye esperas de cuota. Etapas y límites de estas mediciones están en el JSON.', '',
         '## Pendientes exactos y continuidad', '',
         '| Motivo | Preguntas |', '|---|---:|']
@@ -84,7 +85,8 @@ def main():
     lines += ['', 'Los IDs completos están desglosados por estos motivos en la matriz; no se atribuyen todos a cuota.',
         f"Hay {len(refs.get('ejecutable_pendiente',[]))} casos listos pendientes de ejecución; el resto se desglosa por motivo en la tabla.",
         'Se han preparado seis controles adicionales desde originales o demostraciones lógicas explícitas,',
-        'y tres vacíos contrastados en CSV originales WDI. Estos vacíos son de la fuente concreta, no de todo el corpus.',
+        'tres vacíos contrastados en CSV WDI y referencias de reconstrucción/desarrollismo.',
+        'Esos vacíos son de la fuente concreta, no de todo el corpus; no son abstenciones automáticamente correctas.',
         'Los 60 finales están reservados; preparar referencias antes de ejecutarlos sin ajustar con sus respuestas.',
         f"El siguiente ID del último checkpoint es {continuation['siguiente']}; al reanudar, las referencias preparadas después de haber",
         'pasado por ellas también se incorporan. Todos los resultados terminales se omiten, no se repiten.', '',
@@ -95,7 +97,7 @@ def main():
         '- [Fuentes candidatas y licencias oficiales](fuentes_candidatas.md).',
         '- [Plan de optimización, ampliación e incrementalidad](plan_mejora.md).',
         '- [HTTP local real](http_local.json): aplicación y API correctas; /api/openapi.json es la ruta vigente.',
-        '- Regresiones anteriores: 156 Python y 10 JavaScript correctas. Comprobaciones actualizadas en `comprobaciones.json` cuando exista.',
+        '- Regresiones iniciales: 156 Python/10 JavaScript; continuación: 161 Python/10 JavaScript correctas. Registro: [comprobaciones](comprobaciones.json).',
         '- Resultados completos privados: `outputs/evaluacion_intensiva/baseline_v1/registro_unificado.json`',
         '  con esperado/obtenido, evidencias, trazas, cifras, tiempos, tokens y necesidad de revisión.',
         '- `.env`, `.env.txt`, datos, índices, modelos y resultados/extractos siguen fuera de Git.',
@@ -112,7 +114,8 @@ def main():
         for label,row in quality['clases'].items():lines.append(f"| {label} | {row['n']} | {row['porcentaje_sobre_ejecutadas']:.2f} |")
         lines += ['',f"Calificados provisionalmente: {quality['calificadas_provisionalmente']}; revisión humana completada: 0.",
             'Detalle y métodos: [calidad provisional](calidad_provisional.json).',
-            'Consumo por bloque, categoría y distinción de esperas: [coste](coste.json).', '']
+            'Consumo por bloque, categoría y distinción de esperas: [coste](coste.json).',
+            'Ablación posterior local en 16 casos: [expansión bilingüe](expansion_local.json); sin cambio de producción ni generalización acreditada.', '']
     (folder/'informe.md').write_text('\n'.join(lines),encoding='utf-8')
     print('Informe parcial generado desde agregados; sin respuestas ni extractos.')
 

@@ -46,6 +46,8 @@ def main():
             'La suma de esperas máximas por UUID es cota inferior si la misma pregunta se interrumpe en varios procesos/días.',
             'Intentos sin 429 remoto registrado pueden proceder del presupuesto local conservador; no atribuirlos todos a Groq.',
             'No sumar errores_http de todos los intentos: una etapa cacheada puede conservar el mismo error.']}
+    report['limites'].append('Los errores HTTP listados son registros conservados, no un conteo completo de SDK: el último fallo de reparación puede no añadir otra entrada. No inferir requests totales solo desde usage.')
+    report['limites'].append('El usage incluye etapas completadas de preguntas aún interrumpidas; no dividirlo por resultados como coste exclusivo de respuestas terminadas.')
     guardar(RAIZ/'docs/evaluacion/coste.json',report)
     print(json.dumps({k:v for k,v in report.items() if k not in ('por_categoria_usage','limites')},ensure_ascii=False))
 

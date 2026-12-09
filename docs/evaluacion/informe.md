@@ -1,8 +1,8 @@
 # Informe de evaluación intensiva — bloque parcial
 
-Generado: 2026-12-09T16:15:05.350172+00:00
+Generado: 2026-12-09T16:34:57.041999+00:00
 
-**La fase no está completada.** Lote reanudado o interrumpido sin cierre nuevo; comprobar procesos antes de continuar.
+**La fase no está completada.** Lote detenido por cuota registrada.
 No se afirma una puntuación global, evaluación humana completa ni rendimiento final.
 
 ## Alcance y materiales
@@ -23,10 +23,10 @@ positivas conocidas no exhaustivas. Las respuestas finales no se usan para ajust
 
 ## Ejecución y cuotas
 
-- Resultados terminales guardados: **110 / 280**, todos de desarrollo; incluyen 1 errores técnicos, que no son respuestas económicas.
-- Pendientes: **170**; IDs completos en [métricas](metricas_baseline.json) y motivos en [matriz](matriz_cobertura.json).
-- Llamadas con usage registrado: 131; tokens totales reportados: 291,491.
-- Punto de interrupción: **Q0147**, 2026-12-09T16:14:49.528998+00:00; motivo: limite_uso.
+- Resultados terminales guardados: **128 / 280**, todos de desarrollo; incluyen 1 errores técnicos, que no son respuestas económicas.
+- Pendientes: **152**; IDs completos en [métricas](metricas_baseline.json) y motivos en [matriz](matriz_cobertura.json).
+- Llamadas con usage registrado: 165; tokens totales reportados: 370,586.
+- Punto de interrupción: **Q0107**, 2026-12-09T16:31:54.148804+00:00; motivo: cuota_diaria.
 - El primer bloque se detuvo por HTTP 429 TPD real. El bloque del 09/12 reanuda sin repetir los 79 resultados previos. La última razón de pausa está en el checkpoint.
 - Único GPT-OSS-120B, solo extractos que permite el registro, sin búsqueda web/económica durante consultas ni servicios de pago.
 
@@ -40,8 +40,10 @@ El registro distingue llamadas nuevas de etapas reutilizadas; consumo de errores
 
 | Categoría | n | Estados declarados por el motor | Mediana último intento (s) |
 |---|---:|---|---:|
-| historica | 20 | ambigua: 3, insuficiente: 9, parcial: 5, suficiente: 2, error_tecnico: 1 | 3.8227 |
-| cuantitativa | 26 | suficiente: 24, insuficiente: 2 | 1.0915 |
+| historica | 27 | ambigua: 3, insuficiente: 10, parcial: 10, suficiente: 3, error_tecnico: 1 | 3.6773 |
+| mixta | 1 | parcial: 1 | 6.0860 |
+| cuantitativa | 33 | suficiente: 28, insuficiente: 5 | 1.0825 |
+| tabla_grafico | 3 | suficiente: 2, insuficiente: 1 | 1.2175 |
 | calculo | 18 | suficiente: 18 | 0.9173 |
 | fuera_ambito | 9 | fuera_ambito: 9 | 0.8198 |
 | ambigua | 8 | ambigua: 8 | 0.7271 |
@@ -54,33 +56,34 @@ La partición final sigue reservada hasta cerrar desarrollo y las mejoras.
 
 ## Comprobaciones automáticas y revisión
 
-- 478/478 celdas retornadas contrastadas con originales, unidad y procedencia (repeticiones entre consultas incluidas).
-- 8/8 extractos de referencias usados coinciden literalmente con su fragmento local.
+- 493/493 celdas retornadas contrastadas con originales, unidad y procedencia (repeticiones entre consultas incluidas).
+- 15/15 extractos de referencias usados coinciden literalmente con su fragmento local.
 - Oráculos de cálculo: 19 coinciden; 2 no llegan al cálculo esperado (Q0271/Q0275, interpretación/contexto).
 - Sin citas colgantes ni errores deterministas detectados por el evaluador. Esto no acredita fidelidad semántica: Q0013 pasa esos controles.
 - Clasificación contra anotaciones previas: consultar matriz de confusión del JSON. Revisar taxonomía y etiquetas debatibles antes de computar accuracy.
 - Revisión humana independiente completada: **0**. El mismo GPT no se contabiliza como evaluador independiente.
 
-La recuperación local sin Groq compara **32 preguntas × 3 métodos = 96 búsquedas**:
+La recuperación local sin Groq compara **38 preguntas × 3 métodos = 114 búsquedas**:
 
 | Método | Recall@8 de documentos positivos conocidos | MRR@8 | Ancla específica en top8 |
 |---|---:|---:|---:|
-| hibrida | 0.4706 | 0.3030 | 0.1176 |
-| lexica | 0.1471 | 0.1029 | 0.0588 |
-| semantica | 0.4412 | 0.3001 | 0.1176 |
+| hibrida | 0.4737 | 0.2851 | 0.1316 |
+| lexica | 0.1316 | 0.0921 | 0.0526 |
+| semantica | 0.4474 | 0.2825 | 0.1316 |
 
 Son positivos conocidos no exhaustivos de desarrollo; métricas de documento, no respuesta completa.
-En 17 casos con búsqueda y gold del lote real, consultar el Recall/MRR de la primera búsqueda en el JSON.
+En 25 casos con búsqueda y gold del lote real, consultar el Recall/MRR de la primera búsqueda en el JSON.
 La comparación local anterior usa la pregunta original, sin interpretación Groq: son protocolos diferentes.
 
 ## Latencias observadas
 
 | Medición | n | Mediana (s) | P95 (s, rango más próximo) |
 |---|---:|---:|---:|
-| ultimo_intento | 107 | 1.0825 | 5.2544 |
-| pared_con_esperas | 110 | 2.6450 | 64.9880 |
-| llamada_remota | 131 | 1.0036 | 1.7758 |
+| ultimo_intento | 125 | 1.1004 | 5.2544 |
+| pared_con_esperas | 128 | 10.0935 | 67.1200 |
+| llamada_remota | 165 | 1.0173 | 2.1729 |
 
+Mediciones bajo carga de desarrollo con tareas locales concurrentes, no benchmark exclusivo.
 No incluye carga inicial de E5. El último intento puede reutilizar etapas cacheadas;
 tiempo de pared incluye esperas de cuota. Etapas y límites de estas mediciones están en el JSON.
 
@@ -88,17 +91,18 @@ tiempo de pared incluye esperas de cuota. Etapas y límites de estas mediciones 
 
 | Motivo | Preguntas |
 |---|---:|
-| referencia_documental_pendiente | 54 |
-| ejecutable_pendiente | 54 |
+| referencia_documental_pendiente | 50 |
+| ejecutable_pendiente | 40 |
 | revision_semantica_pendiente | 2 |
 | final_reservado | 60 |
 
 Los IDs completos están desglosados por estos motivos en la matriz; no se atribuyen todos a cuota.
-Hay 54 casos listos pendientes de ejecución; el resto se desglosa por motivo en la tabla.
+Hay 40 casos listos pendientes de ejecución; el resto se desglosa por motivo en la tabla.
 Se han preparado seis controles adicionales desde originales o demostraciones lógicas explícitas,
-y tres vacíos contrastados en CSV originales WDI. Estos vacíos son de la fuente concreta, no de todo el corpus.
+tres vacíos contrastados en CSV WDI y referencias de reconstrucción/desarrollismo.
+Esos vacíos son de la fuente concreta, no de todo el corpus; no son abstenciones automáticamente correctas.
 Los 60 finales están reservados; preparar referencias antes de ejecutarlos sin ajustar con sus respuestas.
-El siguiente ID del último checkpoint es Q0147; al reanudar, las referencias preparadas después de haber
+El siguiente ID del último checkpoint es Q0107; al reanudar, las referencias preparadas después de haber
 pasado por ellas también se incorporan. Todos los resultados terminales se omiten, no se repiten.
 
 ## Entregables y estado técnico
@@ -109,7 +113,7 @@ pasado por ellas también se incorporan. Todos los resultados terminales se omit
 - [Fuentes candidatas y licencias oficiales](fuentes_candidatas.md).
 - [Plan de optimización, ampliación e incrementalidad](plan_mejora.md).
 - [HTTP local real](http_local.json): aplicación y API correctas; /api/openapi.json es la ruta vigente.
-- Regresiones anteriores: 156 Python y 10 JavaScript correctas. Comprobaciones actualizadas en `comprobaciones.json` cuando exista.
+- Regresiones iniciales: 156 Python/10 JavaScript; continuación: 161 Python/10 JavaScript correctas. Registro: [comprobaciones](comprobaciones.json).
 - Resultados completos privados: `outputs/evaluacion_intensiva/baseline_v1/registro_unificado.json`
   con esperado/obtenido, evidencias, trazas, cifras, tiempos, tokens y necesidad de revisión.
 - `.env`, `.env.txt`, datos, índices, modelos y resultados/extractos siguen fuera de Git.
@@ -127,14 +131,15 @@ independiente. Los casos no acreditados siguen sin evaluar, no se transforman en
 
 | Clase | n | % de resultados guardados |
 |---|---:|---:|
-| correcta | 60 | 54.55 |
-| parcial | 5 | 4.55 |
-| incorrecta | 7 | 6.36 |
-| abstencion_justificada | 2 | 1.82 |
-| abstencion_injustificada | 5 | 4.55 |
-| fallo_tecnico | 1 | 0.91 |
-| no_evaluada | 30 | 27.27 |
+| correcta | 80 | 62.50 |
+| parcial | 7 | 5.47 |
+| incorrecta | 7 | 5.47 |
+| abstencion_justificada | 2 | 1.56 |
+| abstencion_injustificada | 9 | 7.03 |
+| fallo_tecnico | 1 | 0.78 |
+| no_evaluada | 22 | 17.19 |
 
-Calificados provisionalmente: 80; revisión humana completada: 0.
+Calificados provisionalmente: 106; revisión humana completada: 0.
 Detalle y métodos: [calidad provisional](calidad_provisional.json).
 Consumo por bloque, categoría y distinción de esperas: [coste](coste.json).
+Ablación posterior local en 16 casos: [expansión bilingüe](expansion_local.json); sin cambio de producción ni generalización acreditada.

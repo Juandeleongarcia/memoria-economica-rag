@@ -8,6 +8,9 @@ El motor y los permisos permanecen congelados. Hallazgos nuevos contrastados:
   Maddison contrastados. Plan con territorio/indicador/fecha adecuados; selector
   rechaza «Rusia» como territorio sin equivalencia revisada. Es alias territorial,
   no ausencia de observaciones ni error aritmético. No equiparar Rusia y URSS.
+  El mismo fallo aparece en **Q0147/Q0148, Egipto 2008**, con observaciones EGY
+  contrastadas. Revisar sistemáticamente nombres españoles de los 527 territorios,
+  distinguiendo nombres, códigos, agregados y entidades históricas.
 - **Q0029, cadenas globales de valor:** error técnico HTTP 400
   `json_validate_failed` en generación, después del reintento de formato permitido.
   Se conserva el resultado y no se repite bajo la misma configuración. Consumo de
@@ -38,6 +41,32 @@ El motor y los permisos permanecen congelados. Hallazgos nuevos contrastados:
   de precisión; no exigir cifras para una pregunta histórica. El prompt ya lo
   solicita, lo que demuestra que añadir instrucciones por sí solo no garantiza
   cumplimiento. No se ha aplicado el arreglo durante esta medición congelada.
+- **Q0104, mixta España 1959:** cifra Maddison correcta, sin el contexto histórico
+  solicitado. Estado parcial coherente con la salida incompleta; la referencia
+  documental previa existe. Mejorar recuperación de la cláusula histórica sin
+  deducir mecanismos causales del PIB ni puntuar como correcta una mixta por tener
+  una sola cifra válida.
+- **Q0157/Q0158, desempleo modelizado OIT/Japón:** los metadatos CSV originales
+  del indicador WDI `SL.UEM.TOTL.ZS` identifican ILOEST/ILOSTAT como organización
+  fuente. La pregunta nombra esa metodología, pero el plan restringe `fuentes=oit`
+  y no contempla el distribuidor Banco Mundial; la serie local pertinente queda
+  excluida. Separar productor, distribuidor, metodología, fecha de acceso y revisión.
+  Si el usuario exige un portal/edición concreta, mantener esa restricción; en este
+  caso no pidió descarga exclusiva desde el portal OIT. No resolver descargando
+  otra copia de la misma serie ni mezclando revisiones sin advertirlo.
+
+## Experimento bilingüe local, sin cambiar el motor
+
+`scripts/diagnosticar_expansion_local.py` compara en 16 preguntas de desarrollo
+la híbrida original con la misma recuperación tras añadir un glosario manual de
+conceptos en inglés. No usa en la consulta títulos, IDs o anclas del gold y no
+llama a Groq. Las hipótesis son posteriores al diagnóstico, no un test final ciego.
+Misma cohorte: Recall de documento positivo conocido 0,125→0,500; MRR
+0,015625→0,158482; ancla 0→0,0625. Seis casos mejoran en documento y ninguno
+empeora en esa medida. La mayoría de anclas aún falta, y no se ha probado mejora
+de las respuestas generadas. No comparar ese 0,500 del subconjunto con el Recall
+de todo el benchmark como si fueran la misma población. Resultado persistido en
+`expansion_local.json`; propuesta para una futura revisión, no activada en la app.
 
 La tabla de calidad de `calidad_provisional.json` combina contratos numéricos
 estrictos con revisiones asistidas expresas (`evaluacion/revisiones_asistidas.json`).

@@ -1,5 +1,58 @@
 # Evaluación intensiva — punto de control, fase en curso
 
+## Cierre del bloque del 09/12/2026 — parcial, detenido por cuota
+
+**128 resultados terminales de 280**: 49 nuevos, 79 anteriores íntegros por SHA.
+127 respuestas/decisiones de ámbito o evidencia y un error técnico (Q0029, HTTP400
+json_validate_failed). **152 sin resultado**: 40 con referencia preparada, 50
+documentales/mixtas aún sin referencia suficiente, dos premisas pendientes y los
+60 finales reservados. No confundir resultado técnico guardado con acierto.
+
+Groq devolvió HTTP429 **TPD** en Q0107 el 09/12/2026 a las 16:31:54 UTC
+(17:31:54 Madrid). `continuacion.json` registra esa solicitud y retry-after57s.
+Se detuvo el lote, no se reintentó para aprovechar la reposición gradual. No queda
+ejecutor de evaluación activo al cierre; la aplicación personal se conserva.
+
+Uso conocido hoy: 75 llamadas con usage, 169.453 tokens (incluye etapas de Q0107
+incompleta). Acumulado de los dos bloques: 165 llamadas/370.586 tokens; no es uso
+total de la cuenta ni consumo de errores sin usage. Casi todas las esperas del
+registro no tienen un 429 remoto asociado; revisar presupuesto local. La suma de
+esperas guardadas en los 49 resultados nuevos es 1.757,5s, sin incluir todas las
+interrupciones pendientes. No se promete latencia de demostración aislada.
+
+Calidad provisional: 80 correctas, siete parciales, siete incorrectas, dos
+abstenciones justificadas, nueve injustificadas, un fallo técnico y 22 sin evaluar.
+Son 64 contratos numéricos, 41 revisiones asistidas y un error técnico clasificado;
+revisión humana independiente completada: cero. No equivalen a accuracy de todo
+el banco ni a los estados `suficiente/parcial` que declara el motor.
+
+168 referencias de desarrollo preparadas. Recuperación local: 38 preguntas,
+114 búsquedas, sin Groq; experimento bilingüe aparte de 16 parejas, no activado.
+Regresiones completas: 161 Python y 10 JavaScript correctas. Sin descargas,
+reconstrucciones, cambios de permisos/motor/UI ni ejecuciones finales.
+
+### Continuación segura
+
+1. Comprobar procesos y cuota suficiente; no iniciar un segundo lote simultáneo.
+2. Leer `baseline_v1/continuacion.json` y los cuatro JSON de métricas/calidad/coste/
+   matriz en `docs/evaluacion/`. Las listas de IDs pendientes completas están allí.
+3. Ejecutar el mismo comando `scripts/evaluar_rag.py --ejecutar` cuando proceda.
+   Omite todos los terminales, incluido Q0029. También recoge referencias preparadas
+   después de pasar por sus IDs: el orden puede comenzar por estas antes de Q0107.
+   No equivale a repetir preguntas ya terminadas. No ejecutar la partición final.
+4. Q0107 conserva UUID/conversación e intentos. Tras cerrar el proceso, la caché
+   de etapas en memoria se pierde: puede necesitar repetir etapas incompletas,
+   con nuevo consumo; no se repiten resultados terminales. Conservar su trazabilidad.
+5. Completar las 52 referencias aún insuficientes desde fuentes originales locales,
+   sin convertir coincidencias de título en permisos o gold. Las tres ausencias
+   WDI son acotadas a una fuente, no ausencia global.
+6. Usar otra revisión para corregir y comparar el motor; no mezclar con baseline.
+   Antes de una reanudación tras más de siete días, revisar retención de la DB de
+   conversaciones: no recrear silenciosamente contexto perdido.
+
+Informe de bloque: `docs/evaluacion/informe.md`. Datos y respuestas completas están
+solo en `outputs/evaluacion_intensiva/`, fuera de Git. La fase sigue pendiente.
+
 ## Reanudación del 09/12/2026
 
 Checkpoint intermedio: 110 resultados (31 nuevos), originales 79 sin cambios y
