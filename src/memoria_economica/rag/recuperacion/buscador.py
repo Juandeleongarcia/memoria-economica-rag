@@ -225,7 +225,7 @@ class Recuperador:
         if not isinstance(consulta,str) or not consulta.strip() or len(consulta)>6000 or '\x00' in consulta:raise ValueError('Consulta vacía o inválida')
         top_k=top_k if top_k is not None else self.config['top_k'];n=candidatos if candidatos is not None else self.config['candidatos_por_buscador']
         if type(diversidad) is not bool or type(top_k) is not int or type(n) is not int or not 1<=top_k<=(50 if diversidad else 400) or not top_k<=n<=400:raise ValueError('top_k/candidatos fuera de rango')
-        t0=time.perf_counter();permitidos,desconocidos=self._elegibles(filtros or Filtros());tiempos={};sem=[];lex=[];expansion={}
+        t0=time.perf_counter();permitidos,desconocidos=self._elegibles(filtros or Filtros());tiempos={'filtros_metadatos_ms':(time.perf_counter()-t0)*1000};sem=[];lex=[];expansion={}
         if metodo!='lexica':
             t=time.perf_counter();self._vectorial();tiempos['preparacion_vectorial_ms']=(time.perf_counter()-t)*1000
             t=time.perf_counter();v=self.modelo.consulta(consulta);tiempos['embedding_consulta_ms']=(time.perf_counter()-t)*1000

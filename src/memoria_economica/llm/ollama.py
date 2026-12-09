@@ -29,7 +29,9 @@ class ClienteOllama:
     def __init__(self):
         self.http=httpx.Client(base_url='http://127.0.0.1:11434',trust_env=False,timeout=120)
         self.ultima_metrica={}
-        self.presupuesto_contexto=1400
+        from ..rag.ingesta.adquisicion import RAIZ
+        self.config_contexto=json.loads((RAIZ/'config/contexto_local.json').read_text(encoding='utf-8'))
+        self.presupuesto_contexto=self.config_contexto['presupuesto_caracteres']
 
     def comprobar(self,precargar=False):
         try:
@@ -43,7 +45,9 @@ class ClienteOllama:
     def generar_local(self,pregunta,evidencias,esquema):
         inicio=perf_counter()
         from ..rag.motor.pasajes import seleccionar
-        passages,selection=seleccionar(pregunta,evidencias,self.presupuesto_contexto)
+        budget=self.presupuesto_contexto
+        if re.search(r'(?i)compara|diferencias|causas y consecuencias|por un lado',pregunta):budget=max(budget,self.config_contexto['presupuesto_multiaspecto_caracteres'])
+        passages,selection=seleccionar(pregunta,evidencias,budget)
         context_seconds=perf_counter()-inicio
         if not passages:raise ErrorOllama('No hay pasajes completos adecuados para justificar una respuesta breve.')
         groups={}

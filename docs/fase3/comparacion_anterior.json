@@ -1,0 +1,21 @@
+{
+  "casos": 13,
+  "recall_anterior": 0.6923076923076923,
+  "mrr_anterior": 0.3411172161172161,
+  "anclas_anteriores": 3,
+  "mejorado64": {
+    "n": 13,
+    "recall": 0.6923076923076923,
+    "mrr": 0.3411172161172161,
+    "anclas": 3,
+    "latencia_ms": {
+      "n": 13,
+      "mediana": 2641.873,
+      "p95_rango_mas_proximo": 24777.936,
+      "minimo": 1157.155,
+      "maximo": 24777.936
+    },
+    "pares_nuevos": 0
+  },
+  "limite": "Mismos13 casos y corpus. Cambian cachés/instrumentación, no el algoritmo de64 candidatos. Las latencias se midieron en sesiones distintas; no atribuir causalidad sin control de carga."
+}

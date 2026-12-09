@@ -18,8 +18,9 @@ def proyectar(fragmento,documento,tipo_documento=None):
         'institucion':ref.get('institucion'),'pagina':{'inicio':fragmento['pagina_inicio'],'fin':fragmento['pagina_fin']},
         'idioma':fragmento['idioma'],'tipo_documento':tipo_documento,'documento':documento,'url':ref.get('url'),
         'procedencia':{'archivo_sha256':ref['archivo_sha256'],'texto_sha256':fragmento['sha256_texto'],
+            'referencia_tipo':ref.get('referencia_tipo'),'lineas':{'inicio':ref.get('linea_inicio'),'fin':ref.get('linea_fin')},
             'offset_inicio':fragmento['offset_inicio'],'offset_fin':fragmento['offset_fin'],'paginas_offsets':ref.get('paginas_offsets',[]),
-            'metodo_extraccion':fragmento.get('metodo_extraccion'),'normalizacion':'solo búsqueda; texto canónico y offsets intactos'},
+            'metodo_extraccion':fragmento.get('metodo_extraccion'),'normalizacion':'solo búsqueda; offsets del texto canónico limpiado, no bytes del PDF; páginas desconocidas/HTML permanecen null'},
         'advertencia':'Metadatos editoriales no demuestran el país o periodo de cada afirmación. No usar tablas PDF para cálculos.'}
 
 

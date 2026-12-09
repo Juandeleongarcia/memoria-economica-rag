@@ -1,0 +1,11 @@
+{
+  "indice_id": 516766061571906298,
+  "coincide_indice_fase2": true,
+  "vectores": 78508,
+  "sha256_indice": "c5d780fb63fb4c3bf963cc264c0bd82e418578d3c916e6c88584397a089dd95e",
+  "sha256_coincide_manifiesto": true,
+  "fragmentos_sqlite": 78508,
+  "documentos": 258,
+  "corpus_reconstruido": false,
+  "modelos_nuevos": 0
+}
