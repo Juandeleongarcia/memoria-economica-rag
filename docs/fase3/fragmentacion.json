@@ -1,0 +1,190 @@
+{
+  "muestra": [
+    "Q0001",
+    "Q0016",
+    "Q0035",
+    "Q0049",
+    "Q0067",
+    "Q0061"
+  ],
+  "estrategias": {
+    "actual": {
+      "fragmentos": 41,
+      "segundos_inferencia_y_cache": 0.018,
+      "recuento_tokens": {
+        "min": 283,
+        "max": 396,
+        "media": 359.4878048780488
+      },
+      "casos": [
+        {
+          "id": "Q0001",
+          "documento_hit": false,
+          "mrr": 0,
+          "ancla_hit": false,
+          "tokens_top3": 1145
+        },
+        {
+          "id": "Q0016",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 1137
+        },
+        {
+          "id": "Q0035",
+          "documento_hit": false,
+          "mrr": 0,
+          "ancla_hit": false,
+          "tokens_top3": 1076
+        },
+        {
+          "id": "Q0049",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 1067
+        },
+        {
+          "id": "Q0067",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 1006
+        },
+        {
+          "id": "Q0061",
+          "documento_hit": true,
+          "mrr": 0.5,
+          "ancla_hit": true,
+          "tokens_top3": 1050
+        }
+      ],
+      "recall_documento": 0.6666666666666666,
+      "mrr": 0.5833333333333334,
+      "anclas": 4,
+      "tokens_top3_media": 1080.1666666666667
+    },
+    "parrafos160": {
+      "fragmentos": 82,
+      "segundos_inferencia_y_cache": 2.925,
+      "recuento_tokens": {
+        "min": 53,
+        "max": 179,
+        "media": 165.41463414634146
+      },
+      "casos": [
+        {
+          "id": "Q0001",
+          "documento_hit": false,
+          "mrr": 0,
+          "ancla_hit": false,
+          "tokens_top3": 534
+        },
+        {
+          "id": "Q0016",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 535
+        },
+        {
+          "id": "Q0035",
+          "documento_hit": false,
+          "mrr": 0,
+          "ancla_hit": false,
+          "tokens_top3": 533
+        },
+        {
+          "id": "Q0049",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 534
+        },
+        {
+          "id": "Q0067",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 532
+        },
+        {
+          "id": "Q0061",
+          "documento_hit": true,
+          "mrr": 0.3333333333333333,
+          "ancla_hit": false,
+          "tokens_top3": 534
+        }
+      ],
+      "recall_documento": 0.6666666666666666,
+      "mrr": 0.5555555555555556,
+      "anclas": 3,
+      "tokens_top3_media": 533.6666666666666
+    },
+    "parrafos_sin_titulo": {
+      "fragmentos": 82,
+      "segundos_inferencia_y_cache": 2.595,
+      "recuento_tokens": {
+        "min": 53,
+        "max": 179,
+        "media": 165.41463414634146
+      },
+      "casos": [
+        {
+          "id": "Q0001",
+          "documento_hit": false,
+          "mrr": 0,
+          "ancla_hit": false,
+          "tokens_top3": 536
+        },
+        {
+          "id": "Q0016",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 535
+        },
+        {
+          "id": "Q0035",
+          "documento_hit": false,
+          "mrr": 0,
+          "ancla_hit": false,
+          "tokens_top3": 533
+        },
+        {
+          "id": "Q0049",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 534
+        },
+        {
+          "id": "Q0067",
+          "documento_hit": true,
+          "mrr": 1.0,
+          "ancla_hit": true,
+          "tokens_top3": 533
+        },
+        {
+          "id": "Q0061",
+          "documento_hit": true,
+          "mrr": 0.5,
+          "ancla_hit": true,
+          "tokens_top3": 534
+        }
+      ],
+      "recall_documento": 0.6666666666666666,
+      "mrr": 0.5833333333333334,
+      "anclas": 4,
+      "tokens_top3_media": 534.1666666666666
+    }
+  },
+  "modelo": "multilingual-e5-small",
+  "otros_modelos_descargados": 0,
+  "memoria": {
+    "rss_bytes": 1508454400,
+    "pico_rss_bytes": 1508483072
+  },
+  "limite": "Muestra enriquecida con páginas de positivos y distractores de las demás obras; no extrapolar al corpus completo. Ancla lexical de un aspecto no garantiza fidelidad o completitud. Índice efímero, ningún vector principal sustituido."
+}

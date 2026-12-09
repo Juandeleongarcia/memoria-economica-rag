@@ -68,8 +68,8 @@ class RecuperacionAvanzada:
                 from .reranking import Reranker
                 self.reranker=Reranker()
             limit=self.config.get('max_rerank',64)
-            neighbours=[r for r in rows if r.get('vecino_contextual')][:16]
-            metadata=[r for r in rows if r.get('candidato_metadatos')][:16]
+            neighbours=[r for r in rows if r.get('vecino_contextual')][:min(16,limit//4)]
+            metadata=[r for r in rows if r.get('candidato_metadatos')][:min(16,limit//4)]
             initial=[r for r in rows if not r.get('vecino_contextual')][:max(0,limit-len(neighbours)-len(metadata))]
             candidates=list({r['fragmento_id']:r for r in initial+metadata+neighbours}.values())
             for row in rows:
@@ -83,5 +83,7 @@ class RecuperacionAvanzada:
             doc=self.r.db.execute('SELECT contenido_json FROM metadatos_documentos WHERE documento_id=? AND archivo_sha256=?',(row['documento_id'],row['referencia']['archivo_sha256'])).fetchone() if has_metadata else None
             row['metadata_versionado']={'version':1,'fragmento_id':str(row['fragmento_id']),'documento_id':str(row['documento_id']),'pagina':{'inicio':row['pagina_inicio'],'fin':row['pagina_fin']},'seccion':row.get('seccion'),'idioma':row['idioma'],'documento':json.loads(doc[0]) if doc else None}
         return {'ruta':'documental','consulta':query,'metodo':'hibrida_avanzada','resultados':selected,
-            'tiempos_ms':{'total_ms':round((time.perf_counter()-start)*1000,3)},
+            'tiempos_ms':{'total_ms':round((time.perf_counter()-start)*1000,3),
+                **{k:round(sum(s.get(k,0) for s in searches),3) for k in ('embedding_consulta_ms','faiss_ms','fts5_ms','fusion_referencias_diversidad_ms')},
+                'reranking_ms':round(rerank.get('segundos',0)*1000,3)},
             'diagnostico':{'consultas':queries,'conceptos':concepts,'candidatos_unicos':len(pool),'reranking':rerank,'suficiencia_factual':'no certificada; requiere validación'},'indice_id':self.r.meta['indice_id']}

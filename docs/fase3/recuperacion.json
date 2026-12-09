@@ -1,0 +1,93 @@
+{
+  "manifest": {
+    "ids": [
+      "Q0001",
+      "Q0007",
+      "Q0013",
+      "Q0017",
+      "Q0030",
+      "Q0038",
+      "Q0047",
+      "Q0058",
+      "Q0066",
+      "Q0073",
+      "Q0019",
+      "Q0062",
+      "Q0107"
+    ],
+    "qrels_sha256": "d0e90453ef34115d314899ba178fa7eb6b1b3f3fb4b0052e1fff07bc99d914ed",
+    "indice_sha256": "73daa4b5098eaa3290d9b15bac91db0f25e55654d6d0236b6390d726da3254ac",
+    "config": {
+      "version": 1,
+      "activo": true,
+      "candidatos": 160,
+      "max_rerank": 64,
+      "reranker": true,
+      "metadatos": false,
+      "vecinos": true,
+      "top_k_contexto": 3,
+      "max_caracteres_extracto": 900
+    },
+    "protocolo": "Mismos casos y corpus; positivos conocidos asistidos, no exhaustivos. Sin partición final."
+  },
+  "variantes": {
+    "0": {
+      "n": 13,
+      "recall": 0.5384615384615384,
+      "mrr": 0.358974358974359,
+      "anclas": 1,
+      "latencia_ms": {
+        "n": 13,
+        "mediana": 1519.405,
+        "p95_rango_mas_proximo": 2604.783,
+        "minimo": 829.632,
+        "maximo": 2604.783
+      },
+      "pares_nuevos": 0
+    },
+    "16": {
+      "n": 13,
+      "recall": 0.6153846153846154,
+      "mrr": 0.28919413919413917,
+      "anclas": 1,
+      "latencia_ms": {
+        "n": 13,
+        "mediana": 1594.887,
+        "p95_rango_mas_proximo": 2575.393,
+        "minimo": 850.055,
+        "maximo": 2575.393
+      },
+      "pares_nuevos": 0
+    },
+    "32": {
+      "n": 13,
+      "recall": 0.6923076923076923,
+      "mrr": 0.33269230769230773,
+      "anclas": 2,
+      "latencia_ms": {
+        "n": 13,
+        "mediana": 1585.913,
+        "p95_rango_mas_proximo": 3009.4,
+        "minimo": 849.668,
+        "maximo": 3009.4
+      },
+      "pares_nuevos": 0
+    },
+    "64": {
+      "n": 13,
+      "recall": 0.6923076923076923,
+      "mrr": 0.3411172161172161,
+      "anclas": 3,
+      "latencia_ms": {
+        "n": 13,
+        "mediana": 2641.873,
+        "p95_rango_mas_proximo": 24777.936,
+        "minimo": 1157.155,
+        "maximo": 24777.936
+      },
+      "pares_nuevos": 0
+    }
+  },
+  "llamadas_llm": 0,
+  "limite": "Latencias con caché previa; no representan inferencias de reranking desconocidas. N pequeño, sin inferir generalización."
+}

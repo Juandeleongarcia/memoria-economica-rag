@@ -29,6 +29,7 @@ class ClienteOllama:
     def __init__(self):
         self.http=httpx.Client(base_url='http://127.0.0.1:11434',trust_env=False,timeout=120)
         self.ultima_metrica={}
+        self.presupuesto_contexto=1400
 
     def comprobar(self,precargar=False):
         try:
@@ -41,11 +42,9 @@ class ClienteOllama:
 
     def generar_local(self,pregunta,evidencias,esquema):
         inicio=perf_counter()
-        passages={}
-        for e in evidencias:
-            for sentence in re.split(r'(?<=[.!?])\s+',e['texto']):
-                if 30<=len(sentence)<=400:
-                    passages['P'+str(len(passages)+1)]={'texto':sentence,'evidencia_id':e['id'],'titulo':e['titulo']}
+        from ..rag.motor.pasajes import seleccionar
+        passages,selection=seleccionar(pregunta,evidencias,self.presupuesto_contexto)
+        context_seconds=perf_counter()-inicio
         if not passages:raise ErrorOllama('No hay pasajes completos adecuados para justificar una respuesta breve.')
         groups={}
         for pid,p in passages.items():groups.setdefault(p['titulo'],{})[pid]=p['texto']
@@ -56,6 +55,8 @@ class ClienteOllama:
                 'format':SintesisLocal.model_json_schema(),'options':{'num_ctx':4096,'num_predict':256,'temperature':0,'num_thread':8}})
             r.raise_for_status();body=r.json()
             self.ultima_metrica={'modelo':MODELO,'llamadas':1,'segundos':round(perf_counter()-inicio,4),'tokens_entrada':body.get('prompt_eval_count',0),'tokens_salida':body.get('eval_count',0),'carga_segundos':body.get('load_duration',0)/1e9,'think':False}
+            self.ultima_metrica.update(contexto_segundos=round(context_seconds,4),seleccion_contexto=selection,
+                prompt_segundos=body.get('prompt_eval_duration',0)/1e9,decodificacion_segundos=body.get('eval_duration',0)/1e9)
             if body.get('done_reason')=='length':raise ErrorOllama('Salida truncada; no se publica una respuesta incompleta.')
             result=SintesisLocal.model_validate_json(body['message']['content'])
             claims=[]

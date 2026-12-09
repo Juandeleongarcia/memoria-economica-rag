@@ -82,6 +82,7 @@ class MotorLocal(MotorRAG):
                 if plan.intencion in ('historica','mixta') and not plan.aclaracion:
                     if plan.intencion=='mixta':r.estado='parcial'
                     t=perf_counter();evidencias,diag=self.contexto.recuperar(plan);metrics['recuperacion_segundos']=round(perf_counter()-t,4)
+                    metrics['recuperacion_detalle']=diag
                     r.evidencias_locales=self.contexto.locales
                     if evidencias:
                         # Se conserva por prudencia el subconjunto autorizado existente.
@@ -89,10 +90,12 @@ class MotorLocal(MotorRAG):
                         payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
                         metrics['numero_llamadas']=1
                         draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
+                        validation_start=perf_counter()
                         valid,rejected=validar(draft,evidencias);metrics['rechazos_deterministas']=rejected
                         for i,a in valid:
                             if causalidad_categorica_sin_cita(a):rejected.append({'indice':i,'motivo':'causalidad_categorica_no_literal'})
                         valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a)]
+                        metrics['validacion_segundos']=round(perf_counter()-validation_start,6)
                         if valid:
                             text='\n\n'.join(a.texto+' ['+a.evidencia_id+']' for _,a in valid)
                             r.respuesta=r.respuesta+'\n\n'+text if plan.intencion=='mixta' and r.respuesta!=ABSTENCION else text
@@ -105,6 +108,8 @@ class MotorLocal(MotorRAG):
         except SeleccionAmbigua as e:r.estado='ambigua';r.respuesta=str(e)
         except (EvidenciaInsuficiente,SeriesIncompatibles) as e:r.limitaciones.append(str(e))
         except ErrorOllama as e:r.estado='error_tecnico';r.respuesta=str(e)
+        from ..recuperacion.modelo import memoria_proceso
+        metrics['memoria']=memoria_proceso()
         metrics['total_segundos']=round(perf_counter()-start,4);r.metricas=metrics
         self.conversaciones.guardar(cid,sid,r.pregunta,plan if r.estado in ('suficiente','parcial') else None,r)
         return r

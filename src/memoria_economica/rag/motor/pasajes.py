@@ -1,0 +1,28 @@
+"""Presupuesto de oraciones completas, diversidad y cita canónica; cero generación."""
+import json,re
+from ..ingesta.adquisicion import RAIZ
+from ..recuperacion.lexico import normalizar,VACIAS
+from ..recuperacion.avanzada import expandir
+
+
+def seleccionar(pregunta,evidencias,presupuesto=1400):
+    ontology=json.loads((RAIZ/'config/ontologia_economica.json').read_text(encoding='utf-8'))
+    queries,_=expandir(pregunta,ontology)
+    terms={w for w in normalizar(' '.join(queries)).split() if w not in VACIAS and len(w)>2}
+    candidates=[];seen=set()
+    for rank,e in enumerate(evidencias):
+        for offset,m in enumerate(re.finditer(r'.+?[.!?](?=\s|$)',e['texto'],re.S)):
+            sentence=m.group().strip();canonical=normalizar(sentence)
+            if not 30<=len(sentence)<=400 or canonical in seen:continue
+            seen.add(canonical);overlap=len(terms&set(canonical.split()))
+            candidates.append({'texto':sentence,'evidencia_id':e['id'],'titulo':e['titulo'],
+                'score':overlap,'rango_documental':rank,'orden':offset})
+    candidates.sort(key=lambda p:(-p['score'],p['rango_documental'],p['orden']))
+    selected=[];used=0;documents=set()
+    # Una oración de cada evidencia, si cabe; después completar por pertinencia.
+    for diverse in (True,False):
+        for p in candidates:
+            if p in selected or (diverse and p['evidencia_id'] in documents):continue
+            if used+len(p['texto'])>presupuesto:continue
+            selected.append(p);used+=len(p['texto']);documents.add(p['evidencia_id'])
+    return {'P'+str(i):p for i,p in enumerate(selected,1)}, {'candidatos':len(candidates),'seleccionados':len(selected),'caracteres':used,'presupuesto_caracteres':presupuesto,'limite':'Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia.'}

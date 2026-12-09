@@ -146,6 +146,7 @@ class Recuperador:
         self.documentos={};self._cargar_documentos()
 
     def _cargar_documentos(self):
+        self._mapa_fragmentos=None
         self.documentos={}
         revisadas=json.loads((RAIZ/'config/referencias_revisadas.json').read_text(encoding='utf-8'))['documentos']
         for fila in self.db.execute('''SELECT d.*,s.institucion,s.url_original,a.sha256 AS archivo_sha256,
@@ -234,7 +235,9 @@ class Recuperador:
             # La búsqueda exacta con filtro examina todos los vectores, evitando perder vecinos elegibles.
             if not cantidad:pares=[]
             elif filtros:
-                mapa={r[0]:r[1] for r in self.db.execute('SELECT fragmento_id,documento_id FROM fragmentos_vigentes')}
+                if getattr(self,'_mapa_fragmentos',None) is None:
+                    self._mapa_fragmentos={r[0]:r[1] for r in self.db.execute('SELECT fragmento_id,documento_id FROM fragmentos_vigentes')}
+                mapa=self._mapa_fragmentos
                 pares=[(int(i),float(s)) for i,s in zip(ids[0],scores[0]) if i>=0 and mapa.get(int(i)) in permitidos][:n]
             else:pares=[(int(i),float(s)) for i,s in zip(ids[0],scores[0]) if i>=0][:n]
             sem=[{'fragmento_id':cid,'puntuacion':s} for cid,s in pares]

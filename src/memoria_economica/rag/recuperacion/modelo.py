@@ -95,4 +95,11 @@ class ModeloE5:
 
     def consulta(self,texto):
         if not isinstance(texto,str) or not texto.strip():raise ValueError('Consulta vacía')
-        return self.representar(['query: '+texto.strip()],tipo='consulta')
+        from collections import OrderedDict
+        if not hasattr(self,'_cache_consultas'):self._cache_consultas=OrderedDict()
+        key=texto.strip()
+        if key not in self._cache_consultas:
+            self._cache_consultas[key]=self.representar(['query: '+key],tipo='consulta')
+        self._cache_consultas.move_to_end(key)
+        while len(self._cache_consultas)>64:self._cache_consultas.popitem(last=False)
+        return self._cache_consultas[key].copy()

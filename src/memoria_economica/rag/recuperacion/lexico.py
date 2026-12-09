@@ -3,11 +3,13 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from ..ingesta.adquisicion import RAIZ
 
 VACIAS=set('a al algo ante como con cual cuales cuando de del desde donde durante e el ella ellos en entre era es esta este estos fue ha hacia hasta hay how in is la las le lo los me mi o of on para por que qué se si sin sobre son su sus te the to tras un una unos unas what when where which who why y and or not explica explicar describe describir compara comparar factores contribuyeron adoptaron cuales cómo causas consecuencias economía económica económico economic historia history'.split())
 
 
+@lru_cache(maxsize=512)
 def normalizar(texto):
     s=''.join(c for c in unicodedata.normalize('NFKD',texto.casefold()) if not unicodedata.combining(c))
     return ' '.join(re.findall(r'[^\W_]+',s,flags=re.UNICODE))

@@ -1,0 +1,346 @@
+{
+  "manifest": {
+    "ids": [
+      "Q0001",
+      "Q0016"
+    ],
+    "presupuestos": [
+      1200,
+      2000
+    ],
+    "modelo": "qwen3.5:4b",
+    "codigo": {
+      "src/memoria_economica/llm/ollama.py": "f4ebf6e87b84b106c8e5b91155932585e64c2409598e42e0860520c535a85884",
+      "src/memoria_economica/rag/motor/pasajes.py": "a181f9c271cc37d4fc06d8e11ca9064fdf669a4448a0665bd16ce82737675440"
+    }
+  },
+  "resultados": [
+    {
+      "ensayo": "Q0001_1200",
+      "estado_motor": "parcial",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 552,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Cómo alteró la Primera Guerra Mundial la financiación de los Estados?",
+          "territorios": [],
+          "indicadores": [],
+          "desde": null,
+          "hasta": null,
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "recuperacion_segundos": 12.2056,
+        "recuperacion_detalle": {
+          "busquedas": 2,
+          "tiempos": [
+            {
+              "preparacion_vectorial_ms": 1.773,
+              "embedding_consulta_ms": 19.875,
+              "faiss_ms": 97.785,
+              "fts5_ms": 25.076,
+              "fusion_referencias_diversidad_ms": 97.804,
+              "total_ms": 11315.175
+            },
+            {
+              "total_ms": 856.541,
+              "embedding_consulta_ms": 34.4,
+              "faiss_ms": 81.719,
+              "fts5_ms": 32.435,
+              "fusion_referencias_diversidad_ms": 416.155,
+              "reranking_ms": 14.2
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 19.1687,
+          "tokens_entrada": 456,
+          "tokens_salida": 96,
+          "carga_segundos": 0.0093123,
+          "think": false,
+          "contexto_segundos": 0.004,
+          "seleccion_contexto": {
+            "candidatos": 12,
+            "seleccionados": 7,
+            "caracteres": 1084,
+            "presupuesto_caracteres": 1200,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 6.219922,
+          "decodificacion_segundos": 12.881101
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 0,
+            "motivo": "causalidad_categorica_no_literal"
+          }
+        ],
+        "validacion_segundos": 0.001423,
+        "memoria": {
+          "rss_bytes": 2640179200,
+          "pico_rss_bytes": 2646581248
+        },
+        "total_segundos": 31.4294
+      },
+      "referencias": 1
+    },
+    {
+      "ensayo": "Q0001_2000",
+      "estado_motor": "parcial",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 756,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Cómo alteró la Primera Guerra Mundial la financiación de los Estados?",
+          "territorios": [],
+          "indicadores": [],
+          "desde": null,
+          "hasta": null,
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "recuperacion_segundos": 0.8259,
+        "recuperacion_detalle": {
+          "busquedas": 2,
+          "tiempos": [
+            {
+              "preparacion_vectorial_ms": 1.093,
+              "embedding_consulta_ms": 0.024,
+              "faiss_ms": 30.342,
+              "fts5_ms": 0.835,
+              "fusion_referencias_diversidad_ms": 48.397,
+              "total_ms": 162.253
+            },
+            {
+              "total_ms": 626.045,
+              "embedding_consulta_ms": 0.062,
+              "faiss_ms": 85.41,
+              "fts5_ms": 4.014,
+              "fusion_referencias_diversidad_ms": 307.38,
+              "reranking_ms": 5.0
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 21.841,
+          "tokens_entrada": 661,
+          "tokens_salida": 95,
+          "carga_segundos": 0.0053115,
+          "think": false,
+          "contexto_segundos": 0.0014,
+          "seleccion_contexto": {
+            "candidatos": 12,
+            "seleccionados": 11,
+            "caracteres": 1977,
+            "presupuesto_caracteres": 2000,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 9.325951,
+          "decodificacion_segundos": 12.48978
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 0,
+            "motivo": "causalidad_categorica_no_literal"
+          }
+        ],
+        "validacion_segundos": 0.001013,
+        "memoria": {
+          "rss_bytes": 2642935808,
+          "pico_rss_bytes": 2650316800
+        },
+        "total_segundos": 22.7226
+      },
+      "referencias": 1
+    },
+    {
+      "ensayo": "Q0016_1200",
+      "estado_motor": "parcial",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 586,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué significaba que las paridades de Bretton Woods fueran fijas pero ajustables?",
+          "territorios": [],
+          "indicadores": [],
+          "desde": null,
+          "hasta": null,
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "recuperacion_segundos": 3.2543,
+        "recuperacion_detalle": {
+          "busquedas": 2,
+          "tiempos": [
+            {
+              "preparacion_vectorial_ms": 1.05,
+              "embedding_consulta_ms": 19.069,
+              "faiss_ms": 32.117,
+              "fts5_ms": 98.466,
+              "fusion_referencias_diversidad_ms": 121.239,
+              "total_ms": 372.458
+            },
+            {
+              "total_ms": 2822.447,
+              "embedding_consulta_ms": 36.429,
+              "faiss_ms": 84.507,
+              "fts5_ms": 29.764,
+              "fusion_referencias_diversidad_ms": 635.103,
+              "reranking_ms": 1687.9
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 19.7687,
+          "tokens_entrada": 486,
+          "tokens_salida": 100,
+          "carga_segundos": 0.0094537,
+          "think": false,
+          "contexto_segundos": 0.0018,
+          "seleccion_contexto": {
+            "candidatos": 13,
+            "seleccionados": 7,
+            "caracteres": 1197,
+            "presupuesto_caracteres": 1200,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 7.074244,
+          "decodificacion_segundos": 12.646768
+        },
+        "rechazos_deterministas": [],
+        "validacion_segundos": 0.001306,
+        "memoria": {
+          "rss_bytes": 2743910400,
+          "pico_rss_bytes": 2744696832
+        },
+        "total_segundos": 23.07
+      },
+      "referencias": 2
+    },
+    {
+      "ensayo": "Q0016_2000",
+      "estado_motor": "parcial",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 739,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué significaba que las paridades de Bretton Woods fueran fijas pero ajustables?",
+          "territorios": [],
+          "indicadores": [],
+          "desde": null,
+          "hasta": null,
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "recuperacion_segundos": 1.0403,
+        "recuperacion_detalle": {
+          "busquedas": 2,
+          "tiempos": [
+            {
+              "preparacion_vectorial_ms": 1.022,
+              "embedding_consulta_ms": 0.022,
+              "faiss_ms": 29.765,
+              "fts5_ms": 4.055,
+              "fusion_referencias_diversidad_ms": 66.889,
+              "total_ms": 189.4
+            },
+            {
+              "total_ms": 807.733,
+              "embedding_consulta_ms": 0.068,
+              "faiss_ms": 80.49,
+              "fts5_ms": 15.106,
+              "fusion_referencias_diversidad_ms": 475.981,
+              "reranking_ms": 5.2
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 20.3657,
+          "tokens_entrada": 641,
+          "tokens_salida": 98,
+          "carga_segundos": 0.0058075,
+          "think": false,
+          "contexto_segundos": 0.0015,
+          "seleccion_contexto": {
+            "candidatos": 13,
+            "seleccionados": 10,
+            "caracteres": 1927,
+            "presupuesto_caracteres": 2000,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 8.257172,
+          "decodificacion_segundos": 12.089822
+        },
+        "rechazos_deterministas": [],
+        "validacion_segundos": 0.000821,
+        "memoria": {
+          "rss_bytes": 2746138624,
+          "pico_rss_bytes": 2754314240
+        },
+        "total_segundos": 21.4683
+      },
+      "referencias": 2
+    }
+  ],
+  "limite": "Cuatro ejecuciones pareadas, dos preguntas de desarrollo; estados del motor no son calificaciones. Caché de ranking calentada tras la primera. No mide generalización ni garantiza20 s."
+}
