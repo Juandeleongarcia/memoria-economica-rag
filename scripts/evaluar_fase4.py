@@ -32,6 +32,7 @@ def manifiesto():
     return {'modelo':'qwen3.5:4b','indice':sha(RAIZ/'indexes/e5/activo.json'),
         'codigo':{p.relative_to(RAIZ).as_posix():sha(p) for p in (RAIZ/'src/memoria_economica').rglob('*.py')},
         'permisos':sha(RAIZ/'config/permisos_contexto.json'),'config':sha(RAIZ/'config/recuperacion_avanzada.json'),
+        'configuraciones':{name:sha(RAIZ/'config'/name) for name in ['recuperacion.json','recuperacion_avanzada.json','ontologia_economica.json','alias_recuperacion.json','conceptos_motor.json','entidades_revisadas.json','contexto_local.json','reranker.json']},
         'final_reservado':'No se carga ni ejecuta; solo desarrollo y aceptación pública.'}
 
 def recuperacion(revision):

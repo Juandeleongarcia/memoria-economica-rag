@@ -31,7 +31,10 @@ def descripcion_agregado(territorio,desde,hasta):
         'Se usa la serie agregada publicada; el programa no promedia tasas ni suma unidades incompatibles. Composición contrastada 10/12/2026: '+FUENTE_EA)
 
 def resolver(pregunta,filas):
-    texto=normalizar_nombre(pregunta);disponibles={r['territorio_id'] for r in filas}
+    texto=normalizar_nombre(pregunta)
+    for institucion in ('banco mundial','world bank','banco de espana','banco de inglaterra','bank of england','banco central europeo','fondo monetario internacional'):
+        texto=re.sub(r'(?<!\w)'+institucion+r'(?!\w)',lambda m:' '*len(m.group()),texto)
+    disponibles={r['territorio_id'] for r in filas}
     mapa={normalizar_nombre(r['nombre']):r['territorio_id'] for r in filas}
     mapa.update({k:v for k,v in ALIAS.items() if v in disponibles})
     # Los nombres ambiguos se comprueban antes que los nativos OWID: que exista

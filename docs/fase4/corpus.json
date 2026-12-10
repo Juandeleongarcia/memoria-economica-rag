@@ -849,7 +849,10 @@
     "observaciones": 10704424,
     "sqlite_bytes": 5899608064,
     "territorios_catalogo": 557,
-    "territorios_con_datos": 527
+    "territorios_con_datos": 527,
+    "indicadores_con_datos": 9275,
+    "identidades_buscables_catalogo": 9374,
+    "conceptos_motor": 55
   },
   "fuentes_integradas_datos": 171,
   "frecuencias_series": [

@@ -15,6 +15,9 @@ def seleccionar(pregunta,evidencias,presupuesto=1400):
             sentence=m.group().strip();canonical=normalizar(sentence)
             if not 30<=len(sentence)<=400 or canonical in seen:continue
             seen.add(canonical);overlap=len(terms&set(canonical.split()))
+            n=normalizar(pregunta)
+            if re.search(r'compar|diferenc',n) and re.search(r'\b(?:unlike|whereas|contrast|difference|different|compared|diferencia|distinto|mientras)\b',canonical):overlap+=2
+            if re.search(r'politic|medidas|adopt',n) and re.search(r'\b(?:adopted|introduced|implemented|adoptaron|aplicaron|implanto|establecio)\b',canonical):overlap+=2
             candidates.append({'texto':sentence,'evidencia_id':e['id'],'titulo':e['titulo'],
                 'score':overlap,'rango_documental':rank,'orden':offset})
     candidates.sort(key=lambda p:(-p['score'],p['rango_documental'],p['orden']))

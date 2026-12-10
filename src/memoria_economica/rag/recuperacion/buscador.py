@@ -164,7 +164,9 @@ class Recuperador:
     def preparar(self):
         """Carga explícita para el arranque de una aplicación; sin consulta ni red."""
         inicio=time.perf_counter();self._vectorial()
-        return {'indice_id':self.meta['indice_id'],'vectores':self.indice.ntotal,'segundos':round(time.perf_counter()-inicio,3)}
+        if self._mapa_fragmentos is None:
+            self._mapa_fragmentos={r[0]:r[1] for r in self.db.execute('SELECT fragmento_id,documento_id FROM fragmentos_vigentes')}
+        return {'indice_id':self.meta['indice_id'],'vectores':self.indice.ntotal,'pertenencias_precargadas':len(self._mapa_fragmentos),'segundos':round(time.perf_counter()-inicio,3)}
 
     def _vectorial(self):
         clave=configuracion_modelo()[1]

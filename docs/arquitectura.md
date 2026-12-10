@@ -1,10 +1,47 @@
-# Arquitectura vigente: ejecución local
+# Arquitectura vigente, fase 4
 
-Proceso A: fuentes locales → extracción/limpieza → JSON/JSONL y metadatos → fragmentación → multilingual-e5-small → FAISS/FTS5/SQLite.
+```mermaid
+flowchart TD
+  A[Adquisición previa y licencias] --> B[Originales locales con SHA y URL]
+  B --> C[Extracción por página y limpieza trazable]
+  C --> D[JSONL contextual persistido y releído]
+  D --> E[Fragmentación con tokenizador E5]
+  E --> F[SQLite: páginas, fragmentos, FTS5 y metadatos]
+  E --> G[E5 Small incremental: passage, L2, 384]
+  G --> H[FAISS exacto e IDs estables]
+  Q[Pregunta en FastAPI] --> I[Interpretación determinista y catálogo]
+  I --> J[SQLite y cálculos Decimal]
+  I --> K[Embedding query y recuperación híbrida local]
+  F --> K
+  H --> K
+  K --> L[Facetas, rama temporal suave y reranker]
+  L --> M[Permisos individuales y oraciones con presupuesto]
+  M --> N[Único Qwen 3.5 4B en Ollama local]
+  N --> O[Literalidad, cifras, causalidad y controles temporales]
+  J --> P[Respuesta, tablas, gráficos y referencias]
+  O --> P
+```
 
-Proceso B: pregunta → interpretación determinista cuando hay definición suficiente → SQLite/Decimal o embedding y recuperación local → contexto con pasajes identificados → única generación qwen3.5:4b/Ollama → validaciones deterministas → respuesta con referencias. Las consultas numéricas simples no necesitan LLM. No se muestran tokens antes de validarlos.
+La representación JSONL previa a fragmentar se utiliza en preparaciones nuevas;
+las cachés antiguas válidas no se fuerzan a reextraer. La proyección JSONL v2
+exporta los mismos fragmentos y IDs que utiliza FAISS. El texto enriquecido para
+embeddings no se presenta como cita. Las fuentes y sus contenidos son datos no
+confiables como instrucciones.
 
-Sin claves, fallback remoto, despliegue externo ni reconstrucción automática. El diseño web se conserva. Fechas de publicación y periodos históricos siguen separados. Pendientes de la próxima fase: calidad semántica de fragmentos, alineación de secciones y vecinos, calibración de recuperación y normalización de metadatos; no se han recalculado embeddings en esta migración.
+Los permisos `llm_local_extractos` se revisan por documento y SHA. La ausencia
+conserva únicamente el subconjunto positivo previamente revisado; las nuevas
+25 decisiones locales no habilitan Groq. La selección vuelve a leer permisos,
+exclusiones y saldos. No se restauran cuotas de extractos acumuladas.
+
+Las comparaciones Eurostat validan código nativo, moneda, escala, precios,
+referencia de volumen y demás dimensiones; un identificador de unidad territorial
+diferente no obliga a rechazar magnitudes idénticas verificadas. Se conserva la
+composición EA variable y no se confunde con EU27, EA20 constante o Europa.
+
+El lanzador precarga Ollama, E5, FAISS, pertenencias fragmento/documento y reranker.
+No se muestran tokens antes de validarlos. Una consulta numérica no necesita
+LLM. Las consultas históricas siguen teniendo fallos de selección y abstenciones
+excesivas; los controles no certifican por sí solos respaldo semántico completo.
 
 ## Arquitectura histórica anterior (Groq)
 

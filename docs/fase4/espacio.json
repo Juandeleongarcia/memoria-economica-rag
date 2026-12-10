@@ -1,0 +1,15 @@
+{
+  "bytes_artefactos_nuevos_identificados": {
+    "outputs_fase4": 14987429,
+    "herramienta_pdf_aislada": 51544778,
+    "cache_nuevos_documentos": 16560869,
+    "generacion_faiss_nueva": 122806219,
+    "snapshot_nuevo": 170426368,
+    "originales_nuevos": 7987027
+  },
+  "suma_logica_identificada": 384312690,
+  "libre_inicial_c_bytes": 302437519360,
+  "libre_actual_c_bytes": 305523916800,
+  "sqlite_actual_bytes": 5912801280,
+  "limite": "Suma lógica parcial de artefactos nuevos, no delta exacto del proyecto: faltan derivados/cachés compartidas y no hay tamaño SQLite inicial de fase 4. La variación de espacio libre incluye Windows, caché pip y otras aplicaciones; no atribuirla íntegramente al proyecto."
+}

@@ -12,11 +12,17 @@ def main():
     catalog=json.loads((RAIZ/'config/fuentes.json').read_text(encoding='utf-8'));sources={s['id']:s for s in catalog['fuentes']}
     manifest=json.loads((RAIZ/'data/manifests/fuentes.json').read_text(encoding='utf-8'));downloads={s['id']:s for s in manifest['fuentes']}
     policy_path=RAIZ/'config/permisos_contexto.json';policy=json.loads(policy_path.read_text(encoding='utf-8'));reviews=[]
+    revision_path=RAIZ/'config/revisiones_fase4.json'
+    if not revision_path.exists():raise ValueError('Falta la revisión individual congelada; no se conceden permisos automáticamente')
+    frozen={d['fuente_id']:d for d in json.loads(revision_path.read_text(encoding='utf-8'))['documentos']}
     with conectar(solo_lectura=True) as db:
         for sid in batch['fuentes']:
             s=sources[sid];lic=catalog['licencias'][s['licencia_id']]
             d=db.execute('SELECT d.*,a.sha256,a.ruta_local FROM documentos d JOIN archivos a USING(archivo_id) WHERE d.fuente_id=? AND d.activo=1',(sid,)).fetchone()
             if not d:raise ValueError('Falta documento procesado: '+sid)
+            expected=frozen.get(sid)
+            if not expected or expected['archivo_sha256']!=d['sha256'] or expected['documento_id']!=d['documento_id']:
+                raise ValueError('Edición sin revisión individual: '+sid+'. Revisar licencia y versión antes de autorizar.')
             if huella(RAIZ/d['ruta_local'])!=d['sha256']:raise ValueError('Edición alterada')
             pages=list(db.execute('SELECT numero,sha256_texto,texto_original FROM paginas WHERE documento_id=? ORDER BY numero',(d['documento_id'],)))
             legal_url=s.get('url_editor') or s['url']

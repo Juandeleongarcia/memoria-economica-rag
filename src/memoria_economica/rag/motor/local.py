@@ -14,6 +14,23 @@ from ...llm.ollama import ClienteOllama,ErrorOllama
 def causalidad_categorica_sin_cita(afirmacion):
     return bool(re.search(r'causad[oa]|caus[oó]|provoc[oó]',afirmacion.texto,re.I) and not re.search(r'caused|provoked|causad|caus[oó]|provoc[oó]',afirmacion.cita_literal,re.I))
 
+def deictico_sin_anclaje(texto,pregunta):
+    patron=r'\b(?:actual|actuales|actualmente|actualidad|hoy|ahora)\b'
+    return bool(re.search(patron,normalizar_nombre(texto)) and not re.search(patron,normalizar_nombre(pregunta)))
+
+def objetivo_como_resultado(afirmacion):
+    t=normalizar_nombre(afirmacion.texto);c=normalizar_nombre(afirmacion.cita_literal)
+    return bool(re.search(r'\b(?:corrigio|resolvio|elimino|redujo|logro|restauro)\b',t)
+        and re.search(r'\b(?:to correct|aimed at|intended|para corregir|objetivo|pretendia)\b',c)
+        and not re.search(r'\b(?:corrected|reduced|eliminated|achieved|resolved|restored|corrigio|redujo|resolvio|consiguio)\b',c))
+
+def comparacion_sin_periodos(pregunta,afirmaciones):
+    if not re.search(r'compar|diferenc|contrasta',normalizar_nombre(pregunta)):return []
+    years=set(re.findall(r'\b(?:19|20)\d{2}\b',pregunta))
+    if len(years)<2:return []
+    cited=' '.join(a.cita_literal for _,a in afirmaciones)
+    return sorted(years-set(re.findall(r'\b(?:19|20)\d{2}\b',cited)))
+
 
 class MotorLocal(MotorRAG):
     def __init__(self,**kwargs):
@@ -34,7 +51,9 @@ class MotorLocal(MotorRAG):
             self.recuperador._avanzada.reranker=Reranker()
 
     def estado(self):
-        r=super().estado();r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False)
+        r=super().estado();self.contexto.politica.recargar()
+        autorizados=sum(self.contexto.autorizado(d) and not d.get('saldo_previo_no_certificado') for d in self.contexto.politica.documentos.values())
+        r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False,documentos_contexto_autorizado=autorizados,destino_contexto='ollama_local')
         return r
 
     def interpretar_local(self,pregunta,anterior=None):
@@ -60,7 +79,8 @@ class MotorLocal(MotorRAG):
         if numeric and regiones_inciertas:clarification='Especifica la definición y composición de '+', '.join(regiones_inciertas)+'. Europa, Unión Europea y zona euro son agregados distintos; no se sustituyen regiones ni se promedian tasas nacionales.'
         if numeric and len(territories)>4:clarification='Selecciona como máximo cuatro territorios por consulta; no se omiten territorios silenciosamente.'
         if numeric and re.search(r'variacion|cambio',n) and op in ('valor','serie','comparar'):clarification='Especifica variación absoluta, porcentual o en puntos porcentuales; son operaciones distintas.'
-        if numeric and (not territories or not years):clarification='Indica el territorio y el periodo de la consulta numérica.'
+        if numeric and not clarification and not territories:clarification='Indica el territorio de la consulta numérica.'
+        if numeric and not clarification and not years:clarification='Especifica un año o intervalo temporal concreto; no se presupone cuándo termina la recuperación de una crisis.'
         if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'
         p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories[:4],indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n or bool(numeric and len(years)>1),aclaracion=clarification,idioma='es')
         if p.intencion=='cuantitativa' and re.search(r'\by (?:explica|contextualiza|analiza)\b',n):p.intencion='mixta'
@@ -83,6 +103,7 @@ class MotorLocal(MotorRAG):
                     r.referencias=[{'evidencia_id':o['evidencia_id'],**o} for o in result['observaciones']];r.limitaciones=result['limitaciones']+result['faltantes']
                     r.referencias.extend({'evidencia_id':c['evidencia_id'],'tipo':'calculo_determinista','formula':c['formula'],'resultado_decimal':c['resultado_decimal'],'unidad':c['unidad'],'observaciones_utilizadas':c['referencias']} for c in result['calculos'])
                 if plan.intencion in ('historica','mixta') and not plan.aclaracion:
+                    documental_validado=False
                     if plan.intencion=='mixta':r.estado='parcial'
                     t=perf_counter();evidencias,diag=self.contexto.recuperar(plan);metrics['recuperacion_segundos']=round(perf_counter()-t,4)
                     metrics['recuperacion_detalle']=diag
@@ -97,9 +118,16 @@ class MotorLocal(MotorRAG):
                         valid,rejected=validar(draft,evidencias);metrics['rechazos_deterministas']=rejected
                         for i,a in valid:
                             if causalidad_categorica_sin_cita(a):rejected.append({'indice':i,'motivo':'causalidad_categorica_no_literal'})
-                        valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a)]
+                            if deictico_sin_anclaje(a.texto,pregunta):rejected.append({'indice':i,'motivo':'deictico_temporal_sin_anclaje'})
+                            if objetivo_como_resultado(a):rejected.append({'indice':i,'motivo':'objetivo_no_acredita_resultado'})
+                        valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a) and not deictico_sin_anclaje(a.texto,pregunta) and not objetivo_como_resultado(a)]
+                        faltan_periodos=comparacion_sin_periodos(pregunta,valid) if plan.intencion=='historica' else []
+                        if faltan_periodos:
+                            rejected.append({'motivo':'comparacion_sin_cobertura_temporal','periodos_sin_validar':faltan_periodos});valid=[]
+                            r.limitaciones.append('No se publica una comparación si los pasajes validados no cubren explícitamente los periodos solicitados. Control conservador: fechas implícitas pueden causar abstenciones excesivas.')
                         metrics['validacion_segundos']=round(perf_counter()-validation_start,6)
                         if valid:
+                            documental_validado=True
                             text='\n\n'.join(a.texto+' ['+a.evidencia_id+']' for _,a in valid)
                             r.respuesta=r.respuesta+'\n\n'+text if plan.intencion=='mixta' and r.respuesta!=ABSTENCION else text
                             used={a.evidencia_id for _,a in valid};r.referencias.extend(e for e in evidencias if e['evidencia_id'] in used)
@@ -108,6 +136,9 @@ class MotorLocal(MotorRAG):
                         r.limitaciones.extend(draft.aspectos_sin_evidencia)
                         r.limitaciones.append('Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.')
                         for e in r.referencias:r.limitaciones.extend(e.get('permiso',{}).get('avisos_respuesta',[]))
+                    if plan.intencion=='mixta' and not documental_validado:
+                        r.respuesta+='\n\nExplicación documental: '+ABSTENCION+'.'
+                        r.limitaciones.append('Los datos estadísticos anteriores sí están disponibles; no se ha validado una explicación histórica y no se deduce causalidad de la serie.')
         except SeleccionAmbigua as e:r.estado='ambigua';r.respuesta=str(e)
         except (EvidenciaInsuficiente,SeriesIncompatibles) as e:r.limitaciones.append(str(e))
         except ErrorOllama as e:r.estado='error_tecnico';r.respuesta=str(e)

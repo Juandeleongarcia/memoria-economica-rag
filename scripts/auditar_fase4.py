@@ -19,7 +19,8 @@ def main():
             'fragmentos':'SELECT count(*) FROM fragmentos_vigentes',
             'series_activas':'SELECT count(*) FROM series WHERE activo=1',
             'observaciones_almacenadas':'SELECT count(*) FROM observaciones',
-            'territorios':'SELECT count(*) FROM territorios'}.items()}
+            'territorios_catalogo':'SELECT count(*) FROM territorios',
+            'territorios_con_datos':'SELECT count(DISTINCT territorio_id) FROM series WHERE activo=1'}.items()}
         print('Contabilidad documental obtenida',flush=True)
         # Conteo vigente real, no confundir ediciones antiguas con datos activos.
         out['fin']['observaciones']=db.execute('SELECT count(*) FROM observaciones_vigentes').fetchone()[0]

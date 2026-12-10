@@ -77,7 +77,7 @@ class Consultas(AbstractContextManager):
         return opciones[0]
 
     def serie(self,serie_id,desde=None,hasta=None,incluir_previsiones=False):
-        sql='''SELECT o.*,a.sha256 AS archivo_sha256,a.ruta_local,f.url_original,f.nombre AS fuente_nombre,s.fuente_id,s.codigo_original,s.territorio_id,s.indicador_id,i.normalizado AS indicador_normalizado,s.unidad_id,s.frecuencia,s.ajuste_estacional,s.dimensiones_json,e.notas AS metodologia,u.etiqueta AS unidad,u.magnitud,u.escala_decimal,e.etiqueta AS edicion
+        sql='''SELECT o.*,a.sha256 AS archivo_sha256,a.ruta_local,f.url_original,f.nombre AS fuente_nombre,s.fuente_id,s.codigo_original,s.territorio_id,s.indicador_id,i.normalizado AS indicador_normalizado,s.unidad_id,s.frecuencia,s.ajuste_estacional,s.dimensiones_json,e.notas AS metodologia,u.etiqueta AS unidad,u.magnitud,u.escala_decimal,u.moneda_iso,u.precios,u.anio_base,u.ajuste_ppa,u.anio_ppa,e.etiqueta AS edicion
          FROM observaciones_vigentes o JOIN series s USING(serie_id) JOIN unidades u USING(unidad_id)
          JOIN indicadores i USING(indicador_id)
          JOIN ediciones e USING(edicion_id) JOIN archivos a USING(archivo_id) JOIN fuentes f ON f.fuente_id=s.fuente_id

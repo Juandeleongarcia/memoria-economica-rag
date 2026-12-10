@@ -32,6 +32,8 @@ class Cuantitativo:
 
     def seleccionar(self, territorio, indicador, plan):
         ids, justificacion = self.catalogo.resolver(indicador)
+        concepto=getattr(self.catalogo,'conceptos',{}).get(indicador)
+        if concepto:ids,justificacion=self.catalogo.resolver(concepto['nombre'])
         fuentes = self.catalogo.fuentes_resueltas(plan.fuentes,pregunta=plan.pregunta_resuelta)
         if not fuentes and indicador in ('pib_real','pib_pc_real') and any(t.startswith('EUROSTAT:') for t in plan.territorios):
             ids=['eurostat:nama_10_pc' if indicador=='pib_pc_real' else 'eurostat:nama_10_gdp']
@@ -116,6 +118,8 @@ class Cuantitativo:
                     for o in presentes:
                         public = segura_observacion(o)
                         public['definicion_unidad']={k:seleccion[k] for k in ('moneda_iso','escala_decimal','precios','anio_base','ajuste_ppa','anio_ppa','unidad_metadatos')}
+                        if seleccion['fuente_id'] in ('eurostat_pib','eurostat_pib_pc') and json.loads(seleccion['dimensiones_json']).get('unit') in ('CLV20_MEUR','CLV20_EUR_HAB'):
+                            public['definicion_unidad']['anio_referencia_volumen_encadenado']=2020
                         public['evidencia_id'] = 'O'+str(o['observacion_id'])
                         salida['observaciones'].append(public)
                         filas.append({'evidencia_id':public['evidencia_id'], 'fecha':o['periodo_inicio'], 'periodo':o['periodo_original'], 'valor':o['valor_decimal'], 'valor_original':o['valor_original'], 'unidad':o['unidad'], 'estado':o['estado'], 'fuente_id':o['fuente_id']})

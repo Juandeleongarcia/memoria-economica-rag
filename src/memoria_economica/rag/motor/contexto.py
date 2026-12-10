@@ -8,6 +8,15 @@ from ..recuperacion.buscador import Filtros
 from ..almacenamiento.tipos import normalizar_nombre
 from .permisos import PoliticaPermisos,narrativo_propio
 
+def decada_incompatible(pregunta,texto):
+    """Rechaza un conflicto temporal explícito; ausencia de fechas no prueba ajuste."""
+    n=normalizar_nombre(pregunta);decadas={'treinta':1930,'cuarenta':1940,'cincuenta':1950,'sesenta':1960,'setenta':1970,'ochenta':1980,'noventa':1990}
+    bases=[base for nombre,base in decadas.items() if re.search(r'\b(?:anos|decada de los) '+nombre+r'\b',n)]
+    bases += [int(y) for y in re.findall(r'\b(?:anos|decada(?: de)?) (19\d0)\b',n)]
+    pedidos={y for base in bases for y in range(base,base+10)}
+    citados={int(y) for y in re.findall(r'\b(?:19|20)\d{2}\b',texto)}
+    return bool(pedidos and citados and not pedidos.intersection(citados))
+
 
 def extracto(texto, pregunta, maximo=1000):
     """Ventana contigua y verificable; no sintetiza ni cambia el texto original."""
@@ -97,6 +106,7 @@ class Contexto:
                 if c['fragmento_id'] in vistos:continue
                 consultas_expandidas,_=expandir(consulta,ontologia)
                 texto,a,b=extracto(c['texto'],' '.join(consultas_expandidas),self.config.get('max_caracteres_extracto',1000))
+                if decada_incompatible(consulta,texto):continue
                 # No enviar tablas, bibliografías, permisos o extractos de terceros.
                 if not narrativo_propio(texto):continue
                 if consumo.get(sha,0)+len(texto)>permiso['max_caracteres_por_consulta']:continue

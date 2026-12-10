@@ -4,51 +4,28 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-Migración vigente: único generativo **qwen3.5:4b mediante Ollama local**, sin claves ni API externa. Ejecutar `iniciar_app.bat` con Ollama y el modelo ya instalados. No descarga recursos. La documentación y resultados de Groq siguientes son históricos; véase [migración local](docs/estado_migracion_ollama.md).
+Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
+razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves
+ni utiliza Groq, búsqueda web o APIs económicas durante una consulta.
 
+La aplicación FastAPI con frontend HTML/CSS/JavaScript conserva el lanzador
+`iniciar_app.bat`, el historial, los gráficos y las fuentes. Datos y cálculos se
+resuelven en SQLite/Python Decimal; recuperación documental con E5 Small,
+FAISS, FTS5, RRF y reranker local. La ingesta se ejecuta por separado.
 
-El motor RAG está integrado con FastAPI y un chat de terminal. Interpreta preguntas
-con un único GPT-OSS 120B, consulta y calcula localmente y valida afirmaciones y citas.
-La aplicación web HTML/CSS/JavaScript funciona en localhost, con chat minimalista,
-historial, tablas, gráficos y evidencias. Existe un corpus real
-descargado localmente y auditado:
-series internacionales e históricas, documentos PDF y TXT, CSV y XLSX. El catálogo,
-manifiesto y cobertura están en [adquisición](docs/adquisicion.md).
-La adquisición ampliada reúne 443 recursos descargados y 236 obras independientes
-con texto utilizable según los controles actuales. Las alternativas OCR están
-revisadas por muestras; una tabla en cuarentena permanece excluida del uso.
-Véanse el [cierre del refuerzo histórico](docs/refuerzo_historico.md) y la
-[matriz de cobertura](docs/matriz_cobertura.md).
-SQLite ya es persistente y contiene series económicas, páginas y fragmentos con
-procedencia. La actualización incremental, las consultas parametrizadas y los
-cálculos Decimal están implementados. FTS5 indexa los textos locales. La fase de
-recuperación incorpora E5 local, caché reanudable, FAISS exacto y fusión con FTS5.
-La generación completa está terminada y validada: 78.411 embeddings locales y
-78.411 vectores en un índice exacto persistente de 384 dimensiones, sin huérfanos.
-El [estado de recuperación](docs/estado_recuperacion.md), los
-[contratos y comandos](docs/recuperacion.md) y la
-[revisión cualitativa](docs/revision_recuperacion.md) distinguen la validación técnica
-de la suficiencia de evidencia, comprobada por las capas de validación del motor
-con limitaciones explícitas. Véanse [motor RAG](docs/motor_rag.md),
-[estado de continuidad](docs/estado_motor_rag.md) y [pruebas](docs/pruebas_motor.md).
-Los contratos y comandos están en [construcción SQLite](docs/construccion_sqlite.md).
-El cliente Groq utiliza un único GPT-OSS 120B. Las pruebas iniciales están en
-`docs/groq.md`; las pruebas del RAG completo se documentan por separado.
-Repositorio privado: [memoria-economica-rag](https://github.com/Juandeleongarcia/memoria-economica-rag).
-La rama de trabajo y publicación es `main`.
+Cierre de fase 4: **283 documentos, 31.929 páginas —incluidas virtuales HTML/TXT—,
+79.537 fragmentos y 10.704.424 observaciones**. Se añadieron 25 documentos y
+1.029 embeddings, conservando bit a bit los 78.508 anteriores. Hay 145 documentos
+operativos para contexto local con permisos individuales; no es autorización
+para redistribuir originales. El catálogo distingue 55 conceptos y 9.275
+identidades de indicador con datos.
 
-La evaluación intensiva está **en curso y es parcial**: banco congelado de 280
-preguntas (220 desarrollo/60 finales), consultas reales persistidas y diagnóstico
-separado de tests de software. Se han detectado problemas de ranking, contexto y
-fundamentación histórica; las comprobaciones técnicas no certifican calidad global.
-Véanse [protocolo y comandos](evaluacion/README.md),
-[punto de continuación](docs/estado_evaluacion.md),
-[diagnóstico](docs/evaluacion/diagnostico.md),
-[matriz actual](docs/evaluacion/matriz_cobertura.json),
-[fuentes candidatas verificadas](docs/evaluacion/fuentes_candidatas.md) y
-[plan de mejora](docs/evaluacion/plan_mejora.md).
-Las respuestas/extractos y conversaciones de evaluación permanecen en `outputs/`,
-excluidos de Git. No se ha modificado el diseño ni aplicado aún la optimización.
+La recuperación histórica sigue siendo una limitación: 10/13 documentos positivos
+conocidos, 2/13 anclas. No se garantiza responder cualquier pregunta ni tardar
+menos de veinte segundos. Véanse [informe de fase 4](docs/fase4/informe.md),
+[resultados medidos](docs/fase4/contraste.json) y
+[reconstrucción](docs/fase4/reproduccion.md). Los informes de Groq que permanecen
+en el repositorio documentan fases anteriores y no describen el flujo activo.
 
 ## Abrir la aplicación en Windows
 
@@ -327,7 +304,7 @@ Esta instalación descarga bibliotecas, pero no pesos de modelos ni fuentes
 económicas. El bloqueo recoge versiones para este sistema; no contiene hashes de
 distribuciones y no garantiza compatibilidad con otros sistemas operativos.
 
-## Clave de Groq
+## Configuración histórica de Groq — inactiva
 
 El archivo `.env` es privado y solo lo lee el cargador del cliente. La plantilla pública define
 `GROQ_API_KEY` sin valor. La clave se introduce manualmente en el archivo privado,
@@ -365,7 +342,7 @@ funcionamiento del modelo de embeddings definitivo. La prueba general de Groq es
 simulada; el catálogo autenticado, cuatro consultas reales, tokens y latencias
 se registran por separado en `docs/verificacion_groq_real.json` y `docs/groq.md`.
 
-## Comprobar el cliente Groq
+## Pruebas históricas del cliente Groq — fuera del flujo activo
 
 Sin red ni credenciales reales:
 

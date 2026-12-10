@@ -1,0 +1,416 @@
+{
+  "manifest": {
+    "modelo": "qwen3.5:4b",
+    "indice": "6762622a411d3f6e466d1b23b093921ac166fc8aff407cf749ed01472937ee6e",
+    "codigo": {
+      "src/memoria_economica/__init__.py": "7b4dc1761686b365600ddf3d2de93fe8c561400220960628901683587606f308",
+      "src/memoria_economica/backend/app.py": "528553c9994075817f38621eb95f95a06bc484c87be424fa9cf760234dc3dea7",
+      "src/memoria_economica/backend/explorador.py": "2837fe451b62e6e763a7cfbd982aa3f11700e404121826f0f017a964ed12786e",
+      "src/memoria_economica/backend/publicacion.py": "b21b8dd15517dca6473b1355cbb640fdbba676bcc7ca12775d2abb28039afab6",
+      "src/memoria_economica/backend/web.py": "b8695fb12a7879d8afa4463d3239116a40a3725abc2a8aeeb4908dbfcb854c02",
+      "src/memoria_economica/backend/__init__.py": "273ca351dc7850c01b50ccf7e19c377a45ae7a89dadf06f7f7dd3c54897edd21",
+      "src/memoria_economica/evaluacion/checkpoints.py": "7183560a06d85c2a2260c6e2b085b56b6e6b49a71bd3dc6dd25e95a3099e0f88",
+      "src/memoria_economica/evaluacion/ejecucion.py": "83e687bc1f9bff79ec21047f921f8ea7ae97cf4cf9e1d1725bf4a523f54c59ce",
+      "src/memoria_economica/evaluacion/metricas.py": "4b63abea70976564961dc27ae14fe9c892aa23d4a830e6f0fdff2b68dba4ec32",
+      "src/memoria_economica/evaluacion/referencias.py": "534dcc68374d24bf3496ed00a5728c847fe57fc1c2d880f130d7873fa0d52d6c",
+      "src/memoria_economica/evaluacion/__init__.py": "665670a013fd84409fc35fb96de9f869c7e78325a96d5bf595036fe82a8c3bc1",
+      "src/memoria_economica/llm/cliente.py": "d380a136c741cc176cf67d60b129f23d8246913811140ddb2a0e2ab83d2379e7",
+      "src/memoria_economica/llm/configuracion.py": "5e6885cbf54cfa9bf1635779f67f9f0ecb6718e351f41109aae2f7e89dfbc3d7",
+      "src/memoria_economica/llm/errores.py": "55a138f312128643ba853d8c10515fc267c8a3d3e0e9e0682128b402222e81f9",
+      "src/memoria_economica/llm/ollama.py": "fbd8ee20f0efeb48b3d1f94792b56bf98473ea5e74c5f5b3b297b774fa8e129b",
+      "src/memoria_economica/llm/__init__.py": "921272eb6f270c78adf0095346fc30ae0862c2214734a392f8243175d545f9e5",
+      "src/memoria_economica/rag/__init__.py": "11cf231de358fee6711b6d6bfe6bc453bb5cf606d71a06c8c6d9b5ff336eae81",
+      "src/memoria_economica/rag/almacenamiento/base.py": "de2f512a0f1f16f261ff644998b09224dfdab2589a910b28ffd9872898aa7be4",
+      "src/memoria_economica/rag/almacenamiento/calculos.py": "55eef861d4c0911951003a86bd4f59d00961feb9cfc6e28e031de26fc463f2c1",
+      "src/memoria_economica/rag/almacenamiento/consultas.py": "a70f344a771c9e580e3940d84ed8423e7584f60a46d775b7ea2796ad6e7a8bf9",
+      "src/memoria_economica/rag/almacenamiento/documentos.py": "8fa76e653c226ee94f38a97caa5b722d6e1c5e5fb833956db589443c559bc6b5",
+      "src/memoria_economica/rag/almacenamiento/economia.py": "aeef323492ebd8f07ea58ff4f0f15c9a7ab150bb76e765719a2e3be08537969d",
+      "src/memoria_economica/rag/almacenamiento/esquema_metadatos.py": "0638089a35b6beb85dd7a83cb5b3d1c37d5ffe476878bcb274bf30208bb43bac",
+      "src/memoria_economica/rag/almacenamiento/estructura_documental.py": "c6e1c61ba0bad6d6ed61a3a0209bd7d124cdaffd82eca8e9173b75a8e467dc3c",
+      "src/memoria_economica/rag/almacenamiento/fragmentacion.py": "167a8e9ff88d8955e6824bc8292209575718b49f5840115592bab6fe837c2ae1",
+      "src/memoria_economica/rag/almacenamiento/lectores.py": "0d1d00b4f63e7c8173605acb8b6bf5c7f6199e3282e030dbc7a4bb464c1c4913",
+      "src/memoria_economica/rag/almacenamiento/lectores_libros.py": "901919627136dca3d1295db517be20918d35c30adbd5fca57fc66b8ae385c495",
+      "src/memoria_economica/rag/almacenamiento/metadatos_documentales.py": "1edba15402911cabfaf19fa746a7324cd999a273a9cdb38789b5e7e02f701e19",
+      "src/memoria_economica/rag/almacenamiento/normalizacion.py": "8c62ebc9027acd510238600ce24fa1be56e18ccf91d08e1382fff7898b696ec4",
+      "src/memoria_economica/rag/almacenamiento/tipos.py": "70f39e5ae9771df790169bd2526c572a21adc88741bee33c8d155f9147a3cc81",
+      "src/memoria_economica/rag/almacenamiento/xlsx_exacto.py": "cd92f122ce6b957795144d6b4c8faf7d68c366430468c9993ebbc2370f1e8ecf",
+      "src/memoria_economica/rag/almacenamiento/__init__.py": "64714d11c51be09708306231cf02775fff5367141ab9130503bfb65b27dff2b0",
+      "src/memoria_economica/rag/calculos/__init__.py": "b3ce626e4c4c9d21bf2b8034e22df533c66080770a6e3d35e4180089a35494b6",
+      "src/memoria_economica/rag/ingesta/adquisicion.py": "554603dbc529f0bc6773104841f426dfbcc96f01b3e54466e713a1d922f420bb",
+      "src/memoria_economica/rag/ingesta/calidad.py": "664da270778983ee940fa0611d5f5e9b595d212be7b63e36dd3f0d8f178f43a1",
+      "src/memoria_economica/rag/ingesta/cobertura.py": "c6753ee49be00d78051f6e4cc8e024d98afc6b691e904aa56c72bdc2c5d47529",
+      "src/memoria_economica/rag/ingesta/documental.py": "25cfab55415ca39e927b980c308dade185249977ab1ab8b427b67d025ce86712",
+      "src/memoria_economica/rag/ingesta/matriz.py": "e9b638de7512a971a1bac1f948bc0e5adb244319d70c67bb27a1d8badecb6626",
+      "src/memoria_economica/rag/ingesta/series_ampliadas.py": "59bda98c1ede14221716e86556d01df8c5b446ba8b12f2b93fa251d731b070c2",
+      "src/memoria_economica/rag/ingesta/validacion.py": "eaf8c60cf1b7c1db46dcaf09de44177277b14d3b329191f780ff036b74e3e795",
+      "src/memoria_economica/rag/ingesta/__init__.py": "3d16a95ab217d21bc79504327e25acfe9c25ce3c397ac724a669cb1269786244",
+      "src/memoria_economica/rag/motor/catalogo.py": "c2b393623e02091eb0d395301fb4bf3825862658a42320a171569fe9f955cf8a",
+      "src/memoria_economica/rag/motor/contexto.py": "74172a1709a1ad39819600db30b53e79ac4994f4ae2723d80f212ea0a6849830",
+      "src/memoria_economica/rag/motor/conversaciones.py": "74ec9d2a1e6ca795894e0aa9b83c007459a3f0ab454591447d576d6f14d2d7d6",
+      "src/memoria_economica/rag/motor/cuantitativo.py": "983944d03ed29cda36aa083852d700fada21a5a2e7ed43bee0bb46a83aba1b39",
+      "src/memoria_economica/rag/motor/cuotas.py": "5c57b90f396d093a4ec616a4fc9c15389cf86e9545a8665b42cb718bc155dedf",
+      "src/memoria_economica/rag/motor/esquemas.py": "047a534b7df318e8e7c45afa4a6319318bf5a1f0b876a9c9e1b72dddd975e4fd",
+      "src/memoria_economica/rag/motor/geografia.py": "1dabcfa231c1a535e48de2382592da6c3dbaf3ad97b041d745f3cbaaf8e4a904",
+      "src/memoria_economica/rag/motor/interpretacion.py": "9be1e98971c7c222cd1d5c3d149e06a17644e33aec8f044a946ffe0a661a0893",
+      "src/memoria_economica/rag/motor/local.py": "3f751f7b58d2e59abf7f97e495efaf7a82d2d83b74fb6f0958d315e47255cc10",
+      "src/memoria_economica/rag/motor/motor.py": "7d346aff9da4ef21d76dd1c38b896648d8d668b2fabaffd61997113b21dd67b5",
+      "src/memoria_economica/rag/motor/pasajes.py": "44d12c8f296a5ae75401fe3f859d166b417796b32faa4a3aa5f6a2a1a79e1a69",
+      "src/memoria_economica/rag/motor/permisos.py": "0372f6c739511d6e52fb7a745f5b1e48e0dfed0a53b395962533a4fa18139e17",
+      "src/memoria_economica/rag/motor/servicio.py": "06138256f9dfd6424a1133738b41dba289d3abd2e4785fe0f4477eea7c9a13f3",
+      "src/memoria_economica/rag/motor/validacion.py": "caaf9692a099ee92d0e24672684a960fbb1c993cd24ad00ee086c12c98fb8511",
+      "src/memoria_economica/rag/motor/__init__.py": "d1e9efdab78e828432b4d05aa2ae48a3360f24b74dedeefc191cad4c43bf3d04",
+      "src/memoria_economica/rag/recuperacion/avanzada.py": "786698759526b6ab4106c76904ccf667bc087dd1447541c6fab004f9f0400577",
+      "src/memoria_economica/rag/recuperacion/buscador.py": "2cb48041cdb5b4c4dc9e2f722b9e5ed016acbc2502d99df5d541373d3c2f2354",
+      "src/memoria_economica/rag/recuperacion/calidad.py": "498e83f3f44ab6eeb514e58d98998899ea9475b87da40c2532da3fbd23d64c6e",
+      "src/memoria_economica/rag/recuperacion/indice.py": "3356fb78b1c028966af824257308cd34403abec04e3c09209e4a382da77b41b8",
+      "src/memoria_economica/rag/recuperacion/lexico.py": "1b56b8987892d046e3fd2e728c997260b977c171ab0d3f7a4c0eb972bdb70eaa",
+      "src/memoria_economica/rag/recuperacion/modelo.py": "4298b29e212d72f46d1048ef9d7eca4f3b6f187b92926d14aa58fe889bb9a29f",
+      "src/memoria_economica/rag/recuperacion/referencias.py": "b310aff45efea375c83a9cc807648dd3cecf31d81c3e9a3b4b6edfb2ea105951",
+      "src/memoria_economica/rag/recuperacion/reranking.py": "a220526c565e2796760fb54570e7b6a9cfd64e4f99388484517cc207ab6c067f",
+      "src/memoria_economica/rag/recuperacion/__init__.py": "6aad13c9d4905e4e02f8a903e0c71c4cf009de4d0ebc6a3e0bfa62667b73b8ad"
+    },
+    "permisos": "afe943b1331174c428b785eca555deab1db2f6076fbc9a8c11c23e930e66e0d5",
+    "config": "8774395840118a7797b0cf05e0bcd270d1d0669ab54f90028961501ffa67bd2f",
+    "configuraciones": {
+      "recuperacion.json": "a85205ed55599ce297a259c549edc03ac75ae0038c41847cc1d25b5c3326922e",
+      "recuperacion_avanzada.json": "8774395840118a7797b0cf05e0bcd270d1d0669ab54f90028961501ffa67bd2f",
+      "ontologia_economica.json": "4d724fb92200a65d7fe7c98f1aad8635f00a068de31168de9b2b81b03d90fcec",
+      "alias_recuperacion.json": "33059bbb16a5dcd5a55379aa88b038dbf42aada4d92c99f4f951e8d49ad54943",
+      "conceptos_motor.json": "18d8ae45de25e7085a02be99edb741b238dcd706870a24ee3c3c96799d8834f3",
+      "entidades_revisadas.json": "85ae2c687bfc4322cb029da7b62c2317bd34e973754f83ee4574c342786b44a1",
+      "contexto_local.json": "e546555504eaff3b7ca39ebc7db432862153e61a7a3a064e0f25f962a4733ec0",
+      "reranker.json": "8f50b5cbdf3af33ebb57ebf2ae2b1d59b610a61467a253c2e0a2c3299ecfa1b4"
+    },
+    "final_reservado": "No se carga ni ejecuta; solo desarrollo y aceptación pública.",
+    "casos": [
+      [
+        "P3",
+        "comparacion_historica",
+        "¿Qué diferencias existen entre las crisis de 1929 y 2008?"
+      ],
+      [
+        "P5",
+        "historica",
+        "¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?"
+      ],
+      [
+        "V10",
+        "discrepancia_definiciones",
+        "Contrasta el PIB real por habitante de España en 2019 según Maddison y Banco Mundial."
+      ],
+      [
+        "V12",
+        "comparacion_geografica",
+        "Según Eurostat, compara el PIB real de España y Francia entre 2019 y 2023."
+      ],
+      [
+        "V13",
+        "numerica",
+        "Indica el PIB nominal por habitante de Francia en 2019 según Banco Mundial."
+      ]
+    ],
+    "nota": "Solo dos nuevas llamadas generativas para comprobar controles temporales; no repetir los otros resultados. Diferencias de caché impiden atribuir toda diferencia de latencia al código."
+  },
+  "resultados": [
+    {
+      "id": "P3",
+      "categoria": "comparacion_historica",
+      "estado_motor": "parcial",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 866,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué diferencias existen entre las crisis de 1929 y 2008?",
+          "territorios": [],
+          "indicadores": [],
+          "desde": "1929",
+          "hasta": "2008",
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "recuperacion_segundos": 2.3258,
+        "recuperacion_detalle": {
+          "busquedas": 2,
+          "tiempos": [
+            {
+              "filtros_metadatos_ms": 3.898,
+              "preparacion_vectorial_ms": 1.583,
+              "embedding_consulta_ms": 14.862,
+              "faiss_ms": 101.546,
+              "fts5_ms": 151.674,
+              "fusion_referencias_diversidad_ms": 183.209,
+              "total_ms": 521.776
+            },
+            {
+              "total_ms": 1760.219,
+              "embedding_consulta_ms": 48.398,
+              "faiss_ms": 130.642,
+              "fts5_ms": 52.822,
+              "fusion_referencias_diversidad_ms": 1106.956,
+              "reranking_ms": 5.4
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 21.7672,
+          "tokens_entrada": 772,
+          "tokens_salida": 94,
+          "carga_segundos": 0.0092683,
+          "think": false,
+          "contexto_segundos": 0.0009,
+          "seleccion_contexto": {
+            "candidatos": 16,
+            "seleccionados": 13,
+            "caracteres": 1964,
+            "presupuesto_caracteres": 2000,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 10.231925,
+          "decodificacion_segundos": 11.454398
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 0,
+            "motivo": "deictico_temporal_sin_anclaje"
+          }
+        ],
+        "validacion_segundos": 0.001056,
+        "memoria": {
+          "rss_bytes": 2660278272,
+          "pico_rss_bytes": 2667728896
+        },
+        "total_segundos": 24.1478
+      },
+      "referencias": 1
+    },
+    {
+      "id": "P5",
+      "categoria": "historica",
+      "estado_motor": "parcial",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 560,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?",
+          "territorios": [],
+          "indicadores": [
+            "inflacion"
+          ],
+          "desde": null,
+          "hasta": null,
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "recuperacion_segundos": 2.3658,
+        "recuperacion_detalle": {
+          "busquedas": 2,
+          "tiempos": [
+            {
+              "filtros_metadatos_ms": 4.801,
+              "preparacion_vectorial_ms": 1.168,
+              "embedding_consulta_ms": 18.825,
+              "faiss_ms": 34.885,
+              "fts5_ms": 117.133,
+              "fusion_referencias_diversidad_ms": 141.814,
+              "total_ms": 404.768
+            },
+            {
+              "total_ms": 1905.253,
+              "embedding_consulta_ms": 46.847,
+              "faiss_ms": 111.277,
+              "fts5_ms": 104.407,
+              "fusion_referencias_diversidad_ms": 1032.226,
+              "reranking_ms": 10.0
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 16.4146,
+          "tokens_entrada": 477,
+          "tokens_salida": 83,
+          "carga_segundos": 0.0047131,
+          "think": false,
+          "contexto_segundos": 0.0009,
+          "seleccion_contexto": {
+            "candidatos": 12,
+            "seleccionados": 5,
+            "caracteres": 1183,
+            "presupuesto_caracteres": 1200,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 5.92787,
+          "decodificacion_segundos": 10.434843
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 1,
+            "motivo": "causalidad_categorica_no_literal"
+          }
+        ],
+        "validacion_segundos": 0.00142,
+        "memoria": {
+          "rss_bytes": 2666332160,
+          "pico_rss_bytes": 2673291264
+        },
+        "total_segundos": 18.8303
+      },
+      "referencias": 1
+    },
+    {
+      "id": "V10",
+      "categoria": "discrepancia_definiciones",
+      "estado_motor": "ambigua",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 0,
+        "tokens_total": 0,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "cuantitativa",
+          "pregunta_resuelta": "Contrasta el PIB real por habitante de España en 2019 según Maddison y Banco Mundial.",
+          "territorios": [
+            "ESP"
+          ],
+          "indicadores": [
+            "pib_pc_real"
+          ],
+          "desde": "2019",
+          "hasta": "2019",
+          "acontecimientos": [],
+          "fuentes": [
+            "Maddison",
+            "Banco Mundial"
+          ],
+          "operacion": "valor",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "memoria": {
+          "rss_bytes": 2666364928,
+          "pico_rss_bytes": 2673291264
+        },
+        "total_segundos": 0.0744
+      },
+      "referencias": 0
+    },
+    {
+      "id": "V12",
+      "categoria": "comparacion_geografica",
+      "estado_motor": "suficiente",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 0,
+        "tokens_total": 0,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "cuantitativa",
+          "pregunta_resuelta": "Según Eurostat, compara el PIB real de España y Francia entre 2019 y 2023.",
+          "territorios": [
+            "FRA",
+            "ESP"
+          ],
+          "indicadores": [
+            "pib_real"
+          ],
+          "desde": "2019",
+          "hasta": "2023",
+          "acontecimientos": [],
+          "fuentes": [
+            "eurostat"
+          ],
+          "operacion": "comparar",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": true,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "memoria": {
+          "rss_bytes": 2666373120,
+          "pico_rss_bytes": 2673291264
+        },
+        "total_segundos": 0.0857
+      },
+      "referencias": 10
+    },
+    {
+      "id": "V13",
+      "categoria": "numerica",
+      "estado_motor": "suficiente",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 0,
+        "tokens_total": 0,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "cuantitativa",
+          "pregunta_resuelta": "Indica el PIB nominal por habitante de Francia en 2019 según Banco Mundial.",
+          "territorios": [
+            "FRA"
+          ],
+          "indicadores": [
+            "pib_pc_nominal"
+          ],
+          "desde": "2019",
+          "hasta": "2019",
+          "acontecimientos": [],
+          "fuentes": [
+            "Banco Mundial"
+          ],
+          "operacion": "valor",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "memoria": {
+          "rss_bytes": 2666602496,
+          "pico_rss_bytes": 2673291264
+        },
+        "total_segundos": 0.0491
+      },
+      "referencias": 1
+    }
+  ],
+  "nota": "Estados operativos, no calificaciones. Regresión dirigida; no reejecuta ni reemplaza el banco previo."
+}

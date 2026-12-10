@@ -1,0 +1,15 @@
+{
+  "fuente": "mpd_2023",
+  "territorio": "ESP",
+  "periodo": "1986",
+  "observacion_id": "3873511894676114628",
+  "valor_decimal": "15242.980691686094",
+  "archivo_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+  "localizador": {
+    "columna": "gdppc",
+    "fila": 37213,
+    "hoja": "Full data"
+  },
+  "contraste_original_xlsx": true,
+  "nota": "Prueba adicional de ingesta Excel real, independiente de los 88 valores de las respuestas de aceptación."
+}

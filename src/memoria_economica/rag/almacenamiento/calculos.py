@@ -9,10 +9,27 @@ from .tipos import periodo_original
 
 class SeriesIncompatibles(ValueError):pass
 
+def unidades_eurostat_equivalentes(a,b):
+    """Excepción revisada por código nativo, no por parecido del nombre de unidad.
+
+    El normalizador conserva ámbitos territoriales diferentes en unidad_id.
+    CLV20 en EUR identifica volumen encadenado con referencia 2020, no PPA.
+    No se aplica a moneda nacional, índices, bases distintas u otros proveedores.
+    """
+    codigos={'eurostat_pib':('nama_10_gdp','CLV20_MEUR'),'eurostat_pib_pc':('nama_10_pc','CLV20_EUR_HAB')}
+    if a.get('fuente_id')!=b.get('fuente_id') or a.get('fuente_id') not in codigos:return False
+    codigo,unidad=codigos[a['fuente_id']]
+    if a.get('codigo_original')!=codigo or b.get('codigo_original')!=codigo:return False
+    if any(json.loads(o['dimensiones_json']).get('unit')!=unidad for o in (a,b)):return False
+    campos=('unidad','magnitud','moneda_iso','escala_decimal','precios','anio_base','ajuste_ppa','anio_ppa')
+    return (all(k in a and k in b and a[k]==b[k] for k in campos)
+        and a['moneda_iso']=='EUR' and a['precios']=='encadenados' and a['escala_decimal']==(6 if unidad=='CLV20_MEUR' else 0))
+
 
 def compatibles(a,b,entre_territorios=False):
     if a.get('calculo_habilitado') is False or b.get('calculo_habilitado') is False:raise SeriesIncompatibles('Unidades pendientes de revisión; no se certifica comparabilidad')
     campos=['fuente_id','indicador_id','unidad_id','frecuencia','ajuste_estacional','metodologia','edicion_id']
+    if entre_territorios and unidades_eurostat_equivalentes(a,b):campos.remove('unidad_id')
     if not (entre_territorios and a.get('indicador_normalizado')==b.get('indicador_normalizado')==1):campos.append('codigo_original')
     if not entre_territorios:campos.append('territorio_id')
     diferentes=[k for k in campos if a[k]!=b[k]]
