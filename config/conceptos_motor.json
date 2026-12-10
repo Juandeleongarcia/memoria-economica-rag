@@ -58,7 +58,9 @@
         "crecimiento del pib",
         "gdp growth",
         "crecimiento del pib real",
-        "crecimiento economico mundial"
+        "crecimiento economico mundial",
+        "crecimiento anual del pib real",
+        "tasa de crecimiento del pib real"
       ],
       "identidades": [
         "pib_crecimiento"
@@ -908,6 +910,22 @@
       "identidades": [],
       "codigos": [],
       "justificacion": "Descubrimiento nativo; no equivale índices agregados a precios físicos ni rentas sobre PIB."
+    },
+    "pib_pc_nominal": {
+      "nombre": "PIB nominal por habitante",
+      "alias": [
+        "pib nominal per capita",
+        "pib por habitante nominal",
+        "nominal gdp per capita"
+      ],
+      "identidades": [],
+      "codigos": [
+        [
+          "wb_ny_gdp_pcap_cd",
+          "NY.GDP.PCAP.CD"
+        ]
+      ],
+      "justificacion": "Definición Banco Mundial NY.GDP.PCAP.CD: PIB por habitante en USD corrientes. No equivale al PIB real ni a PPA ni al PIB total; conservar unidad y fuente."
     }
   }
 }

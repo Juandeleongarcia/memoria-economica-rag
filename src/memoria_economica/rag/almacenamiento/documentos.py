@@ -195,7 +195,12 @@ def procesar(db,f,ejecucion):
     inicio=time.perf_counter();frag=fragmentador_local((RAIZ/'config/tokenizador_e5.json').read_text(encoding='utf-8'));h=huella_entrada(f,VERSION,frag.huella);fid=f['id'];archivos=registrar_archivos(db,f)
     previo=db.execute("SELECT * FROM procesamientos WHERE fuente_id=? AND etapa='documentos' AND huella_entrada=?",(fid,h)).fetchone()
     vigente=db.execute('SELECT 1 FROM documentos WHERE fuente_id=? AND activo=1',(fid,)).fetchone()
-    if previo and previo['estado']=='completo' and vigente:return {'id':fid,'estado':'sin_cambios','fragmentos':previo['registros'],'segundos':round(time.perf_counter()-inicio,3)}
+    if previo and previo['estado']=='completo' and vigente:
+        regiones,_,periodo=etiquetas(f);desde,hasta=periodo[0] or None,periodo[1] or None;geo=canonico(regiones)
+        # Reparación incremental de metadatos editoriales: un cambio de alcance
+        # nunca necesita reextraer páginas ni sustituir vectores idénticos.
+        n=db.execute('UPDATE documentos SET cobertura_desde=?,cobertura_hasta=?,geografia_json=? WHERE fuente_id=? AND activo=1 AND (cobertura_desde IS NOT ? OR cobertura_hasta IS NOT ? OR geografia_json<>?)',(desde,hasta,geo,fid,desde,hasta,geo)).rowcount
+        return {'id':fid,'estado':'metadatos_actualizados' if n else 'sin_cambios','fragmentos':previo['registros'],'segundos':round(time.perf_counter()-inicio,3)}
     db.execute("INSERT INTO procesamientos(fuente_id,etapa,huella_entrada,version_procesador,estado,ejecucion_id,actualizado_utc) VALUES(?,'documentos',?,?,'en_curso',?,?) ON CONFLICT(fuente_id,etapa,huella_entrada) DO UPDATE SET estado='en_curso'",(fid,h,VERSION,ejecucion,ahora()))
     paginas,meta,a,fragmentos,cache_reutilizada=preparar(f,frag)
     if not paginas:
@@ -216,7 +221,7 @@ def procesar(db,f,ejecucion):
     md['anio_copyright_editorial']=copyright_editorial
     estado_paginas=Counter(p['estado'] for p in paginas)
     with transaccion(db):
-        db.execute('''INSERT INTO documentos(documento_id,archivo_id,titulo,autor,idioma,fecha_publicacion,cobertura_desde,cobertura_hasta,geografia_json,clase,version_extractor,ocr_necesario,identidad,fuente_id,metadatos_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(documento_id) DO UPDATE SET titulo=excluded.titulo,autor=excluded.autor,idioma=excluded.idioma,fecha_publicacion=excluded.fecha_publicacion,version_extractor=excluded.version_extractor,metadatos_json=excluded.metadatos_json,activo=1''',(did,aid,f['nombre'],autor,lang,fecha,periodo[0] or None,periodo[1] or None,canonico(regiones),'metodologia' if f['tipo']=='documental_metodologica' else 'historico',VERSION,int(meta.get('ocr',False)),dh,fid,canonico(md)))
+        db.execute('''INSERT INTO documentos(documento_id,archivo_id,titulo,autor,idioma,fecha_publicacion,cobertura_desde,cobertura_hasta,geografia_json,clase,version_extractor,ocr_necesario,identidad,fuente_id,metadatos_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(documento_id) DO UPDATE SET titulo=excluded.titulo,autor=excluded.autor,idioma=excluded.idioma,fecha_publicacion=excluded.fecha_publicacion,cobertura_desde=excluded.cobertura_desde,cobertura_hasta=excluded.cobertura_hasta,geografia_json=excluded.geografia_json,version_extractor=excluded.version_extractor,metadatos_json=excluded.metadatos_json,activo=1''',(did,aid,f['nombre'],autor,lang,fecha,periodo[0] or None,periodo[1] or None,canonico(regiones),'metodologia' if f['tipo']=='documental_metodologica' else 'historico',VERSION,int(meta.get('ocr',False)),dh,fid,canonico(md)))
         db.execute('DELETE FROM documentos_eventos WHERE documento_id=?',(did,))
         for evento in f.get('eventos',[]):
             db.execute('INSERT OR IGNORE INTO eventos(evento_id,nombre,descripcion) VALUES(?,?,?)',(evento,evento.replace('_',' '),'Etiqueta editorial del catálogo; cronología y causalidad no inferidas.'))

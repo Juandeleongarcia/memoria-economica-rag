@@ -35,6 +35,7 @@ class Fuente(Estricto):
 class Permisos(Estricto):
     registro_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
     groq_extractos: bool
+    llm_local_extractos: bool | None = None
     recuperacion_textual: bool
     nota: str
 

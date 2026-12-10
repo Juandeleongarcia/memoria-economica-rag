@@ -1,16 +1,16 @@
 {
-  "fecha_utc": "2026-12-09T17:51:39.502623+00:00",
+  "fecha_utc": "2026-12-10T00:26:24.476590+00:00",
   "correcto": true,
   "fallos": [],
   "modelo": "intfloat/multilingual-e5-small",
   "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
   "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
-  "indice_id": 516766061571906298,
+  "indice_id": 7653781537325399972,
   "tipo_indice": "IndexIDMap2(IndexFlatIP)",
   "dimension": 384,
-  "fragmentos_activos": 78508,
-  "vectores": 78508,
-  "entradas_unicas_objetivo": 78508,
+  "fragmentos_activos": 79537,
+  "vectores": 79537,
+  "entradas_unicas_objetivo": 79537,
   "vectores_invalidos": [],
   "vectores_distintos_de_cache": [],
   "fragmentos_excluidos": 0,
@@ -28,59 +28,59 @@
       "similitud_maxima": 0.9999998211860657
     },
     {
-      "fragmento_consulta": 617214622251279412,
+      "fragmento_consulta": 617433900064209517,
       "correcto": true,
-      "similitud_maxima": 1.000000238418579
+      "similitud_maxima": 1.0000001192092896
     },
     {
-      "fragmento_consulta": 1228127099351948798,
+      "fragmento_consulta": 1228022863890286385,
       "correcto": true,
-      "similitud_maxima": 1.0
+      "similitud_maxima": 0.9999998807907104
     },
     {
-      "fragmento_consulta": 1837385124333146315,
+      "fragmento_consulta": 1838381492315143516,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    },
+    {
+      "fragmento_consulta": 2456419669453648511,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    },
+    {
+      "fragmento_consulta": 3062171701646900219,
+      "correcto": true,
+      "similitud_maxima": 1.0000003576278687
+    },
+    {
+      "fragmento_consulta": 3695492728356571578,
+      "correcto": true,
+      "similitud_maxima": 1.0000001192092896
+    },
+    {
+      "fragmento_consulta": 4302284863439713477,
       "correcto": true,
       "similitud_maxima": 0.9999997615814209
     },
     {
-      "fragmento_consulta": 2454792143758763068,
-      "correcto": true,
-      "similitud_maxima": 1.0000001192092896
-    },
-    {
-      "fragmento_consulta": 3061076776477430568,
+      "fragmento_consulta": 4917627310125306154,
       "correcto": true,
       "similitud_maxima": 1.0
     },
     {
-      "fragmento_consulta": 3694834903869410929,
+      "fragmento_consulta": 5531091536758694247,
       "correcto": true,
       "similitud_maxima": 1.000000238418579
     },
     {
-      "fragmento_consulta": 4301743023497026947,
-      "correcto": true,
-      "similitud_maxima": 1.000000238418579
-    },
-    {
-      "fragmento_consulta": 4917127732893308283,
+      "fragmento_consulta": 6153299985935295254,
       "correcto": true,
       "similitud_maxima": 1.0000001192092896
     },
     {
-      "fragmento_consulta": 5531166478544189444,
+      "fragmento_consulta": 6772247663612658558,
       "correcto": true,
-      "similitud_maxima": 1.0
-    },
-    {
-      "fragmento_consulta": 6152810961737485758,
-      "correcto": true,
-      "similitud_maxima": 1.0
-    },
-    {
-      "fragmento_consulta": 6771774353977780298,
-      "correcto": true,
-      "similitud_maxima": 1.0000001192092896
+      "similitud_maxima": 0.9999998807907104
     },
     {
       "fragmento_consulta": 7382040218455406608,
@@ -88,14 +88,14 @@
       "similitud_maxima": 1.0000001192092896
     },
     {
-      "fragmento_consulta": 8000460544788741570,
+      "fragmento_consulta": 8000141979785933300,
       "correcto": true,
       "similitud_maxima": 1.0
     },
     {
-      "fragmento_consulta": 8615194861493825544,
+      "fragmento_consulta": 8614200957303605322,
       "correcto": true,
-      "similitud_maxima": 0.9999998807907104
+      "similitud_maxima": 1.0000001192092896
     },
     {
       "fragmento_consulta": 9223367578563639314,
@@ -203,24 +203,44 @@
         "pico_rss_bytes": 511991808,
         "rss_bytes": 88895488
       }
+    },
+    {
+      "id": "4cf77b6e74594022982e442488abb54f",
+      "inicio_utc": "2026-12-10T00:21:56.971271+00:00",
+      "fin_utc": "2026-12-10T00:23:56.709410+00:00",
+      "estado": "embeddings_completos",
+      "generados": 1029,
+      "segundos": 123.10961970000062,
+      "configuracion": {
+        "configuracion_sha256": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+        "fragmentos": 79537,
+        "hilos": 8,
+        "lote": 16,
+        "snapshot_sha256": "eb3956a30cb5b7f703224d548bb2f0f5ce3fef4af0bcf6738325d16326e9fdbc",
+        "ultimo_cambio_id": 80293
+      },
+      "memoria": {
+        "pico_rss_bytes": 1507028992,
+        "rss_bytes": 1366069248
+      }
     }
   ],
-  "generados_persistidos_total": 78508,
-  "segundos_generacion_total": 14673.858867600036,
-  "velocidad_media_produccion_s": 5.350194567657054,
+  "generados_persistidos_total": 79537,
+  "segundos_generacion_total": 14796.968487300037,
+  "velocidad_media_produccion_s": 5.3752226388983075,
   "tiempo_generacion_alcance": "Tiempo de pared de ejecuciones con entradas nuevas: incluye preparación, carga y checkpoints; no mide CPU-time ni permite atribuir pausas o diferencias térmicas.",
-  "carga_indice_ms": 139.447,
-  "verificacion_archivos_ms": 339.605,
+  "carga_indice_ms": 92.073,
+  "verificacion_archivos_ms": 122.639,
   "bytes": {
-    "indice": 121216442,
-    "cache_sqlite": 167710720,
-    "snapshot": 168165376,
+    "indice": 122805218,
+    "cache_sqlite": 169926656,
+    "snapshot": 170426368,
     "pesos_safetensors": 470641600
   },
-  "segundos_validacion": 22.988,
+  "segundos_validacion": 38.996,
   "memoria_validador": {
-    "rss_bytes": 675287040,
-    "pico_rss_bytes": 681541632
+    "rss_bytes": 681312256,
+    "pico_rss_bytes": 694906880
   },
   "limite": "Validación técnica exhaustiva de vectores e IDs; no certifica relevancia ni suficiencia factual de cada consulta."
 }

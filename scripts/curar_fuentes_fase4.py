@@ -29,7 +29,7 @@ def main():
             'cobertura_temporal_declarada':f'{period[0]}–{period[1]}','cobertura_geografica_declarada':'; '.join(regions),'eventos':topics,'lote':LOTE,
             'matriz':{'periodo':period,'regiones':regions,'temas':topics},'aporte_nuevo':'Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.',**extra});known.add(url)
     for slug,title,topics in OWID:
-        add('owid_texto_'+slug.replace('-','_'),'owid',title,'https://ourworldindata.org/'+slug,'HTML','owid_texto',topics,['Internacional'],[1900,2026],extraer_txt='article',idioma='en')
+        add('owid_texto_'+slug.replace('-','_'),'owid',title,'https://ourworldindata.org/'+slug,'HTML','owid_texto',topics,['Internacional'],[0,0],extraer_txt='article',idioma='en')
     ice=RAIZ/'config/fuentes_ice_fase4.json'
     if ice.exists():
         for r in json.loads(ice.read_text(encoding='utf-8'))['articulos']:
@@ -45,7 +45,11 @@ def main():
         ('china-policy','1977-1980','China Policy',['China','Asia'],['china_reformas','comercio']),
     ]:
         add('state_'+slug.replace('-','_'),'state',title,f'https://history.state.gov/milestones/{period}/{slug}','HTML','state_milestones_cc0',topics,regions,[int(period[:4]),int(period[-4:])],extraer_txt='div#'+slug,idioma='en')
-    c['fuentes'].extend(sources);guardar_json(p,c)
+    c['fuentes'].extend(sources)
+    for s in c['fuentes']:
+        if s.get('lote')==LOTE and s['id'].startswith('owid_texto_'):
+            s['matriz']['periodo']=[0,0];s['cobertura_temporal_declarada']='Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.'
+    guardar_json(p,c)
     guardar_json(RAIZ/'config/ampliacion_fase4.json',{'version':1,'fecha':'2026-12-10','lote':LOTE,'fuentes':[s['id'] for s in c['fuentes'] if s.get('lote')==LOTE],
         'descartes':[{'url':'https://recyt.fecyt.es/index.php/Hyp/article/view/41325','motivo':'CC BY-NC-ND: mantener referencia candidata; no habilitar síntesis local sin resolver condición ND.'},{'url':'https://ourworldindata.org/rich-poor-working-hours','motivo':'Marcado como desactualizado por la fuente; preferir artículo metodológico y revisión histórica.'}],
         'nota':'Cada versión descargada exige revisión individual SHA antes de uso generativo local. No habilita Groq ni redistribución de originales.'})

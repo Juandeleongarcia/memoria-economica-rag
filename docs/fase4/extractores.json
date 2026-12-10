@@ -1,7 +1,7 @@
 {
   "versiones": {
     "pypdf": "7.1.1",
-    "pymupdf": "2.2"
+    "pymupdf": "1.26.7"
   },
   "muestra": [
     {
@@ -10,17 +10,17 @@
       "sha256_original": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
       "metricas": {
         "pypdf": {
-          "segundos": 0.03863000002456829,
+          "segundos": 0.04052230005618185,
           "caracteres": 1540,
           "guiones_salto": 0
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.026420699956361204,
+          "segundos": 0.02723309997236356,
           "caracteres": 1613,
           "guiones_salto": 0
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.009323200036305934,
+          "segundos": 0.009644299978390336,
           "caracteres": 4232,
           "guiones_salto": 0
         }
@@ -33,17 +33,17 @@
       "sha256_original": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
       "metricas": {
         "pypdf": {
-          "segundos": 0.04512940003769472,
+          "segundos": 0.04735319997416809,
           "caracteres": 4633,
           "guiones_salto": 1
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.006083299987949431,
+          "segundos": 0.0062945999670773745,
           "caracteres": 4409,
           "guiones_salto": 1
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.024007000029087067,
+          "segundos": 0.02609110000776127,
           "caracteres": 5750,
           "guiones_salto": 1
         }
@@ -56,17 +56,17 @@
       "sha256_original": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
       "metricas": {
         "pypdf": {
-          "segundos": 0.07036289997631684,
+          "segundos": 0.07512839999981225,
           "caracteres": 4273,
           "guiones_salto": 0
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.00636039994424209,
+          "segundos": 0.005884600046556443,
           "caracteres": 4119,
           "guiones_salto": 0
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.0252127000130713,
+          "segundos": 0.027297599997837096,
           "caracteres": 5506,
           "guiones_salto": 0
         }
@@ -79,17 +79,17 @@
       "sha256_original": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
       "metricas": {
         "pypdf": {
-          "segundos": 0.06584529997780919,
+          "segundos": 0.06958409998333082,
           "caracteres": 4332,
           "guiones_salto": 27
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.004031700023915619,
+          "segundos": 0.0043268000008538365,
           "caracteres": 4333,
           "guiones_salto": 27
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.024468299990985543,
+          "segundos": 0.02731470001162961,
           "caracteres": 4528,
           "guiones_salto": 12
         }
@@ -102,17 +102,17 @@
       "sha256_original": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
       "metricas": {
         "pypdf": {
-          "segundos": 0.02288060000864789,
+          "segundos": 0.02464959997450933,
           "caracteres": 4501,
           "guiones_salto": 37
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.0037932999548502266,
+          "segundos": 0.004176500020548701,
           "caracteres": 4502,
           "guiones_salto": 37
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.025864000024739653,
+          "segundos": 0.0283519999939017,
           "caracteres": 4672,
           "guiones_salto": 17
         }
@@ -125,17 +125,17 @@
       "sha256_original": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
       "metricas": {
         "pypdf": {
-          "segundos": 0.022900599986314774,
+          "segundos": 0.022334499983116984,
           "caracteres": 4432,
           "guiones_salto": 24
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.003576999995857477,
+          "segundos": 0.003947400022298098,
           "caracteres": 4433,
           "guiones_salto": 24
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.026071000029332936,
+          "segundos": 0.028065600025001913,
           "caracteres": 4630,
           "guiones_salto": 14
         }
@@ -148,17 +148,17 @@
       "sha256_original": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
       "metricas": {
         "pypdf": {
-          "segundos": 0.016032899962738156,
+          "segundos": 0.018526899977587163,
           "caracteres": 589,
           "guiones_salto": 0
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.005941500014159828,
+          "segundos": 0.006024100002832711,
           "caracteres": 612,
           "guiones_salto": 0
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.0032969999592751265,
+          "segundos": 0.0034011999960057437,
           "caracteres": 1716,
           "guiones_salto": 0
         }
@@ -171,17 +171,17 @@
       "sha256_original": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
       "metricas": {
         "pypdf": {
-          "segundos": 0.017542899993713945,
+          "segundos": 0.01763709995429963,
           "caracteres": 4039,
           "guiones_salto": 0
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.002285099995788187,
+          "segundos": 0.0026560999685898423,
           "caracteres": 4037,
           "guiones_salto": 0
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.021771900006569922,
+          "segundos": 0.023031099990475923,
           "caracteres": 4023,
           "guiones_salto": 0
         }
@@ -194,17 +194,17 @@
       "sha256_original": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
       "metricas": {
         "pypdf": {
-          "segundos": 0.01584720000391826,
+          "segundos": 0.016366500000003725,
           "caracteres": 4383,
           "guiones_salto": 0
         },
         "pymupdf_orden_interno": {
-          "segundos": 0.002183700038585812,
+          "segundos": 0.0024537999997846782,
           "caracteres": 4385,
           "guiones_salto": 0
         },
         "pymupdf_orden_coordenadas": {
-          "segundos": 0.022562899976037443,
+          "segundos": 0.024543400038965046,
           "caracteres": 4354,
           "guiones_salto": 0
         }

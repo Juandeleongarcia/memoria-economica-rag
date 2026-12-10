@@ -100,6 +100,9 @@ class Cuantitativo:
                     if len(datos)>600:
                         raise SeleccionAmbigua('Más de 600 puntos por serie: reduzca el intervalo o especifique una frecuencia adecuada; no se agregan ni truncan datos.')
                     salida['limitaciones'].append(politica)
+                    from .geografia import descripcion_agregado
+                    composicion=descripcion_agregado(territorio,plan.desde,plan.hasta)
+                    if composicion:salida['limitaciones'].append(composicion)
                     presentes = [o for o in datos if o['valor_decimal'] is not None]
                     if not presentes:
                         raise EvidenciaInsuficiente('No hay valores numéricos disponibles')

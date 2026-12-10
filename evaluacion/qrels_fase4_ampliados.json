@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "fecha": "2026-12-10",
+  "metodo": "Cuatro pasajes nuevos inspeccionados antes de ejecutar el experimento de fase 4. Anotación asistida no exhaustiva, sin adjudicación humana independiente. Los positivos y resultados anteriores permanecen intactos.",
+  "adiciones": [
+    {
+      "pregunta_id": "Q0030",
+      "documento_id": "6283666429977402043",
+      "fragmento_id": "3519603096977989814",
+      "fuente_id": "owid_texto_trade_and_globalization",
+      "sha256_texto": "37e3e472f07054b170de1c7bb8e787455d566ffe49118db967e1d29fb49b8c8f",
+      "pagina_inicio": null,
+      "pagina_fin": null,
+      "juicio": "Evidencia alternativa de al menos una dimensión solicitada; no garantiza respuesta completa ni respalda toda afirmación posible."
+    },
+    {
+      "pregunta_id": "Q0062",
+      "documento_id": "7794038483683399308",
+      "fragmento_id": "1105414123098141655",
+      "fuente_id": "ice_historia_841",
+      "sha256_texto": "b2a898f52563bee7beda1ef357e0d677dd0c93dd2521ca9e56c54ebbe17f78fa",
+      "pagina_inicio": 11,
+      "pagina_fin": 11,
+      "juicio": "Evidencia alternativa de al menos una dimensión solicitada; no garantiza respuesta completa ni respalda toda afirmación posible."
+    },
+    {
+      "pregunta_id": "Q0066",
+      "documento_id": "6385697442735308435",
+      "fragmento_id": "502843747087088398",
+      "fuente_id": "ice_moncloa_cee_2005",
+      "sha256_texto": "8a979d0d6cdef1c70bf04f874437759444429ddd6572657c3cfa8a53b0fa8bb1",
+      "pagina_inicio": 13,
+      "pagina_fin": 13,
+      "juicio": "Evidencia alternativa de al menos una dimensión solicitada; no garantiza respuesta completa ni respalda toda afirmación posible."
+    },
+    {
+      "pregunta_id": "Q0107",
+      "documento_id": "7289549794977731053",
+      "fragmento_id": "7225768452043157404",
+      "fuente_id": "ice_historia_845",
+      "sha256_texto": "ab938c228092ac7fcfca163b3f4aa5c3194264049af939d6a3ba9528cdce611d",
+      "pagina_inicio": 1,
+      "pagina_fin": 1,
+      "juicio": "Evidencia alternativa de al menos una dimensión solicitada; no garantiza respuesta completa ni respalda toda afirmación posible."
+    }
+  ]
+}

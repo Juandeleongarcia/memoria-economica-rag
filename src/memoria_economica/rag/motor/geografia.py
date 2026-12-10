@@ -11,6 +11,25 @@ ALIAS = {'espana':'ESP','alemania':'DEU','italia':'ITA','japon':'JPN','rusia':'R
     'zona euro de 20 paises':'EUROSTAT:EA20','zona euro de 21 paises':'EUROSTAT:EA21'}
 INDEFINIDAS=('europa','asia','africa','america del norte','america latina','oceania')
 
+# Composición contrastada antes de la ingesta, 10/12/2026, glosario Eurostat y
+# cronología oficial BCE. Son metadatos; no se calculan medias de países.
+FUENTE_EA='https://www.ecb.europa.eu/euro/intro/html/index.en.html'
+COHORTES=[(1999,['Austria','Bélgica','Finlandia','Francia','Alemania','Irlanda','Italia','Luxemburgo','Países Bajos','Portugal','España']),
+    (2001,['Grecia']),(2007,['Eslovenia']),(2008,['Chipre','Malta']),(2009,['Eslovaquia']),
+    (2011,['Estonia']),(2014,['Letonia']),(2015,['Lituania']),(2023,['Croacia']),(2026,['Bulgaria'])]
+
+def descripcion_agregado(territorio,desde,hasta):
+    if territorio not in ('EUROSTAT:EA','EUROSTAT:EA20','EUROSTAT:EA21'):return None
+    fijo=2023 if territorio.endswith('EA20') else 2026 if territorio.endswith('EA21') else None
+    inicio=int(desde[:4]);fin=int(hasta[:4]);year=fijo or inicio
+    if year<1999:return 'Zona euro: serie retrospectiva anterior a su creación; no se infiere composición histórica de este código. Consulte metadatos Eurostat.'
+    miembros=[p for y,ps in COHORTES if y<=year for p in ps]
+    cambios=[f'{y}: se incorpora '+', '.join(ps) for y,ps in COHORTES if not fijo and inicio<y<=fin]
+    return ('Agregado oficial Eurostat '+territorio.split(':')[-1]+(': composición constante. ' if fijo else ': composición variable. ')+
+        'Miembros '+('del agregado' if fijo else 'al inicio del intervalo')+': '+', '.join(miembros)+'. '+
+        ('Cambios en el intervalo: '+'; '.join(cambios)+'. ' if cambios else '')+
+        'Se usa la serie agregada publicada; el programa no promedia tasas ni suma unidades incompatibles. Composición contrastada 10/12/2026: '+FUENTE_EA)
+
 def resolver(pregunta,filas):
     texto=normalizar_nombre(pregunta);disponibles={r['territorio_id'] for r in filas}
     mapa={normalizar_nombre(r['nombre']):r['territorio_id'] for r in filas}

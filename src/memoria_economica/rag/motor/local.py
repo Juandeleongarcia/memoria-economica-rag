@@ -54,14 +54,15 @@ class MotorLocal(MotorRAG):
             elif len(years)==1 and 'hasta' in n and previous.get('desde'):years=[previous['desde'],years[0]]
         numeric=bool(indicators and (years or re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor',n)))
         op='valor' if len(years)<=1 else 'serie'
-        for pattern,value in [('compara','comparar'),('variacion|cambio|crecimiento acumulado','porcentual'),('puntos porcentuales','puntos_porcentuales'),('cagr|compuesto anual','cagr'),('media|promedio','media'),('maximo','maximo'),('minimo','minimo')]:
+        for pattern,value in [('compar|frente|versus|\\bvs\\b','comparar'),('variacion porcentual|cambio porcentual|variacion relativa','porcentual'),('variacion absoluta|cambio absoluto|diferencia absoluta','absoluta'),('crecimiento acumulado|variacion acumulada','acumulado'),('puntos porcentuales','puntos_porcentuales'),('cagr|compuesto anual|crecimiento medio anual','cagr'),('media|promedio','media'),('maximo','maximo'),('minimo','minimo')]:
             if re.search(pattern,n):op=value
         clarification=None
         if numeric and regiones_inciertas:clarification='Especifica la definición y composición de '+', '.join(regiones_inciertas)+'. Europa, Unión Europea y zona euro son agregados distintos; no se sustituyen regiones ni se promedian tasas nacionales.'
         if numeric and len(territories)>4:clarification='Selecciona como máximo cuatro territorios por consulta; no se omiten territorios silenciosamente.'
+        if numeric and re.search(r'variacion|cambio',n) and op in ('valor','serie','comparar'):clarification='Especifica variación absoluta, porcentual o en puntos porcentuales; son operaciones distintas.'
         if numeric and (not territories or not years):clarification='Indica el territorio y el periodo de la consulta numérica.'
         if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'
-        p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories,indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n,aclaracion=clarification,idioma='es')
+        p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories[:4],indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n or bool(numeric and len(years)>1),aclaracion=clarification,idioma='es')
         if p.intencion=='cuantitativa' and re.search(r'\by (?:explica|contextualiza|analiza)\b',n):p.intencion='mixta'
         return p
 

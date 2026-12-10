@@ -37,7 +37,7 @@ def actualizar(base=BASE_PREDETERMINADA):
                     'acontecimientos':events,'paises_regiones':d['geografia'] or None,'conceptos':d['metadata'].get('temas') or None,
                     'indicadores':source.get('indicadores') or None,'idioma':d['idioma'],'secciones':sections or None,
                     'fuente_original':{'id':d['fuente_id'],'url':d['url_original'],'archivo_sha256':d['archivo_sha256']},
-                    'permisos':{'registro_sha256':policy_sha,'groq_extractos':bool(p and p['groq_extractos']),'recuperacion_textual':bool(p and p['recuperacion_textual']),
+                    'permisos':{'registro_sha256':policy_sha,'groq_extractos':bool(p and p['groq_extractos']),'llm_local_extractos':bool(p and p.get('llm_local_extractos',p['groq_extractos'])),'recuperacion_textual':bool(p and p['recuperacion_textual']),
                         'nota':'Descriptivo; la autorización se vuelve a comprobar contra el registro activo y su saldo en cada envío.'},
                     'calidad':{'autor':reference['autor_estado'],'geografia_y_temas':'declarados, no exhaustivos','campos_desconocidos':'null, sin inventar etiquetas ni fechas'}}
                 DocumentoV1.model_validate(obj)

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nota": "Sinónimos editoriales multilingües para búsqueda, sin equivalencias estadísticas ni afirmaciones causales. Ninguna referencia a IDs del banco o golds.",
+  "nota": "Sinónimos editoriales multilingües para búsqueda, sin equivalencias estadísticas ni afirmaciones causales. Ninguna referencia a IDs del banco o golds. Periodos editoriales de acontecimientos: solo rama adicional de candidatos; no fecha automática de la respuesta ni exclusión de análisis retrospectivos.",
   "conceptos": [
     {
       "id": "concepto_0",
@@ -14,6 +14,10 @@
         "Great Depression",
         "crisis de 1929",
         "crash of 1929"
+      ],
+      "periodo": [
+        1929,
+        1939
       ]
     },
     {
@@ -24,6 +28,10 @@
       ],
       "terminos": [
         "sistema de Bretton Woods"
+      ],
+      "periodo": [
+        1944,
+        1973
       ]
     },
     {
@@ -134,6 +142,10 @@
       "terminos": [
         "postwar reconstruction",
         "post-war reconstruction"
+      ],
+      "periodo": [
+        1945,
+        1952
       ]
     },
     {
@@ -360,6 +372,10 @@
         "First World War",
         "World War I",
         "war finance"
+      ],
+      "periodo": [
+        1914,
+        1918
       ]
     },
     {
@@ -374,6 +390,10 @@
         "Second World War",
         "World War II",
         "wartime finance"
+      ],
+      "periodo": [
+        1939,
+        1945
       ]
     },
     {
@@ -386,6 +406,10 @@
       "terminos": [
         "interwar period",
         "interwar banking"
+      ],
+      "periodo": [
+        1919,
+        1939
       ]
     },
     {
@@ -430,6 +454,10 @@
       "terminos": [
         "European reconstruction",
         "postwar payments reserves"
+      ],
+      "periodo": [
+        1945,
+        1952
       ]
     },
     {
@@ -578,6 +606,20 @@
         "finance",
         "funding",
         "credit"
+      ]
+    },
+    {
+      "id": "integracion_comercial",
+      "alias": [
+        "integración comercial",
+        "trade integration",
+        "cadenas globales de valor",
+        "global value chains"
+      ],
+      "terminos": [
+        "international trade",
+        "global value chains",
+        "distributional effects"
       ]
     }
   ]

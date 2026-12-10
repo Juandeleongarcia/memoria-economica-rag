@@ -20,9 +20,9 @@ def expandir(query,ontologia):
     # Consultas de facetas bilingües: acontecimientos separados y dimensiones
     # solicitadas, sin nombres de documentos ni respuestas del banco.
     aspectos=[]
-    for patron,termino in [('caus|factor|origin','causes factors origins'),('consecuenc|efecto|impact','consequences effects impact'),('politic|medida|combat','policy measures response'),('diferenc|compar|similit','comparison differences')]:
+    for patron,termino in [('caus|factor|origin','causes factors origins'),('consecuenc|efecto|impact','consequences effects impact'),('politic|medida|combat','policy measures response'),('diferenc|compar|similit','comparison differences'),('financi|deuda','government finance borrowing bonds debt'),('distribut|dependen','distributional effects dependence')]:
         if re.search(patron,normal):aspectos.append(termino)
-    facetas=[' '.join([*e['terminos'][:2],*aspectos]) for e in matches[:2]]
+    facetas=[' '.join([*e['terminos'][:3],*aspectos]) for e in matches[:2]]
     queries=list(dict.fromkeys([query,expanded,*facetas,*clauses[:2]]))[:4]
     return queries,[e['id'] for e in matches]
 
@@ -46,6 +46,20 @@ class RecuperacionAvanzada:
             result=self.r.buscar(subquery,top_k=min(n,100),candidatos=n,filtros=filtros,diversidad=False);searches.append(result['tiempos_ms'])
             for rank,row in enumerate(result['resultados'],1):
                 fid=row['fragmento_id'];pool.setdefault(fid,row);scores[fid]+=1/(60+rank)
+        # Ampliar candidatos desde el periodo del acontecimiento. Es una rama
+        # adicional, no un filtro que descarte explicaciones retrospectivas.
+        periodos=[e['periodo'] for e in self.ontology['conceptos'] if e['id'] in concepts and e.get('periodo')]
+        temporal=None
+        if periodos and self.config.get('rama_temporal',True):
+            low=min(p[0] for p in periodos);high=max(p[1] for p in periodos)
+            if filtros.desde is not None:low=max(low,filtros.desde)
+            if filtros.hasta is not None:high=min(high,filtros.hasta)
+            if low<=high:
+                temporal=[low,high]
+                scoped=self.r.buscar(query,top_k=32,candidatos=80,filtros=replace(filtros,desde=low,hasta=high),diversidad=False)
+                searches.append(scoped['tiempos_ms'])
+                for rank,row in enumerate(scoped['resultados'],1):
+                    fid=row['fragmento_id'];pool.setdefault(fid,row)['candidato_temporal']=True;scores[fid]+=.7/(60+rank)
         # Metadatos de título/etiquetas, si el índice auxiliar ha sido construido.
         if self.config.get('metadatos') and self.r.db.execute("SELECT 1 FROM sqlite_master WHERE name='metadatos_documentos_fts'").fetchone():
             expression,_=consulta_fts(queries[-1])
@@ -76,8 +90,9 @@ class RecuperacionAvanzada:
             limit=self.config.get('max_rerank',64)
             neighbours=[r for r in rows if r.get('vecino_contextual')][:min(16,limit//4)]
             metadata=[r for r in rows if r.get('candidato_metadatos')][:min(16,limit//4)]
-            initial=[r for r in rows if not r.get('vecino_contextual')][:max(0,limit-len(neighbours)-len(metadata))]
-            candidates=list({r['fragmento_id']:r for r in initial+metadata+neighbours}.values())
+            temporales=[r for r in rows if r.get('candidato_temporal')][:min(16,limit//4)]
+            initial=[r for r in rows if not r.get('vecino_contextual')][:max(0,limit-len(neighbours)-len(metadata)-len(temporales))]
+            candidates=list({r['fragmento_id']:r for r in initial+metadata+temporales+neighbours}.values())
             for row in rows:
                 if len(candidates)>=limit:break
                 if row['fragmento_id'] not in {r['fragmento_id'] for r in candidates}:candidates.append(row)
@@ -92,4 +107,4 @@ class RecuperacionAvanzada:
             'tiempos_ms':{'total_ms':round((time.perf_counter()-start)*1000,3),
                 **{k:round(sum(s.get(k,0) for s in searches),3) for k in ('embedding_consulta_ms','faiss_ms','fts5_ms','fusion_referencias_diversidad_ms')},
                 'reranking_ms':round(rerank.get('segundos',0)*1000,3)},
-            'diagnostico':{'consultas':queries,'conceptos':concepts,'candidatos_unicos':len(pool),'reranking':rerank,'suficiencia_factual':'no certificada; requiere validación'},'indice_id':self.r.meta['indice_id']}
+            'diagnostico':{'consultas':queries,'conceptos':concepts,'rama_temporal':temporal,'candidatos_unicos':len(pool),'reranking':rerank,'suficiencia_factual':'no certificada; requiere validación'},'indice_id':self.r.meta['indice_id']}

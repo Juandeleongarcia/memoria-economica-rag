@@ -35,6 +35,9 @@ class Fragmentos(unittest.TestCase):
             with patch('memoria_economica.rag.almacenamiento.documentos.registrar_archivos',return_value={'fixture.txt':1}),patch('memoria_economica.rag.almacenamiento.documentos.extraer',side_effect=pages):
                 procesar(db,f,'t');ids=[r[0] for r in db.execute('SELECT fragmento_id FROM fragmentos')];cola=db.execute('SELECT COUNT(*) FROM cambios_fragmentos').fetchone()[0]
                 self.assertEqual(procesar(db,f,'t')['estado'],'sin_cambios');self.assertEqual(db.execute('SELECT COUNT(*) FROM cambios_fragmentos').fetchone()[0],cola)
+                f['cobertura_temporal_declarada']='1920–1930';procesar(db,f,'t')
+                self.assertEqual(tuple(db.execute('SELECT cobertura_desde,cobertura_hasta FROM documentos WHERE activo=1').fetchone()),(1920,1930))
+                self.assertEqual([r[0] for r in db.execute('SELECT fragmento_id FROM fragmentos_vigentes')],ids)
                 f['nombre']='Nueva referencia de prueba';procesar(db,f,'t')
                 self.assertGreater(db.execute('SELECT COUNT(*) FROM cambios_fragmentos').fetchone()[0],cola)
             with Consultas(dbpath) as c:

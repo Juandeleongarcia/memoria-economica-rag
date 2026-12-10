@@ -51246,14 +51246,14 @@
           }
         },
         {
-          "ruta_local": "data/processed/alternativo/ec_crisis_europe_2009/6ded4b294147c685/pymupdf_2_2/completo.txt",
+          "ruta_local": "data/processed/alternativo/ec_crisis_europe_2009/6ded4b294147c685/pymupdf_1_26_7/completo.txt",
           "formato": "TXT",
-          "bytes": 359841,
-          "sha256": "d6e92b947cd1d2b59d3ac0637db615fe3b018bd29f1992776bbc063064113c59",
+          "bytes": 359876,
+          "sha256": "5c378651362b5221c53eac99b8c124452a0f65dfcee95dc9c3c9f603ea908089",
           "papel": "texto_alternativo_revisado",
           "derivado_de_sha256": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
           "validacion": {
-            "caracteres": 359283,
+            "caracteres": 359318,
             "lineas": 11457,
             "contenido": {
               "palabras": 55347,
@@ -51412,9 +51412,9 @@
             "texto_util": true,
             "requiere_ocr": false,
             "paginas": 108,
-            "motor": "PyMuPDF 2.2",
+            "motor": "PyMuPDF 1.26.7",
             "versiones_motor": {
-              "pymupdf": "2.2"
+              "pymupdf": "1.26.7"
             },
             "revision_muestras": [
               9,
@@ -51424,10 +51424,10 @@
           }
         },
         {
-          "ruta_local": "data/processed/alternativo/ec_crisis_europe_2009/6ded4b294147c685/pymupdf_2_2/paginas.json",
+          "ruta_local": "data/processed/alternativo/ec_crisis_europe_2009/6ded4b294147c685/pymupdf_1_26_7/paginas.json",
           "formato": "JSON",
-          "bytes": 365565,
-          "sha256": "58ee9167b7c5eb7b23504c32784fcd7013e5d6ccd10d4ed64548329b43d3da04",
+          "bytes": 365603,
+          "sha256": "515fc2629247fdd3ee11e2c7d23ed2fd76a3e71d7a704cc9026f98f7e7018a65",
           "papel": "paginas_texto_alternativo",
           "derivado_de_sha256": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
           "validacion": {
@@ -102324,7 +102324,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "industrializacion",
@@ -102333,8 +102333,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"
@@ -102589,7 +102589,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "desigualdad",
@@ -102598,8 +102598,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"
@@ -102857,7 +102857,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "empleo",
@@ -102866,8 +102866,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"
@@ -103119,7 +103119,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "pobreza",
@@ -103128,8 +103128,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"
@@ -103383,7 +103383,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "desigualdad",
@@ -103392,8 +103392,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"
@@ -103646,7 +103646,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "comercio",
@@ -103655,8 +103655,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"
@@ -103914,7 +103914,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "crecimiento",
@@ -103923,8 +103923,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"
@@ -104181,7 +104181,7 @@
       "indicadores": [],
       "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
       "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
-      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_temporal_declarada": "Sin delimitación temporal exhaustiva confirmada; artículo histórico/métodológico, no inferir cobertura de fechas bibliográficas.",
       "cobertura_geografica_declarada": "Internacional",
       "eventos": [
         "empleo",
@@ -104190,8 +104190,8 @@
       "lote": "historia_explicativa_20261210",
       "matriz": {
         "periodo": [
-          1900,
-          2026
+          0,
+          0
         ],
         "regiones": [
           "Internacional"

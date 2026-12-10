@@ -1,0 +1,1070 @@
+{
+  "version": 1,
+  "fecha": "2026-12-10",
+  "documentos": [
+    {
+      "fuente_id": "owid_texto_trade_and_globalization",
+      "documento_id": 6283666429977402043,
+      "archivo_sha256": "18d55b208b0f3be07628c3771d27d97262f35e3f45dfa36cc2bfc8eb4aa38aa3",
+      "titulo": "Trade and Globalization",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/trade-and-globalization",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 11206,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "fb6bc6375f71586d394544f73177989670b97aa60f342f9bf024b810b2c0dd24"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "owid_texto_what_is_economic_growth",
+      "documento_id": 3737667835761941625,
+      "archivo_sha256": "fc4105f43d9b74ccf2e81f9c8acd7e4203e33666a70a829db3d80b0fde2c9c46",
+      "titulo": "What is economic growth? And why is it so important?",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/what-is-economic-growth",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 9211,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "3191017e169bf66089332ea0eb2d257dd5a03843ab6d90b116920076e8248e2c"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "owid_texto_the_history_of_global_economic_inequality",
+      "documento_id": 1434432590138795690,
+      "archivo_sha256": "abcbb462b6e1d600a412e1516de9c0e62400e3a2ef3b220a6740841583bb0356",
+      "titulo": "The history of global economic inequality",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/the-history-of-global-economic-inequality",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 2454,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "54d40d35dfb8d8a438e43ce0cf1ac069fe1b0206a132434f27106fa65dbfdccb"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "owid_texto_economic_inequality",
+      "documento_id": 3088800683586459411,
+      "archivo_sha256": "35a425278ee38f880fb011c7b4e1fd5482db1618425c00738fded88cc83553b1",
+      "titulo": "Economic Inequality",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/economic-inequality",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 7593,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "fbbd118674b5dd41a22cfc9993ea90fc3471a4d697d3567462bc1ec78dc9a21c"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "owid_texto_poverty",
+      "documento_id": 6396122663083451452,
+      "archivo_sha256": "5d3af8b2d6cdf0cb38b0b0e231584ade6f6647f133d7edc0f46a312df98a0591",
+      "titulo": "Poverty",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/poverty",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 6267,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "3798d71dc324fd46691e4946530499a8576dd038dea15bebe30ea6204cf72b97"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "owid_texto_working_more_than_ever",
+      "documento_id": 7738870182877425040,
+      "archivo_sha256": "10975bfdb8f17aa9bff8b51f35e3a4a7dc94d00f07781bf56eb67ba507d06538",
+      "titulo": "Are we working more than ever?",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/working-more-than-ever",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 2021,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "d0b9843ed97e257b0bf59945b36dc9877ad4f5d9cbc8b630d19a7981ece0dd90"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "owid_texto_measure_working_hours",
+      "documento_id": 5196164895836456565,
+      "archivo_sha256": "ed7a61ae5698a25349c9d92e281375693c6899bbfe90116b42a09a97ddbe7317",
+      "titulo": "How are working hours measured and what can we learn from the data?",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/measure-working-hours",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 2340,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "0fdc164f6fdf4a63f98509912669602fa66c7153623724ecb8b9e090bef3b58a"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "owid_texto_breaking_the_malthusian_trap",
+      "documento_id": 2273935132016814442,
+      "archivo_sha256": "9900adc8b4d053ea8e17aba7c46e7926f83e00d782fe0abc12a5dd29c8df069b",
+      "titulo": "Breaking out of the Malthusian trap",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "url_original": "https://ourworldindata.org/breaking-the-malthusian-trap",
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "condicion": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros.",
+      "url_oficial": "https://ourworldindata.org/faqs",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 3396,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "f231db3968677367034e0a5078059eb14e8b8341395b7c945f747fbd45b12c46"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Originalmente publicado por los autores identificados en Our World in Data, CC BY 4.0. Traducción no oficial, no autorizada institucionalmente ni avalada. No es una republicación editada del artículo; terceros y gráficos excluidos."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ec_crisis_europe_2009",
+      "documento_id": 104090372697503024,
+      "archivo_sha256": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
+      "titulo": "Economic Crisis in Europe: Causes, Consequences and Responses",
+      "institucion": "Comisión Europea, DG ECFIN",
+      "url_original": "https://ec.europa.eu/economy_finance/publications/pages/publication15887_en.pdf",
+      "licencia": "Reproducción autorizada con reconocimiento de fuente",
+      "condicion": "Aviso expreso página PDF 2. Atribuir Comisión Europea, 2009, DOI 10.2765/84540. Excluir citas e imágenes de terceros; proyecciones de 2009 no son datos observados.",
+      "url_oficial": "https://ec.europa.eu/economy_finance/publications/pages/publication15887_en.pdf",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 108,
+      "palabras_obra": 55347,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "867611a2f37e5885652e2759cd359b3db0b997ec8c52fcaecf4c0ae742d7ebc2"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "766ef32d6a4c82a3556ff17517b0507bcd493a1748d0ccdb614d2ff5904c971a"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_moncloa_cee_2005",
+      "documento_id": 6385697442735308435,
+      "archivo_sha256": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
+      "titulo": "De los Pactos de la Moncloa a la entrada en la Comunidad Económica Europea (1977–1986)",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/842/842",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/842",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 34,
+      "palabras_obra": 23075,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "b4f94445b1be4e9ee448da62265397f3dff190e4344485bc856e34821cf339b6"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "8a8b02c7b97b70962b254e6724f3a4dcbaf1868f679760eaf7b49c5b7f18fee4"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "adb_china_sustainable_2019",
+      "documento_id": 4303753693572252212,
+      "archivo_sha256": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
+      "titulo": "Driving Investments Toward Sustainable Economic Growth in the People’s Republic of China",
+      "institucion": "Asian Development Bank",
+      "url_original": "https://www.adb.org/sites/default/files/publication/536291/eawp-016-prc-sustainable-economic-growth.pdf",
+      "licencia": "CC BY 3.0 IGO",
+      "condicion": "Atribuir Hepburn y Stern (2019), ADB, DOI 10.22617/WPS190459-2. Marcar traducciones/adaptaciones como propias, sin aval ADB; excluir terceros.",
+      "url_oficial": "https://www.adb.org/publications/sustainable-economic-growth-peoples-republic-china",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 32,
+      "palabras_obra": 13307,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "1f8f4a2855a92a4ab2d5302c3c4d6f5f5ec2c4940939aed6659279624b604ed9"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "state_hay_and_china",
+      "documento_id": 903287346685435292,
+      "archivo_sha256": "6f88fd425d34f5c7d159b5815d617be254adaeda0812e3d91d5d58bbca3d2a7a",
+      "titulo": "Secretary of State John Hay and the Open Door in China, 1899–1900",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1899-1913/hay-and-china",
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "condicion": "Dedicación mundial CC0 de esta colección. No implica aval institucional; imágenes y material de terceros fuera del corpus. Colección retirada/no actualizada; contrastar interpretaciones con otras fuentes.",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "dominio_publico",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 935,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "78ec2cf113a9400b540f461ca341d41a038ad7f2ecd76691f985551186474e33"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Milestones es una colección retirada y no actualizada; perspectiva institucional estadounidense, sin aval."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "state_export_import_bank",
+      "documento_id": 4493834627795253535,
+      "archivo_sha256": "9c39ce5819b9bf96606b3463eee73970470442dc81689ae959ddc9f4218dcc9a",
+      "titulo": "New Deal Trade Policy: The Export-Import Bank and the Reciprocal Trade Agreements Act, 1934",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1921-1936/export-import-bank",
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "condicion": "Dedicación mundial CC0 de esta colección. No implica aval institucional; imágenes y material de terceros fuera del corpus. Colección retirada/no actualizada; contrastar interpretaciones con otras fuentes.",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "dominio_publico",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 680,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "c13dba30751dffa4fb38061cf523259372c6aa3a2190bcc6343180400db2e483"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Milestones es una colección retirada y no actualizada; perspectiva institucional estadounidense, sin aval."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "state_allende",
+      "documento_id": 3704812970092753120,
+      "archivo_sha256": "9df6258519774429f452592ddfa5bd050d18dffbf6efe3e7751505b5312f0f95",
+      "titulo": "The Allende Years and the Pinochet Coup, 1969–1973",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1969-1976/allende",
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "condicion": "Dedicación mundial CC0 de esta colección. No implica aval institucional; imágenes y material de terceros fuera del corpus. Colección retirada/no actualizada; contrastar interpretaciones con otras fuentes.",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "dominio_publico",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 1431,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "567308a3e7b2dbe8c6732fb9cac904f43dfff20e265871f2921c6dceac6fecbd"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Milestones es una colección retirada y no actualizada; perspectiva institucional estadounidense, sin aval."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "state_china_policy",
+      "documento_id": 6220091213704537497,
+      "archivo_sha256": "528da3f6134823924c1ad5751c22433b5062c5240debfd28d8522d17c3d7a301",
+      "titulo": "China Policy",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "url_original": "https://history.state.gov/milestones/1977-1980/china-policy",
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "condicion": "Dedicación mundial CC0 de esta colección. No implica aval institucional; imágenes y material de terceros fuera del corpus. Colección retirada/no actualizada; contrastar interpretaciones con otras fuentes.",
+      "url_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "dominio_publico",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 1,
+      "palabras_obra": 1222,
+      "paginas_muestreadas": [
+        1
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "6a2caaee8820a6f41935b1841f3ae39f1fdc098c4e9dd9a54b0277cc2826a316"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Milestones es una colección retirada y no actualizada; perspectiva institucional estadounidense, sin aval."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_838",
+      "documento_id": 2856808340853974569,
+      "archivo_sha256": "b3afa97928893caabe5590d0e0b18d9e093df7d829489537e828b3b4b15fc51a",
+      "titulo": "1930-2005: 75 años de transformaciones económicas en España",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/838/838",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/838",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 4,
+      "palabras_obra": 1323,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "cd30dea08c115cda3ce8f65fef95603e22da5c007bebf52c6488893a1be77c4c"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "7a55984f8e70d80bc25603b28c390211727d90cf6a5abde90653482ab1f34b02"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_840",
+      "documento_id": 2694339977436059659,
+      "archivo_sha256": "0f38ae96681ed314c1317d7277bb876ccf4be69260ffaf2cb44afa4c1234d197",
+      "titulo": "La autarquía española y las rémoras para el crecimiento económico posterior",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/840/840",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/840",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 13,
+      "palabras_obra": 7830,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "e6561cab92ecc1f8368c0e3e53428e273921cf1d123cc7c28caf23ce5d6863f7"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "2a8c1597e421be75561670675998fd9e04cfff1837e33a84367b80a9f92681c4"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_841",
+      "documento_id": 7794038483683399308,
+      "archivo_sha256": "68a1e5c60f6fa9273386072a30097a2a6f92e0f8fa73d672afd543fb4b968406",
+      "titulo": "La era del quantum: 1960-1974",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/841/841",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/841",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 14,
+      "palabras_obra": 8187,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "b5190ecc79dc29a2745d27ee21a96cfba8fd28248e9185bab91e648a867962e7"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "f75c410f9db6dd991f9710bd63f726e99804703f9dd2802de15e4c23fae9cfa1"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_843",
+      "documento_id": 8160758998464782661,
+      "archivo_sha256": "5a38944c6c18cae59c760e44599e3135eca3146d2b575512d4c110de71b26d22",
+      "titulo": "El largo camino de la política monetaria española hacia el euro",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/843/843",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/843",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 12,
+      "palabras_obra": 8148,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "c8580510e6b142aaeeabdc9563f628accc41e9c564150d4393a3eb6b5de97567"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "675e90cde224f804edcf7b3fc6bba94dbb804c59e6b9e1c2d53ece7f469fea6c"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_845",
+      "documento_id": 7289549794977731053,
+      "archivo_sha256": "6e82e3d685080e9d1276ff94efaf7f91ddf006473567ea067e0ea97445210688",
+      "titulo": "La adhesión de España a la CEE",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/845/845",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/845",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 8,
+      "palabras_obra": 4797,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "d9039d02fde8fd751b11b05a11ffa806ef66d23ea7925af1d660df07ebce2db0"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "826914081f3d3b81558a4345495793bc4fea00fbcb5e82691dd2eedfd9d019ff"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_846",
+      "documento_id": 3484256043373620245,
+      "archivo_sha256": "86abb17abb0efb8648dd42cc5d547c44728e3086f7e24f4c76de2743e970e37d",
+      "titulo": "La integración económica de España en la Unión Europea (1986-1995)",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/846/846",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/846",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 8,
+      "palabras_obra": 5491,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "093c502fcccd352695d3ac7168bc32fa4bdaaed1e3b9c5a0c62e38b7e2fe273c"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "cee15240aff2d5668999f05e5faa64417f60dbf7b1eb786b0a5459f96ccfb670"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_848",
+      "documento_id": 6402289854733472794,
+      "archivo_sha256": "4eff05f9d607f7364171f4f97d494de7080fb6fa1423dd2aabd39ec6918fab9d",
+      "titulo": "Evolución histórica de la financiación del déficit público",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/848/848",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/848",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 10,
+      "palabras_obra": 5901,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "a5de1ae3f2a187d582be6aa980d72aae9185622b6f2b5c0aa63db6163c98ca15"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "2d438152085ca96c382f5652093059ed05126355a25fd3da4923b44c8ed86e4e"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_850",
+      "documento_id": 4878483150039466634,
+      "archivo_sha256": "e34f7eabc0358b30e131be98deedc7eb8754afabb55e36cba76af19d229a3e5d",
+      "titulo": "Historia, presente y prospectiva de las migraciones en España",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/850/850",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/850",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 12,
+      "palabras_obra": 8563,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "5f35cfcd703cd005c3e3e388f0857d6a52b64d3f887139fa8eae068dc6bbb58b"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "7d797c6c66dd5b84bf302c3db6e7ab1927af8d188c76d1dab2ffd8bf3a937f96"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_852",
+      "documento_id": 1773143140137971465,
+      "archivo_sha256": "152d0f4d06b06c6aab858d0bc1ba4c65519ce1c727ff96e322808cf5b173a1c1",
+      "titulo": "La política comercial española de la autarquía a la plena integración en el comercio multilateral",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/852/852",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/852",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 16,
+      "palabras_obra": 11443,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "5418b500f405eaec533504c4aee2263c041d60fcc456197b7b61413aebeb866d"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "c21f608689a095d3b8389e3436962b7f4a1fa3cf1c2823514d1b5aebc5e87380"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    },
+    {
+      "fuente_id": "ice_historia_855",
+      "documento_id": 3604267780452210027,
+      "archivo_sha256": "05689bfce53fdc1526769809e816f97cf356951cc3b9e8f6a30398a535654cb9",
+      "titulo": "Un análisis de la política industrial española",
+      "institucion": "Información Comercial Española",
+      "url_original": "https://www.revistasice.com/index.php/ICE/article/download/855/855",
+      "licencia": "CC BY-NC-SA 4.0",
+      "condicion": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+      "url_oficial": "https://www.revistasice.com/index.php/ICE/article/view/855",
+      "perfil_verificado": "fase4_revision_individual_local",
+      "justificacion": "Versión individual contrastada con licencia de su artículo o aviso expreso de la obra; uso académico local de narrativa propia con atribución. No se habilita proveedor remoto ni redistribución de originales.",
+      "categoria": "reutilizacion_condicionada",
+      "groq_extractos": false,
+      "llm_local_extractos": true,
+      "local_extractos": true,
+      "recuperacion_textual": true,
+      "envio_completo": false,
+      "redistribucion_original_por_aplicacion": false,
+      "fecha_revision": "2026-12-10",
+      "paginas_obra": 22,
+      "palabras_obra": 12834,
+      "paginas_muestreadas": [
+        1,
+        2
+      ],
+      "paginas_avisos_revisadas": [
+        {
+          "pagina": 1,
+          "sha256_texto": "25e40961cf872e8470c93a5d7d253ffa67f37cd150c9e82599fbc737a9dbb639"
+        },
+        {
+          "pagina": 2,
+          "sha256_texto": "8e78b86cca9fffefa39106248e7a2d5652a580533b0a22778bfb60879f083bdc"
+        }
+      ],
+      "max_caracteres_por_consulta": 1800,
+      "max_palabras_acumuladas": null,
+      "fraccion_maxima": null,
+      "avisos_respuesta": [
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "alcance": "Narrativa propia, extractos acotados, sin tablas, figuras ni citas identificables de terceros. Solo Ollama local. Revisión asistida; no dictamen jurídico ni lectura semántica humana de cada párrafo."
+    }
+  ],
+  "nota": "Las fuentes candidatas descartadas no son documentos integrados. No cambia ninguna decisión previa."
+}

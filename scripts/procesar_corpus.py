@@ -21,9 +21,11 @@ def main():
     p.add_argument('--fase',choices=['datos','documentos','todo'],default='todo');p.add_argument('--ids',nargs='+')
     p.add_argument('--base',type=Path,default=BASE_PREDETERMINADA);p.add_argument('--reconstruir',action='store_true')
     p.add_argument('--integridad-completa',action='store_true',help='Verificar también todos los índices; siempre activo al reconstruir')
+    p.add_argument('--validacion-documental',action='store_true',help='Solo --fase documentos: quick_check y FK de tablas documentales/catalogo; no releer observaciones económicas intactas')
     args=p.parse_args();ruta=args.base.resolve()
     if not ruta.is_relative_to(RAIZ/'data/processed') and not ruta.is_relative_to(RAIZ/'.cache'):p.error('Base fuera de los directorios privados autorizados')
     if args.reconstruir and (args.ids or args.fase!='todo'):p.error('Reconstruir requiere corpus completo con --fase todo')
+    if args.validacion_documental and (args.fase!='documentos' or args.reconstruir or args.integridad_completa):p.error('Validación documental solo para actualización documental, sin reconstrucción ni integridad completa')
     final=ruta;ruta=ruta.with_name(ruta.stem+'.reconstruccion.sqlite3') if args.reconstruir else ruta
     if args.reconstruir and ruta.exists():print('Reanudando reconstrucción privada existente; se validará antes de sustituir la base vigente.',flush=True)
     m=json.loads((RAIZ/'data/manifests/fuentes.json').read_text(encoding='utf-8'));fuentes={f['id']:f for f in m['fuentes']}
@@ -64,7 +66,7 @@ def main():
                     db.execute("UPDATE recursos SET estado_descarga='alterado' WHERE fuente_id=?",(f['id'],));retirar_documentos(db,f['id'])
                 r={'id':f['id'],'estado':'error','tipo':type(e).__name__,'detalle':str(e)[:300]};errores.append(r);print(canonico(r),flush=True)
         db.execute("UPDATE ejecuciones_procesamiento SET estado='validando' WHERE ejecucion_id=?",(run,))
-        norm.sincronizar_equivalencias(fuentes)
+        if args.fase!='documentos':norm.sincronizar_equivalencias(fuentes)
         metodo='integrity_check' if args.reconstruir or args.integridad_completa else 'quick_check'
         if metodo=='integrity_check':db.execute('PRAGMA cache_size=-1048576')
         etapa=metodo;inicio_validacion=time.perf_counter();ultimo_aviso=inicio_validacion
@@ -75,10 +77,15 @@ def main():
             return 0
         db.set_progress_handler(avance,100000)
         print(canonico({'etapa':metodo,'estado':'validando'}),flush=True)
-        db.execute('PRAGMA wal_checkpoint(TRUNCATE)');integridad=db.execute('PRAGMA '+metodo).fetchone()[0]
-        etapa='foreign_key_check';print(canonico({'etapa':etapa,'estado':'validando'}),flush=True);fk=list(db.execute('PRAGMA foreign_key_check'));db.set_progress_handler(None,0)
+        db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+        tablas=['documentos','paginas','fragmentos','fragmentos_paginas','archivos','fuentes','recursos','procesamientos','cambios_fragmentos'] if args.validacion_documental else []
+        checks=[row[0] for tabla in tablas for row in db.execute("PRAGMA quick_check('"+tabla+"')")] if tablas else [row[0] for row in db.execute('PRAGMA '+metodo)]
+        integridad='ok' if checks and all(x=='ok' for x in checks) else canonico(checks)
+        etapa='foreign_key_check';print(canonico({'etapa':etapa,'estado':'validando'}),flush=True)
+        fk=[row for tabla in tablas for row in db.execute("PRAGMA foreign_key_check('"+tabla+"')")] if tablas else list(db.execute('PRAGMA foreign_key_check'))
+        db.set_progress_handler(None,0)
         db.execute('UPDATE ejecuciones_procesamiento SET fin_utc=?,estado=? WHERE ejecucion_id=?',(ahora(),'errores' if errores or integridad!='ok' or fk else 'completo',run));db.close()
-        informe={'ejecucion':run,'fecha_utc':ahora(),'base':ruta.relative_to(RAIZ).as_posix(),'segundos':round(time.perf_counter()-inicio,3),'metodo_integridad':metodo,'integridad':integridad,'errores_fk':len(fk),'resultados':resultados,'errores':errores}
+        informe={'ejecucion':run,'fecha_utc':ahora(),'base':ruta.relative_to(RAIZ).as_posix(),'segundos':round(time.perf_counter()-inicio,3),'metodo_integridad':metodo,'alcance_validacion':'tablas_documentales_y_catalogo' if tablas else 'global','tablas_verificadas':tablas,'integridad':integridad,'errores_fk':len(fk),'resultados':resultados,'errores':errores}
         guardar_json(RAIZ/'data/processed/ejecuciones'/f'{run}.json',informe)
         if args.reconstruir and not errores and integridad=='ok' and not fk:
             if final.exists():

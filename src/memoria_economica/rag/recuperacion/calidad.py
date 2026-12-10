@@ -3,6 +3,8 @@ import re
 from .lexico import normalizar
 
 ANCLAS={
+ 'primera_guerra_mundial':('primera guerra mundial','first world war','world war i'),
+ 'segunda_guerra_mundial':('segunda guerra mundial','second world war','world war ii'),
  'china':('china','chinese','chino','chinos'),
  'india':('india','indian'),
  'japon':('japon','japan','japanese','japones','japonesa'),

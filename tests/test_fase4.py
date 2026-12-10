@@ -1,5 +1,6 @@
 """Geografía, facetas y separación efectiva de permisos locales/remotos."""
 import unittest
+from types import SimpleNamespace
 from memoria_economica.rag.motor.geografia import resolver
 from memoria_economica.rag.motor.contexto import Contexto
 from memoria_economica.rag.recuperacion.avanzada import expandir
@@ -27,5 +28,21 @@ class TestFase4(unittest.TestCase):
         qs,ids=expandir('Compara causas y políticas del episodio alfa y episodio beta',o)
         self.assertEqual(ids,['a','b']);self.assertEqual(len(qs),4)
         self.assertIn('Alpha crisis causes factors origins policy measures response comparison differences',qs)
+    def test_interpretacion_no_confunde_operaciones(self):
+        from memoria_economica.rag.motor.local import MotorLocal
+        m=MotorLocal.__new__(MotorLocal)
+        m.catalogo=SimpleNamespace(alias={'desempleo':{'desempleo'}},fuentes_solicitadas=lambda *a:[])
+        m.q=SimpleNamespace(_db=SimpleNamespace(execute=lambda *a:FILAS))
+        for texto,operacion in [('variación porcentual','porcentual'),('variación absoluta','absoluta'),('variación en puntos porcentuales','puntos_porcentuales'),('crecimiento acumulado','acumulado'),('CAGR','cagr')]:
+            p=m.interpretar_local(f'Calcula {texto} del desempleo en España entre 2010 y 2015')
+            self.assertEqual(p.operacion,operacion);self.assertIsNone(p.aclaracion)
+        self.assertEqual(m.interpretar_local('Calcula la variación del desempleo de España entre 2010 y 2015').intencion,'ambigua')
+    def test_composicion_variable_y_constante_no_se_confunden(self):
+        from memoria_economica.rag.motor.geografia import descripcion_agregado
+        texto=descripcion_agregado('EUROSTAT:EA','2000','2023')
+        self.assertIn('2001: se incorpora Grecia',texto);self.assertIn('2023: se incorpora Croacia',texto)
+        self.assertNotIn('Bulgaria',texto)
+        fijo=descripcion_agregado('EUROSTAT:EA20','2000','2023')
+        self.assertIn('composición constante',fijo);self.assertIn('Croacia',fijo);self.assertNotIn('Cambios en el intervalo',fijo)
 
 if __name__=='__main__':unittest.main()

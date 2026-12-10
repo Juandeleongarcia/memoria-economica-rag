@@ -1,0 +1,952 @@
+{
+  "fecha": "2026-12-10",
+  "inicio": {
+    "documentos": 258,
+    "paginas": 31624,
+    "fragmentos": 78508,
+    "observaciones": 10704424
+  },
+  "lote": "historia_explicativa_20261210",
+  "fuentes": [
+    {
+      "id": "owid_texto_trade_and_globalization",
+      "documento_id": "6283666429977402043",
+      "titulo": "Trade and Globalization",
+      "autor": "Bertha Rohenkohl; Diana Beltekian; Esteban Ortiz-Ospina; Max Roser; Simon Van Teutem; Veronika Samborska",
+      "fecha_publicacion": "2018-10-01",
+      "url": "https://ourworldindata.org/trade-and-globalization",
+      "fecha_descarga": "2026-12-09T23:59:22.517809+00:00",
+      "archivo_sha256": "18d55b208b0f3be07628c3771d27d97262f35e3f45dfa36cc2bfc8eb4aa38aa3",
+      "paginas": 1,
+      "fragmentos": 55,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 441673,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "comercio",
+          "globalizacion"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_trade_and_globalization/781c165434019e67815a6700e512177fe3ebe57cbe9ffbf6bdce3337e95a8ac9.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "owid_texto_what_is_economic_growth",
+      "documento_id": "3737667835761941625",
+      "titulo": "What is economic growth? And why is it so important?",
+      "autor": "Max Roser",
+      "fecha_publicacion": "2021-05-13",
+      "url": "https://ourworldindata.org/what-is-economic-growth",
+      "fecha_descarga": "2026-12-09T23:59:22.790734+00:00",
+      "archivo_sha256": "fc4105f43d9b74ccf2e81f9c8acd7e4203e33666a70a829db3d80b0fde2c9c46",
+      "paginas": 1,
+      "fragmentos": 42,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 266298,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "crecimiento",
+          "metodologia"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_what_is_economic_growth/d3af002ed4d833c8f4da98c220731b6dd6c373039edfd31ec288868b1ad29ee1.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "owid_texto_the_history_of_global_economic_inequality",
+      "documento_id": "1434432590138795690",
+      "titulo": "The history of global economic inequality",
+      "autor": "Max Roser",
+      "fecha_publicacion": "2017-04-17",
+      "url": "https://ourworldindata.org/the-history-of-global-economic-inequality",
+      "fecha_descarga": "2026-12-09T23:59:22.935859+00:00",
+      "archivo_sha256": "abcbb462b6e1d600a412e1516de9c0e62400e3a2ef3b220a6740841583bb0356",
+      "paginas": 1,
+      "fragmentos": 12,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 109879,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "desigualdad",
+          "desarrollo"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_the_history_of_global_economic_inequality/e14d4b8d81ded72b47d9537de6d4f22786a928d66aeec89265a7f9df0936a93c.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "owid_texto_economic_inequality",
+      "documento_id": "3088800683586459411",
+      "titulo": "Economic Inequality",
+      "autor": "Bertha Rohenkohl; Esteban Ortiz-Ospina; Joe Hasell; Max Roser; Pablo Arriagada",
+      "fecha_publicacion": "2023-07-07",
+      "url": "https://ourworldindata.org/economic-inequality",
+      "fecha_descarga": "2026-12-09T23:59:23.047554+00:00",
+      "archivo_sha256": "35a425278ee38f880fb011c7b4e1fd5482db1618425c00738fded88cc83553b1",
+      "paginas": 1,
+      "fragmentos": 36,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 287728,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "desigualdad",
+          "metodologia"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_economic_inequality/8094d712d558c3db0c3d21aa292e88d270c434c0f75becd6b63f45c8574f1d14.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "owid_texto_poverty",
+      "documento_id": "6396122663083451452",
+      "titulo": "Poverty",
+      "autor": "Bertha Rohenkohl; Esteban Ortiz-Ospina; Joe Hasell; Max Roser; Pablo Arriagada",
+      "fecha_publicacion": "2022-10-17",
+      "url": "https://ourworldindata.org/poverty",
+      "fecha_descarga": "2026-12-09T23:59:23.909634+00:00",
+      "archivo_sha256": "5d3af8b2d6cdf0cb38b0b0e231584ade6f6647f133d7edc0f46a312df98a0591",
+      "paginas": 1,
+      "fragmentos": 30,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 289490,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "pobreza",
+          "desarrollo"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_poverty/d29ca522c42ec1f929ccb1d894b957cfe509e3f443fba0682a88693a347d0c04.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "owid_texto_working_more_than_ever",
+      "documento_id": "7738870182877425040",
+      "titulo": "Are we working more than ever?",
+      "autor": "Charlie Giattino; Esteban Ortiz-Ospina",
+      "fecha_publicacion": "2020-12-16",
+      "url": "https://ourworldindata.org/working-more-than-ever",
+      "fecha_descarga": "2026-12-09T23:59:23.959722+00:00",
+      "archivo_sha256": "10975bfdb8f17aa9bff8b51f35e3a4a7dc94d00f07781bf56eb67ba507d06538",
+      "paginas": 1,
+      "fragmentos": 9,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 79527,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "empleo",
+          "industrializacion"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_working_more_than_ever/49916f6d6b1a98356e08d4e351ff02b4afe3f1b10888f39bab7942cc373da8a4.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "owid_texto_measure_working_hours",
+      "documento_id": "5196164895836456565",
+      "titulo": "How are working hours measured and what can we learn from the data?",
+      "autor": "Charlie Giattino; Esteban Ortiz-Ospina",
+      "fecha_publicacion": "2021-01-06",
+      "url": "https://ourworldindata.org/measure-working-hours",
+      "fecha_descarga": "2026-12-09T23:59:24.499926+00:00",
+      "archivo_sha256": "ed7a61ae5698a25349c9d92e281375693c6899bbfe90116b42a09a97ddbe7317",
+      "paginas": 1,
+      "fragmentos": 11,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 95720,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "empleo",
+          "metodologia"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_measure_working_hours/942f7216fdac9681791a68bf5e673bc7860596f29749d2d8eb581d98f496fb11.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "owid_texto_breaking_the_malthusian_trap",
+      "documento_id": "2273935132016814442",
+      "titulo": "Breaking out of the Malthusian trap",
+      "autor": "Max Roser",
+      "fecha_publicacion": "2020-11-26",
+      "url": "https://ourworldindata.org/breaking-the-malthusian-trap",
+      "fecha_descarga": "2026-12-09T23:59:24.998100+00:00",
+      "archivo_sha256": "9900adc8b4d053ea8e17aba7c46e7926f83e00d782fe0abc12a5dd29c8df069b",
+      "paginas": 1,
+      "fragmentos": 16,
+      "licencia": "CC BY 4.0, únicamente escritura propia OWID",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 135651,
+      "alcance_declarado": {
+        "periodo": [
+          0,
+          0
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "industrializacion",
+          "crecimiento"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/owid_texto_breaking_the_malthusian_trap/2e9fd10577519b40e5f8f94cc7e5e31331156fea3cbdc1f91e6495086346b90f.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ec_crisis_europe_2009",
+      "documento_id": "104090372697503024",
+      "titulo": "Economic Crisis in Europe: Causes, Consequences and Responses",
+      "autor": "European Commission, Directorate-General for Economic and Financial Affairs",
+      "fecha_publicacion": "2009",
+      "url": "https://ec.europa.eu/economy_finance/publications/pages/publication15887_en.pdf",
+      "fecha_descarga": "2026-12-09T23:59:33.410946+00:00",
+      "archivo_sha256": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
+      "paginas": 108,
+      "fragmentos": 264,
+      "licencia": "Reproducción autorizada con reconocimiento de fuente",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 4007106,
+      "alcance_declarado": {
+        "periodo": [
+          1929,
+          2009
+        ],
+        "regiones": [
+          "Europa",
+          "Internacional"
+        ],
+        "temas": [
+          "crisis_financiera",
+          "gran_depresion",
+          "politica_fiscal",
+          "politica_monetaria"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ec_crisis_europe_2009/a9118ef161c1c76763a30ce8fd95d82c1e8b93ccf1eea712f76f665e05c1458c.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_moncloa_cee_2005",
+      "documento_id": "6385697442735308435",
+      "titulo": "De los Pactos de la Moncloa a la entrada en la Comunidad Económica Europea (1977–1986)",
+      "autor": "Enrique Fuentes Quintana",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/842/842",
+      "fecha_descarga": "2026-12-09T23:59:26.812220+00:00",
+      "archivo_sha256": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
+      "paginas": 34,
+      "fragmentos": 108,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 288630,
+      "alcance_declarado": {
+        "periodo": [
+          1977,
+          1986
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "transicion",
+          "pactos_moncloa",
+          "integracion_europea"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_moncloa_cee_2005/0fc31924f9356047df049b5e8dfc37627840232dc7c95b13b47e420bd4fd57b3.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "adb_china_sustainable_2019",
+      "documento_id": "4303753693572252212",
+      "titulo": "Driving Investments Toward Sustainable Economic Growth in the People’s Republic of China",
+      "autor": "Cameron Hepburn; Nicholas Stern",
+      "fecha_publicacion": "2019-09",
+      "url": "https://www.adb.org/sites/default/files/publication/536291/eawp-016-prc-sustainable-economic-growth.pdf",
+      "fecha_descarga": "2026-12-09T23:59:27.683425+00:00",
+      "archivo_sha256": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
+      "paginas": 32,
+      "fragmentos": 67,
+      "licencia": "CC BY 3.0 IGO",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 632646,
+      "alcance_declarado": {
+        "periodo": [
+          1978,
+          2019
+        ],
+        "regiones": [
+          "China",
+          "Asia"
+        ],
+        "temas": [
+          "china_reformas",
+          "inversion",
+          "desarrollo"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/adb_china_sustainable_2019/3eda989afbaa537deae4b76c0604d533d79f327503aa53236c9d620026752e74.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "state_hay_and_china",
+      "documento_id": "903287346685435292",
+      "titulo": "Secretary of State John Hay and the Open Door in China, 1899–1900",
+      "autor": "Autor no identificado; institución editora: Office of the Historian, U.S. Department of State",
+      "fecha_publicacion": null,
+      "url": "https://history.state.gov/milestones/1899-1913/hay-and-china",
+      "fecha_descarga": "2026-12-09T23:59:28.243954+00:00",
+      "archivo_sha256": "6f88fd425d34f5c7d159b5815d617be254adaeda0812e3d91d5d58bbca3d2a7a",
+      "paginas": 1,
+      "fragmentos": 4,
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 31836,
+      "alcance_declarado": {
+        "periodo": [
+          1899,
+          1913
+        ],
+        "regiones": [
+          "China",
+          "Asia"
+        ],
+        "temas": [
+          "comercio",
+          "imperialismo"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/state_hay_and_china/4523a5bcf9e054d358fc281ff9ea44f4f26d412d2b996d291dba45b3aab02ade.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "state_export_import_bank",
+      "documento_id": "4493834627795253535",
+      "titulo": "New Deal Trade Policy: The Export-Import Bank and the Reciprocal Trade Agreements Act, 1934",
+      "autor": "Autor no identificado; institución editora: Office of the Historian, U.S. Department of State",
+      "fecha_publicacion": null,
+      "url": "https://history.state.gov/milestones/1921-1936/export-import-bank",
+      "fecha_descarga": "2026-12-09T23:59:28.769835+00:00",
+      "archivo_sha256": "9c39ce5819b9bf96606b3463eee73970470442dc81689ae959ddc9f4218dcc9a",
+      "paginas": 1,
+      "fragmentos": 3,
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 30424,
+      "alcance_declarado": {
+        "periodo": [
+          1921,
+          1936
+        ],
+        "regiones": [
+          "EEUU",
+          "Internacional"
+        ],
+        "temas": [
+          "new_deal",
+          "comercio"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/state_export_import_bank/90d1986a5ff1e6d0e9ba47b9dfeb622ff8943fb780d45e746cc7dcab523d43b0.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "state_allende",
+      "documento_id": "3704812970092753120",
+      "titulo": "The Allende Years and the Pinochet Coup, 1969–1973",
+      "autor": "Autor no identificado; institución editora: Office of the Historian, U.S. Department of State",
+      "fecha_publicacion": null,
+      "url": "https://history.state.gov/milestones/1969-1976/allende",
+      "fecha_descarga": "2026-12-09T23:59:29.278131+00:00",
+      "archivo_sha256": "9df6258519774429f452592ddfa5bd050d18dffbf6efe3e7751505b5312f0f95",
+      "paginas": 1,
+      "fragmentos": 7,
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 35482,
+      "alcance_declarado": {
+        "periodo": [
+          1969,
+          1976
+        ],
+        "regiones": [
+          "Chile",
+          "América Latina"
+        ],
+        "temas": [
+          "transformacion_economica",
+          "nacionalizacion"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/state_allende/3c3f38c02db7d7bc4dedd99809cfc9bdd9005fd0ebcaea97c37e7a10f740129b.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "state_china_policy",
+      "documento_id": "6220091213704537497",
+      "titulo": "China Policy",
+      "autor": "Autor no identificado; institución editora: Office of the Historian, U.S. Department of State",
+      "fecha_publicacion": null,
+      "url": "https://history.state.gov/milestones/1977-1980/china-policy",
+      "fecha_descarga": "2026-12-09T23:59:29.778338+00:00",
+      "archivo_sha256": "528da3f6134823924c1ad5751c22433b5062c5240debfd28d8522d17c3d7a301",
+      "paginas": 1,
+      "fragmentos": 6,
+      "licencia": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 33307,
+      "alcance_declarado": {
+        "periodo": [
+          1977,
+          1980
+        ],
+        "regiones": [
+          "China",
+          "Asia"
+        ],
+        "temas": [
+          "china_reformas",
+          "comercio"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/state_china_policy/4c20ab1b13b72cce72685ceb9702cb151ec567c2373ab82d1e45c2fcd30737d1.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_838",
+      "documento_id": "2856808340853974569",
+      "titulo": "1930-2005: 75 años de transformaciones económicas en España",
+      "autor": "Pedro Solbes Mira",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/838/838",
+      "fecha_descarga": "2026-12-10T00:02:55.275060+00:00",
+      "archivo_sha256": "b3afa97928893caabe5590d0e0b18d9e093df7d829489537e828b3b4b15fc51a",
+      "paginas": 4,
+      "fragmentos": 6,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 65323,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_838/2af91fbfa943ed054bf3fd2be73967a4dad3655c49dc6a59425c8a4d7b7ac091.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_840",
+      "documento_id": "2694339977436059659",
+      "titulo": "La autarquía española y las rémoras para el crecimiento económico posterior",
+      "autor": "Ramón Tamames Gómez",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/840/840",
+      "fecha_descarga": "2026-12-10T00:02:56.016337+00:00",
+      "archivo_sha256": "0f38ae96681ed314c1317d7277bb876ccf4be69260ffaf2cb44afa4c1234d197",
+      "paginas": 13,
+      "fragmentos": 39,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 165893,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_840/8929d2d7fcbf6aebea875fe7ff5441bca26e0026999ef9efb65241eb6c43d42e.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_841",
+      "documento_id": "7794038483683399308",
+      "titulo": "La era del quantum: 1960-1974",
+      "autor": "Jaime Requeijo González",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/841/841",
+      "fecha_descarga": "2026-12-10T00:02:56.440499+00:00",
+      "archivo_sha256": "68a1e5c60f6fa9273386072a30097a2a6f92e0f8fa73d672afd543fb4b968406",
+      "paginas": 14,
+      "fragmentos": 43,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 117021,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_841/98097b9636cbae86686b712f99672a8545425dbb0f727b41eaa4989a5834e00e.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_843",
+      "documento_id": "8160758998464782661",
+      "titulo": "El largo camino de la política monetaria española hacia el euro",
+      "autor": "Luis Ángel Rojo Duque",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/843/843",
+      "fecha_descarga": "2026-12-10T00:02:56.885808+00:00",
+      "archivo_sha256": "5a38944c6c18cae59c760e44599e3135eca3146d2b575512d4c110de71b26d22",
+      "paginas": 12,
+      "fragmentos": 39,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 116575,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_843/72aaef2c5ab53e71902b79fb663be910ea37de5f749628abea0f38d34d2558c1.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_845",
+      "documento_id": "7289549794977731053",
+      "titulo": "La adhesión de España a la CEE",
+      "autor": "Juan Badosa Pagés",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/845/845",
+      "fecha_descarga": "2026-12-10T00:02:57.266571+00:00",
+      "archivo_sha256": "6e82e3d685080e9d1276ff94efaf7f91ddf006473567ea067e0ea97445210688",
+      "paginas": 8,
+      "fragmentos": 24,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 102079,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_845/7b921b104f2dd0a7328e6b3abc2700a74ab8e1781dd572eb642e5d6a7db5440f.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_846",
+      "documento_id": "3484256043373620245",
+      "titulo": "La integración económica de España en la Unión Europea (1986-1995)",
+      "autor": "Pedro Pérez Fernández",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/846/846",
+      "fecha_descarga": "2026-12-10T00:02:57.793465+00:00",
+      "archivo_sha256": "86abb17abb0efb8648dd42cc5d547c44728e3086f7e24f4c76de2743e970e37d",
+      "paginas": 8,
+      "fragmentos": 25,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 98966,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_846/c187cfeb3d765714724d7f8111d4b30dd1475f2aead1924e6bb81c18556b06a5.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_848",
+      "documento_id": "6402289854733472794",
+      "titulo": "Evolución histórica de la financiación del déficit público",
+      "autor": "Gloria Hernández García",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/848/848",
+      "fecha_descarga": "2026-12-10T00:02:58.306511+00:00",
+      "archivo_sha256": "4eff05f9d607f7364171f4f97d494de7080fb6fa1423dd2aabd39ec6918fab9d",
+      "paginas": 10,
+      "fragmentos": 28,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 108158,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_848/3d027aa453b5d2fc258966b750444605321ef1683cda4318c7857cf9e7c14c16.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_850",
+      "documento_id": "4878483150039466634",
+      "titulo": "Historia, presente y prospectiva de las migraciones en España",
+      "autor": "Álvaro Rengifo Calderón; Antonio Oporto del Olmo",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/850/850",
+      "fecha_descarga": "2026-12-10T00:02:58.928847+00:00",
+      "archivo_sha256": "e34f7eabc0358b30e131be98deedc7eb8754afabb55e36cba76af19d229a3e5d",
+      "paginas": 12,
+      "fragmentos": 42,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 153597,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_850/a4f4bf847c734571437ae2f65f8c7c78407abf0002860abe48b74fc9d0b6bbf1.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_852",
+      "documento_id": "1773143140137971465",
+      "titulo": "La política comercial española de la autarquía a la plena integración en el comercio multilateral",
+      "autor": "Apolonio Ruiz Ligero",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/852/852",
+      "fecha_descarga": "2026-12-10T00:02:59.428592+00:00",
+      "archivo_sha256": "152d0f4d06b06c6aab858d0bc1ba4c65519ce1c727ff96e322808cf5b173a1c1",
+      "paginas": 16,
+      "fragmentos": 53,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 124894,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_852/5c093e4d7b740a1cb611e0add3bc6448bb85910f88b0096e7cf65d04941026d1.paginas.jsonl"
+      ]
+    },
+    {
+      "id": "ice_historia_855",
+      "documento_id": "3604267780452210027",
+      "titulo": "Un análisis de la política industrial española",
+      "autor": "Carlos Espinosa de los Monteros; Vicente Boceta Álvarez",
+      "fecha_publicacion": "2005-11-01",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/855/855",
+      "fecha_descarga": "2026-12-10T00:03:00.115738+00:00",
+      "archivo_sha256": "05689bfce53fdc1526769809e816f97cf356951cc3b9e8f6a30398a535654cb9",
+      "paginas": 22,
+      "fragmentos": 60,
+      "licencia": "CC BY-NC-SA 4.0",
+      "permiso_local": true,
+      "permiso_remoto": false,
+      "bytes_originales": 169124,
+      "alcance_declarado": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "jsonl_previos": [
+        "data/processed/cache_documentos/ice_historia_855/75812c4fe84777ec76520f6188f22fbd21c1a8bb89d02bef9c88991e4bd79533.paginas.jsonl"
+      ]
+    }
+  ],
+  "descartes": [
+    {
+      "url": "https://recyt.fecyt.es/index.php/Hyp/article/view/41325",
+      "motivo": "CC BY-NC-ND: mantener referencia candidata; no habilitar síntesis local sin resolver condición ND."
+    },
+    {
+      "url": "https://ourworldindata.org/rich-poor-working-hours",
+      "motivo": "Marcado como desactualizado por la fuente; preferir artículo metodológico y revisión histórica."
+    }
+  ],
+  "fin": {
+    "documentos": 283,
+    "paginas": 31929,
+    "fragmentos": 79537,
+    "series_activas": 150264,
+    "observaciones_almacenadas": 10789102,
+    "observaciones": 10704424,
+    "sqlite_bytes": 5899608064,
+    "territorios_catalogo": 557,
+    "territorios_con_datos": 527
+  },
+  "fuentes_integradas_datos": 171,
+  "frecuencias_series": [
+    {
+      "frecuencia": "A",
+      "series": 148391
+    },
+    {
+      "frecuencia": "D",
+      "series": 141
+    },
+    {
+      "frecuencia": "M",
+      "series": 1046
+    },
+    {
+      "frecuencia": "Q",
+      "series": 686
+    }
+  ],
+  "lote_medidas": {
+    "identificados": 27,
+    "descargados": 25,
+    "procesados": 25,
+    "autorizados_llm_local": 25,
+    "autorizados_groq_nuevos": 0,
+    "bibliograficos_candidatos_no_integrados": 2,
+    "fragmentos_nuevos_vigentes": 1029,
+    "paginas_nuevas": 305,
+    "bytes_originales_nuevos": 7987027,
+    "tokens": {
+      "min": 134,
+      "max": 424,
+      "media": 360.1681243926142,
+      "histograma": {
+        "256–383": 880,
+        "128–255": 8,
+        "384–448": 141
+      }
+    }
+  },
+  "permisos_totales": {
+    "documentos_revisados": 283,
+    "local_llm_operativos": 145
+  },
+  "formatos_documentales_reales": [
+    {
+      "formato": "HTML",
+      "documentos": 95
+    },
+    {
+      "formato": "PDF",
+      "documentos": 187
+    },
+    {
+      "formato": "TXT",
+      "documentos": 1
+    }
+  ],
+  "ejemplos_formatos_datos": [
+    {
+      "fuente_id": "mpd_2023",
+      "observacion_id": 5013652098472874426,
+      "formato": "XLSX",
+      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "localizador_json": "{\"columna\":\"gdppc\",\"fila\":705,\"hoja\":\"Full data\"}"
+    },
+    {
+      "fuente_id": "wb_ny_gdp_mktp_kd",
+      "observacion_id": 7744559089435882144,
+      "formato": "CSV",
+      "sha256": "d09f8adfadddcf7cda07d2260ea062793a837a7c1b1614e29f8aac5e18bd051a",
+      "localizador_json": "{\"columna\":\"1986\",\"fila_csv\":6}"
+    },
+    {
+      "fuente_id": "eurostat_pib_pc",
+      "observacion_id": 7113707986226413487,
+      "formato": "JSON",
+      "sha256": "f7d5be40e56951932eabebffea5514bb22ea6cb4c050c301f2f638f3278d32af",
+      "localizador_json": "{\"dimensiones\":{\"freq\":\"A\",\"geo\":\"AL\",\"na_item\":\"B1GQ\",\"time\":\"1995\",\"unit\":\"CLV20_EUR_HAB\"},\"offset_json_stat\":2111}"
+    }
+  ],
+  "comprobacion_bancos": {
+    "banco_desarrollo.json": "07abf76e851bd24227ffc94e5c50865a2d3d62f7d2303655c2e644c6b3f5d31b",
+    "banco_final.json": "3a8ca2b7569aca5cb7a61d8803cee86c6c0048cc12cb52fc8a77c564127846d3"
+  },
+  "antecedente_cobertura_cuantitativa": {
+    "ruta": "docs/cobertura_sqlite.json",
+    "sha256": "9a431962b4db5ad5f1ac0aae35d9940682758113432060fac8dec58b818a502c",
+    "fecha_original": "2026-12-07",
+    "nota": "Observaciones intactas en esta fase documental. Matriz histórica previa reutilizada, no reevaluada como cobertura factual universal."
+  },
+  "espacio_libre_bytes": 300953489408,
+  "notas": [
+    "Páginas HTML/TXT virtuales, referencias por líneas; no equiparar a páginas PDF.",
+    "Cobertura declarada no acredita pasaje útil para cualquier pregunta; periodos OWID no delimitados se conservan desconocidos.",
+    "Se conservan estados no_clasificado, estimado, reconstrucción y previsión; no convertirlos en observados.",
+    "No se crean agregados de PIB continental desde tasas nacionales. Europa/Asia requieren definición y series compatibles."
+  ]
+}
