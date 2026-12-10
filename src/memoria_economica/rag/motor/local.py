@@ -24,11 +24,13 @@ def objetivo_como_resultado(afirmacion):
         and re.search(r'\b(?:to correct|aimed at|intended|para corregir|objetivo|pretendia)\b',c)
         and not re.search(r'\b(?:corrected|reduced|eliminated|achieved|resolved|restored|corrigio|redujo|resolvio|consiguio)\b',c))
 
-def comparacion_sin_periodos(pregunta,afirmaciones):
+def comparacion_sin_periodos(pregunta,afirmaciones,evidencias=()):
     if not re.search(r'compar|diferenc|contrasta',normalizar_nombre(pregunta)):return []
     years=set(re.findall(r'\b(?:19|20)\d{2}\b',pregunta))
     if len(years)<2:return []
     cited=' '.join(a.cita_literal for _,a in afirmaciones)
+    usados={a.evidencia_id for _,a in afirmaciones if hasattr(a,'evidencia_id')}
+    cited+=' '+' '.join(e['texto'] for e in evidencias if e['evidencia_id'] in usados)
     return sorted(years-set(re.findall(r'\b(?:19|20)\d{2}\b',cited)))
 
 
@@ -71,7 +73,16 @@ class MotorLocal(MotorRAG):
             territories=territories or previous.get('territorios',[])
             if not years:years=[y for y in (previous.get('desde'),previous.get('hasta')) if y]
             elif len(years)==1 and 'hasta' in n and previous.get('desde'):years=[previous['desde'],years[0]]
-        numeric=bool(indicators and (years or re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor',n)))
+        if not territories and len(previous.get('territorios',[]))==1 and re.search(r'ese pais|dicho pais|su economia',n):territories=previous['territorios']
+        evento=bool(re.search(r'crisis|guerra|recesion|pandemia|reformas|industrializacion',n))
+        mixta=bool(indicators and evento and re.search(r'consecuenc|efecto|impact|relacion|explica|por que|debio',n))
+        numeric=bool(indicators and (mixta or years or re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor',n)))
+        intervalo=None
+        if mixta and len(years)==1:
+            from datetime import datetime
+            y=int(years[0]);years=[str(max(1900,y-1)),str(min(datetime.now().year,y+5))]
+            intervalo='Ventana descriptiva: año previo al acontecimiento y cinco posteriores, limitada al año actual; no presume duración de la crisis ni causalidad.'
+
         op='valor' if len(years)<=1 else 'serie'
         for pattern,value in [('compar|frente|versus|\\bvs\\b','comparar'),('variacion porcentual|cambio porcentual|variacion relativa','porcentual'),('variacion absoluta|cambio absoluto|diferencia absoluta','absoluta'),('crecimiento acumulado|variacion acumulada','acumulado'),('puntos porcentuales','puntos_porcentuales'),('cagr|compuesto anual|crecimiento medio anual','cagr'),('media|promedio','media'),('maximo','maximo'),('minimo','minimo')]:
             if re.search(pattern,n):op=value
@@ -83,7 +94,8 @@ class MotorLocal(MotorRAG):
         if numeric and not clarification and not years:clarification='Especifica un año o intervalo temporal concreto; no se presupone cuándo termina la recuperación de una crisis.'
         if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'
         p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories[:4],indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n or bool(numeric and len(years)>1),aclaracion=clarification,idioma='es')
-        if p.intencion=='cuantitativa' and re.search(r'\by (?:explica|contextualiza|analiza)\b',n):p.intencion='mixta'
+        if p.intencion=='cuantitativa' and (mixta or re.search(r'\by (?:explica|contextualiza|analiza)\b',n)):p.intencion='mixta'
+        self._intervalo_interpretado=intervalo
         return p
 
     def preguntar(self,cid,sid,pregunta):
@@ -95,10 +107,11 @@ class MotorLocal(MotorRAG):
             blocked=entrada_prohibida(pregunta)
             if blocked:r.pregunta='[entrada restringida]';r.estado='fuera_ambito';r.respuesta=blocked
             else:
-                plan=self.interpretar_local(pregunta,self.conversaciones.anterior(cid));metrics['parametros']=plan.model_dump()
+                plan=self.interpretar_local(pregunta,self.conversaciones.anterior(cid));metrics['parametros']=plan.model_dump();metrics['intervalo_inferido']=getattr(self,'_intervalo_interpretado',None)
                 if plan.aclaracion:r.estado='ambigua';r.respuesta=plan.aclaracion
                 elif plan.intencion in ('cuantitativa','mixta'):
                     result=self.cuantitativo.ejecutar(plan);r.respuesta='\n\n'.join(result['texto']);r.estado='parcial' if result['faltantes'] else 'suficiente'
+                    if metrics.get('intervalo_inferido'):r.respuesta=f'Intervalo utilizado: {plan.desde}–{plan.hasta}. '+metrics['intervalo_inferido']+'\n\n'+r.respuesta
                     r.evidencias_cuantitativas=result['observaciones'];r.calculos=result['calculos'];r.tablas=result['tablas'];r.graficos=result['graficos'] if plan.grafico else []
                     r.referencias=[{'evidencia_id':o['evidencia_id'],**o} for o in result['observaciones']];r.limitaciones=result['limitaciones']+result['faltantes']
                     r.referencias.extend({'evidencia_id':c['evidencia_id'],'tipo':'calculo_determinista','formula':c['formula'],'resultado_decimal':c['resultado_decimal'],'unidad':c['unidad'],'observaciones_utilizadas':c['referencias']} for c in result['calculos'])
@@ -111,7 +124,7 @@ class MotorLocal(MotorRAG):
                     if evidencias:
                         # Solo versiones individualmente autorizadas para este destino.
                         # Los nuevos permisos locales no habilitan un envío remoto.
-                        payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
+                        payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo'],'faceta':e.get('faceta')} for e in evidencias]
                         metrics['numero_llamadas']=1
                         draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
                         validation_start=perf_counter()
@@ -121,7 +134,7 @@ class MotorLocal(MotorRAG):
                             if deictico_sin_anclaje(a.texto,pregunta):rejected.append({'indice':i,'motivo':'deictico_temporal_sin_anclaje'})
                             if objetivo_como_resultado(a):rejected.append({'indice':i,'motivo':'objetivo_no_acredita_resultado'})
                         valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a) and not deictico_sin_anclaje(a.texto,pregunta) and not objetivo_como_resultado(a)]
-                        faltan_periodos=comparacion_sin_periodos(pregunta,valid) if plan.intencion=='historica' else []
+                        faltan_periodos=comparacion_sin_periodos(pregunta,valid,evidencias) if plan.intencion=='historica' else []
                         if faltan_periodos:
                             rejected.append({'motivo':'comparacion_sin_cobertura_temporal','periodos_sin_validar':faltan_periodos});valid=[]
                             r.limitaciones.append('No se publica una comparación si los pasajes validados no cubren explícitamente los periodos solicitados. Control conservador: fechas implícitas pueden causar abstenciones excesivas.')

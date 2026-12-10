@@ -156,11 +156,18 @@ class Cuantitativo:
                             'valor':c['resultado_decimal'],'unidad':c['unidad'],'fuente_id':seleccion['fuente_id'],
                             'observaciones_utilizadas':[x['observacion_id'] for x in c['referencias']]}],
                             'conectar_huecos':False,'interpolacion':False})
-                    # Valores renderizados por código, nunca por el LLM.
-                    if len(filas)<=4:
-                        salida['texto'].extend(f'{territorio}, {indicador}, {r["periodo"]}: {r["valor"]} {r["unidad"]} [{r["evidencia_id"]}].' for r in filas)
+                    from .descriptivo import analizar,NOMBRES
+                    nombre=NOMBRES.get(territorio,territorio)
+                    concepto=getattr(self.catalogo,'conceptos',{}).get(indicador,{})
+                    etiqueta=f"{nombre} — {concepto.get('nombre',indicador)}"
+                    tabla['etiqueta']=etiqueta;salida['graficos'][-1]['etiqueta']=etiqueta
+                    if len(presentes)>1 and plan.operacion in ('serie','comparar'):
+                        descripcion,derivados=analizar(presentes,nombre,concepto.get('nombre',indicador))
+                        salida['texto'].extend(descripcion)
+                        for c in derivados:c.update(evidencia_id='C'+str(len(salida['calculos'])+1),etiqueta=etiqueta);salida['calculos'].append(c)
                     else:
-                        salida['texto'].append(f'{etiqueta}: {len(filas)} observaciones; {filas[0]["periodo"]}–{filas[-1]["periodo"]}. Consulte la tabla con valores originales y referencias.')
+                        from .descriptivo import mostrar
+                        salida['texto'].extend(f'{nombre}, {concepto.get("nombre",indicador)}, {r["periodo"]}: {mostrar(r["valor"])} {r["unidad"]} [{r["evidencia_id"]}].' for r in filas[:4])
                 except EvidenciaInsuficiente as e:
                     salida['faltantes'].append(f'{territorio}, {indicador}: {e.detalle}')
             grupos.append(actuales)
@@ -174,7 +181,15 @@ class Cuantitativo:
                         raise EvidenciaInsuficiente('No hay periodos comunes para comparar')
                     for p in comunes:
                         for m in mapa[1:]: compatibles(mapa[0][p],m[p],entre_territorios=True)
+        if plan.operacion=='comparar':
+            from .descriptivo import comparar,NOMBRES
+            for indicador,grupo in zip(plan.indicadores,grupos):
+                concepto=getattr(self.catalogo,'conceptos',{}).get(indicador,{})
+                nombres={g[0]['territorio_id']:NOMBRES.get(g[0]['territorio_id'],g[0]['territorio_id']) for g in grupo if g}
+                descripcion,derivados=comparar(grupo,nombres,concepto.get('nombre',indicador));salida['texto'].extend(descripcion)
+                for c in derivados:c.update(evidencia_id='C'+str(len(salida['calculos'])+1),etiqueta=concepto.get('nombre',indicador));salida['calculos'].append(c)
         for c in salida['calculos']:
+            if c['operacion'] in ('cambio_neto','variacion_relativa_descriptiva','cambio_entre_periodos','diferencia_entre_territorios'):continue
             salida['texto'].append(f'{c["etiqueta"]}: {c["operacion"]} = {c["resultado_decimal"]} {c["unidad"]} [{c["evidencia_id"]}]. Fórmula: {c["formula"]}.')
         if not salida['observaciones']:
             raise EvidenciaInsuficiente('; '.join(salida['faltantes']))

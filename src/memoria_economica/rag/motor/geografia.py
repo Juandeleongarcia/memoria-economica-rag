@@ -10,6 +10,12 @@ ALIAS = {'espana':'ESP','alemania':'DEU','italia':'ITA','japon':'JPN','rusia':'R
     'asia oriental y pacifico':'EAS','asia meridional':'SAS','europa y asia central':'ECS',
     'zona euro de 20 paises':'EUROSTAT:EA20','zona euro de 21 paises':'EUROSTAT:EA21'}
 INDEFINIDAS=('europa','asia','africa','america del norte','america latina','oceania')
+GENTILICIOS={'ESP':['espanol','espanola','espanoles','espanolas','spanish'],
+ 'DEU':['aleman','alemana','alemanes','alemanas','german'], 'FRA':['frances','francesa','franceses','francesas','french'],
+ 'ITA':['italiano','italiana','italianos','italianas','italian'], 'GBR':['britanico','britanica','britanicos','britanicas','british'],
+ 'USA':['estadounidense','estadounidenses','american'], 'CHN':['chino','china','chinos','chinas','chinese'],
+ 'JPN':['japones','japonesa','japoneses','japonesas','japanese'], 'IND':['indio','india','indios','indias','indian'],
+ 'BRA':['brasileno','brasilena','brazilian'], 'MEX':['mexicano','mexicana','mexican'], 'ARG':['argentino','argentina','argentinian']}
 
 # Composición contrastada antes de la ingesta, 10/12/2026, glosario Eurostat y
 # cronología oficial BCE. Son metadatos; no se calculan medias de países.
@@ -37,6 +43,7 @@ def resolver(pregunta,filas):
     disponibles={r['territorio_id'] for r in filas}
     mapa={normalizar_nombre(r['nombre']):r['territorio_id'] for r in filas}
     mapa.update({k:v for k,v in ALIAS.items() if v in disponibles})
+    mapa.update({nombre:iso for iso,nombres in GENTILICIOS.items() if iso in disponibles for nombre in nombres})
     # Los nombres ambiguos se comprueban antes que los nativos OWID: que exista
     # una región para emisiones no acredita su composición ni PIB comparable.
     for k in INDEFINIDAS:mapa.pop(k,None)

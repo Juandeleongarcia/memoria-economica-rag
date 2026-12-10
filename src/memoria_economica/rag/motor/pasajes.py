@@ -19,9 +19,13 @@ def seleccionar(pregunta,evidencias,presupuesto=1400):
             if re.search(r'compar|diferenc',n) and re.search(r'\b(?:unlike|whereas|contrast|difference|different|compared|diferencia|distinto|mientras)\b',canonical):overlap+=2
             if re.search(r'politic|medidas|adopt',n) and re.search(r'\b(?:adopted|introduced|implemented|adoptaron|aplicaron|implanto|establecio)\b',canonical):overlap+=2
             candidates.append({'texto':sentence,'evidencia_id':e['id'],'titulo':e['titulo'],
-                'score':overlap,'rango_documental':rank,'orden':offset})
+                'faceta':e.get('faceta'),'score':overlap,'rango_documental':rank,'orden':offset})
     candidates.sort(key=lambda p:(-p['score'],p['rango_documental'],p['orden']))
     selected=[];used=0;documents=set()
+    facetas=set()
+    for p in candidates:
+        if not p['faceta'] or p['faceta'] in facetas or used+len(p['texto'])>presupuesto:continue
+        selected.append(p);used+=len(p['texto']);documents.add(p['evidencia_id']);facetas.add(p['faceta'])
     # Una oración de cada evidencia, si cabe; después completar por pertinencia.
     for diverse in (True,False):
         for p in candidates:

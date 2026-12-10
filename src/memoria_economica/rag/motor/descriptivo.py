@@ -1,0 +1,69 @@
+"""Descripción estadística con Decimal y referencias; no interpreta causalidad."""
+from decimal import Decimal,localcontext
+from ..almacenamiento.calculos import compatibles,referencia,periodos_ausentes
+
+NOMBRES={'ESP':'España','DEU':'Alemania','FRA':'Francia','ITA':'Italia','GBR':'Reino Unido','USA':'Estados Unidos','CHN':'China','JPN':'Japón','IND':'India','BRA':'Brasil','MEX':'México','ARG':'Argentina','WLD':'Mundo','EUROSTAT:EA':'Zona euro (composición variable)'}
+
+def mostrar(valor):
+    v=Decimal(valor)
+    if v and abs(v)<Decimal('.005'):return ('−' if v<0 else '')+'menos de 0,01'
+    return f'{v:,.2f}'.replace(',','_').replace('.',',').replace('_','.')
+
+def _calculo(op,valor,unidad,datos,formula):
+    return {'operacion':op,'resultado_decimal':str(valor),'unidad':unidad,'referencias':[referencia(o) for o in datos],'formula':formula,'precision_decimal':50,'nota':'Descripción de valores disponibles, sin inferir causas ni completar huecos.'}
+
+def analizar(datos,pais,indicador):
+    xs=sorted((o for o in datos if o['valor_decimal'] is not None),key=lambda o:o['periodo_inicio'])
+    if not xs:return [],[]
+    a,b=xs[0],xs[-1];unit=a['unidad'];refs=lambda o:'[O'+str(o['observacion_id'])+']'
+    texto=[f'{pais} — {indicador}: {mostrar(a["valor_decimal"])} {unit} en {a["periodo_original"]} {refs(a)}'+
+        (f' y {mostrar(b["valor_decimal"])} en {b["periodo_original"]} {refs(b)}.' if len(xs)>1 else '.')]
+    if len(xs)<2:return texto,[]
+    for o in xs:compatibles(a,o)
+    if any(o.get('calculo_habilitado') is False for o in xs):return texto,[]
+    with localcontext() as ctx:
+        ctx.prec=50;values=[Decimal(o['valor_decimal']) for o in xs];delta=values[-1]-values[0]
+        tasa=a['magnitud']=='porcentaje';du='puntos porcentuales' if tasa else unit
+        calcs=[_calculo('cambio_neto',delta,du,[a,b],'final - inicial')]
+        texto.append(f'El balance entre extremos fue {"un aumento" if delta>0 else "un descenso" if delta<0 else "sin cambio neto"}'+(f' de {mostrar(abs(delta))} {du}.' if delta else '.'))
+        texto[-1]+=' '+refs(a)+' '+refs(b)
+        if not tasa and values[0]>0:
+            rel=(values[-1]/values[0]-1)*100;calcs.append(_calculo('variacion_relativa_descriptiva',rel,'%',[a,b],'(final / inicial - 1) × 100'))
+            texto[-1]+=f' La variación relativa fue {mostrar(rel)} %.'
+        lo=min(xs,key=lambda o:Decimal(o['valor_decimal']));hi=max(xs,key=lambda o:Decimal(o['valor_decimal']))
+        texto.append(f'Mínimo disponible: {mostrar(lo["valor_decimal"])} en {lo["periodo_original"]} {refs(lo)}; máximo: {mostrar(hi["valor_decimal"])} en {hi["periodo_original"]} {refs(hi)} (primera aparición si hay empates).')
+        cambios=[];giros=[];anterior=None
+        for p,q in zip(xs,xs[1:]):
+            if a['frecuencia'] not in ('A','Q','M') or periodos_ausentes([p,q],p['periodo_original'],q['periodo_original'],a['frecuencia']):anterior=None;continue
+            d=Decimal(q['valor_decimal'])-Decimal(p['valor_decimal']);cambios.append((d,p,q))
+            signo=1 if d>0 else -1 if d<0 else 0
+            if signo and anterior and signo!=anterior:giros.append(q['periodo_original'])
+            if signo:anterior=signo
+        for label,items,choose in [('Mayor aumento', [x for x in cambios if x[0]>0],max),('Mayor descenso',[x for x in cambios if x[0]<0],min)]:
+            if items:
+                d,p,q=choose(items,key=lambda x:x[0]);texto.append(f'{label} entre periodos consecutivos: {mostrar(abs(d))} {du}, de {p["periodo_original"]} a {q["periodo_original"]} {refs(p)} {refs(q)}.')
+                calcs.append(_calculo('cambio_entre_periodos',d,du,[p,q],'valor_periodo - valor_periodo_anterior'))
+        if giros:texto.append('Hubo inversiones en la dirección del cambio en '+', '.join(giros[:4])+(' y otros periodos' if len(giros)>4 else '')+'; no implica un cambio estructural ni una causa identificada.')
+    return texto,calcs
+
+def comparar(grupo,nombres,indicador):
+    if len(grupo)<2:return [],[]
+    maps=[{o['periodo_original']:o for o in xs if o['valor_decimal'] is not None} for xs in grupo]
+    comunes=set.intersection(*(set(m) for m in maps))
+    if not comunes:return ['No hay periodos comunes para una comparación directa.'],[]
+    periodo=max(comunes);filas=[m[periodo] for m in maps]
+    for o in filas[1:]:compatibles(filas[0],o,entre_territorios=True)
+    if any(o.get('calculo_habilitado') is False for o in filas):return [],[]
+    low=min(filas,key=lambda o:Decimal(o['valor_decimal']));high=max(filas,key=lambda o:Decimal(o['valor_decimal']))
+    orden=sorted(filas,key=lambda o:-Decimal(o['valor_decimal']));tasa=high['magnitud']=='porcentaje';unidad='puntos porcentuales' if tasa else high['unidad']
+    with localcontext() as ctx:
+        ctx.prec=50;gap=Decimal(high['valor_decimal'])-Decimal(low['valor_decimal'])
+        texto=f'Comparación de {indicador} en el último periodo común ({periodo}): '+ '; '.join(f'{nombres[o["territorio_id"]]}: {mostrar(o["valor_decimal"])} {o["unidad"]} [O{o["observacion_id"]}]' for o in orden)+'.'
+        texto+=f' La diferencia entre {nombres[high["territorio_id"]]} y {nombres[low["territorio_id"]]} fue {mostrar(gap)} {unidad}.'
+        inicio=min(comunes);balances=[];direcciones=[]
+        for m in maps:
+            a,b=m[inicio],m[periodo];d=Decimal(b['valor_decimal'])-Decimal(a['valor_decimal']);direcciones.append((d>0)-(d<0))
+            balances.append(f'{nombres[b["territorio_id"]]}: {mostrar(d)} {unidad} [O{a["observacion_id"]}] [O{b["observacion_id"]}]')
+        evolucion='Evolución neta entre '+inicio+' y '+periodo+': '+'; '.join(balances)+'.'
+        if len(set(direcciones))==1:evolucion+=' Las series comparten la dirección del cambio entre extremos; esto no implica trayectorias idénticas.'
+        return [texto,evolucion],[_calculo('diferencia_entre_territorios',gap,unidad,[high,low],'máximo - mínimo en el mismo periodo')]
