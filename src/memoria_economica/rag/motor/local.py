@@ -24,13 +24,11 @@ def objetivo_como_resultado(afirmacion):
         and re.search(r'\b(?:to correct|aimed at|intended|para corregir|objetivo|pretendia)\b',c)
         and not re.search(r'\b(?:corrected|reduced|eliminated|achieved|resolved|restored|corrigio|redujo|resolvio|consiguio)\b',c))
 
-def comparacion_sin_periodos(pregunta,afirmaciones,evidencias=()):
+def comparacion_sin_periodos(pregunta,afirmaciones):
     if not re.search(r'compar|diferenc|contrasta',normalizar_nombre(pregunta)):return []
     years=set(re.findall(r'\b(?:19|20)\d{2}\b',pregunta))
     if len(years)<2:return []
     cited=' '.join(a.cita_literal for _,a in afirmaciones)
-    usados={a.evidencia_id for _,a in afirmaciones if hasattr(a,'evidencia_id')}
-    cited+=' '+' '.join(e['texto'] for e in evidencias if e['evidencia_id'] in usados)
     return sorted(years-set(re.findall(r'\b(?:19|20)\d{2}\b',cited)))
 
 
@@ -124,7 +122,7 @@ class MotorLocal(MotorRAG):
                     if evidencias:
                         # Solo versiones individualmente autorizadas para este destino.
                         # Los nuevos permisos locales no habilitan un envío remoto.
-                        payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo'],'faceta':e.get('faceta')} for e in evidencias]
+                        payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
                         metrics['numero_llamadas']=1
                         draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
                         validation_start=perf_counter()
@@ -134,7 +132,7 @@ class MotorLocal(MotorRAG):
                             if deictico_sin_anclaje(a.texto,pregunta):rejected.append({'indice':i,'motivo':'deictico_temporal_sin_anclaje'})
                             if objetivo_como_resultado(a):rejected.append({'indice':i,'motivo':'objetivo_no_acredita_resultado'})
                         valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a) and not deictico_sin_anclaje(a.texto,pregunta) and not objetivo_como_resultado(a)]
-                        faltan_periodos=comparacion_sin_periodos(pregunta,valid,evidencias) if plan.intencion=='historica' else []
+                        faltan_periodos=comparacion_sin_periodos(pregunta,valid) if plan.intencion=='historica' else []
                         if faltan_periodos:
                             rejected.append({'motivo':'comparacion_sin_cobertura_temporal','periodos_sin_validar':faltan_periodos});valid=[]
                             r.limitaciones.append('No se publica una comparación si los pasajes validados no cubren explícitamente los periodos solicitados. Control conservador: fechas implícitas pueden causar abstenciones excesivas.')

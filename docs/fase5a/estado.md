@@ -1,16 +1,13 @@
-# Fase 5A — checkpoint
+# Estado final 5A — parcialmente conseguido
 
-Base b5d9fcf. Implementados análisis descriptivo Decimal, comparaciones escritas,
-gentilicios, ventana explícita para preguntas mixtas, descomposición por episodios
-y diversidad de evidencias. Una llamada local puede producir hasta cuatro
-aseveraciones, con orientación de 80–150 palabras sin mínimo obligatorio.
-Se conservan controles, permisos por SHA y límites por obra.
+Aplicados: análisis descriptivo y comparaciones deterministas, redondeo de
+presentación, gentilicios y clasificación mixta con intervalo explícito.
 
-69 pruebas dirigidas correctas. En curso exclusivamente ocho consultas:
-las cinco del alumno y tres variantes, incluidas 1929/2008 y reformas chinas.
-Cada respuesta y su contexto se guardan en outputs/fase5a/v1, fuera de Git.
-No se descargan fuentes ni se alteran embeddings documentales, corpus,
-frontend, modelo, enunciado ni las cuatro eliminaciones ajenas.
+Ensayo histórico no aprobado: longitud/contexto mayores y facetas no resolvieron
+abstenciones ni foco. Se conserva en 529f896; producción recupera la configuración
+histórica de b5d9fcf. Bloqueo y mediciones en informe.md. No se inicia otra fase.
 
-Este checkpoint no certifica calidad histórica ni veinte segundos. El informe
-se cerrará con las mediciones efectivas, conservando fallos y limitaciones.
+Ocho consultas guardadas, cinco llamadas reales Qwen, 71 pruebas dirigidas
+correctas, 45 observaciones originales y 18 cálculos contrastados. Sin descargas,
+sin generación de embeddings documentales, sin cambios de modelo ni frontend.
+Las cuatro eliminaciones anteriores siguen sin tocarse.

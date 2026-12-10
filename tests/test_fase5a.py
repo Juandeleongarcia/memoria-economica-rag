@@ -28,6 +28,15 @@ class TestFase5A(unittest.TestCase):
         with self.assertRaises(SeriesIncompatibles):comparar([[a],[b]],{'ESP':'España','FRA':'Francia'},'Tasa')
     def test_redondeo_solo_presentacion(self):
         self.assertEqual(mostrar('1234.56789'),'1.234,57');self.assertIn('menos',mostrar('.0001'))
+    def test_niveles_admiten_variacion_relativa(self):
+        datos=[punto(2000,100),punto(2001,121)]
+        for o in datos:o.update(magnitud='moneda',unidad='EUR')
+        _,cs=analizar(datos,'España','Nivel')
+        self.assertEqual(next(c for c in cs if c['operacion']=='variacion_relativa_descriptiva')['resultado_decimal'],'21.00')
+    def test_datos_no_habilitados_no_generan_calculos(self):
+        datos=[punto(2000,1),punto(2001,2)]
+        for o in datos:o['calculo_habilitado']=False
+        texto,cs=analizar(datos,'España','Valor');self.assertTrue(texto);self.assertEqual(cs,[])
     def test_descomponer_elipsis_sin_respuestas_prefabricadas(self):
         qs=historicas('¿Qué diferencias hubo entre las crisis de 1997 y 2001?')
         self.assertEqual(len(qs),2);self.assertIn('1997',qs[0]);self.assertNotIn('2001',qs[0]);self.assertIn('2001',qs[1])

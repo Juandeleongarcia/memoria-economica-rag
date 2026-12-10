@@ -1,0 +1,103 @@
+{
+  "observaciones_contrastadas_con_original": 45,
+  "observaciones_correctas": 45,
+  "calculos": [
+    {
+      "caso": "A3",
+      "operacion": "cambio_neto",
+      "coincide": true
+    },
+    {
+      "caso": "A3",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A3",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A4",
+      "operacion": "cambio_neto",
+      "coincide": true
+    },
+    {
+      "caso": "A4",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_neto",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_neto",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_neto",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "A5",
+      "operacion": "diferencia_entre_territorios",
+      "coincide": true
+    },
+    {
+      "caso": "G3",
+      "operacion": "cambio_neto",
+      "coincide": true
+    },
+    {
+      "caso": "G3",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    },
+    {
+      "caso": "G3",
+      "operacion": "cambio_entre_periodos",
+      "coincide": true
+    }
+  ],
+  "calculos_correctos": 18,
+  "faiss_sin_cambios": true,
+  "sha256_faiss": "01785768c3f6ad20488d8e018d6c67ca0c67933861d419a0be06dee9422b6281",
+  "modelo": "qwen3.5:4b",
+  "descargas": 0,
+  "embeddings_documentales_generados": 0,
+  "nota": "Contraste dirigido de las respuestas ya ejecutadas; no se repiten consultas ni evaluaciones."
+}

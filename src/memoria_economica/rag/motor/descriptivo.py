@@ -12,15 +12,20 @@ def mostrar(valor):
 def _calculo(op,valor,unidad,datos,formula):
     return {'operacion':op,'resultado_decimal':str(valor),'unidad':unidad,'referencias':[referencia(o) for o in datos],'formula':formula,'precision_decimal':50,'nota':'Descripción de valores disponibles, sin inferir causas ni completar huecos.'}
 
+def unidad_legible(o):
+    if o['magnitud']=='porcentaje':
+        return '% (estimación modelizada de la OIT)' if 'modeled ilo estimate' in o['unidad'].lower() else '%'
+    return o['unidad']
+
 def analizar(datos,pais,indicador):
     xs=sorted((o for o in datos if o['valor_decimal'] is not None),key=lambda o:o['periodo_inicio'])
     if not xs:return [],[]
-    a,b=xs[0],xs[-1];unit=a['unidad'];refs=lambda o:'[O'+str(o['observacion_id'])+']'
+    a,b=xs[0],xs[-1];unit=unidad_legible(a);refs=lambda o:'[O'+str(o['observacion_id'])+']'
     texto=[f'{pais} — {indicador}: {mostrar(a["valor_decimal"])} {unit} en {a["periodo_original"]} {refs(a)}'+
         (f' y {mostrar(b["valor_decimal"])} en {b["periodo_original"]} {refs(b)}.' if len(xs)>1 else '.')]
     if len(xs)<2:return texto,[]
-    for o in xs:compatibles(a,o)
     if any(o.get('calculo_habilitado') is False for o in xs):return texto,[]
+    for o in xs:compatibles(a,o)
     with localcontext() as ctx:
         ctx.prec=50;values=[Decimal(o['valor_decimal']) for o in xs];delta=values[-1]-values[0]
         tasa=a['magnitud']=='porcentaje';du='puntos porcentuales' if tasa else unit
@@ -58,7 +63,7 @@ def comparar(grupo,nombres,indicador):
     orden=sorted(filas,key=lambda o:-Decimal(o['valor_decimal']));tasa=high['magnitud']=='porcentaje';unidad='puntos porcentuales' if tasa else high['unidad']
     with localcontext() as ctx:
         ctx.prec=50;gap=Decimal(high['valor_decimal'])-Decimal(low['valor_decimal'])
-        texto=f'Comparación de {indicador} en el último periodo común ({periodo}): '+ '; '.join(f'{nombres[o["territorio_id"]]}: {mostrar(o["valor_decimal"])} {o["unidad"]} [O{o["observacion_id"]}]' for o in orden)+'.'
+        texto=f'Comparación de {indicador} en el último periodo común ({periodo}): '+ '; '.join(f'{nombres[o["territorio_id"]]}: {mostrar(o["valor_decimal"])} {unidad_legible(o)} [O{o["observacion_id"]}]' for o in orden)+'.'
         texto+=f' La diferencia entre {nombres[high["territorio_id"]]} y {nombres[low["territorio_id"]]} fue {mostrar(gap)} {unidad}.'
         inicio=min(comunes);balances=[];direcciones=[]
         for m in maps:

@@ -27,6 +27,10 @@ menos de veinte segundos. Véanse [informe de fase 4](docs/fase4/informe.md),
 [reconstrucción](docs/fase4/reproduccion.md). Los informes de Groq que permanecen
 en el repositorio documentan fases anteriores y no describen el flujo activo.
 
+La [fase 5A](docs/fase5a/informe.md) añade análisis numérico escrito, comparaciones,
+gentilicios y preguntas mixtas. El ensayo de respuestas históricas más largas no
+se aprobó: se conserva la configuración histórica previa y se documenta el bloqueo.
+
 ## Abrir la aplicación en Windows
 
 Haz doble clic en `iniciar_app.bat`, situado en la raíz del proyecto. Utiliza el

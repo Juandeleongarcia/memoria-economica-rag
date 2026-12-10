@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "presupuesto_caracteres": 2400,
-  "presupuesto_multiaspecto_caracteres": 2800,
-  "criterio": "Oraciones completas, cobertura de facetas, hasta cuatro afirmaciones. No se garantiza longitud mínima ni veinte segundos."
+  "presupuesto_caracteres": 1200,
+  "presupuesto_multiaspecto_caracteres": 2000,
+  "criterio": "Oraciones completas, diversidad y términos bilingües. No es un límite de tokens exactos de Qwen. Comparación reducida de dos preguntas; no garantía general de calidad o velocidad."
 }

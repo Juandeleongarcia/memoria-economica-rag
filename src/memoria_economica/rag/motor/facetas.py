@@ -1,4 +1,7 @@
-"""Descomposición de preguntas, sin respuestas ni referencias prefabricadas."""
+"""Ensayo de descomposición: no activado en producción tras la evaluación 5A.
+
+El checkpoint 529f896 conserva su integración experimental. Sin respuestas fijas.
+"""
 import re
 from ..almacenamiento.tipos import normalizar_nombre
 

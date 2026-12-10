@@ -1,0 +1,1247 @@
+{
+  "manifest": {
+    "casos": [
+      [
+        "A1",
+        "¿Qué consecuencias económicas tuvo la Primera Guerra Mundial para Europa?"
+      ],
+      [
+        "A2",
+        "¿Qué diferencias hubo entre las crisis del petróleo de 1973 y 1979?"
+      ],
+      [
+        "A3",
+        "¿Cómo evolucionó la inflación en España entre 2010 y 2023?"
+      ],
+      [
+        "A4",
+        "¿Qué consecuencias tuvo la crisis financiera de 2008 sobre el desempleo español?"
+      ],
+      [
+        "A5",
+        "Compara el crecimiento del PIB real de España, Alemania y Francia entre 2019 y 2023."
+      ],
+      [
+        "G1",
+        "¿Qué diferencias existen entre las crisis de 1929 y 2008?"
+      ],
+      [
+        "G2",
+        "¿Qué papel desempeñaron el comercio y la inversión en las reformas económicas de China?"
+      ],
+      [
+        "G3",
+        "¿Cómo evolucionó el desempleo francés entre 2015 y 2023?"
+      ]
+    ],
+    "modelo": "qwen3.5:4b",
+    "fuentes_nuevas": 0,
+    "embeddings_documentales_nuevos": 0,
+    "indice": "6762622a411d3f6e466d1b23b093921ac166fc8aff407cf749ed01472937ee6e",
+    "codigo": {
+      "src/memoria_economica/__init__.py": "7b4dc1761686b365600ddf3d2de93fe8c561400220960628901683587606f308",
+      "src/memoria_economica/backend/app.py": "528553c9994075817f38621eb95f95a06bc484c87be424fa9cf760234dc3dea7",
+      "src/memoria_economica/backend/explorador.py": "2837fe451b62e6e763a7cfbd982aa3f11700e404121826f0f017a964ed12786e",
+      "src/memoria_economica/backend/publicacion.py": "b21b8dd15517dca6473b1355cbb640fdbba676bcc7ca12775d2abb28039afab6",
+      "src/memoria_economica/backend/web.py": "b8695fb12a7879d8afa4463d3239116a40a3725abc2a8aeeb4908dbfcb854c02",
+      "src/memoria_economica/backend/__init__.py": "273ca351dc7850c01b50ccf7e19c377a45ae7a89dadf06f7f7dd3c54897edd21",
+      "src/memoria_economica/evaluacion/checkpoints.py": "7183560a06d85c2a2260c6e2b085b56b6e6b49a71bd3dc6dd25e95a3099e0f88",
+      "src/memoria_economica/evaluacion/ejecucion.py": "83e687bc1f9bff79ec21047f921f8ea7ae97cf4cf9e1d1725bf4a523f54c59ce",
+      "src/memoria_economica/evaluacion/metricas.py": "4b63abea70976564961dc27ae14fe9c892aa23d4a830e6f0fdff2b68dba4ec32",
+      "src/memoria_economica/evaluacion/referencias.py": "534dcc68374d24bf3496ed00a5728c847fe57fc1c2d880f130d7873fa0d52d6c",
+      "src/memoria_economica/evaluacion/__init__.py": "665670a013fd84409fc35fb96de9f869c7e78325a96d5bf595036fe82a8c3bc1",
+      "src/memoria_economica/llm/cliente.py": "d380a136c741cc176cf67d60b129f23d8246913811140ddb2a0e2ab83d2379e7",
+      "src/memoria_economica/llm/configuracion.py": "5e6885cbf54cfa9bf1635779f67f9f0ecb6718e351f41109aae2f7e89dfbc3d7",
+      "src/memoria_economica/llm/errores.py": "55a138f312128643ba853d8c10515fc267c8a3d3e0e9e0682128b402222e81f9",
+      "src/memoria_economica/llm/ollama.py": "dcdab34d0a31d4b35f54f9b34faa1063cdab5c39de9bc9a6b6f5c9ee597fa203",
+      "src/memoria_economica/llm/__init__.py": "921272eb6f270c78adf0095346fc30ae0862c2214734a392f8243175d545f9e5",
+      "src/memoria_economica/rag/__init__.py": "11cf231de358fee6711b6d6bfe6bc453bb5cf606d71a06c8c6d9b5ff336eae81",
+      "src/memoria_economica/rag/almacenamiento/base.py": "de2f512a0f1f16f261ff644998b09224dfdab2589a910b28ffd9872898aa7be4",
+      "src/memoria_economica/rag/almacenamiento/calculos.py": "55eef861d4c0911951003a86bd4f59d00961feb9cfc6e28e031de26fc463f2c1",
+      "src/memoria_economica/rag/almacenamiento/consultas.py": "a70f344a771c9e580e3940d84ed8423e7584f60a46d775b7ea2796ad6e7a8bf9",
+      "src/memoria_economica/rag/almacenamiento/documentos.py": "8fa76e653c226ee94f38a97caa5b722d6e1c5e5fb833956db589443c559bc6b5",
+      "src/memoria_economica/rag/almacenamiento/economia.py": "aeef323492ebd8f07ea58ff4f0f15c9a7ab150bb76e765719a2e3be08537969d",
+      "src/memoria_economica/rag/almacenamiento/esquema_metadatos.py": "0638089a35b6beb85dd7a83cb5b3d1c37d5ffe476878bcb274bf30208bb43bac",
+      "src/memoria_economica/rag/almacenamiento/estructura_documental.py": "c6e1c61ba0bad6d6ed61a3a0209bd7d124cdaffd82eca8e9173b75a8e467dc3c",
+      "src/memoria_economica/rag/almacenamiento/fragmentacion.py": "167a8e9ff88d8955e6824bc8292209575718b49f5840115592bab6fe837c2ae1",
+      "src/memoria_economica/rag/almacenamiento/lectores.py": "0d1d00b4f63e7c8173605acb8b6bf5c7f6199e3282e030dbc7a4bb464c1c4913",
+      "src/memoria_economica/rag/almacenamiento/lectores_libros.py": "901919627136dca3d1295db517be20918d35c30adbd5fca57fc66b8ae385c495",
+      "src/memoria_economica/rag/almacenamiento/metadatos_documentales.py": "1edba15402911cabfaf19fa746a7324cd999a273a9cdb38789b5e7e02f701e19",
+      "src/memoria_economica/rag/almacenamiento/normalizacion.py": "8c62ebc9027acd510238600ce24fa1be56e18ccf91d08e1382fff7898b696ec4",
+      "src/memoria_economica/rag/almacenamiento/tipos.py": "70f39e5ae9771df790169bd2526c572a21adc88741bee33c8d155f9147a3cc81",
+      "src/memoria_economica/rag/almacenamiento/xlsx_exacto.py": "cd92f122ce6b957795144d6b4c8faf7d68c366430468c9993ebbc2370f1e8ecf",
+      "src/memoria_economica/rag/almacenamiento/__init__.py": "64714d11c51be09708306231cf02775fff5367141ab9130503bfb65b27dff2b0",
+      "src/memoria_economica/rag/calculos/__init__.py": "b3ce626e4c4c9d21bf2b8034e22df533c66080770a6e3d35e4180089a35494b6",
+      "src/memoria_economica/rag/ingesta/adquisicion.py": "554603dbc529f0bc6773104841f426dfbcc96f01b3e54466e713a1d922f420bb",
+      "src/memoria_economica/rag/ingesta/calidad.py": "664da270778983ee940fa0611d5f5e9b595d212be7b63e36dd3f0d8f178f43a1",
+      "src/memoria_economica/rag/ingesta/cobertura.py": "c6753ee49be00d78051f6e4cc8e024d98afc6b691e904aa56c72bdc2c5d47529",
+      "src/memoria_economica/rag/ingesta/documental.py": "25cfab55415ca39e927b980c308dade185249977ab1ab8b427b67d025ce86712",
+      "src/memoria_economica/rag/ingesta/matriz.py": "e9b638de7512a971a1bac1f948bc0e5adb244319d70c67bb27a1d8badecb6626",
+      "src/memoria_economica/rag/ingesta/series_ampliadas.py": "59bda98c1ede14221716e86556d01df8c5b446ba8b12f2b93fa251d731b070c2",
+      "src/memoria_economica/rag/ingesta/validacion.py": "eaf8c60cf1b7c1db46dcaf09de44177277b14d3b329191f780ff036b74e3e795",
+      "src/memoria_economica/rag/ingesta/__init__.py": "3d16a95ab217d21bc79504327e25acfe9c25ce3c397ac724a669cb1269786244",
+      "src/memoria_economica/rag/motor/catalogo.py": "c2b393623e02091eb0d395301fb4bf3825862658a42320a171569fe9f955cf8a",
+      "src/memoria_economica/rag/motor/contexto.py": "a462eb5094c058d5c4ed52bcf2bc1649d9fe5906a59f06d5697c6bfd065175a9",
+      "src/memoria_economica/rag/motor/conversaciones.py": "74ec9d2a1e6ca795894e0aa9b83c007459a3f0ab454591447d576d6f14d2d7d6",
+      "src/memoria_economica/rag/motor/cuantitativo.py": "780a4a85349bf7bb03f3d328a252575dfb686cc6df3b3e8ee33673b0f1618928",
+      "src/memoria_economica/rag/motor/cuotas.py": "5c57b90f396d093a4ec616a4fc9c15389cf86e9545a8665b42cb718bc155dedf",
+      "src/memoria_economica/rag/motor/descriptivo.py": "9fc546c6aa7aeb1ddaadedf53aca0f31cb1cd90f96a74dfb03d2560bd1432210",
+      "src/memoria_economica/rag/motor/esquemas.py": "047a534b7df318e8e7c45afa4a6319318bf5a1f0b876a9c9e1b72dddd975e4fd",
+      "src/memoria_economica/rag/motor/facetas.py": "b72c30e4332525bb98782010968f34ef0e883bfe3c599e33b97699ed6a79a998",
+      "src/memoria_economica/rag/motor/geografia.py": "e3f4171e435237df87e8c7326ac9a75a11e0c8d180eaac12dd8a1ba135949bd6",
+      "src/memoria_economica/rag/motor/interpretacion.py": "9be1e98971c7c222cd1d5c3d149e06a17644e33aec8f044a946ffe0a661a0893",
+      "src/memoria_economica/rag/motor/local.py": "b57107956806aa302aaa3447dbb5a7bd11c961a711bfbbdf39d8d3f3a858fd2b",
+      "src/memoria_economica/rag/motor/motor.py": "7d346aff9da4ef21d76dd1c38b896648d8d668b2fabaffd61997113b21dd67b5",
+      "src/memoria_economica/rag/motor/pasajes.py": "b434ef5c9748837b9534522b72f68190e683b3fcbfc8a3e02e674647527c1e50",
+      "src/memoria_economica/rag/motor/permisos.py": "0372f6c739511d6e52fb7a745f5b1e48e0dfed0a53b395962533a4fa18139e17",
+      "src/memoria_economica/rag/motor/servicio.py": "06138256f9dfd6424a1133738b41dba289d3abd2e4785fe0f4477eea7c9a13f3",
+      "src/memoria_economica/rag/motor/validacion.py": "cefbf26c626209942191a54ac2b710326f5fc7a9be532bb85c4d64038f4cbc78",
+      "src/memoria_economica/rag/motor/__init__.py": "d1e9efdab78e828432b4d05aa2ae48a3360f24b74dedeefc191cad4c43bf3d04",
+      "src/memoria_economica/rag/recuperacion/avanzada.py": "786698759526b6ab4106c76904ccf667bc087dd1447541c6fab004f9f0400577",
+      "src/memoria_economica/rag/recuperacion/buscador.py": "2cb48041cdb5b4c4dc9e2f722b9e5ed016acbc2502d99df5d541373d3c2f2354",
+      "src/memoria_economica/rag/recuperacion/calidad.py": "498e83f3f44ab6eeb514e58d98998899ea9475b87da40c2532da3fbd23d64c6e",
+      "src/memoria_economica/rag/recuperacion/indice.py": "3356fb78b1c028966af824257308cd34403abec04e3c09209e4a382da77b41b8",
+      "src/memoria_economica/rag/recuperacion/lexico.py": "1b56b8987892d046e3fd2e728c997260b977c171ab0d3f7a4c0eb972bdb70eaa",
+      "src/memoria_economica/rag/recuperacion/modelo.py": "4298b29e212d72f46d1048ef9d7eca4f3b6f187b92926d14aa58fe889bb9a29f",
+      "src/memoria_economica/rag/recuperacion/referencias.py": "b310aff45efea375c83a9cc807648dd3cecf31d81c3e9a3b4b6edfb2ea105951",
+      "src/memoria_economica/rag/recuperacion/reranking.py": "a220526c565e2796760fb54570e7b6a9cfd64e4f99388484517cc207ab6c067f",
+      "src/memoria_economica/rag/recuperacion/__init__.py": "6aad13c9d4905e4e02f8a903e0c71c4cf009de4d0ebc6a3e0bfa62667b73b8ad"
+    },
+    "config": {
+      "contexto_local.json": "08bd8acfab7a30b2ae9091d198d017e022c9e257e8add0902b317d2a696dffd9",
+      "recuperacion_avanzada.json": "8774395840118a7797b0cf05e0bcd270d1d0669ab54f90028961501ffa67bd2f",
+      "permisos_contexto.json": "afe943b1331174c428b785eca555deab1db2f6076fbc9a8c11c23e930e66e0d5"
+    }
+  },
+  "resultados": [
+    {
+      "id": "A1",
+      "pregunta": "¿Qué consecuencias económicas tuvo la Primera Guerra Mundial para Europa?",
+      "estado_motor": "parcial",
+      "respuesta": "La Primera Guerra Mundial provocó una extraordinaria inestabilidad en el Sistema Monetario Internacional que Europa no había experimentado desde las guerras napoleónicas. [D3528865142880560562]\n\nLos países europeos suspendieron la convertibilidad, introdujeron controles de cambios y sufrieron elevadas inflaciones debido a la monetización de la deuda para financiar el conflicto. [D3528865142880560562]\n\nLa desahogada situación de la Hacienda pública supuso un reto para el Banco de España, obligado a abrir nuevas vías de negocio en el sector privado. [D3528865142880560562]",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 1230,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué consecuencias económicas tuvo la Primera Guerra Mundial para Europa?",
+          "territorios": [
+            "WLD"
+          ],
+          "indicadores": [],
+          "desde": null,
+          "hasta": null,
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": null,
+        "recuperacion_segundos": 3.5166,
+        "recuperacion_detalle": {
+          "consultas_descompuestas": [
+            "¿Qué consecuencias económicas tuvo la Primera Guerra Mundial para Europa?",
+            "¿Qué consecuencias económicas tuvo la Primera Guerra Mundial para Europa? producción, deuda, comercio y empleo; output debt trade employment"
+          ],
+          "temas_cubiertos": [
+            "fiscal",
+            "monetario",
+            "productivo"
+          ],
+          "busquedas": 4,
+          "tiempos": [
+            {
+              "filtros_metadatos_ms": 7.717,
+              "preparacion_vectorial_ms": 2.365,
+              "embedding_consulta_ms": 49.051,
+              "faiss_ms": 59.034,
+              "fts5_ms": 40.831,
+              "fusion_referencias_diversidad_ms": 170.136,
+              "total_ms": 427.495
+            },
+            {
+              "total_ms": 2586.831,
+              "embedding_consulta_ms": 79.309,
+              "faiss_ms": 218.851,
+              "fts5_ms": 134.723,
+              "fusion_referencias_diversidad_ms": 1427.073,
+              "reranking_ms": 9.1
+            },
+            {},
+            {
+              "filtros_metadatos_ms": 8.071,
+              "preparacion_vectorial_ms": 1.759,
+              "embedding_consulta_ms": 32.473,
+              "faiss_ms": 43.521,
+              "fts5_ms": 130.297,
+              "fusion_referencias_diversidad_ms": 97.132,
+              "total_ms": 407.627
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 48.0357,
+          "tokens_entrada": 981,
+          "tokens_salida": 249,
+          "carga_segundos": 0.0120496,
+          "think": false,
+          "contexto_segundos": 0.0025,
+          "seleccion_contexto": {
+            "candidatos": 13,
+            "seleccionados": 13,
+            "caracteres": 2390,
+            "presupuesto_caracteres": 2400,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 15.708291,
+          "decodificacion_segundos": 32.056002
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 2,
+            "motivo": "cifra_no_respaldada_por_cita"
+          }
+        ],
+        "validacion_segundos": 0.003578,
+        "memoria": {
+          "rss_bytes": 2659491840,
+          "pico_rss_bytes": 2665197568
+        },
+        "total_segundos": 51.6607
+      },
+      "referencias": 1,
+      "observaciones": 0,
+      "calculos": 0,
+      "limitaciones": [
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "fuentes": [
+        {
+          "documento_id": "4418234028195495423",
+          "fuente_id": "bde_crisis_cambiarias",
+          "institucion": "Banco de España",
+          "institucion_original": "Condiciones Banco de España y aviso del documento",
+          "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+          "autor": null,
+          "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+          "titulo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+          "titulo_catalogo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+          "fecha_publicacion": null,
+          "revision_bibliografica_aplicada": false,
+          "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf",
+          "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+          "pagina_inicio": 43,
+          "pagina_fin": 45,
+          "linea_inicio": null,
+          "linea_fin": null,
+          "referencia_tipo": "pagina_pdf"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "pregunta": "¿Qué diferencias hubo entre las crisis del petróleo de 1973 y 1979?",
+      "estado_motor": "insuficiente",
+      "respuesta": "No dispongo de evidencia suficiente para responder",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 1156,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué diferencias hubo entre las crisis del petróleo de 1973 y 1979?",
+          "territorios": [],
+          "indicadores": [],
+          "desde": "1973",
+          "hasta": "1979",
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": null,
+        "recuperacion_segundos": 9.1908,
+        "recuperacion_detalle": {
+          "consultas_descompuestas": [
+            "crisis del petroleo de 1973: causas, consecuencias y respuestas económicas",
+            "crisis del petroleo de 1979: causas, consecuencias y respuestas económicas"
+          ],
+          "temas_cubiertos": [
+            "comercio",
+            "fiscal",
+            "laboral",
+            "monetario",
+            "productivo"
+          ],
+          "busquedas": 4,
+          "tiempos": [
+            {
+              "filtros_metadatos_ms": 5.959,
+              "preparacion_vectorial_ms": 1.243,
+              "embedding_consulta_ms": 19.405,
+              "faiss_ms": 36.164,
+              "fts5_ms": 172.372,
+              "fusion_referencias_diversidad_ms": 204.833,
+              "total_ms": 515.433
+            },
+            {
+              "total_ms": 8300.434,
+              "embedding_consulta_ms": 74.142,
+              "faiss_ms": 105.919,
+              "fts5_ms": 138.48,
+              "fusion_referencias_diversidad_ms": 949.252,
+              "reranking_ms": 6535.4
+            },
+            {},
+            {
+              "filtros_metadatos_ms": 9.742,
+              "preparacion_vectorial_ms": 1.404,
+              "embedding_consulta_ms": 17.403,
+              "faiss_ms": 34.252,
+              "fts5_ms": 8.15,
+              "fusion_referencias_diversidad_ms": 141.176,
+              "total_ms": 290.908
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 48.6382,
+          "tokens_entrada": 875,
+          "tokens_salida": 281,
+          "carga_segundos": 0.0126155,
+          "think": false,
+          "contexto_segundos": 0.0018,
+          "seleccion_contexto": {
+            "candidatos": 16,
+            "seleccionados": 16,
+            "caracteres": 2575,
+            "presupuesto_caracteres": 2800,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 13.09419,
+          "decodificacion_segundos": 35.300041
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 0,
+            "motivo": "cifra_no_respaldada_por_cita"
+          },
+          {
+            "indice": 1,
+            "motivo": "cifra_no_respaldada_por_cita"
+          },
+          {
+            "indice": 2,
+            "motivo": "cifra_no_respaldada_por_cita"
+          },
+          {
+            "motivo": "comparacion_sin_cobertura_temporal",
+            "periodos_sin_validar": [
+              "1973"
+            ]
+          }
+        ],
+        "validacion_segundos": 0.001397,
+        "memoria": {
+          "rss_bytes": 2756227072,
+          "pico_rss_bytes": 2763067392
+        },
+        "total_segundos": 57.8954
+      },
+      "referencias": 0,
+      "observaciones": 0,
+      "calculos": 0,
+      "limitaciones": [
+        "No se publica una comparación si los pasajes validados no cubren explícitamente los periodos solicitados. Control conservador: fechas implícitas pueden causar abstenciones excesivas.",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "fuentes": []
+    },
+    {
+      "id": "A3",
+      "pregunta": "¿Cómo evolucionó la inflación en España entre 2010 y 2023?",
+      "estado_motor": "suficiente",
+      "respuesta": "España — Inflación de precios de consumo: 1,80 Inflation, consumer prices (annual %) en 2010 [O1612169956659274997] y 3,53 en 2023 [O8793086330609155596].\n\nEl balance entre extremos fue un aumento de 1,73 puntos porcentuales. [O1612169956659274997] [O8793086330609155596]\n\nMínimo disponible: -0,50 en 2015 [O8344906596781896569]; máximo: 8,39 en 2022 [O2584834576670901416] (primera aparición si hay empates).\n\nMayor aumento entre periodos consecutivos: 5,30 puntos porcentuales, de 2021 a 2022 [O7720316213614540969] [O2584834576670901416].\n\nMayor descenso entre periodos consecutivos: 4,86 puntos porcentuales, de 2022 a 2023 [O2584834576670901416] [O8793086330609155596].\n\nHubo inversiones en la dirección del cambio en 2012, 2016, 2018, 2021 y otros periodos; no implica un cambio estructural ni una causa identificada.",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 0,
+        "tokens_total": 0,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "cuantitativa",
+          "pregunta_resuelta": "¿Cómo evolucionó la inflación en España entre 2010 y 2023?",
+          "territorios": [
+            "ESP"
+          ],
+          "indicadores": [
+            "inflacion"
+          ],
+          "desde": "2010",
+          "hasta": "2023",
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "serie",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": true,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": null,
+        "memoria": {
+          "rss_bytes": 2756284416,
+          "pico_rss_bytes": 2763067392
+        },
+        "total_segundos": 0.0869
+      },
+      "referencias": 17,
+      "observaciones": 14,
+      "calculos": 3,
+      "limitaciones": [
+        "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte. Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.",
+        "ESP: estados originales no_clasificado. «no_clasificado» no acredita dato observado."
+      ],
+      "fuentes": [
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Inflación de precios de consumo — WDI",
+          "fuente_id": "wb_fp_cpi_totl_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&downloadformat=csv"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "pregunta": "¿Qué consecuencias tuvo la crisis financiera de 2008 sobre el desempleo español?",
+      "estado_motor": "parcial",
+      "respuesta": "Intervalo utilizado: 2007–2013. Ventana descriptiva: año previo al acontecimiento y cinco posteriores, limitada al año actual; no presume duración de la crisis ni causalidad.\n\nEspaña — Tasa de desempleo: 8,23 Unemployment, total (% of total labor force) (modeled ILO estimate) en 2007 [O3715219102208821069] y 26,09 en 2013 [O5857569372947330784].\n\nEl balance entre extremos fue un aumento de 17,86 puntos porcentuales. [O3715219102208821069] [O5857569372947330784]\n\nMínimo disponible: 8,23 en 2007 [O3715219102208821069]; máximo: 26,09 en 2013 [O5857569372947330784] (primera aparición si hay empates).\n\nMayor aumento entre periodos consecutivos: 6,60 puntos porcentuales, de 2008 a 2009 [O4551547736594054785] [O8600669826552479446].\n\nSe observó una destrucción intensiva del empleo que amenazaba con generar efectos permanentes sobre la capacidad de generación de nuevas oportunidades laborales. [D8717197414338929625]\n\nEl endurecimiento de las condiciones crediticias aceleró la corrección de los precios de los activos inmobiliarios. [D1461816453423033169]\n\nLa composición del crecimiento previo, basada en demanda interna y débil inversión, contribuyó a desembocar en la gran crisis de 2008. [D7474193338444877375]",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 1077,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "mixta",
+          "pregunta_resuelta": "¿Qué consecuencias tuvo la crisis financiera de 2008 sobre el desempleo español?",
+          "territorios": [
+            "ESP"
+          ],
+          "indicadores": [
+            "desempleo"
+          ],
+          "desde": "2007",
+          "hasta": "2013",
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "serie",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": true,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": "Ventana descriptiva: año previo al acontecimiento y cinco posteriores, limitada al año actual; no presume duración de la crisis ni causalidad.",
+        "recuperacion_segundos": 10.9701,
+        "recuperacion_detalle": {
+          "consultas_descompuestas": [
+            "¿Qué consecuencias tuvo la crisis financiera de 2008 sobre el desempleo español?",
+            "¿Qué consecuencias tuvo la crisis financiera de 2008 sobre el desempleo español? producción, deuda, comercio y empleo; output debt trade employment"
+          ],
+          "temas_cubiertos": [
+            "comercio",
+            "fiscal",
+            "laboral",
+            "monetario",
+            "politicas",
+            "productivo"
+          ],
+          "busquedas": 4,
+          "tiempos": [
+            {
+              "filtros_metadatos_ms": 4.925,
+              "preparacion_vectorial_ms": 2.161,
+              "embedding_consulta_ms": 19.131,
+              "faiss_ms": 31.2,
+              "fts5_ms": 302.935,
+              "fusion_referencias_diversidad_ms": 195.889,
+              "total_ms": 663.029
+            },
+            {
+              "total_ms": 9884.898,
+              "embedding_consulta_ms": 102.551,
+              "faiss_ms": 138.56,
+              "fts5_ms": 176.344,
+              "fusion_referencias_diversidad_ms": 1690.554,
+              "reranking_ms": 6918.6
+            },
+            {},
+            {
+              "filtros_metadatos_ms": 9.488,
+              "preparacion_vectorial_ms": 1.535,
+              "embedding_consulta_ms": 22.85,
+              "faiss_ms": 32.622,
+              "fts5_ms": 41.007,
+              "fusion_referencias_diversidad_ms": 109.832,
+              "total_ms": 302.133
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 37.3265,
+          "tokens_entrada": 881,
+          "tokens_salida": 196,
+          "carga_segundos": 0.0306333,
+          "think": false,
+          "contexto_segundos": 0.0013,
+          "seleccion_contexto": {
+            "candidatos": 15,
+            "seleccionados": 11,
+            "caracteres": 2339,
+            "presupuesto_caracteres": 2400,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 13.063374,
+          "decodificacion_segundos": 24.055863
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 0,
+            "motivo": "cifra_no_respaldada_por_cita"
+          }
+        ],
+        "validacion_segundos": 0.002711,
+        "memoria": {
+          "rss_bytes": 2737451008,
+          "pico_rss_bytes": 2767970304
+        },
+        "total_segundos": 48.3894
+      },
+      "referencias": 12,
+      "observaciones": 7,
+      "calculos": 2,
+      "limitaciones": [
+        "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte. Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.",
+        "ESP: estados originales estimado. «no_clasificado» no acredita dato observado.",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "fuentes": [
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "documento_id": "8277231465509911026",
+          "fuente_id": "bde_anual_2008",
+          "institucion": "Banco de España",
+          "institucion_original": "Banco de España",
+          "institucion_estado": "catálogo",
+          "autor": null,
+          "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+          "titulo": "Informe Anual del Banco de España 2008",
+          "titulo_catalogo": "Informe Anual del Banco de España 2008",
+          "fecha_publicacion": null,
+          "revision_bibliografica_aplicada": false,
+          "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/08/inf2008.pdf",
+          "archivo_sha256": "617df3b96400ba65983821fed34445a6679289e4341832663ab1c401b65ed474",
+          "pagina_inicio": 63,
+          "pagina_fin": 64,
+          "linea_inicio": null,
+          "linea_fin": null,
+          "referencia_tipo": "pagina_pdf"
+        },
+        {
+          "documento_id": "8277231465509911026",
+          "fuente_id": "bde_anual_2008",
+          "institucion": "Banco de España",
+          "institucion_original": "Banco de España",
+          "institucion_estado": "catálogo",
+          "autor": null,
+          "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+          "titulo": "Informe Anual del Banco de España 2008",
+          "titulo_catalogo": "Informe Anual del Banco de España 2008",
+          "fecha_publicacion": null,
+          "revision_bibliografica_aplicada": false,
+          "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/08/inf2008.pdf",
+          "archivo_sha256": "617df3b96400ba65983821fed34445a6679289e4341832663ab1c401b65ed474",
+          "pagina_inicio": 47,
+          "pagina_fin": 47,
+          "linea_inicio": null,
+          "linea_fin": null,
+          "referencia_tipo": "pagina_pdf"
+        },
+        {
+          "documento_id": "5229398016455480936",
+          "fuente_id": "bde_dinero1883",
+          "institucion": "Banco de España",
+          "institucion_original": "Condiciones Banco de España y aviso del documento",
+          "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+          "autor": null,
+          "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+          "titulo": "La teoría cuantitativa del dinero. La demanda de dinero en España: 1883–1998",
+          "titulo_catalogo": "La teoría cuantitativa del dinero. La demanda de dinero en España: 1883–1998",
+          "fecha_publicacion": null,
+          "revision_bibliografica_aplicada": false,
+          "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja72.pdf",
+          "archivo_sha256": "f96bf216b97f1e189a5fe7d9e1f90d8fc29f4ecb23aecda0531979d2347d3b6d",
+          "pagina_inicio": 97,
+          "pagina_fin": 98,
+          "linea_inicio": null,
+          "linea_fin": null,
+          "referencia_tipo": "pagina_pdf"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "pregunta": "Compara el crecimiento del PIB real de España, Alemania y Francia entre 2019 y 2023.",
+      "estado_motor": "suficiente",
+      "respuesta": "Alemania — Crecimiento del PIB real: 0,98 GDP growth (annual %) en 2019 [O9036148977651893546] y -0,87 en 2023 [O5712561113016761507].\n\nEl balance entre extremos fue un descenso de 1,85 puntos porcentuales. [O9036148977651893546] [O5712561113016761507]\n\nMínimo disponible: -4,13 en 2020 [O557227677829347445]; máximo: 3,91 en 2021 [O7850322760840815285] (primera aparición si hay empates).\n\nMayor aumento entre periodos consecutivos: 8,04 puntos porcentuales, de 2020 a 2021 [O557227677829347445] [O7850322760840815285].\n\nMayor descenso entre periodos consecutivos: 5,11 puntos porcentuales, de 2019 a 2020 [O9036148977651893546] [O557227677829347445].\n\nHubo inversiones en la dirección del cambio en 2021, 2022; no implica un cambio estructural ni una causa identificada.\n\nFrancia — Crecimiento del PIB real: 2,03 GDP growth (annual %) en 2019 [O5984726672536626238] y 1,44 en 2023 [O755524605902855974].\n\nEl balance entre extremos fue un descenso de 0,59 puntos porcentuales. [O5984726672536626238] [O755524605902855974]\n\nMínimo disponible: -7,44 en 2020 [O7507973424169488682]; máximo: 6,88 en 2021 [O9112959601962294338] (primera aparición si hay empates).\n\nMayor aumento entre periodos consecutivos: 14,32 puntos porcentuales, de 2020 a 2021 [O7507973424169488682] [O9112959601962294338].\n\nMayor descenso entre periodos consecutivos: 9,47 puntos porcentuales, de 2019 a 2020 [O5984726672536626238] [O7507973424169488682].\n\nHubo inversiones en la dirección del cambio en 2021, 2022; no implica un cambio estructural ni una causa identificada.\n\nEspaña — Crecimiento del PIB real: 1,96 GDP growth (annual %) en 2019 [O6482807598810253441] y 2,46 en 2023 [O6798709648024248497].\n\nEl balance entre extremos fue un aumento de 0,50 puntos porcentuales. [O6482807598810253441] [O6798709648024248497]\n\nMínimo disponible: -10,94 en 2020 [O970822021360285695]; máximo: 6,68 en 2021 [O2763096136161556601] (primera aparición si hay empates).\n\nMayor aumento entre periodos consecutivos: 17,62 puntos porcentuales, de 2020 a 2021 [O970822021360285695] [O2763096136161556601].\n\nMayor descenso entre periodos consecutivos: 12,90 puntos porcentuales, de 2019 a 2020 [O6482807598810253441] [O970822021360285695].\n\nHubo inversiones en la dirección del cambio en 2021, 2022; no implica un cambio estructural ni una causa identificada.\n\nComparación de Crecimiento del PIB real en el último periodo común (2023): España: 2,46 GDP growth (annual %) [O6798709648024248497]; Francia: 1,44 GDP growth (annual %) [O755524605902855974]; Alemania: -0,87 GDP growth (annual %) [O5712561113016761507]. La diferencia entre España y Alemania fue 3,33 puntos porcentuales.\n\nEvolución neta entre 2019 y 2023: Alemania: -1,85 puntos porcentuales [O9036148977651893546] [O5712561113016761507]; Francia: -0,59 puntos porcentuales [O5984726672536626238] [O755524605902855974]; España: 0,50 puntos porcentuales [O6482807598810253441] [O6798709648024248497].",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 0,
+        "tokens_total": 0,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "cuantitativa",
+          "pregunta_resuelta": "Compara el crecimiento del PIB real de España, Alemania y Francia entre 2019 y 2023.",
+          "territorios": [
+            "DEU",
+            "FRA",
+            "ESP"
+          ],
+          "indicadores": [
+            "pib_crecimiento"
+          ],
+          "desde": "2019",
+          "hasta": "2023",
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "comparar",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": true,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": null,
+        "memoria": {
+          "rss_bytes": 2737463296,
+          "pico_rss_bytes": 2767970304
+        },
+        "total_segundos": 0.0933
+      },
+      "referencias": 25,
+      "observaciones": 15,
+      "calculos": 10,
+      "limitaciones": [
+        "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte. Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.",
+        "DEU: estados originales no_clasificado. «no_clasificado» no acredita dato observado.",
+        "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte. Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.",
+        "FRA: estados originales no_clasificado. «no_clasificado» no acredita dato observado.",
+        "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte. Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.",
+        "ESP: estados originales no_clasificado. «no_clasificado» no acredita dato observado."
+      ],
+      "fuentes": [
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Crecimiento del PIB real — WDI",
+          "fuente_id": "wb_ny_gdp_mktp_kd_zg",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?source=2&downloadformat=csv"
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "pregunta": "¿Qué diferencias existen entre las crisis de 1929 y 2008?",
+      "estado_motor": "insuficiente",
+      "respuesta": "No dispongo de evidencia suficiente para responder",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 1328,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué diferencias existen entre las crisis de 1929 y 2008?",
+          "territorios": [],
+          "indicadores": [],
+          "desde": "1929",
+          "hasta": "2008",
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": null,
+        "recuperacion_segundos": 9.0891,
+        "recuperacion_detalle": {
+          "consultas_descompuestas": [
+            "crisis de 1929: causas, consecuencias y respuestas económicas",
+            "crisis de 2008: causas, consecuencias y respuestas económicas"
+          ],
+          "temas_cubiertos": [
+            "comercio",
+            "fiscal",
+            "monetario",
+            "politicas",
+            "productivo"
+          ],
+          "busquedas": 4,
+          "tiempos": [
+            {
+              "filtros_metadatos_ms": 5.081,
+              "preparacion_vectorial_ms": 1.697,
+              "embedding_consulta_ms": 16.743,
+              "faiss_ms": 33.944,
+              "fts5_ms": 146.005,
+              "fusion_referencias_diversidad_ms": 168.8,
+              "total_ms": 452.535
+            },
+            {
+              "total_ms": 8210.896,
+              "embedding_consulta_ms": 78.384,
+              "faiss_ms": 133.093,
+              "fts5_ms": 90.256,
+              "fusion_referencias_diversidad_ms": 991.795,
+              "reranking_ms": 6329.8
+            },
+            {},
+            {
+              "filtros_metadatos_ms": 9.215,
+              "preparacion_vectorial_ms": 1.546,
+              "embedding_consulta_ms": 20.535,
+              "faiss_ms": 33.419,
+              "fts5_ms": 16.912,
+              "fusion_referencias_diversidad_ms": 147.514,
+              "total_ms": 303.609
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 50.7378,
+          "tokens_entrada": 1050,
+          "tokens_salida": 278,
+          "carga_segundos": 0.0341033,
+          "think": false,
+          "contexto_segundos": 0.002,
+          "seleccion_contexto": {
+            "candidatos": 20,
+            "seleccionados": 17,
+            "caracteres": 2800,
+            "presupuesto_caracteres": 2800,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 15.93326,
+          "decodificacion_segundos": 34.618955
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 0,
+            "motivo": "atribucion_sin_ancla_en_cita_o_titulo"
+          },
+          {
+            "indice": 1,
+            "motivo": "cifra_no_respaldada_por_cita"
+          },
+          {
+            "indice": 2,
+            "motivo": "atribucion_sin_ancla_en_cita_o_titulo"
+          },
+          {
+            "indice": 3,
+            "motivo": "cifra_no_respaldada_por_cita"
+          },
+          {
+            "motivo": "comparacion_sin_cobertura_temporal",
+            "periodos_sin_validar": [
+              "1929",
+              "2008"
+            ]
+          }
+        ],
+        "validacion_segundos": 0.000853,
+        "memoria": {
+          "rss_bytes": 2736713728,
+          "pico_rss_bytes": 2767970304
+        },
+        "total_segundos": 59.894
+      },
+      "referencias": 0,
+      "observaciones": 0,
+      "calculos": 0,
+      "limitaciones": [
+        "No se publica una comparación si los pasajes validados no cubren explícitamente los periodos solicitados. Control conservador: fechas implícitas pueden causar abstenciones excesivas.",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "fuentes": []
+    },
+    {
+      "id": "G2",
+      "pregunta": "¿Qué papel desempeñaron el comercio y la inversión en las reformas económicas de China?",
+      "estado_motor": "parcial",
+      "respuesta": "El lanzamiento del Foro de Cooperación China-Africa en 2000 marcó una nueva era impulsada principalmente por intereses comerciales y económicos. [D5651859494614498668]\n\nLa inversión extranjera directa china se concentra significativamente en entidades gubernamentales africanas, que adquieren gran parte de sus insumos desde China. [D1763359319204199452]",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 1,
+        "tokens_total": 1179,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "historica",
+          "pregunta_resuelta": "¿Qué papel desempeñaron el comercio y la inversión en las reformas económicas de China?",
+          "territorios": [
+            "CHN"
+          ],
+          "indicadores": [
+            "inversion"
+          ],
+          "desde": null,
+          "hasta": null,
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "ninguna",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": false,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": null,
+        "recuperacion_segundos": 9.4234,
+        "recuperacion_detalle": {
+          "consultas_descompuestas": [
+            "¿Qué papel desempeñaron el comercio y la inversión en las reformas económicas de China? comercio trade",
+            "¿Qué papel desempeñaron  la inversión en las reformas económicas de China? inversión investment"
+          ],
+          "temas_cubiertos": [
+            "comercio",
+            "monetario",
+            "politicas",
+            "productivo"
+          ],
+          "busquedas": 4,
+          "tiempos": [
+            {
+              "filtros_metadatos_ms": 8.53,
+              "preparacion_vectorial_ms": 2.261,
+              "embedding_consulta_ms": 25.854,
+              "faiss_ms": 32.204,
+              "fts5_ms": 158.952,
+              "fusion_referencias_diversidad_ms": 191.852,
+              "total_ms": 508.789
+            },
+            {
+              "total_ms": 8557.353,
+              "embedding_consulta_ms": 98.491,
+              "faiss_ms": 131.407,
+              "fts5_ms": 78.166,
+              "fusion_referencias_diversidad_ms": 1132.892,
+              "reranking_ms": 6548.8
+            },
+            {},
+            {
+              "filtros_metadatos_ms": 9.107,
+              "preparacion_vectorial_ms": 1.666,
+              "embedding_consulta_ms": 17.247,
+              "faiss_ms": 27.412,
+              "fts5_ms": 27.383,
+              "fusion_referencias_diversidad_ms": 123.761,
+              "total_ms": 282.143
+            }
+          ],
+          "candidatos_sin_permiso_remoto": 0,
+          "aspectos_sin_extracto": []
+        },
+        "generacion": {
+          "modelo": "qwen3.5:4b",
+          "llamadas": 1,
+          "segundos": 51.5535,
+          "tokens_entrada": 868,
+          "tokens_salida": 311,
+          "carga_segundos": 0.0098495,
+          "think": false,
+          "contexto_segundos": 0.0014,
+          "seleccion_contexto": {
+            "candidatos": 16,
+            "seleccionados": 12,
+            "caracteres": 2397,
+            "presupuesto_caracteres": 2400,
+            "limite": "Presupuesto de caracteres, no tokenización exacta Qwen; solo oraciones completas, metadatos no certifican pertinencia."
+          },
+          "prompt_segundos": 13.018987,
+          "decodificacion_segundos": 38.388679
+        },
+        "rechazos_deterministas": [
+          {
+            "indice": 0,
+            "motivo": "cifra_no_respaldada_por_cita"
+          },
+          {
+            "indice": 1,
+            "motivo": "causalidad_categorica_no_literal"
+          }
+        ],
+        "validacion_segundos": 0.002344,
+        "memoria": {
+          "rss_bytes": 2757480448,
+          "pico_rss_bytes": 2773020672
+        },
+        "total_segundos": 61.0404
+      },
+      "referencias": 2,
+      "observaciones": 0,
+      "calculos": 0,
+      "limitaciones": [
+        "El impacto específico del comercio y la inversión en las reformas económicas chinas durante el periodo 1990-1991 según datos oficiales.",
+        "La relación causal entre la estabilización de la expansión económica china y su reforma del sistema financiero mencionada en informes posteriores.",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "fuentes": [
+        {
+          "documento_id": "4178871569596892734",
+          "fuente_id": "unctad_africa_2010",
+          "institucion": "UN Trade and Development / UNCTAD",
+          "institucion_original": "UN Trade and Development / UNCTAD",
+          "institucion_estado": "catálogo",
+          "autor": null,
+          "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+          "titulo": "Economic Development in Africa Report 2010",
+          "titulo_catalogo": "Economic Development in Africa Report 2010",
+          "fecha_publicacion": null,
+          "revision_bibliografica_aplicada": false,
+          "url": "https://unctad.org/system/files/official-document/aldcafrica2010_en.pdf",
+          "archivo_sha256": "f6548e212c1b9e737a5d26c3ffab8b463902b607794cd57bcaa48b069a26dd81",
+          "pagina_inicio": 22,
+          "pagina_fin": 23,
+          "linea_inicio": null,
+          "linea_fin": null,
+          "referencia_tipo": "pagina_pdf"
+        },
+        {
+          "documento_id": "4178871569596892734",
+          "fuente_id": "unctad_africa_2010",
+          "institucion": "UN Trade and Development / UNCTAD",
+          "institucion_original": "UN Trade and Development / UNCTAD",
+          "institucion_estado": "catálogo",
+          "autor": null,
+          "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+          "titulo": "Economic Development in Africa Report 2010",
+          "titulo_catalogo": "Economic Development in Africa Report 2010",
+          "fecha_publicacion": null,
+          "revision_bibliografica_aplicada": false,
+          "url": "https://unctad.org/system/files/official-document/aldcafrica2010_en.pdf",
+          "archivo_sha256": "f6548e212c1b9e737a5d26c3ffab8b463902b607794cd57bcaa48b069a26dd81",
+          "pagina_inicio": 93,
+          "pagina_fin": 94,
+          "linea_inicio": null,
+          "linea_fin": null,
+          "referencia_tipo": "pagina_pdf"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "pregunta": "¿Cómo evolucionó el desempleo francés entre 2015 y 2023?",
+      "estado_motor": "suficiente",
+      "respuesta": "Francia — Tasa de desempleo: 10,35 Unemployment, total (% of total labor force) (modeled ILO estimate) en 2015 [O3870005448502591619] y 7,34 en 2023 [O3108164944830890810].\n\nEl balance entre extremos fue un descenso de 3,02 puntos porcentuales. [O3870005448502591619] [O3108164944830890810]\n\nMínimo disponible: 7,30 en 2022 [O4566942500293537792]; máximo: 10,35 en 2015 [O3870005448502591619] (primera aparición si hay empates).\n\nMayor aumento entre periodos consecutivos: 0,03 puntos porcentuales, de 2022 a 2023 [O4566942500293537792] [O3108164944830890810].\n\nMayor descenso entre periodos consecutivos: 0,65 puntos porcentuales, de 2016 a 2017 [O249101155303249582] [O5766549333740230299].\n\nHubo inversiones en la dirección del cambio en 2023; no implica un cambio estructural ni una causa identificada.",
+      "metricas": {
+        "modelo": "qwen3.5:4b",
+        "numero_llamadas": 0,
+        "tokens_total": 0,
+        "red_externa": false,
+        "parametros": {
+          "intencion": "cuantitativa",
+          "pregunta_resuelta": "¿Cómo evolucionó el desempleo francés entre 2015 y 2023?",
+          "territorios": [
+            "FRA"
+          ],
+          "indicadores": [
+            "desempleo"
+          ],
+          "desde": "2015",
+          "hasta": "2023",
+          "acontecimientos": [],
+          "fuentes": [],
+          "operacion": "serie",
+          "frecuencia": null,
+          "incluir_previsiones": false,
+          "documentos": [],
+          "tabla": false,
+          "grafico": true,
+          "aclaracion": null,
+          "idioma": "es"
+        },
+        "intervalo_inferido": null,
+        "memoria": {
+          "rss_bytes": 2757517312,
+          "pico_rss_bytes": 2773020672
+        },
+        "total_segundos": 0.0774
+      },
+      "referencias": 12,
+      "observaciones": 9,
+      "calculos": 3,
+      "limitaciones": [
+        "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte. Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.",
+        "FRA: estados originales estimado. «no_clasificado» no acredita dato observado."
+      ],
+      "fuentes": [
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        },
+        {
+          "fuente_nombre": "Desempleo estimación modelada OIT — WDI",
+          "fuente_id": "wb_sl_uem_totl_zs",
+          "url_original": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?source=2&downloadformat=csv"
+        }
+      ]
+    }
+  ],
+  "evaluacion": "Estados operativos, no notas; revisión asistida de fidelidad y completitud separada. No se han leído preguntas finales.",
+  "estado_despliegue": "Ensayo histórico descartado: configuración histórica de b5d9fcf restaurada. Análisis numérico, gentilicios y ventana mixta aplicados; cambios posteriores solo de presentación y protección de datos no habilitados."
+}
