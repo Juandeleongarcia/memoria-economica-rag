@@ -24,7 +24,12 @@
       "identidades": [
         "pib_real"
       ],
-      "codigos": [],
+      "codigos": [
+        [
+          "eurostat_pib",
+          "nama_10_gdp"
+        ]
+      ],
       "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
     },
     "pib_pc_real": {
@@ -38,7 +43,12 @@
       "identidades": [
         "pib_pc_real"
       ],
-      "codigos": [],
+      "codigos": [
+        [
+          "eurostat_pib_pc",
+          "nama_10_pc"
+        ]
+      ],
       "justificacion": "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte."
     },
     "pib_crecimiento": {
@@ -46,7 +56,9 @@
       "alias": [
         "crecimiento economico",
         "crecimiento del pib",
-        "gdp growth"
+        "gdp growth",
+        "crecimiento del pib real",
+        "crecimiento economico mundial"
       ],
       "identidades": [
         "pib_crecimiento"

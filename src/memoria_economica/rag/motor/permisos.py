@@ -59,6 +59,9 @@ class PoliticaPermisos:
                 if not re.fullmatch('[a-f0-9]{64}',sha) or d['archivo_sha256']!=sha:raise ValueError()
                 for k in ('groq_extractos','local_extractos','recuperacion_textual'):
                     if type(d[k]) is not bool:raise ValueError()
+                if 'llm_local_extractos' in d:
+                    if type(d['llm_local_extractos']) is not bool:raise ValueError()
+                    if d['llm_local_extractos'] and not (d['local_extractos'] and d['recuperacion_textual']):raise ValueError()
                 if type(d['documento_id']) is not int or d['documento_id']<=0:raise ValueError()
                 if d['groq_extractos'] and (not d['recuperacion_textual'] or not d['local_extractos']):raise ValueError()
                 if type(d['max_caracteres_por_consulta']) is not int or not 1<=d['max_caracteres_por_consulta']<=1800:raise ValueError()

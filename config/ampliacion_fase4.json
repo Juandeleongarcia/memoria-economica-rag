@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "fecha": "2026-12-10",
+  "lote": "historia_explicativa_20261210",
+  "fuentes": [
+    "owid_texto_trade_and_globalization",
+    "owid_texto_what_is_economic_growth",
+    "owid_texto_the_history_of_global_economic_inequality",
+    "owid_texto_economic_inequality",
+    "owid_texto_poverty",
+    "owid_texto_working_more_than_ever",
+    "owid_texto_measure_working_hours",
+    "owid_texto_breaking_the_malthusian_trap",
+    "ec_crisis_europe_2009",
+    "ice_moncloa_cee_2005",
+    "adb_china_sustainable_2019",
+    "state_hay_and_china",
+    "state_export_import_bank",
+    "state_allende",
+    "state_china_policy",
+    "ice_historia_838",
+    "ice_historia_840",
+    "ice_historia_841",
+    "ice_historia_843",
+    "ice_historia_845",
+    "ice_historia_846",
+    "ice_historia_848",
+    "ice_historia_850",
+    "ice_historia_852",
+    "ice_historia_855"
+  ],
+  "descartes": [
+    {
+      "url": "https://recyt.fecyt.es/index.php/Hyp/article/view/41325",
+      "motivo": "CC BY-NC-ND: mantener referencia candidata; no habilitar síntesis local sin resolver condición ND."
+    },
+    {
+      "url": "https://ourworldindata.org/rich-poor-working-hours",
+      "motivo": "Marcado como desactualizado por la fuente; preferir artículo metodológico y revisión histórica."
+    }
+  ],
+  "nota": "Cada versión descargada exige revisión individual SHA antes de uso generativo local. No habilita Groq ni redistribución de originales."
+}

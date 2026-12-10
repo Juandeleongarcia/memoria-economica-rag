@@ -33,6 +33,8 @@ class Cuantitativo:
     def seleccionar(self, territorio, indicador, plan):
         ids, justificacion = self.catalogo.resolver(indicador)
         fuentes = self.catalogo.fuentes_resueltas(plan.fuentes,pregunta=plan.pregunta_resuelta)
+        if not fuentes and indicador in ('pib_real','pib_pc_real') and any(t.startswith('EUROSTAT:') for t in plan.territorios):
+            ids=['eurostat:nama_10_pc' if indicador=='pib_pc_real' else 'eurostat:nama_10_gdp']
         opciones = []
         for identidad in ids:
             opciones.extend(self.q.fuentes_disponibles(territorio, identidad, frecuencia=plan.frecuencia))
@@ -41,6 +43,14 @@ class Cuantitativo:
         if not opciones:
             raise EvidenciaInsuficiente('No hay serie para el territorio, concepto y filtros solicitados')
         politica = justificacion
+        # Comparaciones de niveles reales con agregados Eurostat: misma fuente,
+        # unidad, año base y frecuencia para TODOS los territorios del turno.
+        if not fuentes and indicador in ('pib_real','pib_pc_real') and any(t.startswith('EUROSTAT:') for t in plan.territorios):
+            fuente='eurostat_pib_pc' if indicador=='pib_pc_real' else 'eurostat_pib'
+            opciones=[s for s in opciones if s['fuente_id']==fuente]
+            politica+=' Comparación con agregado Eurostat: volumen encadenado, referencia 2020, euros; misma definición para todos los territorios, sin empalmes.'
+            if 'EUROSTAT:EA' in plan.territorios:politica+=' Zona euro EA de composición variable oficial (EA11–EA21 según año); no equivale a composición constante y sus cambios deben considerarse al interpretar la evolución.'
+            if 'EUROSTAT:EU27_2020' in plan.territorios:politica+=' Unión Europea EU27_2020: composición de 27 países constante, distinta de Europa y de la zona euro.'
         # Decisiones por familias, publicadas y conservadoras. No se concatenan fuentes.
         if len(opciones)>1 and not fuentes:
             if ids == ['pib_pc_real']:

@@ -165,7 +165,25 @@ def preparar(f,frag=None):
                 a=next((x for x in f['archivos'] if x['ruta_local']==datos['archivo_textual']),None)
                 return datos['paginas'],datos['metadatos'],a,datos['fragmentos'],True
         except (ValueError,KeyError):pass # Caché dañada: regenerar desde el original verificado.
-    paginas,meta,a=extraer(f);fragmentos=list(frag.generar(paginas,f['nombre'])) if paginas else []
+    paginas,meta,a=extraer(f)
+    # Representación contextual real ANTES de fragmentar. Las cachés anteriores
+    # siguen siendo válidas: no se fuerza una reextracción del corpus histórico.
+    contextual=ruta.with_suffix('.paginas.jsonl')
+    registros=[{'version':1,'fuente_id':f['id'],'titulo':f['nombre'],
+        'institucion':f['institucion'],'url':f['url'],
+        'licencia_id':f.get('licencia_id'),'fecha_publicacion_declarada':f.get('fecha_publicacion'),
+        'cobertura_declarada':f.get('cobertura_temporal_declarada'),
+        'autores_declarados':f.get('autores',[]),'pagina':p} for p in paginas]
+    contextual.parent.mkdir(parents=True,exist_ok=True)
+    temporal_jsonl=contextual.with_suffix('.jsonl.tmp')
+    temporal_jsonl.write_text(''.join(canonico(r)+'\n' for r in registros),encoding='utf-8')
+    temporal_jsonl.replace(contextual)
+    releidos=[json.loads(linea) for linea in contextual.read_text(encoding='utf-8').splitlines()]
+    if [r['pagina'] for r in releidos]!=paginas:raise ValueError('JSONL contextual no conserva páginas')
+    paginas=[r['pagina'] for r in releidos]
+    meta['estructuracion_previa']={'formato':'JSONL','ruta':contextual.relative_to(RAIZ).as_posix(),
+        'sha256':sha(contextual.read_text(encoding='utf-8')),'version':1}
+    fragmentos=list(frag.generar(paginas,f['nombre'])) if paginas else []
     datos={'paginas':paginas,'metadatos':meta,'archivo_textual':a['ruta_local'] if a else None,'fragmentos':fragmentos}
     ruta.parent.mkdir(parents=True,exist_ok=True)
     temporal=ruta.with_suffix('.preparacion-'+uuid.uuid4().hex)

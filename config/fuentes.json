@@ -232,6 +232,26 @@
       "nombre": "Milestones: CC0 1.0, repositorio oficial HistoryAtState",
       "url": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
       "condiciones": "Dedicación mundial CC0 de esta colección. No implica aval institucional; imágenes y material de terceros fuera del corpus. Colección retirada/no actualizada; contrastar interpretaciones con otras fuentes."
+    },
+    "owid_texto": {
+      "nombre": "CC BY 4.0, únicamente escritura propia OWID",
+      "url": "https://ourworldindata.org/faqs",
+      "condiciones": "Atribuir autores, título y URL; citas literales y traducción local identificada sin aval. No republicar artículos editados. Excluir terceros, gráficos y código Grapher. No implica licencia de datos de terceros."
+    },
+    "ec_2009": {
+      "nombre": "Reproducción autorizada con reconocimiento de fuente",
+      "url": "https://ec.europa.eu/economy_finance/publications/pages/publication15887_en.pdf",
+      "condiciones": "Aviso expreso página PDF 2. Atribuir Comisión Europea, 2009, DOI 10.2765/84540. Excluir citas e imágenes de terceros; proyecciones de 2009 no son datos observados."
+    },
+    "ice_ncsa": {
+      "nombre": "CC BY-NC-SA 4.0",
+      "url": "https://www.revistasice.com/index.php/ICE/article/view/842",
+      "condiciones": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros."
+    },
+    "adb_igo": {
+      "nombre": "CC BY 3.0 IGO",
+      "url": "https://www.adb.org/publications/sustainable-economic-growth-peoples-republic-china",
+      "condiciones": "Atribuir Hepburn y Stern (2019), ADB, DOI 10.22617/WPS190459-2. Marcar traducciones/adaptaciones como propias, sin aval ADB; excluir terceros."
     }
   },
   "fuentes": [
@@ -15031,6 +15051,1033 @@
         ]
       },
       "aporte_nuevo": "Análisis dirigido de mecanismos de la Gran Inflación, oferta, política monetaria y diferencias entre países."
+    },
+    {
+      "id": "owid_texto_trade_and_globalization",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "Trade and Globalization",
+      "url": "https://ourworldindata.org/trade-and-globalization",
+      "formato": "HTML",
+      "archivo": "owid_texto_trade_and_globalization.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "comercio",
+        "globalizacion"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "comercio",
+          "globalizacion"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "owid_texto_what_is_economic_growth",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "What is economic growth? And why is it so important?",
+      "url": "https://ourworldindata.org/what-is-economic-growth",
+      "formato": "HTML",
+      "archivo": "owid_texto_what_is_economic_growth.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "crecimiento",
+        "metodologia"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "crecimiento",
+          "metodologia"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "owid_texto_the_history_of_global_economic_inequality",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "The history of global economic inequality",
+      "url": "https://ourworldindata.org/the-history-of-global-economic-inequality",
+      "formato": "HTML",
+      "archivo": "owid_texto_the_history_of_global_economic_inequality.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "desigualdad",
+        "desarrollo"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "desigualdad",
+          "desarrollo"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "owid_texto_economic_inequality",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "Economic Inequality",
+      "url": "https://ourworldindata.org/economic-inequality",
+      "formato": "HTML",
+      "archivo": "owid_texto_economic_inequality.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "desigualdad",
+        "metodologia"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "desigualdad",
+          "metodologia"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "owid_texto_poverty",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "Poverty",
+      "url": "https://ourworldindata.org/poverty",
+      "formato": "HTML",
+      "archivo": "owid_texto_poverty.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "pobreza",
+        "desarrollo"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "pobreza",
+          "desarrollo"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "owid_texto_working_more_than_ever",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "Are we working more than ever?",
+      "url": "https://ourworldindata.org/working-more-than-ever",
+      "formato": "HTML",
+      "archivo": "owid_texto_working_more_than_ever.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "empleo",
+        "industrializacion"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "empleo",
+          "industrializacion"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "owid_texto_measure_working_hours",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "How are working hours measured and what can we learn from the data?",
+      "url": "https://ourworldindata.org/measure-working-hours",
+      "formato": "HTML",
+      "archivo": "owid_texto_measure_working_hours.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "empleo",
+        "metodologia"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "empleo",
+          "metodologia"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "owid_texto_breaking_the_malthusian_trap",
+      "institucion_id": "owid",
+      "institucion": "Our World in Data / Global Change Data Lab",
+      "nombre": "Breaking out of the Malthusian trap",
+      "url": "https://ourworldindata.org/breaking-the-malthusian-trap",
+      "formato": "HTML",
+      "archivo": "owid_texto_breaking_the_malthusian_trap.html",
+      "tipo": "documental",
+      "licencia_id": "owid_texto",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2026",
+      "cobertura_geografica_declarada": "Internacional",
+      "eventos": [
+        "industrializacion",
+        "crecimiento"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2026
+        ],
+        "regiones": [
+          "Internacional"
+        ],
+        "temas": [
+          "industrializacion",
+          "crecimiento"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "article",
+      "idioma": "en"
+    },
+    {
+      "id": "ec_crisis_europe_2009",
+      "institucion_id": "ec",
+      "institucion": "Comisión Europea, DG ECFIN",
+      "nombre": "Economic Crisis in Europe: Causes, Consequences and Responses",
+      "url": "https://ec.europa.eu/economy_finance/publications/pages/publication15887_en.pdf",
+      "formato": "PDF",
+      "archivo": "ec_crisis_europe_2009.pdf",
+      "tipo": "documental",
+      "licencia_id": "ec_2009",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1929–2009",
+      "cobertura_geografica_declarada": "Europa; Internacional",
+      "eventos": [
+        "crisis_financiera",
+        "gran_depresion",
+        "politica_fiscal",
+        "politica_monetaria"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1929,
+          2009
+        ],
+        "regiones": [
+          "Europa",
+          "Internacional"
+        ],
+        "temas": [
+          "crisis_financiera",
+          "gran_depresion",
+          "politica_fiscal",
+          "politica_monetaria"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2009",
+      "autores": [
+        "European Commission, Directorate-General for Economic and Financial Affairs"
+      ],
+      "idioma": "en"
+    },
+    {
+      "id": "ice_moncloa_cee_2005",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "De los Pactos de la Moncloa a la entrada en la Comunidad Económica Europea (1977–1986)",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/842/842",
+      "formato": "PDF",
+      "archivo": "ice_moncloa_cee_2005.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1977–1986",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "transicion",
+        "pactos_moncloa",
+        "integracion_europea"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1977,
+          1986
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "transicion",
+          "pactos_moncloa",
+          "integracion_europea"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Enrique Fuentes Quintana"
+      ],
+      "idioma": "es"
+    },
+    {
+      "id": "adb_china_sustainable_2019",
+      "institucion_id": "adb",
+      "institucion": "Asian Development Bank",
+      "nombre": "Driving Investments Toward Sustainable Economic Growth in the People’s Republic of China",
+      "url": "https://www.adb.org/sites/default/files/publication/536291/eawp-016-prc-sustainable-economic-growth.pdf",
+      "formato": "PDF",
+      "archivo": "adb_china_sustainable_2019.pdf",
+      "tipo": "documental",
+      "licencia_id": "adb_igo",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1978–2019",
+      "cobertura_geografica_declarada": "China; Asia",
+      "eventos": [
+        "china_reformas",
+        "inversion",
+        "desarrollo"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1978,
+          2019
+        ],
+        "regiones": [
+          "China",
+          "Asia"
+        ],
+        "temas": [
+          "china_reformas",
+          "inversion",
+          "desarrollo"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2019-09",
+      "autores": [
+        "Cameron Hepburn",
+        "Nicholas Stern"
+      ],
+      "idioma": "en"
+    },
+    {
+      "id": "state_hay_and_china",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "Secretary of State John Hay and the Open Door in China, 1899–1900",
+      "url": "https://history.state.gov/milestones/1899-1913/hay-and-china",
+      "formato": "HTML",
+      "archivo": "state_hay_and_china.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1899–1913",
+      "cobertura_geografica_declarada": "China; Asia",
+      "eventos": [
+        "comercio",
+        "imperialismo"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1899,
+          1913
+        ],
+        "regiones": [
+          "China",
+          "Asia"
+        ],
+        "temas": [
+          "comercio",
+          "imperialismo"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "div#hay-and-china",
+      "idioma": "en"
+    },
+    {
+      "id": "state_export_import_bank",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "New Deal Trade Policy: The Export-Import Bank and the Reciprocal Trade Agreements Act, 1934",
+      "url": "https://history.state.gov/milestones/1921-1936/export-import-bank",
+      "formato": "HTML",
+      "archivo": "state_export_import_bank.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1921–1936",
+      "cobertura_geografica_declarada": "EEUU; Internacional",
+      "eventos": [
+        "new_deal",
+        "comercio"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1921,
+          1936
+        ],
+        "regiones": [
+          "EEUU",
+          "Internacional"
+        ],
+        "temas": [
+          "new_deal",
+          "comercio"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "div#export-import-bank",
+      "idioma": "en"
+    },
+    {
+      "id": "state_allende",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "The Allende Years and the Pinochet Coup, 1969–1973",
+      "url": "https://history.state.gov/milestones/1969-1976/allende",
+      "formato": "HTML",
+      "archivo": "state_allende.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1969–1976",
+      "cobertura_geografica_declarada": "Chile; América Latina",
+      "eventos": [
+        "transformacion_economica",
+        "nacionalizacion"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1969,
+          1976
+        ],
+        "regiones": [
+          "Chile",
+          "América Latina"
+        ],
+        "temas": [
+          "transformacion_economica",
+          "nacionalizacion"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "div#allende",
+      "idioma": "en"
+    },
+    {
+      "id": "state_china_policy",
+      "institucion_id": "state",
+      "institucion": "Office of the Historian, U.S. Department of State",
+      "nombre": "China Policy",
+      "url": "https://history.state.gov/milestones/1977-1980/china-policy",
+      "formato": "HTML",
+      "archivo": "state_china_policy.html",
+      "tipo": "documental",
+      "licencia_id": "state_milestones_cc0",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1977–1980",
+      "cobertura_geografica_declarada": "China; Asia",
+      "eventos": [
+        "china_reformas",
+        "comercio"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1977,
+          1980
+        ],
+        "regiones": [
+          "China",
+          "Asia"
+        ],
+        "temas": [
+          "china_reformas",
+          "comercio"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "extraer_txt": "div#china-policy",
+      "idioma": "en"
+    },
+    {
+      "id": "ice_historia_838",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "1930-2005: 75 años de transformaciones económicas en España",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/838/838",
+      "formato": "PDF",
+      "archivo": "ice_historia_838.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Pedro Solbes Mira"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/838"
+    },
+    {
+      "id": "ice_historia_840",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "La autarquía española y las rémoras para el crecimiento económico posterior",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/840/840",
+      "formato": "PDF",
+      "archivo": "ice_historia_840.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Ramón Tamames Gómez"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/840"
+    },
+    {
+      "id": "ice_historia_841",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "La era del quantum: 1960-1974",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/841/841",
+      "formato": "PDF",
+      "archivo": "ice_historia_841.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Jaime Requeijo González"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/841"
+    },
+    {
+      "id": "ice_historia_843",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "El largo camino de la política monetaria española hacia el euro",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/843/843",
+      "formato": "PDF",
+      "archivo": "ice_historia_843.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Luis Ángel Rojo Duque"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/843"
+    },
+    {
+      "id": "ice_historia_845",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "La adhesión de España a la CEE",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/845/845",
+      "formato": "PDF",
+      "archivo": "ice_historia_845.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Juan Badosa Pagés"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/845"
+    },
+    {
+      "id": "ice_historia_846",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "La integración económica de España en la Unión Europea (1986-1995)",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/846/846",
+      "formato": "PDF",
+      "archivo": "ice_historia_846.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Pedro Pérez Fernández"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/846"
+    },
+    {
+      "id": "ice_historia_848",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "Evolución histórica de la financiación del déficit público",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/848/848",
+      "formato": "PDF",
+      "archivo": "ice_historia_848.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Gloria Hernández García"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/848"
+    },
+    {
+      "id": "ice_historia_850",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "Historia, presente y prospectiva de las migraciones en España",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/850/850",
+      "formato": "PDF",
+      "archivo": "ice_historia_850.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Álvaro Rengifo Calderón",
+        "Antonio Oporto del Olmo"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/850"
+    },
+    {
+      "id": "ice_historia_852",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "La política comercial española de la autarquía a la plena integración en el comercio multilateral",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/852/852",
+      "formato": "PDF",
+      "archivo": "ice_historia_852.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Apolonio Ruiz Ligero"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/852"
+    },
+    {
+      "id": "ice_historia_855",
+      "institucion_id": "ice",
+      "institucion": "Información Comercial Española",
+      "nombre": "Un análisis de la política industrial española",
+      "url": "https://www.revistasice.com/index.php/ICE/article/download/855/855",
+      "formato": "PDF",
+      "archivo": "ice_historia_855.pdf",
+      "tipo": "documental",
+      "licencia_id": "ice_ncsa",
+      "perfil": "",
+      "indicadores": [],
+      "unidades": "Narrativa documental; no cifras habilitadas para cálculos",
+      "metodologia": "Texto explicativo original, perspectiva atribuida. Terceros identificables excluidos. Cobertura editorial orientativa no exhaustiva, no fecha de publicación.",
+      "cobertura_temporal_declarada": "1900–2005",
+      "cobertura_geografica_declarada": "España; Europa",
+      "eventos": [
+        "historia_espana",
+        "transformacion_economica"
+      ],
+      "lote": "historia_explicativa_20261210",
+      "matriz": {
+        "periodo": [
+          1900,
+          2005
+        ],
+        "regiones": [
+          "España",
+          "Europa"
+        ],
+        "temas": [
+          "historia_espana",
+          "transformacion_economica"
+        ]
+      },
+      "aporte_nuevo": "Mecanismos, contexto y limitaciones metodológicas de historia económica; selección independiente de las preguntas de evaluación.",
+      "fecha_publicacion": "2005-11-01",
+      "autores": [
+        "Carlos Espinosa de los Monteros",
+        "Vicente Boceta Álvarez"
+      ],
+      "idioma": "es",
+      "url_editor": "https://www.revistasice.com/index.php/ICE/article/view/855"
     }
   ]
 }

@@ -19,6 +19,7 @@ class MotorLocal(MotorRAG):
     def __init__(self,**kwargs):
         kwargs.setdefault('cliente',ClienteOllama())
         super().__init__(**kwargs)
+        self.contexto.destino='local'
 
     def preparar(self):
         self.cliente.comprobar(precargar=True)
@@ -42,9 +43,8 @@ class MotorLocal(MotorRAG):
         for alias,ids in self.catalogo.alias.items():
             if re.search(r'(?<!\w)'+re.escape(alias)+r'(?!\w)',n):found.append((len(alias),ids))
         indicators=sorted(max(found,key=lambda x:x[0])[1]) if found else []
-        geo={normalizar_nombre(r['nombre']):r['territorio_id'] for r in self.q._db.execute('SELECT territorio_id,nombre FROM territorios')}
-        geo.update({'españa':'ESP','espana':'ESP','alemania':'DEU','italia':'ITA','japon':'JPN','japón':'JPN','rusia':'RUS','egipto':'EGY','reino unido':'GBR','estados unidos':'USA','mundo':'WLD'})
-        territories=list(dict.fromkeys(v for k,v in sorted(geo.items(),key=lambda x:-len(x[0])) if len(k)>2 and re.search(r'(?<!\w)'+re.escape(k)+r'(?!\w)',n)))[:4]
+        from .geografia import resolver
+        territories,regiones_inciertas=resolver(pregunta,list(self.q._db.execute('SELECT territorio_id,nombre FROM territorios')))
         previous=(anterior or {}).get('parametros_anteriores',{})
         follow=bool(previous and re.search(r'^(?:¿?y\b|para\b.*ahora)|esa evolucion|mismo periodo',n))
         if follow and not indicators and not re.search(r'salario|productividad|deuda|inflacion|paro|pib|interes',n):
@@ -57,6 +57,8 @@ class MotorLocal(MotorRAG):
         for pattern,value in [('compara','comparar'),('variacion|cambio|crecimiento acumulado','porcentual'),('puntos porcentuales','puntos_porcentuales'),('cagr|compuesto anual','cagr'),('media|promedio','media'),('maximo','maximo'),('minimo','minimo')]:
             if re.search(pattern,n):op=value
         clarification=None
+        if numeric and regiones_inciertas:clarification='Especifica la definición y composición de '+', '.join(regiones_inciertas)+'. Europa, Unión Europea y zona euro son agregados distintos; no se sustituyen regiones ni se promedian tasas nacionales.'
+        if numeric and len(territories)>4:clarification='Selecciona como máximo cuatro territorios por consulta; no se omiten territorios silenciosamente.'
         if numeric and (not territories or not years):clarification='Indica el territorio y el periodo de la consulta numérica.'
         if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'
         p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories,indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n,aclaracion=clarification,idioma='es')
@@ -85,8 +87,8 @@ class MotorLocal(MotorRAG):
                     metrics['recuperacion_detalle']=diag
                     r.evidencias_locales=self.contexto.locales
                     if evidencias:
-                        # Se conserva por prudencia el subconjunto autorizado existente.
-                        # Ningún texto se transmite fuera del ordenador ni se amplían permisos.
+                        # Solo versiones individualmente autorizadas para este destino.
+                        # Los nuevos permisos locales no habilitan un envío remoto.
                         payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
                         metrics['numero_llamadas']=1
                         draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])

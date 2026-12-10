@@ -27,12 +27,17 @@ def extracto(texto, pregunta, maximo=1000):
 
 
 class Contexto:
-    def __init__(self, recuperador, *, config=None):
+    def __init__(self, recuperador, *, config=None, destino='groq'):
+        if destino not in ('groq','local'):raise ValueError('Destino de contexto inválido')
+        self.destino=destino
         self.recuperador = recuperador
         self.config=config if config is not None else json.loads((RAIZ/'config/recuperacion_avanzada.json').read_text(encoding='utf-8'))
         self.politica=PoliticaPermisos()
-        self.permisos={k:v for k,v in self.politica.documentos.items() if v['groq_extractos']}
+        self.permisos={k:v for k,v in self.politica.documentos.items() if self.autorizado(v)}
         self.locales=[]
+
+    def autorizado(self,d):
+        return d.get('llm_local_extractos',d['groq_extractos']) if self.destino=='local' else d['groq_extractos']
 
     def tarjeta_local(self,c,consulta):
         ref=c['referencia'];d=self.politica.documento(ref['archivo_sha256'],c['documento_id'],ref['fuente_id'])
@@ -55,7 +60,7 @@ class Contexto:
 
     def recuperar(self, plan, fuentes=()):
         self.politica.recargar()
-        self.permisos={k:v for k,v in self.politica.documentos.items() if v['groq_extractos']}
+        self.permisos={k:v for k,v in self.politica.documentos.items() if self.autorizado(v)}
         self.locales=[];locales_vistos=set()
         excluidos=tuple(d['documento_id'] for d in self.politica.documentos.values() if not d['recuperacion_textual'])
         # La resolución de nombres de instituciones se realiza antes en el motor.
@@ -75,7 +80,7 @@ class Contexto:
             tiempos.append(r['tiempos_ms'])
             for c in r['resultados']:
                 ref=c['referencia'];d=self.politica.documento(ref['archivo_sha256'],c['documento_id'],ref['fuente_id'])
-                if not d or d['groq_extractos'] or c['documento_id'] in locales_vistos or len(self.locales)>=4:continue
+                if not d or self.autorizado(d) or c['documento_id'] in locales_vistos or len(self.locales)>=4:continue
                 tarjeta=self.tarjeta_local(c,consulta)
                 self.locales.append(tarjeta);locales_vistos.add(c['documento_id'])
             candidatos=[]

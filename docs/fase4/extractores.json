@@ -1,0 +1,218 @@
+{
+  "versiones": {
+    "pypdf": "7.1.1",
+    "pymupdf": "2.2"
+  },
+  "muestra": [
+    {
+      "fuente_id": "ec_crisis_europe_2009",
+      "pagina_pdf": 9,
+      "sha256_original": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.03863000002456829,
+          "caracteres": 1540,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.026420699956361204,
+          "caracteres": 1613,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.009323200036305934,
+          "caracteres": 4232,
+          "guiones_salto": 0
+        }
+      },
+      "jaccard_palabras": 0.9512195121951219
+    },
+    {
+      "fuente_id": "ec_crisis_europe_2009",
+      "pagina_pdf": 26,
+      "sha256_original": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.04512940003769472,
+          "caracteres": 4633,
+          "guiones_salto": 1
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.006083299987949431,
+          "caracteres": 4409,
+          "guiones_salto": 1
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.024007000029087067,
+          "caracteres": 5750,
+          "guiones_salto": 1
+        }
+      },
+      "jaccard_palabras": 0.4941860465116279
+    },
+    {
+      "fuente_id": "ec_crisis_europe_2009",
+      "pagina_pdf": 63,
+      "sha256_original": "6ded4b294147c68561f4d5fe52f6c34e6a21c917005852718433d070dd55ee69",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.07036289997631684,
+          "caracteres": 4273,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.00636039994424209,
+          "caracteres": 4119,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.0252127000130713,
+          "caracteres": 5506,
+          "guiones_salto": 0
+        }
+      },
+      "jaccard_palabras": 0.5294117647058824
+    },
+    {
+      "fuente_id": "ice_moncloa_cee_2005",
+      "pagina_pdf": 2,
+      "sha256_original": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.06584529997780919,
+          "caracteres": 4332,
+          "guiones_salto": 27
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.004031700023915619,
+          "caracteres": 4333,
+          "guiones_salto": 27
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.024468299990985543,
+          "caracteres": 4528,
+          "guiones_salto": 12
+        }
+      },
+      "jaccard_palabras": 1.0
+    },
+    {
+      "fuente_id": "ice_moncloa_cee_2005",
+      "pagina_pdf": 10,
+      "sha256_original": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.02288060000864789,
+          "caracteres": 4501,
+          "guiones_salto": 37
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.0037932999548502266,
+          "caracteres": 4502,
+          "guiones_salto": 37
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.025864000024739653,
+          "caracteres": 4672,
+          "guiones_salto": 17
+        }
+      },
+      "jaccard_palabras": 1.0
+    },
+    {
+      "fuente_id": "ice_moncloa_cee_2005",
+      "pagina_pdf": 20,
+      "sha256_original": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.022900599986314774,
+          "caracteres": 4432,
+          "guiones_salto": 24
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.003576999995857477,
+          "caracteres": 4433,
+          "guiones_salto": 24
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.026071000029332936,
+          "caracteres": 4630,
+          "guiones_salto": 14
+        }
+      },
+      "jaccard_palabras": 1.0
+    },
+    {
+      "fuente_id": "adb_china_sustainable_2019",
+      "pagina_pdf": 5,
+      "sha256_original": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.016032899962738156,
+          "caracteres": 589,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.005941500014159828,
+          "caracteres": 612,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.0032969999592751265,
+          "caracteres": 1716,
+          "guiones_salto": 0
+        }
+      },
+      "jaccard_palabras": 1.0
+    },
+    {
+      "fuente_id": "adb_china_sustainable_2019",
+      "pagina_pdf": 12,
+      "sha256_original": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.017542899993713945,
+          "caracteres": 4039,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.002285099995788187,
+          "caracteres": 4037,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.021771900006569922,
+          "caracteres": 4023,
+          "guiones_salto": 0
+        }
+      },
+      "jaccard_palabras": 0.9901639344262295
+    },
+    {
+      "fuente_id": "adb_china_sustainable_2019",
+      "pagina_pdf": 22,
+      "sha256_original": "5da06c700446a28de59c54408209b948c07aa7f8159465e85599b596a3d48ddc",
+      "metricas": {
+        "pypdf": {
+          "segundos": 0.01584720000391826,
+          "caracteres": 4383,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_interno": {
+          "segundos": 0.002183700038585812,
+          "caracteres": 4385,
+          "guiones_salto": 0
+        },
+        "pymupdf_orden_coordenadas": {
+          "segundos": 0.022562899976037443,
+          "caracteres": 4354,
+          "guiones_salto": 0
+        }
+      },
+      "jaccard_palabras": 1.0
+    }
+  ],
+  "decision": "Mantener pypdf. Excepción individual EC 2009: espacios internos de palabras en pypdf; PyMuPDF sort=False conserva columnas de la muestra mejor que sort=True. Original, caché anterior y páginas conservados. No extraer cifras automáticamente de tablas.",
+  "licencia": "PyMuPDF AGPL, herramienta de ingesta experimental aislada no distribuida ni integrada en el backend. Requiere respetar AGPL al redistribuirla.",
+  "limite": "Nueve páginas, inspección textual asistida, sin adjudicación visual independiente. No prueba mejora global ni reconstruye el corpus previo."
+}

@@ -17,7 +17,13 @@ def expandir(query,ontologia):
     expanded=query+' — '+'; '.join(terms) if terms else query
     # Dos cláusulas como máximo; no títulos de documentos inventados por un LLM.
     clauses=[s.strip(' .¿?') for s in re.split(r'(?i)\b(?:y compara|y explica|ademas|por otro lado)\b',query) if len(s.strip())>25]
-    queries=list(dict.fromkeys([query,expanded,*clauses[:2]]))[:3]
+    # Consultas de facetas bilingües: acontecimientos separados y dimensiones
+    # solicitadas, sin nombres de documentos ni respuestas del banco.
+    aspectos=[]
+    for patron,termino in [('caus|factor|origin','causes factors origins'),('consecuenc|efecto|impact','consequences effects impact'),('politic|medida|combat','policy measures response'),('diferenc|compar|similit','comparison differences')]:
+        if re.search(patron,normal):aspectos.append(termino)
+    facetas=[' '.join([*e['terminos'][:2],*aspectos]) for e in matches[:2]]
+    queries=list(dict.fromkeys([query,expanded,*facetas,*clauses[:2]]))[:4]
     return queries,[e['id'] for e in matches]
 
 
