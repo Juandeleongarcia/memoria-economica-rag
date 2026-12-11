@@ -1,0 +1,265 @@
+{
+  "configuraciones": {
+    "A": {
+      "configuracion": "A",
+      "modelo": "small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "carga_modelo_segundos": 18.568083100020885,
+      "embedding_consulta_frio_ms": 34.79369997512549,
+      "embedding_consulta_caliente_mediana_ms": 16.45160000771284,
+      "indexacion": {
+        "segundos": 0.2893951000296511,
+        "vectores_nuevos": 0,
+        "total": 254,
+        "memoria": {
+          "rss_bytes": 1297096704,
+          "pico_rss_bytes": 1330003968
+        }
+      },
+      "bytes_indice": 390189,
+      "metodos": {
+        "vectorial": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.6,
+          "doc_hit10": 0.75,
+          "pasaje_recall5": 0.4,
+          "pasaje_recall10": 0.65,
+          "mrr10": 0.23567460317460318,
+          "tokens_top3": 1083.85,
+          "diversidad_documentos_top5": 2.4
+        },
+        "lexica": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.2,
+          "doc_hit10": 0.3,
+          "pasaje_recall5": 0.1,
+          "pasaje_recall10": 0.2,
+          "mrr10": 0.11458333333333333,
+          "tokens_top3": 445.15,
+          "diversidad_documentos_top5": 0.75
+        },
+        "hibrida": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.65,
+          "doc_hit10": 0.75,
+          "pasaje_recall5": 0.4,
+          "pasaje_recall10": 0.7,
+          "mrr10": 0.27811507936507934,
+          "tokens_top3": 1091.45,
+          "diversidad_documentos_top5": 2.45
+        },
+        "reranking": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.75,
+          "doc_hit10": 0.75,
+          "pasaje_recall5": 0.65,
+          "pasaje_recall10": 0.7,
+          "mrr10": 0.4895833333333333,
+          "tokens_top3": 1083.45,
+          "diversidad_documentos_top5": 2
+        }
+      }
+    },
+    "B": {
+      "configuracion": "B",
+      "modelo": "small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "carga_modelo_segundos": 18.568083100020885,
+      "embedding_consulta_frio_ms": 34.79369997512549,
+      "embedding_consulta_caliente_mediana_ms": 16.45160000771284,
+      "indexacion": {
+        "segundos": 27.450630800041836,
+        "vectores_nuevos": 436,
+        "total": 436,
+        "memoria": {
+          "rss_bytes": 1360969728,
+          "pico_rss_bytes": 1369460736
+        }
+      },
+      "bytes_indice": 669741,
+      "metodos": {
+        "vectorial": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.6,
+          "doc_hit10": 0.75,
+          "pasaje_recall5": 0.25,
+          "pasaje_recall10": 0.55,
+          "mrr10": 0.18386904761904763,
+          "tokens_top3": 668.35,
+          "diversidad_documentos_top5": 2.1
+        },
+        "lexica": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.25,
+          "doc_hit10": 0.3,
+          "pasaje_recall5": 0,
+          "pasaje_recall10": 0.15,
+          "mrr10": 0.01984126984126984,
+          "tokens_top3": 216.7,
+          "diversidad_documentos_top5": 0.7
+        },
+        "hibrida": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.65,
+          "doc_hit10": 0.8,
+          "pasaje_recall5": 0.35,
+          "pasaje_recall10": 0.5,
+          "mrr10": 0.17422619047619048,
+          "tokens_top3": 668.45,
+          "diversidad_documentos_top5": 2
+        },
+        "reranking": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.75,
+          "doc_hit10": 0.8,
+          "pasaje_recall5": 0.6,
+          "pasaje_recall10": 0.75,
+          "mrr10": 0.369781746031746,
+          "tokens_top3": 703.2,
+          "diversidad_documentos_top5": 1.95
+        }
+      }
+    },
+    "C": {
+      "configuracion": "C",
+      "modelo": "base",
+      "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "carga_modelo_segundos": 19.552300499984995,
+      "embedding_consulta_frio_ms": 143.78270000452176,
+      "embedding_consulta_caliente_mediana_ms": 49.356000032275915,
+      "indexacion": {
+        "segundos": 76.28211160004139,
+        "vectores_nuevos": 254,
+        "total": 254,
+        "memoria": {
+          "rss_bytes": 2038104064,
+          "pico_rss_bytes": 2131922944
+        }
+      },
+      "bytes_indice": 780333,
+      "metodos": {
+        "vectorial": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.6,
+          "doc_hit10": 0.75,
+          "pasaje_recall5": 0.45,
+          "pasaje_recall10": 0.65,
+          "mrr10": 0.27728174603174605,
+          "tokens_top3": 1095.65,
+          "diversidad_documentos_top5": 2.15
+        },
+        "lexica": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.2,
+          "doc_hit10": 0.3,
+          "pasaje_recall5": 0.1,
+          "pasaje_recall10": 0.2,
+          "mrr10": 0.11458333333333333,
+          "tokens_top3": 445.15,
+          "diversidad_documentos_top5": 0.75
+        },
+        "hibrida": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.65,
+          "doc_hit10": 0.75,
+          "pasaje_recall5": 0.4,
+          "pasaje_recall10": 0.7,
+          "mrr10": 0.2730952380952381,
+          "tokens_top3": 1094.65,
+          "diversidad_documentos_top5": 2.45
+        },
+        "reranking": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.85,
+          "doc_hit10": 0.85,
+          "pasaje_recall5": 0.7,
+          "pasaje_recall10": 0.75,
+          "mrr10": 0.5388888888888889,
+          "tokens_top3": 1075,
+          "diversidad_documentos_top5": 2.05
+        }
+      }
+    },
+    "D": {
+      "configuracion": "D",
+      "modelo": "base",
+      "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "carga_modelo_segundos": 19.552300499984995,
+      "embedding_consulta_frio_ms": 143.78270000452176,
+      "embedding_consulta_caliente_mediana_ms": 49.356000032275915,
+      "indexacion": {
+        "segundos": 183.64226490003057,
+        "vectores_nuevos": 436,
+        "total": 436,
+        "memoria": {
+          "rss_bytes": 2046439424,
+          "pico_rss_bytes": 2131922944
+        }
+      },
+      "bytes_indice": 1339437,
+      "metodos": {
+        "vectorial": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.7,
+          "doc_hit10": 0.8,
+          "pasaje_recall5": 0.4,
+          "pasaje_recall10": 0.45,
+          "mrr10": 0.16464285714285715,
+          "tokens_top3": 667.45,
+          "diversidad_documentos_top5": 1.9
+        },
+        "lexica": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.25,
+          "doc_hit10": 0.3,
+          "pasaje_recall5": 0,
+          "pasaje_recall10": 0.15,
+          "mrr10": 0.01984126984126984,
+          "tokens_top3": 216.7,
+          "diversidad_documentos_top5": 0.7
+        },
+        "hibrida": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.65,
+          "doc_hit10": 0.8,
+          "pasaje_recall5": 0.4,
+          "pasaje_recall10": 0.45,
+          "mrr10": 0.14214285714285713,
+          "tokens_top3": 663.55,
+          "diversidad_documentos_top5": 2
+        },
+        "reranking": {
+          "n_documentos": 20,
+          "n_pasajes": 20,
+          "doc_hit5": 0.8,
+          "doc_hit10": 0.85,
+          "pasaje_recall5": 0.55,
+          "pasaje_recall10": 0.7,
+          "mrr10": 0.359781746031746,
+          "tokens_top3": 700.3,
+          "diversidad_documentos_top5": 1.8
+        }
+      }
+    }
+  },
+  "advertencia": "Recuperación de mínimos positivos conocidos, no exactitud de respuestas. Diagnósticos X1-X4 sin gold excluidos. Solo desarrollo."
+}
