@@ -8,7 +8,7 @@ import hashlib
 import re
 from .estructura_documental import normalizar_busqueda
 
-VERSION = 'contextual-5b-v1'
+VERSION = 'contextual-5b-v2'
 
 
 def identidad(*parts):
@@ -38,6 +38,9 @@ def limpiar_busqueda(original, repetidos=(), vocabulario=()):
 def _titulo(line):
     line = line.strip()
     if not 4 <= len(line) <= 150 or len(line.split()) > 22:
+        return False
+    # Una fila contable o entrada de índice con cifras al final no es una sección.
+    if re.search(r'\b\d[\d,.]*\s*$', line) or re.search(r'\.{3,}|\t', line):
         return False
     return bool(re.match(r'^(?:chapter|cap[ií]tulo|section|secci[oó]n|\d{1,2}[.]\s)', line, re.I)
                 or (line.isupper() and len(re.findall(r'[A-Za-zÁÉÍÓÚÑ]', line)) > 6))
@@ -133,6 +136,7 @@ def generar(paginas, documento, permiso, tokenizer):
                    'url': documento['url_original'], 'archivo_sha256': documento['archivo_sha256'],
                    'fuente_id': documento['fuente_id'], 'tipo': kind,
                    'extraccion': p['metodo_extraccion'],
-                   'permisos': {k: permiso.get(k) for k in ('licencia', 'condicion', 'llm_local_extractos', 'recuperacion_textual')},
+                   'permisos': {k: permiso.get(k) for k in ('licencia', 'condicion', 'recuperacion_textual')} |
+                               {'llm_local_extractos': permiso.get('llm_local_extractos', permiso.get('groq_extractos', False))},
                    'procedencia': 'Offsets del texto_limpio canónico de la página; original PDF intacto.',
                    'uso': 'Privado. Solo texto_original es citable; metadatos y entrada_e5 no son citas.'}

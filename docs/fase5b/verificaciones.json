@@ -26,8 +26,9 @@
   "vectores_activos": 79537,
   "modelos_cargados_secuencialmente": true,
   "pruebas_dirigidas": {
-    "correctas": 75,
-    "fallidas": 0
+    "correctas": 76,
+    "fallidas": 0,
+    "segundos": 6.258
   },
   "frio": "Primera consulta tras cargar pesos; no incluye descarga ni arranque del sistema. RAM: proceso, no total del portátil.",
   "candidato_base_bytes": 1134534380

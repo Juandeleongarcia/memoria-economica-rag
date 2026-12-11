@@ -1,0 +1,104 @@
+{
+  "muestra": "outputs/fase5b/v3",
+  "actual": {
+    "minimos_representables_sin_busqueda": 20,
+    "no_representables": [],
+    "fragmentos": 296,
+    "tokens": {
+      "min": 220,
+      "max": 422,
+      "media": 358.8310810810811
+    }
+  },
+  "contextual": {
+    "minimos_representables_sin_busqueda": 18,
+    "no_representables": [
+      "Q0007",
+      "Q0013"
+    ],
+    "fragmentos": 436,
+    "tokens": {
+      "min": 29,
+      "max": 281,
+      "media": 214.9816513761468
+    }
+  },
+  "vectorial": {
+    "base_gana_R10": [
+      "Q0046"
+    ],
+    "base_pierde_R10": [
+      "Q0004"
+    ]
+  },
+  "hibrida": {
+    "base_gana_R10": [
+      "Q0046"
+    ],
+    "base_pierde_R10": [
+      "Q0004"
+    ]
+  },
+  "reranking": {
+    "base_gana_R10": [
+      "Q0001"
+    ],
+    "base_pierde_R10": []
+  },
+  "A": {
+    "idiomas_fuente_preguntas_todas_es": {
+      "es": {
+        "n": 8,
+        "minimos_R10": 8
+      },
+      "en": {
+        "n": 12,
+        "minimos_R10": 6
+      }
+    },
+    "reranking_ms_mediana": 17.64579999144189,
+    "pares_nuevos": 42
+  },
+  "B": {
+    "idiomas_fuente_preguntas_todas_es": {
+      "es": {
+        "n": 8,
+        "minimos_R10": 8
+      },
+      "en": {
+        "n": 12,
+        "minimos_R10": 7
+      }
+    },
+    "reranking_ms_mediana": 58.64845003816299,
+    "pares_nuevos": 18
+  },
+  "C": {
+    "idiomas_fuente_preguntas_todas_es": {
+      "es": {
+        "n": 8,
+        "minimos_R10": 8
+      },
+      "en": {
+        "n": 12,
+        "minimos_R10": 7
+      }
+    },
+    "reranking_ms_mediana": 14.475800009677187,
+    "pares_nuevos": 13
+  },
+  "D": {
+    "idiomas_fuente_preguntas_todas_es": {
+      "es": {
+        "n": 8,
+        "minimos_R10": 8
+      },
+      "en": {
+        "n": 12,
+        "minimos_R10": 7
+      }
+    },
+    "reranking_ms_mediana": 13.205249997554347,
+    "pares_nuevos": 15
+  }
+}

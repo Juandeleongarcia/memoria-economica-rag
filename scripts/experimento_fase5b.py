@@ -31,7 +31,7 @@ EXTRAS = [
     ('X3', '¿Qué diferencias existen entre las crisis de 1929 y 2008?'),
     ('X4', '¿Qué papel desempeñaron el comercio y la inversión en las reformas económicas de China?'),
 ]
-OUT = RAIZ/'outputs/fase5b/v2'
+OUT = RAIZ/'outputs/fase5b/v3'
 
 
 def freeze(path, obj):
@@ -109,7 +109,7 @@ def preparar():
             nums = sorted(wanted & set(numbers))
             marks = ','.join('?'*len(nums))
             pages = [dict(p) for p in r.db.execute(f'SELECT * FROM paginas WHERE documento_id=? AND numero IN ({marks}) ORDER BY numero', [did, *nums])]
-            ids = [x[0] for x in r.db.execute(f'SELECT fragmento_id FROM fragmentos_vigentes WHERE documento_id=? AND pagina_inicio IN ({marks}) ORDER BY ordinal', [did, *nums])]
+            ids = [x[0] for x in r.db.execute(f'SELECT fragmento_id FROM fragmentos_vigentes WHERE documento_id=? AND (pagina_inicio IN ({marks}) OR pagina_inicio IS NULL) ORDER BY ordinal', [did, *nums])]
             for f in r._filas(ids).values():
                 md = json.loads(r.db.execute('SELECT metadatos_json FROM fragmentos WHERE fragmento_id=?', (f['fragmento_id'],)).fetchone()[0])
                 refs = md.get('referencias', [])
@@ -283,14 +283,14 @@ def metricas(ranking, rows, query):
 def ejecutar(nombre):
     import numpy as np
     import faiss
-    codes = 'AB' if nombre == 'small' else 'CD'
-    if all((OUT/(c+'.json')).exists() for c in codes):
-        print('Ambas configuraciones completas; no se carga el modelo ni se repiten consultas.', flush=True)
-        return
     manifest = json.loads((OUT/'muestra.json').read_text(encoding='utf-8'))
     for path, digest in manifest['sha256'].items():
         if sha(RAIZ/path) != digest:
             raise ValueError('Muestra, permisos o preprocesamiento cambiaron')
+    codes = 'AB' if nombre == 'small' else 'CD'
+    if all((OUT/(c+'.json')).exists() for c in codes):
+        print('Ambas configuraciones completas; no se carga el modelo ni se repiten consultas.', flush=True)
+        return
     start = time.perf_counter()
     model = ModeloExperimental(nombre)
     load = time.perf_counter()-start
@@ -370,7 +370,7 @@ def resumir():
                 values = [r['metricas'][key] for r in rs if r['metricas'][key] is not None]
                 methods[method][key] = statistics.mean(values) if values else None
         summary[code] = {k: v for k, v in j.items() if k != 'resultados'} | {'metodos': methods}
-    guardar(RAIZ/'docs/fase5b/comparacion.json', {'configuraciones': summary,
+    guardar(RAIZ/'docs/fase5b/comparacion.json', {'muestra': OUT.relative_to(RAIZ).as_posix(), 'configuraciones': summary,
         'advertencia': 'Recuperación de mínimos positivos conocidos, no exactitud de respuestas. Diagnósticos X1-X4 sin gold excluidos. Solo desarrollo.'})
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 

@@ -399,3 +399,9 @@ Consultar [arquitectura](docs/arquitectura.md), [entorno](docs/entorno.md) y
 `docs/verificacion_entorno.json`. El estado inicial con Streamlit se conserva en
 `docs/historico/` y no describe el entorno vigente. La licencia del código propio y
 las condiciones de los futuros materiales de terceros se decidirán antes de publicar.
+## Revisión experimental de recuperación 5B
+
+La [fase 5B](docs/fase5b/informe.md) compara preprocesamiento y E5 Small/Base.
+Se conserva el índice estable: el prototipo contextualizado no acredita una mejora
+global suficiente. Experimentos reanudables en `scripts/ejecutar_experimento_fase5b.ps1`;
+pesos, JSONL y resultados con extractos permanecen privados e ignorados por Git.

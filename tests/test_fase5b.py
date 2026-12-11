@@ -2,7 +2,7 @@
 import copy
 import unittest
 from memoria_economica.rag.almacenamiento.contextualizacion import (
-    limpiar_busqueda, margenes_repetidos, ventanas, generar)
+    limpiar_busqueda, margenes_repetidos, ventanas, generar, _titulo)
 from memoria_economica.rag.almacenamiento.fragmentacion import Fragmentador
 
 
@@ -18,6 +18,11 @@ class ContextualizacionTests(unittest.TestCase):
         self.assertIn('socio- económico', cleaned)
         self.assertNotIn('CABECERA', cleaned)
         self.assertIn('infla-\nción', raw)
+
+    def test_fila_contable_no_es_titulo(self):
+        self.assertFalse(_titulo('7. All other resources, net 17'))
+        self.assertFalse(_titulo('1. Introducción ..... 7'))
+        self.assertTrue(_titulo('1. INTRODUCCIÓN'))
 
     def test_repetidos_solo_margenes(self):
         pages = [{'texto_limpio': 'CABECERA\nContenido diferente '+str(n)+'\nUn párrafo\nPIE'} for n in range(5)]

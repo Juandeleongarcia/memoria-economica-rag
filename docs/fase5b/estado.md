@@ -1,18 +1,18 @@
-# Fase 5B — checkpoint del bloque 1
+# Fase 5B — cerrada sin sustitución del índice
 
-Base: e18185f. Cuatro configuraciones terminadas; 24 consultas de recuperación,
-20 mínimos originales anotados y cuatro diagnósticos sin gold. Muestra privada
-fijada: 29 documentos autorizados, diez distractores, 104 páginas; 254 fragmentos
-actuales y 436 hijos contextualizados. Resultados: outputs/fase5b/v2 y
-comparacion.json. Ni corpus ni índice activo se sustituyen.
+Base e18185f. Checkpoint preliminar 72044f2 sincronizado; v2 se conserva y v3
+corrige el muestreo de HTML y un falso título contable, reutilizando vectores
+compatibles. Resultado final: 29 documentos, 104 páginas, 24 consultas, 20 mínimos
+anotados, diez distractores, 296 fragmentos actuales y 436 hijos contextualizados.
 
-Decisión provisional: conservar A (E5 Small y fragmentación vigente). Base con
-chunking actual recupera 15/20 mínimos a K=10 tras reranking frente a 14/20 de A;
-no demuestra una ventaja suficientemente clara para migrar el corpus completo.
-Contextualizar y dividir páginas no produce una mejora global de recuperación.
-75 pruebas dirigidas correctas. Descarga única: E5 Base oficial, revisión fijada,
-licencia MIT, modelo aislado y privado. Configuraciones y dimensiones separadas.
+Se conserva A (Small). C añade un mínimo en R@10 tras reranking (15/20 frente a
+14/20), con mayor coste y una muestra reducida. El nuevo chunking no acredita
+ventaja global y conserva falsos títulos; no se activa. No hay reconstrucción
+pendiente ni migración automática autorizada por estos resultados.
 
-Bloque 2: validación reducida de la versión conservada con tres generaciones
-máximo, dos preguntas distintas del ajuste. No hay reconstrucción aprobada por
-los resultados. No se preparará una migración automática que aparente una mejora.
+76 pruebas dirigidas correctas, 732 entradas y 436 offsets comprobados.
+Tres generaciones Qwen reales guardadas: H1 parcial, H2 abstención indebida por
+pérdida del mínimo tras diversidad, M1 parcial con análisis numérico conservado.
+Sin uso de Groq, frontend, banco final ni modificaciones al corpus o índice.
+Detalle y comandos en informe.md. Resultados y extractos completos en outputs
+privado, con checkpoints. El fallo histórico no se declara resuelto.

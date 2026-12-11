@@ -1,0 +1,132 @@
+{
+  "modelo": "qwen3.5:4b",
+  "estrategia": "A estable, sin sustitución del índice. No demuestra una mejora posterior a 5A.",
+  "generaciones_reales": 3,
+  "precarga": {
+    "segundos": 43.37639119999949
+  },
+  "resultados": [
+    {
+      "id": "H1",
+      "pregunta": "¿Cómo cambió el marco de competencia de las empresas españolas tras entrar en la CEE?",
+      "estado_operativo": "parcial",
+      "respuesta_propia": "La adhesión a la CEE en 1986 cambió el marco institucional español para permitir la modernización económica. [D7259473583083202783]\n\nDesde la incorporación de España a la CEE se produce un cambio cualitativo de gran importancia en la política comercial. [D4913427818930374841]",
+      "limitaciones": [
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.",
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "tiempos": {
+        "embedding_consulta_ms": 62.476,
+        "faiss_ms": 141.344,
+        "fts5_ms": 74.336,
+        "reranking_ms": 4603.6,
+        "contexto_segundos": 0.0052,
+        "prompt_segundos": 13.778707,
+        "decodificacion_segundos": 9.511503,
+        "tokens_entrada": 557,
+        "tokens_salida": 81,
+        "validacion_segundos": 0.002195,
+        "total_segundos": 30.835
+      },
+      "rechazos": [],
+      "referencias": [
+        {
+          "id": "D7259473583083202783",
+          "titulo": "La teoría cuantitativa del dinero. La demanda de dinero en España: 1883–1998",
+          "autor": null,
+          "institucion": "Banco de España",
+          "pagina_inicio": 95,
+          "pagina_fin": 95,
+          "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja72.pdf",
+          "licencia": "reutilizacion_condicionada",
+          "condiciones": "Uso académico no lucrativo. Extracto literal con fuente. Síntesis separada, no oficial; excluir contenido de terceros.",
+          "atribucion_adicional": null
+        },
+        {
+          "id": "D4913427818930374841",
+          "titulo": "La política comercial española de la autarquía a la plena integración en el comercio multilateral",
+          "autor": "Apolonio Ruiz Ligero",
+          "institucion": "Información Comercial Española",
+          "pagina_inicio": 10,
+          "pagina_fin": 10,
+          "url": "https://www.revistasice.com/index.php/ICE/article/download/852/852",
+          "licencia": "CC BY-NC-SA 4.0",
+          "condiciones": "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros.",
+          "atribucion_adicional": null
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "pregunta": "¿Qué relación se ha documentado entre integración regional y desarrollo industrial africano?",
+      "estado_operativo": "insuficiente",
+      "respuesta_propia": "No dispongo de evidencia suficiente para responder",
+      "limitaciones": [
+        "relación entre integración regional y desarrollo industrial africano",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "tiempos": {
+        "embedding_consulta_ms": 72.469,
+        "faiss_ms": 94.542,
+        "fts5_ms": 32.818,
+        "reranking_ms": 6160.6,
+        "contexto_segundos": 0.0027,
+        "prompt_segundos": 6.317185,
+        "decodificacion_segundos": 2.472918,
+        "tokens_entrada": 472,
+        "tokens_salida": 22,
+        "validacion_segundos": 0.000197,
+        "total_segundos": 16.4703
+      },
+      "rechazos": [],
+      "referencias": []
+    },
+    {
+      "id": "M1",
+      "pregunta": "¿Qué consecuencias tuvo la crisis financiera de 2008 sobre el desempleo español?",
+      "estado_operativo": "parcial",
+      "respuesta_propia": "Intervalo utilizado: 2007–2013. Ventana descriptiva: año previo al acontecimiento y cinco posteriores, limitada al año actual; no presume duración de la crisis ni causalidad.\n\nEspaña — Tasa de desempleo: 8,23 % (estimación modelizada de la OIT) en 2007 [O3715219102208821069] y 26,09 en 2013 [O5857569372947330784].\n\nEl balance entre extremos fue un aumento de 17,86 puntos porcentuales. [O3715219102208821069] [O5857569372947330784]\n\nMínimo disponible: 8,23 en 2007 [O3715219102208821069]; máximo: 26,09 en 2013 [O5857569372947330784] (primera aparición si hay empates).\n\nMayor aumento entre periodos consecutivos: 6,60 puntos porcentuales, de 2008 a 2009 [O4551547736594054785] [O8600669826552479446].\n\nLa destrucción de empleo se produjo con gran intensidad. [D8717197414338929625]",
+      "limitaciones": [
+        "Coincidencia conceptual con el descriptor nativo. No equivale unidades, sectores, precios, bases ni frecuencias; la selección y compatibilidad se validan aparte. Se prioriza la definición internacional publicada por el Banco Mundial, sin sustitución de faltantes.",
+        "ESP: estados originales estimado. «no_clasificado» no acredita dato observado.",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "tiempos": {
+        "embedding_consulta_ms": 120.586,
+        "faiss_ms": 168.242,
+        "fts5_ms": 424.135,
+        "reranking_ms": 13.9,
+        "contexto_segundos": 0.0029,
+        "prompt_segundos": 7.714663,
+        "decodificacion_segundos": 8.945895,
+        "tokens_entrada": 525,
+        "tokens_salida": 77,
+        "validacion_segundos": 0.001394,
+        "total_segundos": 20.5776
+      },
+      "rechazos": [
+        {
+          "indice": 1,
+          "motivo": "cifra_no_respaldada_por_cita"
+        }
+      ],
+      "referencias": [
+        {
+          "id": "D8717197414338929625",
+          "titulo": "Informe Anual del Banco de España 2008",
+          "autor": null,
+          "institucion": "Banco de España",
+          "pagina_inicio": 63,
+          "pagina_fin": 64,
+          "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/08/inf2008.pdf",
+          "licencia": "reutilizacion_condicionada",
+          "condiciones": "Uso académico no lucrativo. Extracto literal con fuente. Síntesis separada, no oficial; excluir contenido de terceros.",
+          "atribucion_adicional": null
+        }
+      ]
+    }
+  ],
+  "comparativa_reutilizada": "Las respuestas anteriores exactas de 5A se mantienen; no se repiten ni se atribuyen al candidato descartado. H1/H2 no tienen una medición previa pareada. M1 de 5A tenía generación experimental distinta: su latencia no sirve como comparación causal.",
+  "licencia_respuestas": "Las adaptaciones de ICE mantienen CC BY-NC-SA 4.0, atribución y enlaces indicados, para uso académico no comercial. Independiente de la licencia del código. No se incluyen extractos del original."
+}
