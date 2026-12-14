@@ -7,6 +7,7 @@ import time
 from ..ingesta.adquisicion import RAIZ
 from .lexico import normalizar,consulta_fts
 from .buscador import Filtros,seleccionar_diversos
+from .cobertura import enriquecer,elegir,episodios
 
 
 def expandir(query,ontologia):
@@ -24,7 +25,16 @@ def expandir(query,ontologia):
         if re.search(patron,normal):aspectos.append(termino)
     facetas=[' '.join([*e['terminos'][:3],*aspectos]) for e in matches[:2]]
     queries=list(dict.fromkeys([query,expanded,*facetas,*clauses[:2]]))[:4]
-    return queries,[e['id'] for e in matches]
+    # Dos acontecimientos con el sustantivo elíptico compartido: dos focos, no
+    # cuatro búsquedas independientes de causas/consecuencias/políticas.
+    match=re.search(r'((?:crisis|guerras?|recesiones?|devaluaciones?)[^\d.!?]{0,55})((?:19|20)\d{2})\s*(?:y|frente a|versus)\s*(?:la de |el de )?((?:19|20)\d{2})',normal)
+    if episodios(query) and match:
+        focused=[match[1].strip()+' '+year for year in (match[2],match[3])]
+        queries=list(dict.fromkeys([query,*focused,expanded]))[:4]
+    # La puntuación y los signos interrogativos no justifican repetir una búsqueda.
+    unique={}
+    for q in queries:unique.setdefault(normalizar(q),q)
+    return list(unique.values()),[e['id'] for e in matches]
 
 
 class RecuperacionAvanzada:
@@ -50,7 +60,7 @@ class RecuperacionAvanzada:
         # adicional, no un filtro que descarte explicaciones retrospectivas.
         periodos=[e['periodo'] for e in self.ontology['conceptos'] if e['id'] in concepts and e.get('periodo')]
         temporal=None
-        if periodos and self.config.get('rama_temporal',True):
+        if periodos and not episodios(query) and self.config.get('rama_temporal',True):
             low=min(p[0] for p in periodos);high=max(p[1] for p in periodos)
             if filtros.desde is not None:low=max(low,filtros.desde)
             if filtros.hasta is not None:high=min(high,filtros.hasta)
@@ -96,9 +106,9 @@ class RecuperacionAvanzada:
             for row in rows:
                 if len(candidates)>=limit:break
                 if row['fragmento_id'] not in {r['fragmento_id'] for r in candidates}:candidates.append(row)
-            scoring_query=queries[1] if self.config.get('rerank_query')=='expandida' and len(queries)>1 else query
+            scoring_query=enriquecer(query) if self.config.get('rerank_enriquecido',False) else queries[1] if self.config.get('rerank_query')=='expandida' and len(queries)>1 else query
             rows,rerank=self.reranker.puntuar(scoring_query,candidates)
-        selected=seleccionar_diversos(rows,top_k,max_por_documento=self.config.get('max_por_documento',2),solapamiento_maximo=.35)
+        selected=elegir(query,rows,top_k) if self.config.get('cobertura',False) else seleccionar_diversos(rows,top_k,max_por_documento=self.config.get('max_por_documento',2),solapamiento_maximo=.35)
         has_metadata=bool(self.r.db.execute("SELECT 1 FROM sqlite_master WHERE name='metadatos_documentos'").fetchone())
         for row in selected:
             doc=self.r.db.execute('SELECT contenido_json FROM metadatos_documentos WHERE documento_id=? AND archivo_sha256=?',(row['documento_id'],row['referencia']['archivo_sha256'])).fetchone() if has_metadata else None

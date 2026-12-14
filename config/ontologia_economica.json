@@ -621,6 +621,23 @@
         "global value chains",
         "distributional effects"
       ]
+    },
+    {
+      "id": "choque_pandemia",
+      "alias": [
+        "pandemia",
+        "COVID-19",
+        "coronavirus"
+      ],
+      "terminos": [
+        "pandemic",
+        "COVID-19"
+      ],
+      "periodo": [
+        2020,
+        2020
+      ],
+      "nota": "Ancla del choque estadístico descrito en Informe Anual 2020 del Banco de España (corpus local, fuente bde_informe_2020); no duración de la pandemia."
     }
   ]
 }

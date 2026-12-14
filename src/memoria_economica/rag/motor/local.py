@@ -15,7 +15,7 @@ def causalidad_categorica_sin_cita(afirmacion):
     return bool(re.search(r'causad[oa]|caus[oó]|provoc[oó]',afirmacion.texto,re.I) and not re.search(r'caused|provoked|causad|caus[oó]|provoc[oó]',afirmacion.cita_literal,re.I))
 
 def deictico_sin_anclaje(texto,pregunta):
-    patron=r'\b(?:actual|actuales|actualmente|actualidad|hoy|ahora)\b'
+    patron=r'\b(?:actual|actuales|actualmente|actualidad|hoy|ahora|presente)\b'
     return bool(re.search(patron,normalizar_nombre(texto)) and not re.search(patron,normalizar_nombre(pregunta)))
 
 def objetivo_como_resultado(afirmacion):
@@ -24,12 +24,22 @@ def objetivo_como_resultado(afirmacion):
         and re.search(r'\b(?:to correct|aimed at|intended|para corregir|objetivo|pretendia)\b',c)
         and not re.search(r'\b(?:corrected|reduced|eliminated|achieved|resolved|restored|corrigio|redujo|resolvio|consiguio)\b',c))
 
+
+def recomendacion_como_hecho(afirmacion):
+    t=normalizar_nombre(afirmacion.texto);c=normalizar_nombre(afirmacion.cita_literal)
+    return bool(re.search(r'\b(?:should|would|could|recommend|deberia|podria|se recomienda)\b',c)
+        and re.search(r'\b(?:promueve|impulsa|garantiza|incrementa|genera|creo|mejoro)\b',t)
+        and not re.search(r'\b(?:podria|deberia|recomienda|propone|sugiere|potencial|puede|posible|segun el informe)\b',t)
+        and not re.search(r'\b(?:increased|rose|grew|resulted|aumento|crecio|mejoro|se observo)\b',c))
+
 def comparacion_sin_periodos(pregunta,afirmaciones):
     if not re.search(r'compar|diferenc|contrasta',normalizar_nombre(pregunta)):return []
     years=set(re.findall(r'\b(?:19|20)\d{2}\b',pregunta))
     if len(years)<2:return []
+    from ..recuperacion.cobertura import episodios,contiene
     cited=' '.join(a.cita_literal for _,a in afirmaciones)
-    return sorted(years-set(re.findall(r'\b(?:19|20)\d{2}\b',cited)))
+    groups=dict(episodios(pregunta))
+    return sorted(y for y in years if not contiene(cited,groups.get(y,[y])))
 
 
 class MotorLocal(MotorRAG):
@@ -76,6 +86,10 @@ class MotorLocal(MotorRAG):
         mixta=bool(indicators and evento and re.search(r'consecuenc|efecto|impact|relacion|explica|por que|debio',n))
         numeric=bool(indicators and (mixta or years or re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor',n)))
         intervalo=None
+        if numeric and not years:
+            from .periodos import ventana_abierta
+            inferred=ventana_abierta(pregunta)
+            if inferred:years,intervalo=inferred
         if mixta and len(years)==1:
             from datetime import datetime
             y=int(years[0]);years=[str(max(1900,y-1)),str(min(datetime.now().year,y+5))]
@@ -84,8 +98,12 @@ class MotorLocal(MotorRAG):
         op='valor' if len(years)<=1 else 'serie'
         for pattern,value in [('compar|frente|versus|\\bvs\\b','comparar'),('variacion porcentual|cambio porcentual|variacion relativa','porcentual'),('variacion absoluta|cambio absoluto|diferencia absoluta','absoluta'),('crecimiento acumulado|variacion acumulada','acumulado'),('puntos porcentuales','puntos_porcentuales'),('cagr|compuesto anual|crecimiento medio anual','cagr'),('media|promedio','media'),('maximo','maximo'),('minimo','minimo')]:
             if re.search(pattern,n):op=value
-        clarification=None
-        if numeric and regiones_inciertas:clarification='Especifica la definición y composición de '+', '.join(regiones_inciertas)+'. Europa, Unión Europea y zona euro son agregados distintos; no se sustituyen regiones ni se promedian tasas nacionales.'
+        clarification=None;nota_ambito=None
+        if numeric and regiones_inciertas:
+            if territories:
+                nota_ambito='Respuesta parcial: solo se muestran los territorios identificados sin ambigüedad. No se comparan '+', '.join(regiones_inciertas)+': requieren una composición geográfica explícita. Europa, UE y zona euro son agregados distintos; no se sustituyen ni se promedian tasas nacionales.'
+                if len(territories)==1 and op=='comparar':op='serie'
+            else:clarification='Especifica la definición y composición de '+', '.join(regiones_inciertas)+'. Europa, Unión Europea y zona euro son agregados distintos; no se sustituyen regiones ni se promedian tasas nacionales.'
         if numeric and len(territories)>4:clarification='Selecciona como máximo cuatro territorios por consulta; no se omiten territorios silenciosamente.'
         if numeric and re.search(r'variacion|cambio',n) and op in ('valor','serie','comparar'):clarification='Especifica variación absoluta, porcentual o en puntos porcentuales; son operaciones distintas.'
         if numeric and not clarification and not territories:clarification='Indica el territorio de la consulta numérica.'
@@ -94,6 +112,7 @@ class MotorLocal(MotorRAG):
         p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories[:4],indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n or bool(numeric and len(years)>1),aclaracion=clarification,idioma='es')
         if p.intencion=='cuantitativa' and (mixta or re.search(r'\by (?:explica|contextualiza|analiza)\b',n)):p.intencion='mixta'
         self._intervalo_interpretado=intervalo
+        self._nota_ambito=nota_ambito
         return p
 
     def preguntar(self,cid,sid,pregunta):
@@ -110,8 +129,11 @@ class MotorLocal(MotorRAG):
                 elif plan.intencion in ('cuantitativa','mixta'):
                     result=self.cuantitativo.ejecutar(plan);r.respuesta='\n\n'.join(result['texto']);r.estado='parcial' if result['faltantes'] else 'suficiente'
                     if metrics.get('intervalo_inferido'):r.respuesta=f'Intervalo utilizado: {plan.desde}–{plan.hasta}. '+metrics['intervalo_inferido']+'\n\n'+r.respuesta
+                    if getattr(self,'_nota_ambito',None):
+                        r.respuesta+='\n\n'+self._nota_ambito;r.estado='parcial'
                     r.evidencias_cuantitativas=result['observaciones'];r.calculos=result['calculos'];r.tablas=result['tablas'];r.graficos=result['graficos'] if plan.grafico else []
                     r.referencias=[{'evidencia_id':o['evidencia_id'],**o} for o in result['observaciones']];r.limitaciones=result['limitaciones']+result['faltantes']
+                    if getattr(self,'_nota_ambito',None):r.limitaciones.append(self._nota_ambito)
                     r.referencias.extend({'evidencia_id':c['evidencia_id'],'tipo':'calculo_determinista','formula':c['formula'],'resultado_decimal':c['resultado_decimal'],'unidad':c['unidad'],'observaciones_utilizadas':c['referencias']} for c in result['calculos'])
                 if plan.intencion in ('historica','mixta') and not plan.aclaracion:
                     documental_validado=False
@@ -131,11 +153,16 @@ class MotorLocal(MotorRAG):
                             if causalidad_categorica_sin_cita(a):rejected.append({'indice':i,'motivo':'causalidad_categorica_no_literal'})
                             if deictico_sin_anclaje(a.texto,pregunta):rejected.append({'indice':i,'motivo':'deictico_temporal_sin_anclaje'})
                             if objetivo_como_resultado(a):rejected.append({'indice':i,'motivo':'objetivo_no_acredita_resultado'})
-                        valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a) and not deictico_sin_anclaje(a.texto,pregunta) and not objetivo_como_resultado(a)]
+                            if recomendacion_como_hecho(a):rejected.append({'indice':i,'motivo':'recomendacion_no_acredita_hecho'})
+                        valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a) and not deictico_sin_anclaje(a.texto,pregunta) and not objetivo_como_resultado(a) and not recomendacion_como_hecho(a)]
                         faltan_periodos=comparacion_sin_periodos(pregunta,valid) if plan.intencion=='historica' else []
                         if faltan_periodos:
-                            rejected.append({'motivo':'comparacion_sin_cobertura_temporal','periodos_sin_validar':faltan_periodos});valid=[]
-                            r.limitaciones.append('No se publica una comparación si los pasajes validados no cubren explícitamente los periodos solicitados. Control conservador: fechas implícitas pueden causar abstenciones excesivas.')
+                            rejected.append({'motivo':'comparacion_sin_cobertura_temporal','periodos_sin_validar':faltan_periodos})
+                            # Conservar información individual válida, pero no una
+                            # afirmación comparativa que solo dispone de un episodio.
+                            relational=r'\b(?:ambas|ambos|las dos|a diferencia|mientras que|en cambio|similares|diferencias)\b'
+                            valid=[(i,a) for i,a in valid if not re.search(relational,normalizar_nombre(a.texto)) or not comparacion_sin_periodos(pregunta,[(i,a)])]
+                            r.limitaciones.append('Evidencia parcial: no se ha validado una comparación completa de los episodios '+', '.join(faltan_periodos)+'. Se conserva únicamente la información individual respaldada.')
                         metrics['validacion_segundos']=round(perf_counter()-validation_start,6)
                         if valid:
                             documental_validado=True
@@ -144,6 +171,7 @@ class MotorLocal(MotorRAG):
                             used={a.evidencia_id for _,a in valid};r.referencias.extend(e for e in evidencias if e['evidencia_id'] in used)
                             # No certificar completitud semántica con una mera cita literal.
                             r.estado='parcial'
+                            if faltan_periodos:r.respuesta+='\n\nLa evidencia validada es parcial y no permite completar la comparación solicitada.'
                         r.limitaciones.extend(draft.aspectos_sin_evidencia)
                         r.limitaciones.append('Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.')
                         for e in r.referencias:r.limitaciones.extend(e.get('permiso',{}).get('avisos_respuesta',[]))

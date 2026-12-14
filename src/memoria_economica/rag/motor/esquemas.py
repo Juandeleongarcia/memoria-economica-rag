@@ -58,7 +58,7 @@ class Plan(Estricto):
 class Afirmacion(Estricto):
     texto: str = Field(max_length=650)
     evidencia_id: str = Field(max_length=40)
-    cita_literal: str = Field(min_length=12, max_length=400)
+    cita_literal: str = Field(min_length=12, max_length=700)
     causal: bool
 
 

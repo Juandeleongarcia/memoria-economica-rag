@@ -7,6 +7,7 @@ from ..ingesta.adquisicion import RAIZ
 from ..recuperacion.buscador import Filtros
 from ..almacenamiento.tipos import normalizar_nombre
 from .permisos import PoliticaPermisos,narrativo_propio
+from ..recuperacion.cobertura import ventana,elegir,calidad_ventana,episodios
 
 def decada_incompatible(pregunta,texto):
     """Rechaza un conflicto temporal explícito; ausencia de fechas no prueba ajuste."""
@@ -79,6 +80,7 @@ class Contexto:
         # instituciones ni anteponer títulos inventados durante la interpretación.
         consultas=[plan.pregunta_resuelta]
         limite=self.config.get('top_k_contexto',3) if self.config.get('activo') else 4
+        if self.config.get('cobertura') and episodios(plan.pregunta_resuelta):limite=min(4,limite+1)
         resultados = []; vistos=set(); consumo={}; bloqueados=0; tiempos=[]; sin_extractos=[]
         from ..recuperacion.avanzada import expandir
         ontologia=json.loads((RAIZ/'config/ontologia_economica.json').read_text(encoding='utf-8'))
@@ -98,14 +100,24 @@ class Contexto:
                 r2=buscar(consulta,top_k=16 if self.config.get('activo') else 8,
                     filtros=Filtros(fuentes=tuple(permitidas),documentos_excluidos=excluidos))
                 candidatos=r2['resultados'];tiempos.append(r2['tiempos_ms'])
+            preparados=[]
             for c in candidatos:
+                if self.config.get('cobertura'):
+                    t,a,b=ventana(c['texto'],consulta,self.config.get('max_caracteres_extracto',900))
+                    preparados.append(c|{'_extracto':(t,a,b),'_valor_contexto':c.get('score_reranker',0)+.55*calidad_ventana(consulta,t),'_texto_contexto':t})
+                else:preparados.append(c)
+            if self.config.get('cobertura'):
+                preparados=elegir(consulta,preparados,len(preparados),texto='_texto_contexto',score='_valor_contexto')
+            for c in preparados:
                 if len(resultados)-antes>=cupo or len(resultados)>=limite:break
                 ref=c['referencia']; sha=ref['archivo_sha256']; permiso=self.permisos.get(sha)
                 if not permiso or self.politica.documento(sha,c['documento_id'],ref['fuente_id']) is None:
                     bloqueados+=1;continue
                 if c['fragmento_id'] in vistos:continue
-                consultas_expandidas,_=expandir(consulta,ontologia)
-                texto,a,b=extracto(c['texto'],' '.join(consultas_expandidas),self.config.get('max_caracteres_extracto',1000))
+                if '_extracto' in c:texto,a,b=c['_extracto']
+                else:
+                    consultas_expandidas,_=expandir(consulta,ontologia)
+                    texto,a,b=extracto(c['texto'],' '.join(consultas_expandidas),self.config.get('max_caracteres_extracto',1000))
                 if decada_incompatible(consulta,texto):continue
                 # No enviar tablas, bibliografías, permisos o extractos de terceros.
                 if not narrativo_propio(texto):continue

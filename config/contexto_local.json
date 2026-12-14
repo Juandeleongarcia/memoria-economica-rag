@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "presupuesto_caracteres": 1200,
-  "presupuesto_multiaspecto_caracteres": 2000,
-  "criterio": "Oraciones completas, diversidad y términos bilingües. No es un límite de tokens exactos de Qwen. Comparación reducida de dos preguntas; no garantía general de calidad o velocidad."
+  "presupuesto_caracteres": 1600,
+  "presupuesto_multiaspecto_caracteres": 2200,
+  "criterio": "Unidades literales de una o dos oraciones, cobertura temática y de episodios. Hasta seis pasajes compactos de tres evidencias, cuatro si hay dos episodios. No equivale a tokens de Qwen ni garantiza completitud."
 }

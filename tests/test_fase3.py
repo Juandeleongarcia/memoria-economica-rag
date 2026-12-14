@@ -31,7 +31,10 @@ class TestFase3(unittest.TestCase):
         s='La tasa fue 3.5 por ciento durante el periodo señalado.'
         t='El comercio exterior contribuyó a la expansión de la economía.'
         selected,meta=seleccionar('comercio exterior',[{'id':'D1','titulo':'Informe','texto':s+' '+t}],150)
-        self.assertEqual({p['texto'] for p in selected.values()},{s,t})
+        # Una unidad puede agrupar oraciones consecutivas para conservar contexto.
+        joined=' '.join(p['texto'] for p in selected.values())
+        self.assertIn(s,joined);self.assertIn(t,joined)
+        self.assertTrue(all(p['texto'] in s+' '+t for p in selected.values()))
         self.assertLessEqual(meta['caracteres'],150)
 
 

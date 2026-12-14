@@ -14,7 +14,7 @@ ANCLAS={
  'bretton_woods':('bretton woods',),
  'estabilizacion_1959':('plan de estabilizacion','stabilization plan','stabilisation plan'),
  'petroleo':('crisis del petroleo','oil crisis','oil shock','crisis petrolera'),
- 'crisis_2008':('crisis financiera de 2008','crisis de 2008','global financial crisis','great recession','gran recesion'),
+ 'crisis_2008':('crisis financiera de 2008','crisis de 2008','global financial crisis','great recession','gran recesion','2008 financial crisis','financial crisis of 2008'),
  'deuda_latinoamericana':('deuda latinoamericana','latin american debt crisis','crisis de deuda latinoamericana','crisis latinoamericana de la deuda'),
  'patron_oro':('patron oro','gold standard'),
  'bce':('bce','ecb','banco central europeo','european central bank'),

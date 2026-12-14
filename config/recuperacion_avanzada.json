@@ -4,6 +4,8 @@
   "candidatos": 160,
   "max_rerank": 64,
   "reranker": true,
+  "cobertura": true,
+  "rerank_enriquecido": false,
   "metadatos": false,
   "vecinos": true,
   "top_k_contexto": 3,
