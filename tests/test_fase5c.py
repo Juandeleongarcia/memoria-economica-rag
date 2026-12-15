@@ -1,5 +1,7 @@
 """Regresiones de diversidad, citas compactadas e interpretación; cero generación."""
 import unittest
+import json
+import httpx
 from types import SimpleNamespace
 from pydantic import ValidationError
 from memoria_economica.rag.recuperacion.cobertura import elegir,ventana,episodios,enriquecer
@@ -10,7 +12,7 @@ from memoria_economica.rag.motor.local import MotorLocal,comparacion_sin_periodo
 from memoria_economica.rag.motor.periodos import ventana_abierta
 from memoria_economica.rag.motor.validacion import numeros,validar,entidad_fecha_incompatible
 from memoria_economica.rag.motor.esquemas import Borrador
-from memoria_economica.llm.ollama import SintesisLocal
+from memoria_economica.llm.ollama import SintesisLocal,ClienteOllama
 
 
 class TestFase5C(unittest.TestCase):
@@ -88,10 +90,10 @@ class TestFase5C(unittest.TestCase):
         self.assertIn('2009',numeros('The period 2007-2009.'))
         self.assertNotIn('2008',numeros('The period 2007-2009.'))
 
-    def test_aliases_json_compactos_y_limite(self):
-        result=SintesisLocal.model_validate({'a':[{'t':'Una afirmación.','p':'P1'}],'f':[]})
+    def test_formato_estable_y_limite_de_afirmaciones(self):
+        result=SintesisLocal.model_validate({'afirmaciones':[{'texto':'Una afirmación.','pasaje_id':'P1'}],'faltantes':[]})
         self.assertEqual(result.afirmaciones[0].pasaje_id,'P1')
-        with self.assertRaises(ValidationError):SintesisLocal.model_validate({'a':[{'t':'x','p':'P1'}]*5,'f':[]})
+        with self.assertRaises(ValidationError):SintesisLocal.model_validate({'afirmaciones':[{'texto':'x','pasaje_id':'P1'}]*3,'faltantes':[]})
 
     def test_cita_y_numero_falso_siguen_bloqueados(self):
         b=Borrador(afirmaciones=[{'texto':'La tasa fue 7 en 2008.','evidencia_id':'D1','cita_literal':'La tasa fue 5 en 2008.','causal':False}],aspectos_sin_evidencia=[])
@@ -101,10 +103,35 @@ class TestFase5C(unittest.TestCase):
     def test_recomendacion_no_es_un_hecho_demostrado(self):
         self.assertTrue(recomendacion_como_hecho(SimpleNamespace(texto='La inversión genera integración regional.',cita_literal='Investment should spur regional integration.')))
         self.assertFalse(recomendacion_como_hecho(SimpleNamespace(texto='El informe recomienda orientar la inversión para favorecer la integración.',cita_literal='Investment should spur regional integration.')))
+        self.assertTrue(recomendacion_como_hecho(SimpleNamespace(texto='Se recurrió a nuevas formas de contratación.',cita_literal='Podría ser conveniente recurrir a nuevas formas de contratación.')))
+
+    def test_decodificador_no_puede_inventar_pasajes_y_conserva_afirmacion_valida(self):
+        def responder(request):
+            body=json.loads(request.content)
+            allowed=body['format']['$defs']['Seleccion']['properties']['pasaje_id']['enum']
+            self.assertEqual(allowed,['P1'])
+            # Un servidor simulado que incumple el enum no debe publicar P999.
+            return httpx.Response(200,json={'message':{'content':json.dumps({'afirmaciones':[
+                {'texto':'El comercio aumentó.','pasaje_id':'P1'}, {'texto':'Afirmación sin referencia real.','pasaje_id':'P999'}],'faltantes':[]})},
+                'done_reason':'stop','prompt_eval_count':10,'eval_count':20})
+        c=ClienteOllama();c.http.close();c.http=httpx.Client(base_url='http://127.0.0.1:11434',transport=httpx.MockTransport(responder),trust_env=False)
+        self.addCleanup(c.cerrar)
+        result=c.generar_local('Explica el comercio',[{'id':'D1','titulo':'Informe sintético','texto':'El comercio aumentó durante el periodo descrito en este informe.'}],Borrador)
+        self.assertEqual(len(result.afirmaciones),1);self.assertEqual(result.afirmaciones[0].evidencia_id,'D1')
+        self.assertTrue(result.aspectos_sin_evidencia);self.assertEqual(c.ultima_metrica['referencias_invalidas_descartadas'],1)
 
     def test_periodo_abierto_es_explicito_no_duracion_pandemia(self):
         years,note=ventana_abierta('PIB durante la pandemia y recuperación posterior')
         self.assertEqual(years,['2019','2023']);self.assertIn('no fija la duración',note)
+
+    def test_fuente_unica_explicita_para_ventana_inferida_sin_cambiar_calculos(self):
+        m=MotorLocal.__new__(MotorLocal)
+        m.catalogo=SimpleNamespace(alias={'pib real':{'pib_real'}},fuentes_solicitadas=lambda *a:[])
+        m.q=SimpleNamespace(_db=SimpleNamespace(execute=lambda *a:[{'territorio_id':'DEU','nombre':'Germany'}]))
+        m.cuantitativo=SimpleNamespace(seleccionar=lambda *a:({'frecuencia':'A','dimensiones_json':'{"unit":"CLV20_MEUR"}'},'definición sintética'))
+        p=m.interpretar_local('¿Cómo evolucionó el PIB real de Alemania durante la pandemia y recuperación posterior?')
+        self.assertEqual(p.fuentes,['Eurostat']);self.assertEqual((p.desde,p.hasta),('2019','2023'))
+        self.assertIn('única serie anual',m._intervalo_interpretado)
 
     def test_ambiguedad_regional_no_oculta_datos_del_mundo(self):
         m=MotorLocal.__new__(MotorLocal)

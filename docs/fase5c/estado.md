@@ -1,23 +1,26 @@
-# Fase 5C — checkpoint de validación
+# Fase 5C — cierre con calidad histórica global pendiente
 
-Base 8a388fc. E5 Small, Qwen 3.5 4B y el índice de 79.537 vectores se conservan.
-No se ha reconstruido ni ampliado el corpus ni modificado el frontend.
+Base 8a388fc; checkpoint a6e4e0a sincronizado. Se conservan E5 Small, Qwen 3.5 4B,
+79.537 vectores y su hash, SQLite, permisos y frontend. No se adquieren fuentes ni
+modelos, ni se reconstruye el índice. Las cuatro eliminaciones ajenas no se incluyen.
 
-Implementados: cuota documental suave, selección por cobertura, búsquedas
-comparativas acotadas, eliminación de consultas repetidas, ventanas literales y
-compactación que reserva ambos episodios. Referencias y permisos no se relajan.
-El experimento de reranking enriquecido se descarta: aumentaba el coste sin
-mejorar las anclas anotadas. Se conserva la consulta original para el reranker.
+Ocho generaciones reales, sin reintentos: dos pilotos v1 y seis ensayos v2. Estados
+originales: cuatro parciales, una abstención y tres errores técnicos de referencias.
+Los ensayos de generación ampliada no se adoptan: se restaura el contrato breve
+previo y se añaden IDs enumerados y descarte seguro de referencias inválidas.
+El enum final se comprueba con transporte simulado, sin un noveno intento real.
 
-129 pruebas dirigidas correctas, incluidas las de permisos y cálculos. Las dos
-generaciones piloto detectaron una recomendación posterior mal situada y una
-mezcla de entidades/fechas. Se conservan en outputs/fase5c/v1 y se incorporaron
-regresiones y controles antes de las seis consultas restantes, en v2.
+Se conservan selección por cobertura sin cuota documental dura, compactación que
+reserva ambos episodios y controles de entidades/fechas, deícticos y recomendaciones.
+Las revalidaciones sin LLM no sustituyen ni sobrescriben los resultados originales.
+La métrica de anclas originales del muestreo no mejoró: 2/12 ranking16, 1/12 contexto.
+No se declara resuelto el problema ni logrado 10–20 s.
 
-Límite global: ocho intentos generativos, registrados antes de llamar a Ollama en
-outputs/fase5c/intentos_generativos.json. Las dos preguntas reservadas de desarrollo
-Q0004/Q0068 no se utilizaron para ajustar las correcciones. No se usa el banco final.
-La latencia piloto de 42–49 s no cumple 10–20 s; no se declara ese objetivo logrado.
+131 pruebas dirigidas correctas en 4,392 s. PIB real español pandemia/recuperación:
+ventana y fuente Eurostat explícitas, suficiente en 0,064 s y cero llamadas LLM.
+Mundo/Europa/Asia: se muestra el mundo y se declara la comparación regional pendiente.
+HTTP /, /api/salud y /api/openapi.json responden 200; motor preparado en localhost:8000.
 
-Estado: validación reducida en curso. Resultados y extractos completos privados,
-con checkpoints. Falta cerrar la inspección semántica, documentación y arranque local.
+Informe: informe.md. Métricas: resultados.json. Respuestas y fuentes completas:
+outputs/fase5c/respuestas_completas.md, privado. Checkpoints y contador global de
+ocho intentos en outputs/fase5c. No se usaron las 60 preguntas finales.

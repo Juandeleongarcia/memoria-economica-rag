@@ -4,6 +4,10 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
+La [fase 5C](docs/fase5c/informe.md) conserva correcciones de selección, referencias
+e interpretación. El ensayo generativo ampliado se retiró por errores y latencia;
+la calidad histórica global sigue pendiente de validación suficiente.
+
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves
 ni utiliza Groq, búsqueda web o APIs económicas durante una consulta.

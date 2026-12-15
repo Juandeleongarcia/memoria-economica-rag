@@ -28,7 +28,7 @@ def objetivo_como_resultado(afirmacion):
 def recomendacion_como_hecho(afirmacion):
     t=normalizar_nombre(afirmacion.texto);c=normalizar_nombre(afirmacion.cita_literal)
     return bool(re.search(r'\b(?:should|would|could|recommend|deberia|podria|se recomienda)\b',c)
-        and re.search(r'\b(?:promueve|impulsa|garantiza|incrementa|genera|creo|mejoro)\b',t)
+        and re.search(r'\b(?:promueve|impulsa|garantiza|incrementa|genera|creo|mejoro|se recurrio|se adopto|se adoptaron|se aplicaron|se implementaron)\b',t)
         and not re.search(r'\b(?:podria|deberia|recomienda|propone|sugiere|potencial|puede|posible|segun el informe)\b',t)
         and not re.search(r'\b(?:increased|rose|grew|resulted|aumento|crecio|mejoro|se observo)\b',c))
 
@@ -111,6 +111,18 @@ class MotorLocal(MotorRAG):
         if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'
         p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories[:4],indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n or bool(numeric and len(years)>1),aclaracion=clarification,idioma='es')
         if p.intencion=='cuantitativa' and (mixta or re.search(r'\by (?:explica|contextualiza|analiza)\b',n)):p.intencion='mixta'
+        # Una ventana inferida puede resolverse sin pedir códigos si hay una
+        # definición oficial única y verificable. No empalmar fuentes/unidades.
+        if intervalo and not p.fuentes and len(p.territorios)==1 and len(p.indicadores)==1 and p.indicadores[0] in ('pib_real','pib_pc_real') and hasattr(self,'cuantitativo'):
+            trial=p.model_copy(update={'fuentes':['Eurostat']})
+            try:
+                candidate,_=self.cuantitativo.seleccionar(p.territorios[0],p.indicadores[0],trial)
+                import json
+                unit=json.loads(candidate['dimensiones_json']).get('unit')
+                if candidate['frecuencia']=='A' and unit in ('CLV20_MEUR','CLV20_EUR_HAB'):
+                    p.fuentes=['Eurostat']
+                    intervalo+=' Criterio de fuente explícito: única serie anual Eurostat de volumen encadenado con referencia 2020, en euros; no se empalma con otras definiciones.'
+            except (SeleccionAmbigua,EvidenciaInsuficiente):pass
         self._intervalo_interpretado=intervalo
         self._nota_ambito=nota_ambito
         return p
@@ -180,7 +192,11 @@ class MotorLocal(MotorRAG):
                         r.limitaciones.append('Los datos estadísticos anteriores sí están disponibles; no se ha validado una explicación histórica y no se deduce causalidad de la serie.')
         except SeleccionAmbigua as e:r.estado='ambigua';r.respuesta=str(e)
         except (EvidenciaInsuficiente,SeriesIncompatibles) as e:r.limitaciones.append(str(e))
-        except ErrorOllama as e:r.estado='error_tecnico';r.respuesta=str(e)
+        except ErrorOllama as e:
+            r.estado='error_tecnico';r.respuesta=str(e)
+            last=getattr(self.cliente,'ultima_metrica',{})
+            if metrics['numero_llamadas'] and last:
+                metrics['generacion']=last;metrics['tokens_total']=last.get('tokens_entrada',0)+last.get('tokens_salida',0)
         from ..recuperacion.modelo import memoria_proceso
         metrics['memoria']=memoria_proceso()
         metrics['total_segundos']=round(perf_counter()-start,4);r.metricas=metrics

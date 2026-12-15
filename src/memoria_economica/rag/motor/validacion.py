@@ -3,13 +3,39 @@ import re
 import unicodedata
 from ..recuperacion.calidad import ANCLAS,contiene
 
+MONEDAS=[('dolar','dolares','dollar','dollars'),('oro','gold'),
+         ('peseta','pesetas'),('libra','libras','sterling','pound','pounds'),('yen','yenes'),('euro','euros')]
+
+
+def entidad_fecha_incompatible(texto,cita):
+    """No trasladar a otro año una moneda/país de una oración diferente.
+
+    Guardia acotada a una fecha explícita en la afirmación; no interpreta todas
+    las relaciones semánticas ni exige que un antecedente sin fecha se repita.
+    """
+    years=set(re.findall(r'\b(?:18|19|20)\d{2}\b',texto))
+    if len(years)!=1:return False
+    year=next(iter(years))
+    sentences=[s for s in re.split(r'(?<=[.!?])\s+',cita) if s.strip()]
+    dated=[s for s in sentences if year in numeros(s)]
+    others=[s for s in sentences if year not in numeros(s) and re.search(r'\b(?:18|19|20)\d{2}\b',s)]
+    entities=MONEDAS+[ANCLAS[k] for k in ('china','india','japon','espana','eeuu','europa')]
+    return bool(dated and any(contiene(texto,g) and any(contiene(s,g) for s in others)
+               and not any(contiene(s,g) for s in dated) for g in entities))
+
 
 def canonico(texto):
     return ' '.join(unicodedata.normalize('NFKC',texto).casefold().split())
 
 
 def numeros(texto):
-    return set(re.findall(r'(?<!\w)[+-]?\d+(?:[.,]\d+)*(?:\s*%)?',texto))
+    found=set(re.findall(r'(?<!\w)[+-]?\d+(?:[.,]\d+)*(?:\s*%)?',texto))
+    for start,end in re.findall(r'\b((?:18|19|20)\d{2})\s*[-–—]\s*((?:18|19|20)\d{2})\b',texto):
+        found.update((start,end))
+    for year,end in re.findall(r'\b((?:18|19|20)\d{2})\s*[-–—]\s*(\d{2})(?!\d)',texto):
+        expanded=year[:2]+end
+        if int(expanded)>=int(year):found.add(expanded)
+    return found
 
 
 def evento_sin_soporte(texto,cita):
@@ -45,6 +71,8 @@ def validar(borrador, evidencias):
         if not evidencia:motivo='cita_no_recuperada'
         elif canonico(a.cita_literal) not in canonico(evidencia['texto']):motivo='cita_literal_no_coincide'
         elif not numeros(a.texto).issubset(numeros(a.cita_literal)):motivo='cifra_no_respaldada_por_cita'
+        elif any(contiene(a.texto,g) and not contiene(a.cita_literal,g) for g in MONEDAS):motivo='moneda_no_respaldada_por_cita'
+        elif entidad_fecha_incompatible(a.texto,a.cita_literal):motivo='entidad_fuera_del_periodo_citado'
         elif invierte_paridad(a.texto,a.cita_literal):motivo='inversion_relacion_paridad'
         elif evento_sin_soporte(a.texto,a.cita_literal):motivo='acontecimiento_no_respaldado_por_cita'
         elif any(contiene(a.texto,variantes) and not contiene(a.cita_literal+' '+evidencia.get('referencia',{}).get('titulo',''),variantes)
