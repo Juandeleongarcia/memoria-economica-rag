@@ -4,11 +4,12 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 7](docs/fase7/informe.md) conserva el motor estable con Qwen 3.5 4B.
-El candidato mejora Bretton Woods, pero no supera la validación fuera del diseño:
-una respuesta incorrecta y una parcial. No se activa ni se incorpora el revisor
-semántico descartado. Persisten problemas de recuperación, pertinencia y fidelidad.
-Véanse las [preguntas, respuestas completas y antes/después](docs/fase7/respuestas_completas.md).
+La [fase 8](docs/fase8/informe.md) mejora el recall de pasajes conocidos @20
+del 32,99% al 39,24% sobre 24 consultas de desarrollo mediante recuperación bilingüe
+y jerárquica. Las ocho respuestas reales siguen siendo cuatro parciales y cuatro
+incorrectas en la revisión completa: el candidato permanece experimental y se conserva
+el motor estable con Qwen 3.5 4B. No se incorpora un revisor semántico adicional.
+Véanse las [preguntas, respuestas completas y antes/después](docs/fase8/respuestas_completas.md).
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves

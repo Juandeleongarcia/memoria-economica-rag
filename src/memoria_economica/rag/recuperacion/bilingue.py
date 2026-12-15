@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+from datetime import datetime
 from ..ingesta.adquisicion import RAIZ
 from .lexico import normalizar,VACIAS,literal
 
@@ -14,6 +15,19 @@ def variantes(palabra):
     for w in list(values):
         if w.endswith('a'):values.append(w[:-1]+'o')
     return list(dict.fromkeys(values))
+
+def periodos_textuales(texto):
+    """Decenios lingüísticos; conservar ambigüedad de siglo, sin fechar acontecimientos."""
+    n=normalizar(texto);periods=[]
+    for year in re.findall(r'\b((?:19|20)\d0)s\b',n):periods.append((int(year),int(year)+9))
+    nombres={'veinte':20,'treinta':30,'cuarenta':40,'cincuenta':50,'sesenta':60,'setenta':70,'ochenta':80,'noventa':90}
+    for name,value in nombres.items():
+        if re.search(r'\b(?:anos|decada de los) '+name+r'\b',n):
+            for century in (1900,2000):
+                if century+value<=datetime.now().year:periods.append((century+value,century+value+9))
+    for y in re.findall(r'\b(?:anos|decada de) ((?:19|20)\d0)\b',n):periods.append((int(y),int(y)+9))
+    if not periods:periods=[(int(y),int(y)) for y in re.findall(r'\b(?:19|20)\d{2}\b',n)]
+    return list(dict.fromkeys(periods))
 
 class PlanificadorBilingue:
     def __init__(self,config_path=None):
@@ -31,7 +45,8 @@ class PlanificadorBilingue:
             if hits:
                 g=list(dict.fromkeys(normalizar(a) for a in aliases));groups.append(g[:6]);covered.update(' '.join(hits).split())
                 english.extend(g[1:3])
-        tokens=[w for w in n.split() if len(w)>2 and w not in VACIAS_BUSQUEDA and w not in covered]
+        stop=VACIAS_BUSQUEDA-{'politicas','medidas'} if self.config.get('version',1)>=2 else VACIAS_BUSQUEDA
+        tokens=[w for w in n.split() if len(w)>2 and w not in stop and w not in covered]
         for word in dict.fromkeys(tokens):
             alternatives=[]
             for form in variantes(word):
@@ -48,9 +63,21 @@ class PlanificadorBilingue:
         if len(set(years))==2 and re.search(r'compar|diferenc|contrasta',n):
             for y in dict.fromkeys(years):
                 # Separar episodios sin asignar nombres o hechos que no estén en la pregunta.
-                base=re.sub(r'\b(?:19|20)\d{2}\b','',translated or n)
+                if self.config.get('version',1)>=2:
+                    separate=[]
+                    for g in groups:
+                        dated=set(re.findall(r'\b(?:19|20)\d{2}\b',' '.join(g)))
+                        if dated and y not in dated:continue
+                        separate.extend(g[:3])
+                    base=re.sub(r'\b(?:19|20)\d{2}\b','',' '.join(separate))[:380]
+                else:base=re.sub(r'\b(?:19|20)\d{2}\b','',translated or n)
                 queries.append(base+' '+y)
+        elif self.config.get('version',1)>=2:
+            if re.search(r'caus|factor|origin',n) and re.search(r'politic|medida|combat',n):
+                queries.extend([translated+' causes origins factors',translated+' policy response measures adopted'])
+            elif re.search(r'cambio|evoluc|transform',n):queries.append(translated+' transition evolution changes')
         return {'consultas':queries[:4],'grupos':groups,'anos_explicitos':list(dict.fromkeys(years)),
+                'periodos_textuales_alternativos':periodos_textuales(pregunta),
                 'traduccion':'expansión de términos, no traducción oracional ni afirmación histórica',
                 'recurso_revision':self.config['revision']}
 

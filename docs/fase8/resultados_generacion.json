@@ -1,0 +1,1349 @@
+{
+  "fecha": "2026-12-15",
+  "modelo": "qwen3.5:4b",
+  "thinking": false,
+  "llamadas": 8,
+  "n": 8,
+  "calificaciones": {
+    "parcial": 4,
+    "incorrecta": 4
+  },
+  "metodo": "Revisión asistida completa contra contexto; no adjudicación independiente. Error factual/cita material = incorrecta; omisión o defecto parcial = parcial.",
+  "tokens_entrada": 6993,
+  "tokens_salida": 1721,
+  "medianas_segundos": {
+    "recuperacion_segundos": 14.90595,
+    "generacion_segundos": 38.822428399987984,
+    "total_segundos": 54.46754919999512
+  },
+  "resultados": [
+    {
+      "id": "Q0038",
+      "pregunta": "¿Qué tensiones de liquidez motivaron la respuesta del BCE durante 2008?",
+      "fuera_del_ajuste": true,
+      "calificacion_asistida": "parcial",
+      "diagnostico": "Responde con medidas y límites, pero omite explicar suficientemente las tensiones. El descarte causal elimina la mención a Lehman; la frase en euros se atribuye a P2 aunque el apoyo estaba en P1.",
+      "etapas_deficientes": "recuperación/validación/generación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "El Banco Central Europeo respondió a estas presiones realizando operaciones de inyección de liquidez con diversos vencimientos para satisfacer demandas adicionales y mantener los tipos de interés a corto plazo cerca del mínimo de puja [D6140035437919207790]\n\nSin embargo, el informe indica que estas medidas tienen una capacidad limitada por sí solas para resolver los problemas fundamentales de confianza y actitud hacia el riesgo que continúan afectando al funcionamiento de los mercados [D6204452537289240298]",
+      "salida_bruta": "Las tensiones de liquidez se intensificaron significativamente tras el fracaso de Lehman Brothers en septiembre de 2008, lo que provocó una nueva ola de medidas de gestión de liquidez por parte del BCE. [P3]\n\nEl Banco Central Europeo respondió a estas presiones realizando operaciones de inyección de liquidez con diversos vencimientos para satisfacer demandas adicionales y mantener los tipos de interés a corto plazo cerca del mínimo de puja. [P4]\n\nEstas intervenciones contribuyeron a mitigar las tensiones financieras derivadas del bloqueo de los mercados de financiación mayoristas, permitiendo que los bancos mantuvieran un acceso generalizado a la liquidez en euros. [P2]\n\nSin embargo, el informe indica que estas medidas tienen una capacidad limitada por sí solas para resolver los problemas fundamentales de confianza y actitud hacia el riesgo que continúan afectando al funcionamiento de los mercados. [P2]",
+      "limitaciones_publicadas": [
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "rechazos": [
+        {
+          "indice": 2,
+          "motivo": "moneda_no_respaldada_por_cita"
+        },
+        {
+          "indice": 0,
+          "motivo": "causalidad_categorica_no_literal"
+        }
+      ],
+      "recuperacion_segundos": 15.7755,
+      "generacion_segundos": 38.89030269999057,
+      "total_segundos": 54.8701388000045,
+      "tokens_entrada": 1005,
+      "tokens_salida": 196,
+      "sha_checkpoint": "e72c1d47bb054d4f8e2795c1f3c85c372571a5376d821701a53349d987ba0aaf",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D6475609705648416861",
+          "titulo": "ECB Annual Report 2008",
+          "referencia": {
+            "documento_id": 1814179444755547904,
+            "fuente_id": "ecb_anual_2008",
+            "institucion": "Banco Central Europeo",
+            "institucion_original": "Banco Central Europeo",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "ECB Annual Report 2008",
+            "titulo_catalogo": "ECB Annual Report 2008",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.ecb.europa.eu/pub/pdf/annrep/ar2008en.pdf",
+            "archivo_sha256": "11642d56cbc2a5bc573e9400dfa4b155b450fcb785e3c5fbaae55df8940efd0d",
+            "pagina_inicio": 12,
+            "pagina_fin": 13,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 6475609705648416861,
+                "pagina_id": 2295755888189549191,
+                "inicio_en_pagina": 3578,
+                "fin_en_pagina": 4132,
+                "numero": 12,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 6475609705648416861,
+                "pagina_id": 3071890008503702078,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1115,
+                "numero": 13,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D6204452537289240298",
+          "titulo": "Informe Anual del Banco de España 2008",
+          "referencia": {
+            "documento_id": 8277231465509911026,
+            "fuente_id": "bde_anual_2008",
+            "institucion": "Banco de España",
+            "institucion_original": "Banco de España",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Informe Anual del Banco de España 2008",
+            "titulo_catalogo": "Informe Anual del Banco de España 2008",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/08/inf2008.pdf",
+            "archivo_sha256": "617df3b96400ba65983821fed34445a6679289e4341832663ab1c401b65ed474",
+            "pagina_inicio": 115,
+            "pagina_fin": 115,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 6204452537289240298,
+                "pagina_id": 783662375328002487,
+                "inicio_en_pagina": 4587,
+                "fin_en_pagina": 6207,
+                "numero": 115,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P3",
+          "id": "D5951392877895721392",
+          "titulo": "ECB Annual Report 2008",
+          "referencia": {
+            "documento_id": 1814179444755547904,
+            "fuente_id": "ecb_anual_2008",
+            "institucion": "Banco Central Europeo",
+            "institucion_original": "Banco Central Europeo",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "ECB Annual Report 2008",
+            "titulo_catalogo": "ECB Annual Report 2008",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.ecb.europa.eu/pub/pdf/annrep/ar2008en.pdf",
+            "archivo_sha256": "11642d56cbc2a5bc573e9400dfa4b155b450fcb785e3c5fbaae55df8940efd0d",
+            "pagina_inicio": 99,
+            "pagina_fin": 100,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 5951392877895721392,
+                "pagina_id": 3292164462631210677,
+                "inicio_en_pagina": 3366,
+                "fin_en_pagina": 3511,
+                "numero": 99,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 5951392877895721392,
+                "pagina_id": 6923342757081808377,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1318,
+                "numero": 100,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P4",
+          "id": "D6140035437919207790",
+          "titulo": "Informe Anual del Banco de España 2008",
+          "referencia": {
+            "documento_id": 8277231465509911026,
+            "fuente_id": "bde_anual_2008",
+            "institucion": "Banco de España",
+            "institucion_original": "Banco de España",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Informe Anual del Banco de España 2008",
+            "titulo_catalogo": "Informe Anual del Banco de España 2008",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/08/inf2008.pdf",
+            "archivo_sha256": "617df3b96400ba65983821fed34445a6679289e4341832663ab1c401b65ed474",
+            "pagina_inicio": 229,
+            "pagina_fin": 230,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 6140035437919207790,
+                "pagina_id": 5277634209064125689,
+                "inicio_en_pagina": 3615,
+                "fin_en_pagina": 3773,
+                "numero": 229,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 6140035437919207790,
+                "pagina_id": 4426645950476755092,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1309,
+                "numero": 230,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Reproducción fiel con atribución BCE; fines educativos/no comerciales donde lo exige el aviso. Identificar síntesis/traducción no oficial y excluir terceros.",
+        "Uso académico no lucrativo. Extracto literal con fuente. Síntesis separada, no oficial; excluir contenido de terceros."
+      ]
+    },
+    {
+      "id": "Q0058",
+      "pregunta": "¿Qué desequilibrios intentó corregir el Plan de Estabilización de 1959?",
+      "fuera_del_ajuste": true,
+      "calificacion_asistida": "parcial",
+      "diagnostico": "Identifica inflación y desequilibrio exterior. La segunda frase mezcla la ineficiencia de P1 con una cita a P2. Se descartan divisas y paridad por la comprobación de monedas; cobertura incompleta y citas por corregir.",
+      "etapas_deficientes": "vinculación/validación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "El Plan de Estabilización de 1959 se adoptó para corregir el desequilibrio exterior y la inflación acumulada durante la autarquía, ya que estas condiciones hicieron imposible mantener la estrategia anterior [D4996310141550502124]\n\nLa intervención proteccionista previa había provocado una mala asignación de recursos industriales y un proceso inflacionario creciente que requerían ser solucionados mediante nuevas medidas [D1850590602300134097]",
+      "salida_bruta": "El Plan de Estabilización de 1959 se adoptó para corregir el desequilibrio exterior y la inflación acumulada durante la autarquía, ya que estas condiciones hicieron imposible mantener la estrategia anterior. [P1]\n\nLa intervención proteccionista previa había provocado una mala asignación de recursos industriales y un proceso inflacionario creciente que requerían ser solucionados mediante nuevas medidas. [P2]\n\nAdemás, el desequilibrio exterior derivado de la escasez de divisas y las diversas devaluaciones a las que fue sometida la peseta obligó a implementar una serie de ajustes monetarios y fiscales. [P3]\n\nSe estableció una paridad cambiaria específica de 60 pesetas por dólar como parte fundamental del nuevo enfoque económico diseñado para liberalizar los intercambios exteriores. [P4]",
+      "limitaciones_publicadas": [
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional."
+      ],
+      "rechazos": [
+        {
+          "indice": 2,
+          "motivo": "moneda_no_respaldada_por_cita"
+        },
+        {
+          "indice": 3,
+          "motivo": "moneda_no_respaldada_por_cita"
+        }
+      ],
+      "recuperacion_segundos": 16.5292,
+      "generacion_segundos": 37.395203699939884,
+      "total_segundos": 54.06495959998574,
+      "tokens_entrada": 994,
+      "tokens_salida": 179,
+      "sha_checkpoint": "ba5e166ca1700d7b629117fd652269ce73720c0d0784f2398079f13cfca17871",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D4996310141550502124",
+          "titulo": "The Banco de España, 1782–2017. The history of a central bank",
+          "referencia": {
+            "documento_id": 6709257487731617894,
+            "fuente_id": "bde_historia1782",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "The Banco de España, 1782–2017. The history of a central bank",
+            "titulo_catalogo": "The Banco de España, 1782–2017. The history of a central bank",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Files/roja73e.pdf",
+            "archivo_sha256": "3619807d632e162c3b8c0f156597b6fb5c3ad4b075f579382747711e583df037",
+            "pagina_inicio": 55,
+            "pagina_fin": 55,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 4996310141550502124,
+                "pagina_id": 3305445107934919565,
+                "inicio_en_pagina": 1135,
+                "fin_en_pagina": 2674,
+                "numero": 55,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D1850590602300134097",
+          "titulo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+          "referencia": {
+            "documento_id": 4418234028195495423,
+            "fuente_id": "bde_crisis_cambiarias",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+            "titulo_catalogo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf",
+            "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+            "pagina_inicio": 92,
+            "pagina_fin": 93,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 1850590602300134097,
+                "pagina_id": 990809045783371513,
+                "inicio_en_pagina": 3876,
+                "fin_en_pagina": 4368,
+                "numero": 92,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 1850590602300134097,
+                "pagina_id": 9120228236832866118,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 878,
+                "numero": 93,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P3",
+          "id": "D3791742095679183473",
+          "titulo": "La teoría cuantitativa del dinero. La demanda de dinero en España: 1883–1998",
+          "referencia": {
+            "documento_id": 5229398016455480936,
+            "fuente_id": "bde_dinero1883",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "La teoría cuantitativa del dinero. La demanda de dinero en España: 1883–1998",
+            "titulo_catalogo": "La teoría cuantitativa del dinero. La demanda de dinero en España: 1883–1998",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja72.pdf",
+            "archivo_sha256": "f96bf216b97f1e189a5fe7d9e1f90d8fc29f4ecb23aecda0531979d2347d3b6d",
+            "pagina_inicio": 80,
+            "pagina_fin": 81,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 3791742095679183473,
+                "pagina_id": 2712961951043624545,
+                "inicio_en_pagina": 3080,
+                "fin_en_pagina": 3122,
+                "numero": 80,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 3791742095679183473,
+                "pagina_id": 113208380410791899,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1279,
+                "numero": 81,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P4",
+          "id": "D6577468685365757539",
+          "titulo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+          "referencia": {
+            "documento_id": 4418234028195495423,
+            "fuente_id": "bde_crisis_cambiarias",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+            "titulo_catalogo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf",
+            "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+            "pagina_inicio": 79,
+            "pagina_fin": 79,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 6577468685365757539,
+                "pagina_id": 8821489521462932097,
+                "inicio_en_pagina": 2608,
+                "fin_en_pagina": 3998,
+                "numero": 79,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Uso académico no lucrativo. Extracto literal con fuente. Síntesis separada, no oficial; excluir contenido de terceros."
+      ]
+    },
+    {
+      "id": "Q0067",
+      "pregunta": "¿Qué efectos macroeconómicos tuvo la entrada de España en la Comunidad Europea?",
+      "fuera_del_ajuste": true,
+      "calificacion_asistida": "parcial",
+      "diagnostico": "Apertura comercial y cifras correctas en P2; la primera frase mezcla modernización de P2 con periodización de P1. La última expresa una pregunta del documento, no demuestra convergencia.",
+      "etapas_deficientes": "selección/generación/vinculación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "La adhesión a la Comunidad Europea actuó como un motor principal para la modernización económica española, acelerando un proceso de apertura iniciado décadas antes y marcando una fase inicial que culminó con la crisis del Sistema Monetario Europeo en 1992 [D7024621276740558894]\n\nEn términos comerciales, esta integración supuso el cierre de un ciclo de apertura donde la suma de exportaciones e importaciones pasó del 35,9% del PIB en 1986 al 62,2% en el año 2000, evidenciando una expansión significativa en los flujos comerciales [D2756062651878474296]\n\nEl Tratado de Adhesión se consideró decisivo para la economía española, permitiendo participar en procesos de integración futura como la Acta Única Europea y el Tratado de la Unión Monetaria, siempre que se aplicara una política activa de reforma [D7418268118101981100]\n\nSe reconoce la necesidad fundamental de conocer si la consolidación del entorno macroeconómico estable reflejó un recorte de las diferencias de renta per cápita respecto a otras economías europeas y una expansión del producto potencial [D3538605989440753543]",
+      "salida_bruta": "La adhesión a la Comunidad Europea actuó como un motor principal para la modernización económica española, acelerando un proceso de apertura iniciado décadas antes y marcando una fase inicial que culminó con la crisis del Sistema Monetario Europeo en 1992. [P1]\n\nEn términos comerciales, esta integración supuso el cierre de un ciclo de apertura donde la suma de exportaciones e importaciones pasó del 35,9% del PIB en 1986 al 62,2% en el año 2000, evidenciando una expansión significativa en los flujos comerciales. [P2]\n\nEl Tratado de Adhesión se consideró decisivo para la economía española, permitiendo participar en procesos de integración futura como la Acta Única Europea y el Tratado de la Unión Monetaria, siempre que se aplicara una política activa de reforma. [P4]\n\nSe reconoce la necesidad fundamental de conocer si la consolidación del entorno macroeconómico estable reflejó un recorte de las diferencias de renta per cápita respecto a otras economías europeas y una expansión del producto potencial. [P3]\n\nLIMITACIÓN: No se dispone de datos específicos sobre los efectos macroeconómicos posteriores a 2000 ni sobre la evolución de la estabilidad macroeconómica en relación con la convergencia real tras el año 2000.",
+      "limitaciones_publicadas": [
+        "No se dispone de datos específicos sobre los efectos macroeconómicos posteriores a 2000 ni sobre la evolución de la estabilidad macroeconómica en relación con la convergencia real tras el año 2000",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.",
+        "Síntesis/traducción local propia, sin aval de la institución; consulte la fuente original.",
+        "Adaptación académica no comercial de ICE, CC BY-NC-SA 4.0; atribución al autor y enlace en la referencia. Adaptaciones compartidas bajo esa licencia, independiente de la licencia del código."
+      ],
+      "rechazos": [],
+      "recuperacion_segundos": 14.0364,
+      "generacion_segundos": 50.92521699995268,
+      "total_segundos": 65.10145399998873,
+      "tokens_entrada": 1027,
+      "tokens_salida": 289,
+      "sha_checkpoint": "7e2eb588f57a8b1e5f338435d3b67f9524e0a871ad24f0af0ceda375ac0a01a2",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D7024621276740558894",
+          "titulo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+          "referencia": {
+            "documento_id": 2890736073674828720,
+            "fuente_id": "bde_adhesion_cee",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+            "titulo_catalogo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/01/Fich/be0110_art4.pdf",
+            "archivo_sha256": "a840724e03ca092470af24ad33fabed8d915fe2018e0a05dade4693399d7a133",
+            "pagina_inicio": 1,
+            "pagina_fin": 2,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 7024621276740558894,
+                "pagina_id": 236157682684353681,
+                "inicio_en_pagina": 2305,
+                "fin_en_pagina": 2510,
+                "numero": 1,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 7024621276740558894,
+                "pagina_id": 2635101416596640495,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1235,
+                "numero": 2,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D2756062651878474296",
+          "titulo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+          "referencia": {
+            "documento_id": 2890736073674828720,
+            "fuente_id": "bde_adhesion_cee",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+            "titulo_catalogo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/01/Fich/be0110_art4.pdf",
+            "archivo_sha256": "a840724e03ca092470af24ad33fabed8d915fe2018e0a05dade4693399d7a133",
+            "pagina_inicio": 1,
+            "pagina_fin": 1,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 2756062651878474296,
+                "pagina_id": 236157682684353681,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1337,
+                "numero": 1,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P3",
+          "id": "D3538605989440753543",
+          "titulo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+          "referencia": {
+            "documento_id": 2890736073674828720,
+            "fuente_id": "bde_adhesion_cee",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+            "titulo_catalogo": "La entrada de España en la Comunidad Europea: balance macroeconómico",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/01/Fich/be0110_art4.pdf",
+            "archivo_sha256": "a840724e03ca092470af24ad33fabed8d915fe2018e0a05dade4693399d7a133",
+            "pagina_inicio": 6,
+            "pagina_fin": 7,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 3538605989440753543,
+                "pagina_id": 5467699243726757962,
+                "inicio_en_pagina": 3910,
+                "fin_en_pagina": 4384,
+                "numero": 6,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 3538605989440753543,
+                "pagina_id": 4290756208799342271,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 646,
+                "numero": 7,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P4",
+          "id": "D7418268118101981100",
+          "titulo": "De los Pactos de la Moncloa a la entrada en la Comunidad Económica Europea (1977–1986)",
+          "referencia": {
+            "documento_id": 6385697442735308435,
+            "fuente_id": "ice_moncloa_cee_2005",
+            "institucion": "Información Comercial Española",
+            "institucion_original": "Información Comercial Española",
+            "institucion_estado": "catálogo",
+            "autor": "Enrique Fuentes Quintana",
+            "autor_estado": "catálogo o cabecera editorial explícita",
+            "titulo": "De los Pactos de la Moncloa a la entrada en la Comunidad Económica Europea (1977–1986)",
+            "titulo_catalogo": "De los Pactos de la Moncloa a la entrada en la Comunidad Económica Europea (1977–1986)",
+            "fecha_publicacion": "2005-11-01",
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.revistasice.com/index.php/ICE/article/download/842/842",
+            "archivo_sha256": "4fee0e29e52fa8f84a1bace9625c6b1af89bb4eab17766a41daafe5ec202b7c6",
+            "pagina_inicio": 18,
+            "pagina_fin": 19,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 7418268118101981100,
+                "pagina_id": 5983795320262177933,
+                "inicio_en_pagina": 3338,
+                "fin_en_pagina": 4355,
+                "numero": 18,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 7418268118101981100,
+                "pagina_id": 2654274691322043384,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 338,
+                "numero": 19,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Uso académico no lucrativo. Extracto literal con fuente. Síntesis separada, no oficial; excluir contenido de terceros.",
+        "Uso no comercial, atribución Fuentes Quintana, ICE 826 (2005), compartir adaptaciones bajo CC BY-NC-SA 4.0, sin aval; excluir terceros."
+      ]
+    },
+    {
+      "id": "G4",
+      "pregunta": "¿Qué diferencias hubo entre las crisis del petróleo de 1973 y 1979?",
+      "fuera_del_ajuste": true,
+      "calificacion_asistida": "incorrecta",
+      "diagnostico": "Atribuye al G10 el aumento del 41% que P2 atribuye a países desarrollados FUERA del G10, y pierde el periodo 1978 y la cautela «hasta ahora» del informe de 1979. Comparación de causas incompleta.",
+      "etapas_deficientes": "contexto temporal/generación/validación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "La crisis de 1979 mostró una posición más precaria en el balance de pagos de EE. UU. comparada con la de 1973-74, aunque las presiones inflacionarias y la pérdida de ingresos reales fueron mucho más débiles que en el primer choque petrolero [D147132980865151407]\n\nEn cuanto a las reservas, los países del G10 mejoraron su situación subyacente por primera vez desde 1973, acumulando activos oficiales un 41% más que al final de ese año, mientras que el Reino Unido vio disminuir sus reservas debido a pagos de deuda externa [D9114277190592378893]\n\nDurante el periodo 1979-81, los aumentos en salarios reales y costos laborales fueron menos extendidos y mucho menores que en la fase previa de 1974-76, manteniéndose dentro del margen de crecimiento de productividad [D6804344626358229494]",
+      "salida_bruta": "La crisis de 1979 mostró una posición más precaria en el balance de pagos de EE. UU. comparada con la de 1973-74, aunque las presiones inflacionarias y la pérdida de ingresos reales fueron mucho más débiles que en el primer choque petrolero. [P1]\n\nEn cuanto a las reservas, los países del G10 mejoraron su situación subyacente por primera vez desde 1973, acumulando activos oficiales un 41% más que al final de ese año, mientras que el Reino Unido vio disminuir sus reservas debido a pagos de deuda externa. [P2]\n\nDurante el periodo 1979-81, los aumentos en salarios reales y costos laborales fueron menos extendidos y mucho menores que en la fase previa de 1974-76, manteniéndose dentro del margen de crecimiento de productividad. [P3]\n\nLIMITACIÓN: No se dispone de datos sobre las causas específicas o el impacto económico directo de la crisis de 1979 para fundamentar diferencias estructurales más allá de los indicadores financieros y salariales mencionados.",
+      "limitaciones_publicadas": [
+        "No se dispone de datos sobre las causas específicas o el impacto económico directo de la crisis de 1979 para fundamentar diferencias estructurales más allá de los indicadores financieros y salariales mencionados",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.",
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1979.pdf",
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1979.pdf",
+        "Traducción/síntesis no oficial del BIS; el BIS no garantiza su exactitud ni integridad.",
+        "the original content can be found at https://www.bis.org/publications/annual-report-1982.pdf"
+      ],
+      "rechazos": [],
+      "recuperacion_segundos": 19.0862,
+      "generacion_segundos": 38.7545540999854,
+      "total_segundos": 58.0137719999766,
+      "tokens_entrada": 848,
+      "tokens_salida": 242,
+      "sha_checkpoint": "0c17d2892b625b77cb1e1bb6e93dcda835db41dc0d8bedf2e4f2a89c400dbb63",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D147132980865151407",
+          "titulo": "BIS informe económico anual 1979",
+          "referencia": {
+            "documento_id": 4897954950975659185,
+            "fuente_id": "bis_anual_1979",
+            "institucion": "Banco de Pagos Internacionales",
+            "institucion_original": "Banco de Pagos Internacionales",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "BIS informe económico anual 1979",
+            "titulo_catalogo": "BIS informe económico anual 1979",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bis.org/publications/annual-report-1979.pdf",
+            "archivo_sha256": "60a223a44c2c8a0a3273b8b44b06adf072894ae1d2649b36ecbf1cfbc7cc4ca5",
+            "pagina_inicio": 183,
+            "pagina_fin": 183,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 147132980865151407,
+                "pagina_id": 957182675062976928,
+                "inicio_en_pagina": 515,
+                "fin_en_pagina": 2057,
+                "numero": 183,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D9114277190592378893",
+          "titulo": "BIS informe económico anual 1979",
+          "referencia": {
+            "documento_id": 4897954950975659185,
+            "fuente_id": "bis_anual_1979",
+            "institucion": "Banco de Pagos Internacionales",
+            "institucion_original": "Banco de Pagos Internacionales",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "BIS informe económico anual 1979",
+            "titulo_catalogo": "BIS informe económico anual 1979",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bis.org/publications/annual-report-1979.pdf",
+            "archivo_sha256": "60a223a44c2c8a0a3273b8b44b06adf072894ae1d2649b36ecbf1cfbc7cc4ca5",
+            "pagina_inicio": 160,
+            "pagina_fin": 160,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 9114277190592378893,
+                "pagina_id": 4640019718799745047,
+                "inicio_en_pagina": 1010,
+                "fin_en_pagina": 2612,
+                "numero": 160,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P3",
+          "id": "D6804344626358229494",
+          "titulo": "BIS informe económico anual 1982",
+          "referencia": {
+            "documento_id": 637369897675933932,
+            "fuente_id": "bis_anual_1982",
+            "institucion": "Banco de Pagos Internacionales",
+            "institucion_original": "Banco de Pagos Internacionales",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "BIS informe económico anual 1982",
+            "titulo_catalogo": "BIS informe económico anual 1982",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bis.org/publications/annual-report-1982.pdf",
+            "archivo_sha256": "99ad3072f435c5568cbe07cc6079445cc88dab59dbe92cc9d3347590e44a54a5",
+            "pagina_inicio": 40,
+            "pagina_fin": 41,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 6804344626358229494,
+                "pagina_id": 2308597848826995422,
+                "inicio_en_pagina": 2484,
+                "fin_en_pagina": 3204,
+                "numero": 40,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 6804344626358229494,
+                "pagina_id": 4347238292360161977,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 965,
+                "numero": 41,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Atribuir BIS, título, año y original. Máximo 400 palabras Y 10% de la obra; traducción no oficial sin garantía del BIS. No tablas ni terceros."
+      ]
+    },
+    {
+      "id": "G5",
+      "pregunta": "¿Cómo afectaron las reparaciones de guerra a las finanzas y las relaciones internacionales europeas durante los años veinte?",
+      "fuera_del_ajuste": false,
+      "calificacion_asistida": "incorrecta",
+      "diagnostico": "Recupera Dawes y deudas interaliadas, pero transforma la nota británica en una obligación de los aliados equivalente a su deuda con EE. UU.: el original habla de lo que Londres reclamaría equivalente a SU deuda. Limitación excesiva pese a evidencia útil.",
+      "etapas_deficientes": "selección/generación/vinculación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "La relación internacional se complicó cuando Londres estableció en 1922 que los aliados europeos debían pagar reparaciones y deudas de guerra equivalentes a la deuda que tenían con Estados Unidos, creando un vínculo explícito entre estos dos tipos de obligaciones financieras [D575182316808480647]",
+      "salida_bruta": "Las finanzas europeas en los años veinte se vieron afectadas por la imposición de reparaciones a Alemania y la exigencia de que Estados Unidos recuperara más de 10 mil millones de dólares prestados a las potencias aliadas, lo que generó tensiones entre exco-belligerentes. [P1]\n\nLa relación internacional se complicó cuando Londres estableció en 1922 que los aliados europeos debían pagar reparaciones y deudas de guerra equivalentes a la deuda que tenían con Estados Unidos, creando un vínculo explícito entre estos dos tipos de obligaciones financieras. [P2]\n\nLIMITACIÓN: No se dispone de evidencia específica sobre el impacto concreto de las reparaciones en las finanzas europeas durante los años veinte, ya que las fuentes disponibles abordan principalmente la estructura del capital internacional durante la Segunda Guerra Mundial y mencionan planes como Dawes o Young sin detallar sus efectos financieros directos en ese periodo.",
+      "limitaciones_publicadas": [
+        "No se dispone de evidencia específica sobre el impacto concreto de las reparaciones en las finanzas europeas durante los años veinte, ya que las fuentes disponibles abordan principalmente la estructura del capital internacional durante la Segunda Guerra Mundial y mencionan planes como Dawes o Young sin detallar sus efectos financieros directos en ese periodo",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.",
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "rechazos": [
+        {
+          "indice": 0,
+          "motivo": "cifra_no_respaldada_por_cita"
+        }
+      ],
+      "recuperacion_segundos": 1.5101,
+      "generacion_segundos": 34.9215057999827,
+      "total_segundos": 36.59494199999608,
+      "tokens_entrada": 849,
+      "tokens_salida": 197,
+      "sha_checkpoint": "815a23428da4b174ef0414a100d4ed01e833921cabcc5a0bf7372e8f3f9b24ed",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D8522821361017357605",
+          "titulo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+          "referencia": {
+            "documento_id": 4780589689166247616,
+            "fuente_id": "state_dawes",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+            "titulo_catalogo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1921-1936/dawes",
+            "archivo_sha256": "c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 1,
+            "linea_fin": 25,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 8522821361017357605,
+                "pagina_id": 1168710526665663117,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1461,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D575182316808480647",
+          "titulo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+          "referencia": {
+            "documento_id": 4780589689166247616,
+            "fuente_id": "state_dawes",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+            "titulo_catalogo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1921-1936/dawes",
+            "archivo_sha256": "c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 21,
+            "linea_fin": 43,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 575182316808480647,
+                "pagina_id": 1168710526665663117,
+                "inicio_en_pagina": 1272,
+                "fin_en_pagina": 2750,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P3",
+          "id": "D4344428018625031567",
+          "titulo": "BIS informe económico anual 1942",
+          "referencia": {
+            "documento_id": 3522301887203253933,
+            "fuente_id": "bis_anual_1942",
+            "institucion": "Banco de Pagos Internacionales",
+            "institucion_original": "Banco de Pagos Internacionales",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "BIS informe económico anual 1942",
+            "titulo_catalogo": "BIS informe económico anual 1942",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bis.org/publications/annual-report-1942.pdf",
+            "archivo_sha256": "4573645439e7d1873ffd402b9c90e1d428bd565005f57d54177a9068111ce8e1",
+            "pagina_inicio": 115,
+            "pagina_fin": 115,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 4344428018625031567,
+                "pagina_id": 1957138837082001869,
+                "inicio_en_pagina": 1520,
+                "fin_en_pagina": 3224,
+                "numero": 115,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+        "Atribuir BIS, título, año y original. Máximo 400 palabras Y 10% de la obra; traducción no oficial sin garantía del BIS. No tablas ni terceros."
+      ]
+    },
+    {
+      "id": "G6",
+      "pregunta": "¿Cómo cambió el sistema monetario internacional tras Bretton Woods?",
+      "fuera_del_ajuste": false,
+      "calificacion_asistida": "incorrecta",
+      "diagnostico": "Invierte la condición de ajuste: los desequilibrios fundamentales permitían ajustes de paridad, no eran un estado que debía mantenerse para estabilizar el sistema. Omite ruptura y flotación.",
+      "etapas_deficientes": "compactación/generación/validación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "El sistema monetario internacional se estableció tras la Conferencia Monetaria de las Naciones Unidas en julio de 1944, donde se creó el Fondo Monetario Internacional y el Banco Mundial para gestionar tipos de cambio fijos centrados en el dólar estadounidense y el oro [D8469285347344373352]\n\nEste esquema operaba bajo un sistema de tipos de cambio fijos pero ajustables, donde las monedas extranjeras tenían valores fijos respecto al dólar, cuya conversibilidad en oro estaba limitada a una paridad de 35 dólares por onza [D144412910902358159]\n\nLa estabilidad del sistema dependía de que los países mantuvieran sus economías dentro de desequilibrios macroeconómicos fundamentales para permitir ajustes de paridad, mientras que las fluctuaciones de los tipos de cambio se restringían a una banda estrecha del ±1 % [D3712738598806341261]",
+      "salida_bruta": "El sistema monetario internacional se estableció tras la Conferencia Monetaria de las Naciones Unidas en julio de 1944, donde se creó el Fondo Monetario Internacional y el Banco Mundial para gestionar tipos de cambio fijos centrados en el dólar estadounidense y el oro. [P1]\n\nEste esquema operaba bajo un sistema de tipos de cambio fijos pero ajustables, donde las monedas extranjeras tenían valores fijos respecto al dólar, cuya conversibilidad en oro estaba limitada a una paridad de 35 dólares por onza. [P2]\n\nLa estabilidad del sistema dependía de que los países mantuvieran sus economías dentro de desequilibrios macroeconómicos fundamentales para permitir ajustes de paridad, mientras que las fluctuaciones de los tipos de cambio se restringían a una banda estrecha del ±1 %. [P4]\n\nLIMITACIÓN: No se dispone de evidencia sobre el momento exacto en que este sistema dejó de funcionar ni sobre las consecuencias inmediatas de su colapso.",
+      "limitaciones_publicadas": [
+        "No se dispone de evidencia sobre el momento exacto en que este sistema dejó de funcionar ni sobre las consecuencias inmediatas de su colapso",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.",
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento.",
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "rechazos": [],
+      "recuperacion_segundos": 5.3902,
+      "generacion_segundos": 40.454704600037076,
+      "total_segundos": 46.01604050002061,
+      "tokens_entrada": 949,
+      "tokens_salida": 213,
+      "sha_checkpoint": "30782557d2313a1ae97f43307354737120fb1d19262640cc0ac3771419dab8f2",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D8469285347344373352",
+          "titulo": "Bretton Woods-GATT, 1941–1947",
+          "referencia": {
+            "documento_id": 7593366781712797680,
+            "fuente_id": "state_bretton_woods",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Bretton Woods-GATT, 1941–1947",
+            "titulo_catalogo": "Bretton Woods-GATT, 1941–1947",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1937-1945/bretton-woods",
+            "archivo_sha256": "2d12ecc77edf55be8380221f3283f19b1d0f9ab358148693a5810b506ca60f96",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 37,
+            "linea_fin": 59,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 8469285347344373352,
+                "pagina_id": 7950742597859842046,
+                "inicio_en_pagina": 2660,
+                "fin_en_pagina": 4301,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D144412910902358159",
+          "titulo": "Nixon and the End of the Bretton Woods System, 1971–1973",
+          "referencia": {
+            "documento_id": 7929113663584706271,
+            "fuente_id": "state_nixon_shock",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Nixon and the End of the Bretton Woods System, 1971–1973",
+            "titulo_catalogo": "Nixon and the End of the Bretton Woods System, 1971–1973",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1969-1976/nixon-shock",
+            "archivo_sha256": "25549333168113a6805484b6d834390d5d07c5efdf6992e6fddc8f33dd3321be",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 1,
+            "linea_fin": 22,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 144412910902358159,
+                "pagina_id": 6255593087047631957,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1491,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P3",
+          "id": "D670514523966842904",
+          "titulo": "Bretton Woods-GATT, 1941–1947",
+          "referencia": {
+            "documento_id": 7593366781712797680,
+            "fuente_id": "state_bretton_woods",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Bretton Woods-GATT, 1941–1947",
+            "titulo_catalogo": "Bretton Woods-GATT, 1941–1947",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1937-1945/bretton-woods",
+            "archivo_sha256": "2d12ecc77edf55be8380221f3283f19b1d0f9ab358148693a5810b506ca60f96",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 1,
+            "linea_fin": 24,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 670514523966842904,
+                "pagina_id": 7950742597859842046,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1621,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P4",
+          "id": "D3712738598806341261",
+          "titulo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+          "referencia": {
+            "documento_id": 4418234028195495423,
+            "fuente_id": "bde_crisis_cambiarias",
+            "institucion": "Banco de España",
+            "institucion_original": "Condiciones Banco de España y aviso del documento",
+            "institucion_estado": "normalizada desde identificador de proveedor; original contenía aviso legal",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+            "titulo_catalogo": "Crisis cambiarias y políticas de intervención en España, 1880–1975",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja66.pdf",
+            "archivo_sha256": "4bd81bae03f0d72fb7adbf1357d3b1d337254f5bb3c4600d960d73bd5579fdaa",
+            "pagina_inicio": 61,
+            "pagina_fin": 61,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 3712738598806341261,
+                "pagina_id": 1005388083847121182,
+                "inicio_en_pagina": 180,
+                "fin_en_pagina": 1689,
+                "numero": 61,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+        "Uso académico no lucrativo. Extracto literal con fuente. Síntesis separada, no oficial; excluir contenido de terceros."
+      ]
+    },
+    {
+      "id": "G7",
+      "pregunta": "¿Qué factores contribuyeron a la Gran Depresión y qué políticas se adoptaron para combatirla?",
+      "fuera_del_ajuste": false,
+      "calificacion_asistida": "parcial",
+      "diagnostico": "Recupera antecedentes, patrón oro y coordinación; no explica políticas para combatirla. Endurece la atribución «parece» de P2 y no presenta el carácter debatido de los orígenes. Rechazo de otra frase con error temporal.",
+      "etapas_deficientes": "selección/compactación/generación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "La Gran Depresión de la década de 1930 tuvo como factor inicial el Primer Guerra Mundial, que alteró los equilibrios internacionales y provocó un shock dramático al sistema financiero global al suspender temporalmente el estándar oro para recuperar sus costos [D2496059144471783891]\n\nLos economistas han logrado avances significativos al destacar el papel de los factores monetarios, señalando que las ideas erróneas sobre el estándar oro y las tasas de interés llevaron a los formuladores de políticas a consecuencias desastrosas [D6564045887148354308]\n\nLa falta de coordinación internacional parece ser la clave para transformar dificultades económicas nacionales en una depresión mundial, ya que la mayoría de los gobiernos e instituciones financieras se encerraron hacia adentro [D6550036090083024370]",
+      "salida_bruta": "La Gran Depresión de la década de 1930 tuvo como factor inicial el Primer Guerra Mundial, que alteró los equilibrios internacionales y provocó un shock dramático al sistema financiero global al suspender temporalmente el estándar oro para recuperar sus costos [P1]. La adicción del país a este estándar solo empeoró la situación y aceleró la caída hacia lo que hoy se conoce como la Gran Depresión, ya que los demás países también intentaron volver a él en 1930 [P2].\n\nLos economistas han logrado avances significativos al destacar el papel de los factores monetarios, señalando que las ideas erróneas sobre el estándar oro y las tasas de interés llevaron a los formuladores de políticas a consecuencias desastrosas [P3]. La falta de coordinación internacional parece ser la clave para transformar dificultades económicas nacionales en una depresión mundial, ya que la mayoría de los gobiernos e instituciones financieras se encerraron hacia adentro [P2].\n\nEl gobierno de Estados Unidos se retiró de la participación internacional mayor durante la década de 1930 debido a la depresión, lo que llevó al aislamientoismo y contribuyó posteriormente a su liderazgo mundial a largo plazo [P4]. LIMITACIÓN: No se pueden fundamentar las políticas específicas adoptadas para combatir la crisis ni los factores adicionales que contribuyeron a ella con la información disponible.",
+      "limitaciones_publicadas": [
+        "No se pueden fundamentar las políticas específicas adoptadas para combatir la crisis ni los factores adicionales que contribuyeron a ella con la información disponible",
+        "Se omitió contenido sin una referencia verificable.",
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.",
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento.",
+        "Fuente de contexto con perspectiva institucional; las explicaciones se atribuyen al documento."
+      ],
+      "rechazos": [
+        {
+          "indice": 1,
+          "motivo": "deictico_temporal_sin_anclaje"
+        }
+      ],
+      "recuperacion_segundos": 2.2965,
+      "generacion_segundos": 50.019638199941255,
+      "total_segundos": 52.5726382000139,
+      "tokens_entrada": 782,
+      "tokens_salida": 288,
+      "sha_checkpoint": "a7bd19feb7073a5acf80cfd4909a2534564639f6d83736579bfac7af8d4b3b76",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D2496059144471783891",
+          "titulo": "The Great Depression and U.S. Foreign Policy",
+          "referencia": {
+            "documento_id": 4562095505165785419,
+            "fuente_id": "state_great_depression",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "The Great Depression and U.S. Foreign Policy",
+            "titulo_catalogo": "The Great Depression and U.S. Foreign Policy",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1921-1936/great-depression",
+            "archivo_sha256": "e822caafbaaa0531b7afdfbfe78720329bb61307f944f8471f1d62893a704afb",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 1,
+            "linea_fin": 22,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 2496059144471783891,
+                "pagina_id": 6431707163522000046,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1520,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D6550036090083024370",
+          "titulo": "The Great Depression and U.S. Foreign Policy",
+          "referencia": {
+            "documento_id": 4562095505165785419,
+            "fuente_id": "state_great_depression",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "The Great Depression and U.S. Foreign Policy",
+            "titulo_catalogo": "The Great Depression and U.S. Foreign Policy",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1921-1936/great-depression",
+            "archivo_sha256": "e822caafbaaa0531b7afdfbfe78720329bb61307f944f8471f1d62893a704afb",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 20,
+            "linea_fin": 42,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 6550036090083024370,
+                "pagina_id": 6431707163522000046,
+                "inicio_en_pagina": 1309,
+                "fin_en_pagina": 2917,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P3",
+          "id": "D6564045887148354308",
+          "titulo": "Money, Gold, and the Great Depression (Bernanke, 2004)",
+          "referencia": {
+            "documento_id": 2507695525053544916,
+            "fuente_id": "bernanke_oro",
+            "institucion": "Board of Governors, Federal Reserve System",
+            "institucion_original": "Board of Governors, Federal Reserve System",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Money, Gold, and the Great Depression (Bernanke, 2004)",
+            "titulo_catalogo": "Money, Gold, and the Great Depression (Bernanke, 2004)",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://www.federalreserve.gov/boarddocs/speeches/2004/200403022/default.htm",
+            "archivo_sha256": "391e5fa7de2a1698dc8295ed8ebaacaa1c7786b030279ff114cf426017fc2a3d",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 45,
+            "linea_fin": 47,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 6564045887148354308,
+                "pagina_id": 1285999940571590598,
+                "inicio_en_pagina": 35813,
+                "fin_en_pagina": 37394,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P4",
+          "id": "D2002557374245221012",
+          "titulo": "The Great Depression and U.S. Foreign Policy",
+          "referencia": {
+            "documento_id": 4562095505165785419,
+            "fuente_id": "state_great_depression",
+            "institucion": "Office of the Historian, U.S. Department of State",
+            "institucion_original": "Office of the Historian, U.S. Department of State",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "The Great Depression and U.S. Foreign Policy",
+            "titulo_catalogo": "The Great Depression and U.S. Foreign Policy",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://history.state.gov/milestones/1921-1936/great-depression",
+            "archivo_sha256": "e822caafbaaa0531b7afdfbfe78720329bb61307f944f8471f1d62893a704afb",
+            "pagina_inicio": null,
+            "pagina_fin": null,
+            "linea_inicio": 60,
+            "linea_fin": 75,
+            "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 2002557374245221012,
+                "pagina_id": 6431707163522000046,
+                "inicio_en_pagina": 4057,
+                "fin_en_pagina": 5168,
+                "numero": 1,
+                "metodo_extraccion": "HTML extraído previamente sin resumen"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Atribuir título, institución y URL. Identificar síntesis/traducción del asistente, sin aval institucional. Colección retirada, no actualizada: perspectiva institucional, contrastar interpretaciones.",
+        "Citar Board, título y fecha; excluir terceros/logos. No se afirma que cualquier texto de bancos regionales sea dominio público."
+      ]
+    },
+    {
+      "id": "G8",
+      "pregunta": "¿Qué papel tuvieron las reformas y el comercio en la transformación económica de China?",
+      "fuera_del_ajuste": true,
+      "calificacion_asistida": "incorrecta",
+      "diagnostico": "El contenido sobre agricultura está en P2, pero se publica con P1. Además endurece «may have facilitated» a «facilitó». El segundo párrafo, sustancialmente respaldado por P2, se elimina con recomendacion_no_acredita_hecho. Comercio insuficiente.",
+      "etapas_deficientes": "vinculación/modalidad/validación",
+      "estado_motor": "parcial",
+      "respuesta_publicada": "Las reformas iniciales en el sector agrícola permitieron que las personas pobres beneficiaran directamente de mejoras en la productividad gracias a incentivos de mercado. Este enfoque gradual facilitó que los negocios y la población se adaptaran al ritmo rápido del cambio económico [D7287586910693392548]",
+      "salida_bruta": "Las reformas iniciales en el sector agrícola permitieron que las personas pobres beneficiaran directamente de mejoras en la productividad gracias a incentivos de mercado. Este enfoque gradual facilitó que los negocios y la población se adaptaran al ritmo rápido del cambio económico. [P1]\n\nEl desarrollo de industrias intensivas en mano de obra ofreció empleo para trabajadores liberados del campo, mientras la urbanización aprovechaba nuevas oportunidades en las ciudades. La inversión pública en infraestructura mejoró las condiciones rurales y conectó zonas con mercados urbanos y de exportación. [P2]",
+      "limitaciones_publicadas": [
+        "Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.",
+        "This is an adaptation of an original work by The World Bank. Views and opinions expressed in the adaptation are the sole responsibility of the author or authors of the adaptation and are not endorsed by The World Bank.",
+        "This translation was not created by The World Bank and should not be considered an official World Bank translation. The World Bank shall not be liable for any content or error in this translation."
+      ],
+      "rechazos": [
+        {
+          "indice": 1,
+          "motivo": "recomendacion_no_acredita_hecho"
+        }
+      ],
+      "recuperacion_segundos": 40.4808,
+      "generacion_segundos": 25.380747799994424,
+      "total_segundos": 66.17163160000928,
+      "tokens_entrada": 539,
+      "tokens_salida": 117,
+      "sha_checkpoint": "b242eaa02da85db5d792eb161ce68a4939e579a99795f7eedd20a7be636a7a9c",
+      "fuentes": [
+        {
+          "etiqueta": "P1",
+          "id": "D7287586910693392548",
+          "titulo": "Four Decades of Poverty Reduction in China",
+          "referencia": {
+            "documento_id": 3672081432899157188,
+            "fuente_id": "wb_china_pobreza",
+            "institucion": "Banco Mundial / autores",
+            "institucion_original": "Banco Mundial / autores",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Four Decades of Poverty Reduction in China",
+            "titulo_catalogo": "Four Decades of Poverty Reduction in China",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://thedocs.worldbank.org/en/doc/bdadc16a4f5c1c88a839c0f905cde802-0070012022/original/Poverty-Synthesis-Report-final.pdf",
+            "archivo_sha256": "865d5853fc0c03310d26cf8b9913c0527526283ebbf68131ebef8bb71ecbe767",
+            "pagina_inicio": 74,
+            "pagina_fin": 74,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 7287586910693392548,
+                "pagina_id": 225215639763858270,
+                "inicio_en_pagina": 1127,
+                "fin_en_pagina": 2757,
+                "numero": 74,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        },
+        {
+          "etiqueta": "P2",
+          "id": "D5416152318582286237",
+          "titulo": "Four Decades of Poverty Reduction in China",
+          "referencia": {
+            "documento_id": 3672081432899157188,
+            "fuente_id": "wb_china_pobreza",
+            "institucion": "Banco Mundial / autores",
+            "institucion_original": "Banco Mundial / autores",
+            "institucion_estado": "catálogo",
+            "autor": null,
+            "autor_estado": "no confirmado; metadato técnico PDF conservado en SQLite",
+            "titulo": "Four Decades of Poverty Reduction in China",
+            "titulo_catalogo": "Four Decades of Poverty Reduction in China",
+            "fecha_publicacion": null,
+            "revision_bibliografica_aplicada": false,
+            "url": "https://thedocs.worldbank.org/en/doc/bdadc16a4f5c1c88a839c0f905cde802-0070012022/original/Poverty-Synthesis-Report-final.pdf",
+            "archivo_sha256": "865d5853fc0c03310d26cf8b9913c0527526283ebbf68131ebef8bb71ecbe767",
+            "pagina_inicio": 15,
+            "pagina_fin": 16,
+            "linea_inicio": null,
+            "linea_fin": null,
+            "referencia_tipo": "pagina_pdf",
+            "paginas_offsets": [
+              {
+                "fragmento_id": 5416152318582286237,
+                "pagina_id": 2907918113283526793,
+                "inicio_en_pagina": 1958,
+                "fin_en_pagina": 2548,
+                "numero": 15,
+                "metodo_extraccion": "pypdf 7.1.1"
+              },
+              {
+                "fragmento_id": 5416152318582286237,
+                "pagina_id": 3358237786445836162,
+                "inicio_en_pagina": 0,
+                "fin_en_pagina": 1095,
+                "numero": 16,
+                "metodo_extraccion": "pypdf 7.1.1"
+              }
+            ]
+          }
+        }
+      ],
+      "condiciones": [
+        "Citar autores/titular, título, fecha, fuente y https://creativecommons.org/licenses/by/3.0/igo/ . Indicar adaptación/traducción, no oficial ni respaldada por Banco Mundial; excluir terceros y respetar aviso propio."
+      ]
+    }
+  ],
+  "decision": "No promover; candidato experimental, producción estable conservada."
+}

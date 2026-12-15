@@ -13,14 +13,17 @@ def main():
         for qid in row['preguntas']:anchors[qid]=[row['ancla']]
     anchors['D1']=['reparations'];anchors['D2']=['The initial factor was the First World War','central banks implemented countercyclical policies']
     rows=[];missing=[]
+    modes=['estable','bilingue_global','bilingue_jerarquica']
+    if (OUT/'recuperacion/conceptual_jerarquica').exists():modes.append('conceptual_jerarquica')
+    if (OUT/'recuperacion/contexto_conceptual').exists():modes.append('contexto_conceptual')
     with Recuperador() as r:
         for case in leer(OUT/'muestra.json'):
-            for mode in ('estable','bilingue_global','bilingue_jerarquica'):
+            for mode in modes:
                 path=OUT/'recuperacion'/mode/(case['id']+'.json')
                 if not path.exists():missing.append(str(path.relative_to(RAIZ)));continue
                 x=leer(path);ids=x['ranking'][:20];gold=set(case['fragmentos_positivos']);f=r._filas(list(dict.fromkeys(ids+list(gold))))
                 relevant=anchors.get(case['id'].rsplit('_',1)[0],[])
-                present=sum(any(normalizar(a) in normalizar(e['texto']) for e in x['evidencias']) for a in relevant)
+                present=sum(any(e['fragmento_id'] in gold and normalizar(a) in normalizar(e['texto']) for e in x['evidencias']) for a in relevant)
                 contextual=sum(any(normalizar(a) in normalizar(f[fid]['texto']) for fid in gold if fid in f) for a in relevant)
                 metric={'id':case['id'],'estrategia':mode,'segundos':x['segundos'],'anclas_disponibles_en_gold':contextual,
                         'anclas_en_contexto':present,'anclas_totales':len(relevant),
@@ -37,7 +40,7 @@ def main():
                     loss['top20']=sorted(gold&set(ids));loss['contexto']=sorted(gold&{e['fragmento_id'] for e in x['evidencias']})
                 metric['traza_positivos']=loss;rows.append(metric)
     summary={}
-    for mode in ('estable','bilingue_global','bilingue_jerarquica'):
+    for mode in modes:
         selected=[x for x in rows if x['estrategia']==mode]
         if not selected:continue
         keys=['recall_pasajes_'+str(k) for k in (5,10,20)]+['recall_documentos_en_'+str(k)+'_fragmentos' for k in (5,10,20)]+['mrr20','cobertura_anclas']

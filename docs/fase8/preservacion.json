@@ -1,0 +1,37 @@
+{
+  "fecha": "2026-12-15",
+  "conteos_sqlite_incluyen_versiones_inactivas": {
+    "documentos": 283,
+    "paginas": 31929,
+    "fragmentos": 79915,
+    "observaciones": 10789102
+  },
+  "conteos_vigentes": {
+    "fragmentos_vigentes": 79537,
+    "observaciones_vigentes": 10704424
+  },
+  "sqlite_bytes": 5912801280,
+  "indice_sha256": "01785768c3f6ad20488d8e018d6c67ca0c67933861d419a0be06dee9422b6281",
+  "vectores": 79537,
+  "dimension": 384,
+  "titulos_vectorizados_adicionales": 145,
+  "documentos_autorizados_recuperacion_local": 145,
+  "extractos_checkpoint_con_literalidad_y_permiso_verificados": 526,
+  "huellas_configuracion_experimental_conservadas": true,
+  "componentes_protegidos_sin_diff": [
+    "frontend",
+    "src/memoria_economica/rag/almacenamiento",
+    "src/memoria_economica/rag/motor/cuantitativo.py",
+    "src/memoria_economica/rag/motor/servicio.py",
+    "config/permisos_contexto.json",
+    "config/modelo_e5.json",
+    "evaluacion"
+  ],
+  "fuentes_economicas_nuevas": 0,
+  "modelos_nuevos": 0,
+  "vectores_primarios_recalculados": 0,
+  "llamadas_generativas_fase8": 8,
+  "preguntas_finales_utilizadas": 0,
+  "activo_en_produccion": false,
+  "limite": "Comprobación de estructura, texto literal y permisos vigentes; no certifica respaldo semántico."
+}

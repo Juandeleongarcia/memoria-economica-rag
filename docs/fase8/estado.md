@@ -1,29 +1,22 @@
-# Fase 8 — checkpoint de recuperación, sin generaciones
+# Fase 8 — cierre y punto de continuación
 
-Base `141d958`. Se conserva MotorLocal y el índice FAISS principal. Cuatro
-eliminaciones antiguas ajenas fuera del trabajo.
+15/12/2026. Base `141d958`, checkpoint inicial sincronizado `aa5c56b`.
+Recuperación terminada: 24 consultas, cinco modos (el quinto reutiliza rankings),
+120 checkpoints. Ocho consultas generativas reales terminadas y reservadas en
+`outputs/fase8/llamadas.json`. No repetirlas ni utilizar las 60 finales.
 
-Preparado recurso lingüístico general FreeDict Spanish-English completo:
-4.484 lemas indexados, fuente TEI de 1.601.083 bytes, GPL-2.0-or-later,
-revisión y SHA fijados en config/lexico_bilingue.json. No contiene respuestas
-del banco. Datos derivados en data/processed/linguistica, excluidos de Git;
-conservar TEI y avisos si se redistribuye. No es una fuente económica ni un LLM.
+Selección experimental: contexto_conceptual, E5 Small, títulos + FAISS/FTS5,
+Qwen3.5:4b, thinking:false, 4096/512 tokens, ocho hilos, una llamada.
+Recall@20 conocido: 32,99% → 39,24%; respuestas: cuatro parciales, cuatro incorrectas.
+**No se activa el candidato**: motor estable productivo conservado. El problema
+histórico permanece abierto. No ampliar corpus ni cambiar modelos automáticamente.
 
-Construido índice adicional de 145 títulos de documentos autorizados con E5
-Small. No se recalculan los 79.537 vectores documentales. No se descargan modelos.
-El artefacto tiene manifiesto, SHA, IDs y versión de las fuentes.
+Resultados completos, trazas, JSONL CC0 y preservación en esta carpeta.
+Datos lingüísticos/índice adicional/contextos/resultados brutos quedan locales en
+data/processed/linguistica, indexes/jerarquico_fase8 y outputs/fase8, fuera de Git.
+No se altera FAISS principal ni se regeneran vectores documentales.
 
-Protocolo previo en outputs/fase8: 24 consultas (12 grupos, original y
-reformulación), positivos conocidos de desarrollo/diagnósticos ya contrastados,
-no exhaustivos. Tres estrategias: estable, bilingüe global y bilingüe jerárquica.
-Se registran ramas semánticas/léxicas/títulos, fusión, candidatos del reranker,
-ranking posterior y extractos finales, con checkpoints por consulta/estrategia.
-
-Pendiente: terminar comparación, medir conservación de anclas además de IDs,
-revisar pertinencia, congelar una estrategia y realizar ocho consultas reales
-con Qwen 3.5 4B (cinco fuera del ajuste de recuperación). No usar las 60 finales.
-No generar antes de tener una mejora de recuperación medida.
-
-Reanudación de recuperación: Python de .venv, scripts/evaluar_recuperacion_fase8.py
-ejecutar. Conserva los archivos ya completados. Log outputs/fase8_recuperacion.log.
-La aplicación se restaurará en localhost:8000 al cerrar la fase.
+Regresión: 258 Python en batería completa; ocho de fase 8 tras añadir dos casos
+(260 pruebas distintas), diez frontend. Cuatro eliminaciones antiguas ajenas
+se conservan fuera de los commits. Consultar informe.md para diagnóstico y siguiente
+experimento propuesto; no reanudar automáticamente generación ni optimización.

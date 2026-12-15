@@ -9,7 +9,7 @@ ANCLAS={
  'india':('india','indian'),
  'japon':('japon','japan','japanese','japones','japonesa'),
  'espana':('espana','spain','spanish','espanol','espanola'),
- 'eeuu':('estados unidos','united states','eeuu','usa'),
+ 'eeuu':('estados unidos','united states','eeuu','usa','u s','u s a'),
  'gran_depresion':('gran depresion','great depression','crisis de 1929'),
  'bretton_woods':('bretton woods',),
  'estabilizacion_1959':('plan de estabilizacion','stabilization plan','stabilisation plan'),

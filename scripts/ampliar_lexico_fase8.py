@@ -12,13 +12,19 @@ from memoria_economica.rag.recuperacion.lexico import normalizar
 
 def main():
     config=RAIZ/'config/lexico_bilingue_ampliado.json'
-    if config.exists():print('Recurso ampliado conservado.');return
-    with urllib.request.urlopen('https://freedict.org/downloads/',timeout=40) as f:page=f.read(4_000_000).decode()
-    urls=re.findall(r'href=[\"\x27]([^\"\x27]+eng-spa[^\"\x27]+src[^\"\x27]+)[\"\x27]',page)
-    if not urls:raise ValueError('No se encuentra fuente oficial eng-spa')
-    url=urllib.parse.urljoin('https://freedict.org/downloads/',urls[0])
+    existing=json.loads(config.read_text(encoding='utf-8')) if config.exists() else None
+    if existing and (RAIZ/existing['ruta']).exists():
+        if hashlib.sha256((RAIZ/existing['ruta']).read_bytes()).hexdigest()!=existing['sha256_indice']:raise ValueError('Recurso ampliado alterado')
+        print('Recurso ampliado conservado.');return
+    if existing:url=existing['url']
+    else:
+        with urllib.request.urlopen('https://freedict.org/downloads/',timeout=40) as f:page=f.read(4_000_000).decode()
+        urls=re.findall(r'href=[\"\x27]([^\"\x27]+eng-spa[^\"\x27]+src[^\"\x27]+)[\"\x27]',page)
+        if not urls:raise ValueError('No se encuentra fuente oficial eng-spa')
+        url=urllib.parse.urljoin('https://freedict.org/downloads/',urls[0])
     if not url.startswith('https://download.freedict.org/dictionaries/eng-spa/'):raise ValueError('Origen no previsto')
     with urllib.request.urlopen(url,timeout=60) as f:data=f.read(30_000_000)
+    if existing and hashlib.sha256(data).hexdigest()!=existing['sha256_fuente']:raise ValueError('Fuente distinta de la versión fijada')
     with tarfile.open(fileobj=io.BytesIO(data),mode='r:*') as archive:
         member=next(m for m in archive.getmembers() if m.name.endswith('/eng-spa.tei') or m.name=='eng-spa.tei')
         raw=archive.extractfile(member).read(80_000_000)

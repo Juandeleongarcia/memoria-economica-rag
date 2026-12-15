@@ -67,7 +67,7 @@ class ClienteFundamentado(ClienteOllama):
         sources={'P'+str(i):e for i,e in enumerate(rows,1)}
         context='\n\n'.join('['+key+'] '+e['titulo']+'\n'+e['texto'] for key,e in sources.items())
         payload={'model':self.modelo,'stream':True,'keep_alive':-1,
-            'messages':[{'role':'system','content':INSTRUCCION},{'role':'user','content':'PREGUNTA: '+pregunta+'\n\nEVIDENCIAS:\n'+context}],
+            'messages':[{'role':'system','content':getattr(self,'instruccion',INSTRUCCION)},{'role':'user','content':'PREGUNTA: '+pregunta+'\n\nEVIDENCIAS:\n'+context}],
             'options':{k:self.config[k] for k in ('num_ctx','num_predict','num_thread','seed')}|{'temperature':0}}
         if self.modelo.startswith('qwen3.5'):payload['think']=False
         if self.antes_llamada:self.antes_llamada(payload,sources)

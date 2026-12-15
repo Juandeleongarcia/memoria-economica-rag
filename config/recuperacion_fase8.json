@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "activo": false,
+  "estrategia": "contexto_conceptual",
+  "modelo_generativo": "qwen3.5:4b",
+  "modelo_embeddings": "multilingual-e5-small",
+  "contexto_caracteres": 3200,
+  "max_extractos": 4,
+  "generaciones_por_pregunta": 1,
+  "nota": "Candidato congelado tras recuperación de desarrollo; no activar sin valorar respuestas completas. No usa golds ni selección manual."
+}

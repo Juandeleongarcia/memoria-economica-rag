@@ -1,0 +1,103 @@
+{
+  "version": 2,
+  "fragmento_id": "8522821361017357605",
+  "documento_id": "4780589689166247616",
+  "texto_original": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War\nDebts\nIntroduction\nIn the years following the First World War, issues of debt repayment and\nreparations troubled relations between the Allies and the now defeated Germany.\nThe U.S.-sponsored Dawes and Young Plans offered a possible solution to these\nchallenges.\nCharles G. Dawes (Prints and Photographs Division, Library of\nCongress)\nAt the end of the First World War, the victorious European powers demanded that\nGermany compensate them for the devastation wrought by the four-year conflict,\nfor which they held Germany and its allies responsible. Unable to agree upon the\namount that Germany should pay at the Paris Peace Conference in\n1919, the United States, the United Kingdom, France, and the other Allies\nestablished a Reparation Commission to settle the question. In the spring of\n1921, the Commission set the final bill at 132 billion gold marks, approximately\n$31.5 billion. When Germany defaulted on a payment in January 1923, France and\nBelgium occupied the Ruhr in an effort to force payment. Instead, they met a\ngovernment-backed campaign of passive resistance. Inflation in Germany, which\nhad begun to accelerate in 1922, spiraled into hyperinflation. The value of the\nGerman currency collapsed; the battle over reparations had reached an\nimpasse.\nU.S. Loans to Allied Powers\nMeanwhile, a second wartime financial issue was causing tension among the former\nco-belligerents.",
+  "texto_busqueda": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts Introduction In the years following the First World War, issues of debt repayment and reparations troubled relations between the Allies and the now defeated Germany. The U.S.-sponsored Dawes and Young Plans offered a possible solution to these challenges. Charles G. Dawes (Prints and Photographs Division, Library of Congress) At the end of the First World War, the victorious European powers demanded that Germany compensate them for the devastation wrought by the four-year conflict, for which they held Germany and its allies responsible. Unable to agree upon the amount that Germany should pay at the Paris Peace Conference in 1919, the United States, the United Kingdom, France, and the other Allies established a Reparation Commission to settle the question. In the spring of 1921, the Commission set the final bill at 132 billion gold marks, approximately $31.5 billion. When Germany defaulted on a payment in January 1923, France and Belgium occupied the Ruhr in an effort to force payment. Instead, they met a government-backed campaign of passive resistance. Inflation in Germany, which had begun to accelerate in 1922, spiraled into hyperinflation. The value of the German currency collapsed; the battle over reparations had reached an impasse. U.S. Loans to Allied Powers Meanwhile, a second wartime financial issue was causing tension among the former co-belligerents.",
+  "titulo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+  "seccion": null,
+  "autor": null,
+  "institucion": "Office of the Historian, U.S. Department of State",
+  "pagina": {
+    "inicio": null,
+    "fin": null
+  },
+  "idioma": "en",
+  "tipo_documento": null,
+  "documento": {
+    "acontecimientos": [
+      "deuda_reparaciones"
+    ],
+    "autor": null,
+    "calidad": {
+      "autor": "no confirmado; metadato técnico PDF conservado en SQLite",
+      "campos_desconocidos": "null, sin inventar etiquetas ni fechas",
+      "geografia_y_temas": "declarados, no exhaustivos"
+    },
+    "conceptos": [
+      "deuda_reparaciones"
+    ],
+    "documento_id": "4780589689166247616",
+    "fecha_publicacion": {
+      "estado": "desconocida",
+      "procedencia": "cabecera/editorial contrastada o referencia revisada; no inferida del periodo tratado",
+      "valor": null
+    },
+    "fuente_original": {
+      "archivo_sha256": "c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008",
+      "id": "state_dawes",
+      "url": "https://history.state.gov/milestones/1921-1936/dawes"
+    },
+    "idioma": "en",
+    "indicadores": null,
+    "institucion": "Office of the Historian, U.S. Department of State",
+    "paises_regiones": [
+      "Europa",
+      "EEUU"
+    ],
+    "periodo_historico": {
+      "desde": 1918,
+      "exhaustivo": false,
+      "hasta": 1936,
+      "procedencia": "alcance editorial del catálogo, no fechado automático de acontecimientos"
+    },
+    "permisos": {
+      "groq_extractos": true,
+      "llm_local_extractos": true,
+      "nota": "Descriptivo; la autorización se vuelve a comprobar contra el registro activo y su saldo en cada envío.",
+      "recuperacion_textual": true,
+      "registro_sha256": "afe943b1331174c428b785eca555deab1db2f6076fbc9a8c11c23e930e66e0d5"
+    },
+    "secciones": [
+      ""
+    ],
+    "titulo": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts",
+    "version": 1
+  },
+  "url": "https://history.state.gov/milestones/1921-1936/dawes",
+  "procedencia": {
+    "archivo_sha256": "c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008",
+    "texto_sha256": "b15de0f05ba7cee9342f17bfc61c75a27eb269887a93bf9c9d67ea2457c1acb5",
+    "referencia_tipo": "lineas_texto_limpio_persistido; original conservado en paginas.texto_original",
+    "lineas": {
+      "inicio": 1,
+      "fin": 25
+    },
+    "offset_inicio": 0,
+    "offset_fin": 1461,
+    "paginas_offsets": [
+      {
+        "fragmento_id": 8522821361017357605,
+        "pagina_id": 1168710526665663117,
+        "inicio_en_pagina": 0,
+        "fin_en_pagina": 1461,
+        "numero": 1,
+        "metodo_extraccion": "HTML extraído previamente sin resumen"
+      }
+    ],
+    "metodo_extraccion": "HTML extraído previamente sin resumen",
+    "normalizacion": "solo búsqueda; offsets del texto canónico limpiado, no bytes del PDF; páginas desconocidas/HTML permanecen null"
+  },
+  "advertencia": "Metadatos editoriales no demuestran el país o periodo de cada afirmación. No usar tablas PDF para cálculos.",
+  "extracto_seleccionado": {
+    "texto": "The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War\nDebts\nIntroduction\nIn the years following the First World War, issues of debt repayment and\nreparations troubled relations between the Allies and the now defeated Germany.\nThe U.S.-sponsored Dawes and Young Plans offered a possible solution to these\nchallenges.\nCharles G. Dawes (Prints and Photographs Division, Library of\nCongress)\nAt the end of the First World War, the victorious European powers demanded that\nGermany compensate them for the devastation wrought by the four-year conflict,\nfor which they held Germany and its allies responsible. Unable to agree upon the\namount that Germany should pay at the Paris Peace Conference in\n1919, the United States, the United Kingdom, France, and the other Allies\nestablished a Reparation Commission to settle the question.",
+    "inicio": 0,
+    "fin": 844
+  },
+  "condiciones_ejemplo": {
+    "licencia": "CC0 1.0, colección Milestones, artículo textual sin imágenes",
+    "fuente": "https://history.state.gov/milestones/1921-1936/dawes",
+    "licencia_oficial": "https://github.com/HistoryAtState/milestones/blob/master/LICENSE.md",
+    "nota": "Representación de búsqueda y extracto seleccionados por el sistema; no resumen generado ni aval institucional."
+  }
+}

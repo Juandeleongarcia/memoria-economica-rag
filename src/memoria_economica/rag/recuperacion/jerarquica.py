@@ -16,10 +16,11 @@ from .cobertura import perfil
 ART=RAIZ/'indexes/jerarquico_fase8'
 
 def elegibles(r,p):
-    p.recargar();out={}
+    from .buscador import fuentes_sin_recuperacion
+    p.recargar();out={};blocked=fuentes_sin_recuperacion()
     for did,d in r.documentos.items():
         a=p.documento(d['archivo_sha256'],did,d['fuente_id'])
-        if a and a['recuperacion_textual'] and a['local_extractos'] and a.get('llm_local_extractos',a['groq_extractos']) and not a.get('saldo_previo_no_certificado'):out[did]=d
+        if a and d['fuente_id'] not in blocked and a['recuperacion_textual'] and a['local_extractos'] and a.get('llm_local_extractos',a['groq_extractos']) and not a.get('saldo_previo_no_certificado'):out[did]=d
     return out
 
 def construir_titulos(r):
@@ -34,8 +35,9 @@ def construir_titulos(r):
     return manifest
 
 class RecuperacionJerarquica:
-    def __init__(self,r,config_lexico=None):
+    def __init__(self,r,config_lexico=None,seleccion_conceptual=False):
         self.r=r;self.p=PoliticaPermisos();self.planificador=PlanificadorBilingue(config_lexico);self.ctx=ContextoSimple(r)
+        self.seleccion_conceptual=seleccion_conceptual
         manifest=json.loads((ART/'manifest.json').read_text(encoding='utf-8'))
         if hashlib.sha256((ART/'titulos.npz').read_bytes()).hexdigest()!=manifest['sha256']:raise ValueError('Índice de títulos alterado')
         self.manifest=manifest
@@ -110,11 +112,14 @@ class RecuperacionJerarquica:
             if not choices:break
             _,best,es,asp=max(choices,key=lambda v:v[0]);selected.append(best);rest.remove(best)
             total+=len(best['texto']);books[best['referencia']['archivo_sha256']]+=len(best['texto']);events|=es;aspects|=asp
+        if self.seleccion_conceptual:
+            from .seleccion_conceptual import elegir_por_conceptos
+            selected=elegir_por_conceptos(units,q,plan,self.r,self.p)
         evidence=[{'evidencia_id':'D'+str(u['original_id']),'fragmento_id':u['original_id'],'texto':u['texto'],
             'offset_extracto_inicio':u['inicio'],'offset_extracto_fin':u['fin'],'referencia':u['referencia'],
             'permiso':self.p.documento(u['referencia']['archivo_sha256'],u['documento_id'],u['referencia']['fuente_id'])} for u in selected]
         diag={'plan':plan,'ramas':branches,'documentos_titulos':title_ranks,'fusion':fused,'antes_reranking':keep,
               'despues_reranking':[f['fragmento_id'] for f in ordered],'unidades':[dict(u) for u in units],
-              'reranking':classification,'reranking_unidades':unitcost,'segundos':perf_counter()-start,'caracteres_contexto':total}
+              'reranking':classification,'reranking_unidades':unitcost,'segundos':perf_counter()-start,'caracteres_contexto':sum(len(e['texto']) for e in evidence),'seleccion_conceptual':self.seleccion_conceptual}
         self.ultimo=diag
         return evidence,diag,ordered,rows
