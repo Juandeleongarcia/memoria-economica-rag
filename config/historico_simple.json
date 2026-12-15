@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "activo": false,
+  "reranking": true,
+  "diversidad": false,
+  "presupuesto_caracteres": 2400,
+  "nota": "Candidato experimental, no consulta evidencias manuales ni banco de evaluación. Activación condicionada a resultados reales."
+}
