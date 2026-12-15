@@ -1,0 +1,2389 @@
+{
+  "limite": "Seis casos de desarrollo, localizadores parciales. Grid fijo k=1,5,20,60; ajuste literal al cupo, 2/4 fragmentos y 500/900/1200 tokens E5 proxy. No es una prueba de calidad generativa.",
+  "soportes_recuperados_sobre12": {
+    "I_k1_fit0_2_500": 6,
+    "I_k1_fit0_2_900": 6,
+    "I_k1_fit0_2_1200": 6,
+    "I_k1_fit0_4_500": 6,
+    "I_k1_fit0_4_900": 8,
+    "I_k1_fit0_4_1200": 8,
+    "I_k1_fit1_2_500": 6,
+    "I_k1_fit1_2_900": 6,
+    "I_k1_fit1_2_1200": 6,
+    "I_k1_fit1_4_500": 6,
+    "I_k1_fit1_4_900": 8,
+    "I_k1_fit1_4_1200": 8,
+    "I_k5_fit0_2_500": 8,
+    "I_k5_fit0_2_900": 8,
+    "I_k5_fit0_2_1200": 8,
+    "I_k5_fit0_4_500": 8,
+    "I_k5_fit0_4_900": 8,
+    "I_k5_fit0_4_1200": 8,
+    "I_k5_fit1_2_500": 8,
+    "I_k5_fit1_2_900": 8,
+    "I_k5_fit1_2_1200": 8,
+    "I_k5_fit1_4_500": 8,
+    "I_k5_fit1_4_900": 8,
+    "I_k5_fit1_4_1200": 8,
+    "I_k20_fit0_2_500": 6,
+    "I_k20_fit0_2_900": 6,
+    "I_k20_fit0_2_1200": 6,
+    "I_k20_fit0_4_500": 6,
+    "I_k20_fit0_4_900": 6,
+    "I_k20_fit0_4_1200": 6,
+    "I_k20_fit1_2_500": 6,
+    "I_k20_fit1_2_900": 6,
+    "I_k20_fit1_2_1200": 6,
+    "I_k20_fit1_4_500": 8,
+    "I_k20_fit1_4_900": 8,
+    "I_k20_fit1_4_1200": 8,
+    "I_k60_fit0_2_500": 4,
+    "I_k60_fit0_2_900": 4,
+    "I_k60_fit0_2_1200": 4,
+    "I_k60_fit0_4_500": 5,
+    "I_k60_fit0_4_900": 5,
+    "I_k60_fit0_4_1200": 5,
+    "I_k60_fit1_2_500": 4,
+    "I_k60_fit1_2_900": 4,
+    "I_k60_fit1_2_1200": 4,
+    "I_k60_fit1_4_500": 7,
+    "I_k60_fit1_4_900": 9,
+    "I_k60_fit1_4_1200": 9
+  },
+  "casos": [
+    {
+      "id": "D1",
+      "variantes": {
+        "I_k1_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k1_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k1_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k1_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 498
+        },
+        "I_k1_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k1_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k1_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k1_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k1_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k1_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 498
+        },
+        "I_k1_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k1_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k5_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k5_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k5_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k5_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 498
+        },
+        "I_k5_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k5_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k5_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k5_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k5_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 256
+        },
+        "I_k5_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 498
+        },
+        "I_k5_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k5_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 723
+        },
+        "I_k20_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k20_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k20_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k20_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k20_fit0_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k20_fit0_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k20_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k20_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k20_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k20_fit1_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k20_fit1_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k20_fit1_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k60_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k60_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k60_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k60_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k60_fit0_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k60_fit0_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k60_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k60_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k60_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 175
+        },
+        "I_k60_fit1_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k60_fit1_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        },
+        "I_k60_fit1_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 455
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "variantes": {
+        "I_k1_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k1_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k1_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k1_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k1_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 740
+        },
+        "I_k1_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 740
+        },
+        "I_k1_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k1_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k1_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k1_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k1_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 571
+        },
+        "I_k1_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 571
+        },
+        "I_k5_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k5_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k5_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k5_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k5_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 713
+        },
+        "I_k5_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 713
+        },
+        "I_k5_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k5_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k5_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 371
+        },
+        "I_k5_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k5_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 571
+        },
+        "I_k5_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 571
+        },
+        "I_k20_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k20_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k20_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k20_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 499
+        },
+        "I_k20_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        },
+        "I_k20_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        },
+        "I_k20_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k20_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k20_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k20_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 499
+        },
+        "I_k20_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        },
+        "I_k20_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        },
+        "I_k60_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k60_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k60_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k60_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 499
+        },
+        "I_k60_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        },
+        "I_k60_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        },
+        "I_k60_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k60_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k60_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 367
+        },
+        "I_k60_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 499
+        },
+        "I_k60_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        },
+        "I_k60_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 722
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "variantes": {
+        "I_k1_fit0_2_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k1_fit0_2_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k1_fit0_2_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k1_fit0_4_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 500
+        },
+        "I_k1_fit0_4_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k1_fit0_4_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k1_fit1_2_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k1_fit1_2_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k1_fit1_2_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k1_fit1_4_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 500
+        },
+        "I_k1_fit1_4_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k1_fit1_4_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k5_fit0_2_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k5_fit0_2_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k5_fit0_2_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k5_fit0_4_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 500
+        },
+        "I_k5_fit0_4_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k5_fit0_4_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k5_fit1_2_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k5_fit1_2_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k5_fit1_2_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 331
+        },
+        "I_k5_fit1_4_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 500
+        },
+        "I_k5_fit1_4_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k5_fit1_4_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 654
+        },
+        "I_k20_fit0_2_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 360
+        },
+        "I_k20_fit0_2_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 360
+        },
+        "I_k20_fit0_2_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 360
+        },
+        "I_k20_fit0_4_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 3,
+          "tokens_proxy_e5": 494
+        },
+        "I_k20_fit0_4_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 709
+        },
+        "I_k20_fit0_4_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 709
+        },
+        "I_k20_fit1_2_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 360
+        },
+        "I_k20_fit1_2_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 360
+        },
+        "I_k20_fit1_2_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 360
+        },
+        "I_k20_fit1_4_500": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 3,
+          "tokens_proxy_e5": 494
+        },
+        "I_k20_fit1_4_900": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 709
+        },
+        "I_k20_fit1_4_1200": {
+          "soportes": [
+            false,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 709
+        },
+        "I_k60_fit0_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 313
+        },
+        "I_k60_fit0_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 313
+        },
+        "I_k60_fit0_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 313
+        },
+        "I_k60_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 3,
+          "tokens_proxy_e5": 483
+        },
+        "I_k60_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 671
+        },
+        "I_k60_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 671
+        },
+        "I_k60_fit1_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 313
+        },
+        "I_k60_fit1_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 313
+        },
+        "I_k60_fit1_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 313
+        },
+        "I_k60_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 3,
+          "tokens_proxy_e5": 483
+        },
+        "I_k60_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 531
+        },
+        "I_k60_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 531
+        }
+      }
+    },
+    {
+      "id": "D4",
+      "variantes": {
+        "I_k1_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 219
+        },
+        "I_k1_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 219
+        },
+        "I_k1_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 219
+        },
+        "I_k1_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 486
+        },
+        "I_k1_fit0_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k1_fit0_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k1_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 219
+        },
+        "I_k1_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 219
+        },
+        "I_k1_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 219
+        },
+        "I_k1_fit1_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 486
+        },
+        "I_k1_fit1_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k1_fit1_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k5_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k5_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k5_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k5_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 486
+        },
+        "I_k5_fit0_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k5_fit0_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k5_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k5_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k5_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k5_fit1_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 486
+        },
+        "I_k5_fit1_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k5_fit1_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 546
+        },
+        "I_k20_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k20_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k20_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k20_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 459
+        },
+        "I_k20_fit0_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 459
+        },
+        "I_k20_fit0_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 459
+        },
+        "I_k20_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k20_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k20_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k20_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 433
+        },
+        "I_k20_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 508
+        },
+        "I_k20_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 508
+        },
+        "I_k60_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k60_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k60_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k60_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 384
+        },
+        "I_k60_fit0_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 384
+        },
+        "I_k60_fit0_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 384
+        },
+        "I_k60_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k60_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k60_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 253
+        },
+        "I_k60_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 433
+        },
+        "I_k60_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 433
+        },
+        "I_k60_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 433
+        }
+      }
+    },
+    {
+      "id": "D5",
+      "variantes": {
+        "I_k1_fit0_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k1_fit0_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k1_fit0_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k1_fit0_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k1_fit0_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k1_fit0_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k1_fit1_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k1_fit1_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k1_fit1_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k1_fit1_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k1_fit1_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k1_fit1_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k5_fit0_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k5_fit0_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k5_fit0_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k5_fit0_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k5_fit0_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k5_fit0_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k5_fit1_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k5_fit1_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k5_fit1_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 231
+        },
+        "I_k5_fit1_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 489
+        },
+        "I_k5_fit1_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k5_fit1_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 520
+        },
+        "I_k20_fit0_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k20_fit0_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k20_fit0_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k20_fit0_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 495
+        },
+        "I_k20_fit0_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        },
+        "I_k20_fit0_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        },
+        "I_k20_fit1_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k20_fit1_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k20_fit1_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k20_fit1_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 495
+        },
+        "I_k20_fit1_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        },
+        "I_k20_fit1_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        },
+        "I_k60_fit0_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k60_fit0_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k60_fit0_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k60_fit0_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 495
+        },
+        "I_k60_fit0_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        },
+        "I_k60_fit0_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        },
+        "I_k60_fit1_2_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k60_fit1_2_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k60_fit1_2_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 298
+        },
+        "I_k60_fit1_4_500": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 495
+        },
+        "I_k60_fit1_4_900": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        },
+        "I_k60_fit1_4_1200": {
+          "soportes": [
+            true,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 529
+        }
+      }
+    },
+    {
+      "id": "D6",
+      "variantes": {
+        "I_k1_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 370
+        },
+        "I_k1_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 370
+        },
+        "I_k1_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 370
+        },
+        "I_k1_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 494
+        },
+        "I_k1_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k1_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k1_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 370
+        },
+        "I_k1_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 370
+        },
+        "I_k1_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 370
+        },
+        "I_k1_fit1_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 494
+        },
+        "I_k1_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k1_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k5_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k5_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k5_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k5_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 492
+        },
+        "I_k5_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k5_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k5_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k5_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k5_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k5_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 492
+        },
+        "I_k5_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k5_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 643
+        },
+        "I_k20_fit0_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k20_fit0_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k20_fit0_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k20_fit0_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 487
+        },
+        "I_k20_fit0_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 505
+        },
+        "I_k20_fit0_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 505
+        },
+        "I_k20_fit1_2_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k20_fit1_2_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k20_fit1_2_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 366
+        },
+        "I_k20_fit1_4_500": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 487
+        },
+        "I_k20_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 590
+        },
+        "I_k20_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 590
+        },
+        "I_k60_fit0_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 277
+        },
+        "I_k60_fit0_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 277
+        },
+        "I_k60_fit0_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 277
+        },
+        "I_k60_fit0_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 490
+        },
+        "I_k60_fit0_4_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 508
+        },
+        "I_k60_fit0_4_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 508
+        },
+        "I_k60_fit1_2_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 277
+        },
+        "I_k60_fit1_2_900": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 277
+        },
+        "I_k60_fit1_2_1200": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 2,
+          "tokens_proxy_e5": 277
+        },
+        "I_k60_fit1_4_500": {
+          "soportes": [
+            false,
+            false
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 490
+        },
+        "I_k60_fit1_4_900": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 555
+        },
+        "I_k60_fit1_4_1200": {
+          "soportes": [
+            true,
+            true
+          ],
+          "fragmentos": 4,
+          "tokens_proxy_e5": 555
+        }
+      }
+    }
+  ]
+}

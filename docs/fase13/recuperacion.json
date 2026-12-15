@@ -1,0 +1,1403 @@
+{
+  "alcance": {
+    "fragmentos_principales_autorizados": 56065,
+    "complementarios_autorizados": 1860,
+    "documentos_autorizados_registrados": 184
+  },
+  "metodos": {
+    "A": "Coseno directo con consulta original sobre ambos FAISS existentes.",
+    "B": "FTS5 con expansión bilingüe determinista vigente; RRF entre dos almacenes BM25 no comparables.",
+    "C": "RRF A+B sin prioridades temáticas.",
+    "D": "Mismo C, reranker de los primeros 64.",
+    "E": "Ablación sobre el mismo D: funciones actuales elegir(16), ventanas, selección(3), filtro de década y compactación. No reproduce las ramas adicionales del buscador avanzado."
+  },
+  "limites": "Soportes conocidos son localizadores parciales: no encontrar uno no prueba que falte toda evidencia equivalente. Presupuestos offline usan tokens E5, no el tokenizador de Qwen. No se generó texto.",
+  "casos": [
+    {
+      "id": "D1",
+      "medidas": {
+        "A": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            59,
+            59
+          ]
+        },
+        "C": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            116,
+            116
+          ]
+        },
+        "D": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            null,
+            null
+          ]
+        },
+        "E": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_tras_compactar": [
+            null,
+            null
+          ]
+        }
+      },
+      "presupuestos": {
+        "A_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 373
+        },
+        "A_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 373
+        },
+        "A_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 373
+        },
+        "A_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 488
+        },
+        "A_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 722
+        },
+        "A_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 722
+        },
+        "B_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 318
+        },
+        "B_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 318
+        },
+        "B_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 318
+        },
+        "B_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 498
+        },
+        "B_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 498
+        },
+        "B_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 498
+        },
+        "C_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 303
+        },
+        "C_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 303
+        },
+        "C_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 303
+        },
+        "C_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 473
+        },
+        "C_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 511
+        },
+        "C_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 511
+        },
+        "D_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 334
+        },
+        "D_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 334
+        },
+        "D_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 334
+        },
+        "D_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 490
+        },
+        "D_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 794
+        },
+        "D_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 794
+        }
+      },
+      "tiempos": {
+        "A": 0.3499535000883043,
+        "B": 0.18513310002163053,
+        "D_incremental": 2.231658799923025,
+        "E_incremental": 1.2008089000592008
+      }
+    },
+    {
+      "id": "D2",
+      "medidas": {
+        "A": {
+          "posiciones_soporte": [
+            10,
+            10
+          ],
+          "posiciones_documento": [
+            10,
+            10
+          ]
+        },
+        "B": {
+          "posiciones_soporte": [
+            11,
+            11
+          ],
+          "posiciones_documento": [
+            1,
+            1
+          ]
+        },
+        "C": {
+          "posiciones_soporte": [
+            5,
+            5
+          ],
+          "posiciones_documento": [
+            5,
+            5
+          ]
+        },
+        "D": {
+          "posiciones_soporte": [
+            4,
+            3
+          ],
+          "posiciones_documento": [
+            3,
+            3
+          ]
+        },
+        "E": {
+          "posiciones_soporte": [
+            null,
+            2
+          ],
+          "posiciones_tras_compactar": [
+            null,
+            null
+          ]
+        }
+      },
+      "presupuestos": {
+        "A_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 361
+        },
+        "A_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 361
+        },
+        "A_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 361
+        },
+        "A_4_500": {
+          "soportes": [
+            3,
+            3
+          ],
+          "tokens_proxy_e5": 497
+        },
+        "A_4_900": {
+          "soportes": [
+            4,
+            4
+          ],
+          "tokens_proxy_e5": 732
+        },
+        "A_4_1200": {
+          "soportes": [
+            4,
+            4
+          ],
+          "tokens_proxy_e5": 732
+        },
+        "B_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 356
+        },
+        "B_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 356
+        },
+        "B_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 356
+        },
+        "B_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 498
+        },
+        "B_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 772
+        },
+        "B_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 772
+        },
+        "C_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 361
+        },
+        "C_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 361
+        },
+        "C_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 361
+        },
+        "C_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 453
+        },
+        "C_4_900": {
+          "soportes": [
+            3,
+            3
+          ],
+          "tokens_proxy_e5": 741
+        },
+        "C_4_1200": {
+          "soportes": [
+            3,
+            3
+          ],
+          "tokens_proxy_e5": 741
+        },
+        "D_2_500": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 305
+        },
+        "D_2_900": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 305
+        },
+        "D_2_1200": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 305
+        },
+        "D_4_500": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 491
+        },
+        "D_4_900": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 676
+        },
+        "D_4_1200": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 676
+        }
+      },
+      "tiempos": {
+        "A": 0.21420829999260604,
+        "B": 0.1609599000075832,
+        "D_incremental": 2.8334004000062123,
+        "E_incremental": 1.0292747999774292
+      }
+    },
+    {
+      "id": "D3",
+      "medidas": {
+        "A": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "posiciones_soporte": [
+            57,
+            1
+          ],
+          "posiciones_documento": [
+            55,
+            1
+          ]
+        },
+        "C": {
+          "posiciones_soporte": [
+            114,
+            5
+          ],
+          "posiciones_documento": [
+            110,
+            5
+          ]
+        },
+        "D": {
+          "posiciones_soporte": [
+            null,
+            2
+          ],
+          "posiciones_documento": [
+            null,
+            1
+          ]
+        },
+        "E": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_tras_compactar": [
+            null,
+            null
+          ]
+        }
+      },
+      "presupuestos": {
+        "A_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 359
+        },
+        "A_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 359
+        },
+        "A_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 359
+        },
+        "A_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 484
+        },
+        "A_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 717
+        },
+        "A_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 717
+        },
+        "B_2_500": {
+          "soportes": [
+            null,
+            1
+          ],
+          "tokens_proxy_e5": 320
+        },
+        "B_2_900": {
+          "soportes": [
+            null,
+            1
+          ],
+          "tokens_proxy_e5": 320
+        },
+        "B_2_1200": {
+          "soportes": [
+            null,
+            1
+          ],
+          "tokens_proxy_e5": 320
+        },
+        "B_4_500": {
+          "soportes": [
+            null,
+            1
+          ],
+          "tokens_proxy_e5": 450
+        },
+        "B_4_900": {
+          "soportes": [
+            null,
+            1
+          ],
+          "tokens_proxy_e5": 641
+        },
+        "B_4_1200": {
+          "soportes": [
+            null,
+            1
+          ],
+          "tokens_proxy_e5": 641
+        },
+        "C_2_500": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 362
+        },
+        "C_2_900": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 362
+        },
+        "C_2_1200": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 362
+        },
+        "C_4_500": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 492
+        },
+        "C_4_900": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 700
+        },
+        "C_4_1200": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 700
+        },
+        "D_2_500": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 285
+        },
+        "D_2_900": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 285
+        },
+        "D_2_1200": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 285
+        },
+        "D_4_500": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 441
+        },
+        "D_4_900": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 603
+        },
+        "D_4_1200": {
+          "soportes": [
+            null,
+            2
+          ],
+          "tokens_proxy_e5": 603
+        }
+      },
+      "tiempos": {
+        "A": 0.2256257999688387,
+        "B": 0.1960564999608323,
+        "D_incremental": 2.580243100062944,
+        "E_incremental": 0.914259499986656
+      }
+    },
+    {
+      "id": "D4",
+      "medidas": {
+        "A": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "posiciones_soporte": [
+            5,
+            5
+          ],
+          "posiciones_documento": [
+            1,
+            1
+          ]
+        },
+        "C": {
+          "posiciones_soporte": [
+            14,
+            14
+          ],
+          "posiciones_documento": [
+            6,
+            6
+          ]
+        },
+        "D": {
+          "posiciones_soporte": [
+            18,
+            18
+          ],
+          "posiciones_documento": [
+            4,
+            4
+          ]
+        },
+        "E": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_tras_compactar": [
+            null,
+            null
+          ]
+        }
+      },
+      "presupuestos": {
+        "A_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 353
+        },
+        "A_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 353
+        },
+        "A_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 353
+        },
+        "A_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 496
+        },
+        "A_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 703
+        },
+        "A_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 703
+        },
+        "B_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 253
+        },
+        "B_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 253
+        },
+        "B_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 253
+        },
+        "B_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 424
+        },
+        "B_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 424
+        },
+        "B_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 424
+        },
+        "C_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 348
+        },
+        "C_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 348
+        },
+        "C_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 348
+        },
+        "C_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 490
+        },
+        "C_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 588
+        },
+        "C_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 588
+        },
+        "D_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 184
+        },
+        "D_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 184
+        },
+        "D_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 184
+        },
+        "D_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 461
+        },
+        "D_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 552
+        },
+        "D_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 552
+        }
+      },
+      "tiempos": {
+        "A": 0.21565519995056093,
+        "B": 0.07579250005073845,
+        "D_incremental": 3.2902192000765353,
+        "E_incremental": 1.1585537999635562
+      }
+    },
+    {
+      "id": "D5",
+      "medidas": {
+        "A": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "posiciones_soporte": [
+            13,
+            63
+          ],
+          "posiciones_documento": [
+            13,
+            7
+          ]
+        },
+        "C": {
+          "posiciones_soporte": [
+            27,
+            125
+          ],
+          "posiciones_documento": [
+            27,
+            14
+          ]
+        },
+        "D": {
+          "posiciones_soporte": [
+            2,
+            null
+          ],
+          "posiciones_documento": [
+            1,
+            7
+          ]
+        },
+        "E": {
+          "posiciones_soporte": [
+            2,
+            null
+          ],
+          "posiciones_tras_compactar": [
+            4,
+            null
+          ]
+        }
+      },
+      "presupuestos": {
+        "A_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 363
+        },
+        "A_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 363
+        },
+        "A_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 363
+        },
+        "A_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 451
+        },
+        "A_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 742
+        },
+        "A_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 742
+        },
+        "B_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 224
+        },
+        "B_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 224
+        },
+        "B_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 224
+        },
+        "B_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 493
+        },
+        "B_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 493
+        },
+        "B_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 493
+        },
+        "C_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 308
+        },
+        "C_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 308
+        },
+        "C_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 308
+        },
+        "C_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 485
+        },
+        "C_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 632
+        },
+        "C_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 632
+        },
+        "D_2_500": {
+          "soportes": [
+            2,
+            null
+          ],
+          "tokens_proxy_e5": 308
+        },
+        "D_2_900": {
+          "soportes": [
+            2,
+            null
+          ],
+          "tokens_proxy_e5": 308
+        },
+        "D_2_1200": {
+          "soportes": [
+            2,
+            null
+          ],
+          "tokens_proxy_e5": 308
+        },
+        "D_4_500": {
+          "soportes": [
+            2,
+            null
+          ],
+          "tokens_proxy_e5": 489
+        },
+        "D_4_900": {
+          "soportes": [
+            2,
+            null
+          ],
+          "tokens_proxy_e5": 552
+        },
+        "D_4_1200": {
+          "soportes": [
+            2,
+            null
+          ],
+          "tokens_proxy_e5": 552
+        }
+      },
+      "tiempos": {
+        "A": 0.2297047000611201,
+        "B": 0.11156019999179989,
+        "D_incremental": 2.8501588999060914,
+        "E_incremental": 0.7119521000422537
+      }
+    },
+    {
+      "id": "D6",
+      "medidas": {
+        "A": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "posiciones_soporte": [
+            33,
+            33
+          ],
+          "posiciones_documento": [
+            9,
+            9
+          ]
+        },
+        "C": {
+          "posiciones_soporte": [
+            67,
+            67
+          ],
+          "posiciones_documento": [
+            19,
+            19
+          ]
+        },
+        "D": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_documento": [
+            5,
+            5
+          ]
+        },
+        "E": {
+          "posiciones_soporte": [
+            null,
+            null
+          ],
+          "posiciones_tras_compactar": [
+            null,
+            null
+          ]
+        }
+      },
+      "presupuestos": {
+        "A_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 369
+        },
+        "A_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 369
+        },
+        "A_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 369
+        },
+        "A_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 495
+        },
+        "A_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 521
+        },
+        "A_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 521
+        },
+        "B_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 264
+        },
+        "B_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 264
+        },
+        "B_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 264
+        },
+        "B_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 480
+        },
+        "B_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 480
+        },
+        "B_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 480
+        },
+        "C_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 370
+        },
+        "C_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 370
+        },
+        "C_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 370
+        },
+        "C_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 494
+        },
+        "C_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 631
+        },
+        "C_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 631
+        },
+        "D_2_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 389
+        },
+        "D_2_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 389
+        },
+        "D_2_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 389
+        },
+        "D_4_500": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 488
+        },
+        "D_4_900": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 758
+        },
+        "D_4_1200": {
+          "soportes": [
+            null,
+            null
+          ],
+          "tokens_proxy_e5": 758
+        }
+      },
+      "tiempos": {
+        "A": 0.20936890004668385,
+        "B": 0.49064539989922196,
+        "D_incremental": 4.162577900104225,
+        "E_incremental": 1.3828300000168383
+      }
+    }
+  ]
+}
