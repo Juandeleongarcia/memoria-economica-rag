@@ -1,60 +1,34 @@
-# Fase 7 — punto de control previo a las generaciones
+# Fase 7 — cerrada; candidato inactivo
 
-Base e0ae7c2. Fecha 15 de diciembre de 2026. La versión estable se conserva.
-No se ejecuta el banco final ni se modifica el frontend o el cálculo cuantitativo.
+Base e0ae7c2. Checkpoints 3e2a0ff y 2cee448 conservados y sincronizados.
+La continuación inspecciona el estado real y no ejecuta nuevas inferencias.
 
-Hipótesis 1: ampliar candidatos por facetas/traducciones económicas de búsqueda,
-puntuar unidades explicativas completas y conservar aportes complementarios.
-No se cambian vectores, corpus ni permisos y no se usan evidencias manuales.
+Terminadas antes de la interrupción: seis llamadas de comparación de modelos,
+seis de mapeo en dos pilotos, dos revisiones semánticas y seis de mapeo en dos
+preguntas fuera del diseño: 20 llamadas, diez respuestas y dos diagnósticos.
+Todas están recibidas; no quedan procesos de evaluación activos ni preguntas
+pendientes de ese protocolo.
 
-Hipótesis 2: comparar Qwen 3.5 4B y Qwen2.5 7B Instruct Q4_K_M con idénticos
-contextos recuperados automáticamente, prompt, semilla y parámetros. Solo cambia
-el generador; salida natural con hasta cuatro aportes vinculados a extractos reales.
-La referencia desconocida no se reinterpreta ni se reasigna.
+Qwen2.5 no se adopta. El mapeo con Qwen 3.5 mejora Bretton Woods y conserva una
+respuesta parcial a la depresión tras descartar una negación invertida. Fuera
+del diseño: reparaciones, incorrecta; China, parcial y 221,53 s. Final del
+candidato: 1 correcta, 2 parciales, 1 incorrecta; sin abstenciones. No es una
+estimación del rendimiento global ni del banco final.
 
-Alternativa única descargada: `qwen2.5:7b-instruct-q4_K_M`, 4,7 GB según
-https://ollama.com/library/qwen2.5:7b-instruct-q4_K_M . Apache 2.0 y español,
-confirmados también en https://huggingface.co/Qwen/Qwen2.5-7B-Instruct .
-Estimaciones previas: 5–7 GB de RAM de inferencia y 30–100 s por respuesta;
-no son mediciones. Se descarga por su perfil instruct/multilingüe y para comprobar
-los fallos de fidelidad de fase 6, sin presumir superioridad por parámetros.
-No se cargan dos generadores a la vez. Qwen 3.5 se conserva en disco como respaldo
-manual, sin fallback automático. No hay API externa en las consultas.
+Decisión: no activar MotorFundamentado. ServicioRAG conserva MotorLocal y
+qwen3.5:4b. Revisor semántico retirado del módulo productivo; su script solo lee
+los dos diagnósticos guardados. No se añaden nuevos controles en la continuación.
 
-Protocolo previo: tres preguntas piloto (depresión, Bretton Woods, petróleo),
-dos modelos = seis chats. Solo si hay mejora clara se congela candidato y se hace
-una validación de seis preguntas más, incluidas dos ajenas al diseño de esta fase.
-Máximo doce chats iniciales en total; reserva persistente antes de cada solicitud,
-sin reintentos de preguntas completadas/reservadas. Salidas y contextos privados:
-`outputs/fase7`. Las evaluaciones anteriores no se sobrescriben.
+El sondeo FTS local encuentra la fuente autorizada sobre Dawes/Young/deudas
+interaliadas; sus cuatro fragmentos conocidos no estaban en candidatos ni
+unidades del fallo de reparaciones. Principal oportunidad: consulta bilingüe y
+recuperación por conceptos, luego selección de secciones pertinentes. No se
+implementa otra fase ni se amplía corpus.
 
-Diagnóstico existente: hay soporte autorizado en el corpus para las seis preguntas
-de fase 6. Fallan selección, pérdida de antecedentes, mezcla de citas, interpretación
-de relaciones y cautelas; hay además un falso rechazo de porcentajes equivalentes.
-No se justifica una adquisición masiva ni reconstruir embeddings para esos problemas.
+252 pruebas Python y 10 frontend correctas. Aplicación estable preparada en
+localhost:8000, HTTP 200. Índice SHA original y 79.537 vectores conservados.
+Sin cambios en frontend, cálculos, permisos ni fuentes, sin modelos adicionales,
+sin Groq ni preguntas finales. Cuatro eliminaciones antiguas ajenas conservadas.
 
-## Segundo checkpoint
-
-Completadas seis inferencias pareadas sobre contextos automáticos idénticos.
-Qwen2.5 tarda 105,79/85,49/86,77 s, omite medidas recibidas y mezcla datos bajo
-referencias erróneas. No justifica su adopción. Qwen 3.5 tarda 59,20/70,97/64,50 s;
-mejora algunos aportes pero sigue mezclando fuentes. Los resultados se conservan
-en `outputs/fase7/resultados`, sin reescribirlos con posteriores correcciones.
-
-Se localiza una pérdida en el recorte de candidatos: ventanas largas o selección
-léxica previa ocultan el desenlace/medidas. Se conservan ventanas cortas y largas,
-se puntúan documentos y pasajes y se recupera una faceta de medidas independiente.
-Los contextos posteriores se guardan aparte (`mapeo_r3`); no se presentan como el
-mismo experimento de modelos ni se eligen extractos manualmente.
-
-Última hipótesis del bloque inicial: sintetizar por separado hasta tres extractos
-con Qwen 3.5. Cada inferencia recibe solo uno; el código fija su procedencia antes
-de llamar y rechaza etiquetas/URLs generadas. Composición determinista, sin segunda
-síntesis que mezcle fuentes. Dos preguntas × tres llamadas = seis llamadas restantes.
-Solo si mejoran realmente se congela la versión y se valida con tres consultas
-adicionales (comparación y dos fuera del diseño), máximo nueve llamadas en el bloque
-reducido posterior. Aún no se activa la alternativa en la aplicación.
-
-Se añade equivalencia numérica de representación, sin cambiar % por puntos
-porcentuales ni ignorar signos. No se alteran cálculos SQL/Decimal. Pruebas nuevas
-verifican además aislamiento de extractos y ausencia de reasignación de citas.
+Informe y todas las respuestas: docs/fase7/informe.md y respuestas_completas.md.
+Checkpoints privados: outputs/fase7. No borrar los registros de llamadas.

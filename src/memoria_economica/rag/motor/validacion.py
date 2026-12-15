@@ -72,6 +72,7 @@ def validar(borrador, evidencias):
         if not evidencia:motivo='cita_no_recuperada'
         elif canonico(a.cita_literal) not in canonico(evidencia['texto']):motivo='cita_literal_no_coincide'
         elif not numeros(a.texto).issubset(numeros(a.cita_literal)) and not numeros_equivalentes(a.texto,a.cita_literal):motivo='cifra_no_respaldada_por_cita'
+        elif re.search(r'(?i)\bni\b',a.texto) and not re.search(r'(?i)\b(?:neither|nor|not|never|without|no|ni|sin|tampoco)\b',a.cita_literal):motivo='negacion_conjunta_no_respaldada'
         elif any(contiene(a.texto,g) and not contiene(a.cita_literal,g) for g in MONEDAS):motivo='moneda_no_respaldada_por_cita'
         elif entidad_fecha_incompatible(a.texto,a.cita_literal):motivo='entidad_fuera_del_periodo_citado'
         elif invierte_paridad(a.texto,a.cita_literal):motivo='inversion_relacion_paridad'

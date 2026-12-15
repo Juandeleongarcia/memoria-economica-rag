@@ -5,6 +5,13 @@ from memoria_economica.llm.fundamentado import interpretar_pasajes
 from memoria_economica.rag.motor.fundamentado import ventanas_explicativas
 
 class TestFase7(unittest.TestCase):
+    def test_negacion_compuesta_ausente_no_se_aprueba_por_coincidir_palabras(self):
+        from memoria_economica.rag.motor.esquemas import Borrador
+        from memoria_economica.rag.motor.validacion import validar
+        source='Activity declined, inducing governments to introduce restrictions.'
+        draft=Borrador.model_validate({'afirmaciones':[{'texto':'La actividad no mejoró ni indujo restricciones.','evidencia_id':'D1','cita_literal':source,'causal':False}],'aspectos_sin_evidencia':[]})
+        valid,rejected=validar(draft,[{'evidencia_id':'D1','texto':source}])
+        self.assertFalse(valid);self.assertEqual(rejected[0]['motivo'],'negacion_conjunta_no_respaldada')
     def test_porcentajes_equivalentes_no_cambian_unidad(self):
         from memoria_economica.rag.motor.cantidades import numeros_equivalentes
         self.assertTrue(numeros_equivalentes('subió al 20-50%', 'rates of between 20 and 50 per cent.'))

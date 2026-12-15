@@ -15,7 +15,7 @@ from experimento_fase7 import PILOTO,GENERALIZACION
 
 OUT=RAIZ/'outputs/fase7';MAP=OUT/'mapeo_r3'
 PREGUNTAS=PILOTO[:2]
-VALIDACION=[('V1','Compara las crisis de 1929 y 2008: mecanismos financieros y respuestas de política económica.'),*GENERALIZACION]
+VALIDACION=GENERALIZACION
 
 def leer(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 
@@ -38,7 +38,7 @@ def generar(validacion=False):
     if validacion:
         frozen=leer(MAP/'seleccion.json')
         if any(sha(RAIZ/f)!=h for f,h in frozen['huellas'].items()):raise RuntimeError('Código alterado después de congelar')
-    ledgerpath=OUT/('llamadas_validacion.json' if validacion else 'llamadas.json');limit=9 if validacion else 12
+    ledgerpath=OUT/('llamadas_validacion.json' if validacion else 'llamadas.json');limit=10 if validacion else 12
     warmed=False
     try:
         for cid,q in (VALIDACION if validacion else PREGUNTAS):
@@ -47,7 +47,7 @@ def generar(validacion=False):
             context=leer(MAP/'contextos'/(cid+'.json'));m.contexto.recuperar=lambda plan,fuentes=(),c=context:(c['evidencias'],c['diagnostico'])
             current={}
             def antes(payload,sources):
-                ledger=leer(ledgerpath) if ledgerpath.exists() else [];job='map_'+cid+'_'+next(iter(sources))
+                ledger=leer(ledgerpath) if ledgerpath.exists() else [];job=('revision_' if 'format' in payload else 'map_')+cid+'_'+next(iter(sources))
                 if len(ledger)>=limit or any(x['job']==job for x in ledger):raise RuntimeError('Límite o parte ya reservada; no repetir')
                 current['job']=job;guardar(MAP/'solicitudes'/(job+'.json'),{'payload':payload,'fuentes':sources})
                 guardar(ledgerpath,ledger+[{'job':job,'estado':'reservada','numero':len(ledger)+1}])

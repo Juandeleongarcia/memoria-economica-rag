@@ -1,0 +1,21 @@
+{
+  "indice_sha256": "01785768c3f6ad20488d8e018d6c67ca0c67933861d419a0be06dee9422b6281",
+  "vectores": 79537,
+  "dimension": 384,
+  "fuentes_nuevas_en_continuacion": 0,
+  "modelos_nuevos_en_continuacion": 0,
+  "documentos_embedding_recalculados": 0,
+  "preguntas_finales_ejecutadas": 0,
+  "inferencias_repetidas_en_continuacion": 0,
+  "componentes_protegidos_sin_diff": [
+    "frontend",
+    "src/memoria_economica/rag/almacenamiento",
+    "src/memoria_economica/rag/motor/cuantitativo.py",
+    "src/memoria_economica/rag/motor/servicio.py",
+    "config/permisos_contexto.json",
+    "config/modelo_e5.json"
+  ],
+  "motor_candidato_activo": false,
+  "revisor_semantico": "Retirado del módulo productivo; script diagnóstico solo lee resultados previos.",
+  "nota_checkpoint": "La retirada del revisor opcional cambia la huella del archivo posterior a la congelación; la opción no estaba habilitada en ninguna validación. Se conserva el checkpoint de selección original sin reescribir hashes."
+}
