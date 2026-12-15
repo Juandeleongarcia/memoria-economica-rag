@@ -12,4 +12,5 @@ class TestHibrido(unittest.TestCase):
         f=facetas('Compara causas y políticas en 1980 y 2000')
         self.assertTrue(any(x[0]=='causas' for x in f));self.assertTrue(any(x[0]=='políticas' for x in f))
         self.assertTrue(all('1929' not in q for _,q in f))
+        self.assertTrue(any(x[0]=='1980' for x in f));self.assertTrue(any(x[0]=='2000' for x in f))
 if __name__=='__main__':unittest.main()

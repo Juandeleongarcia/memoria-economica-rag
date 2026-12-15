@@ -12,7 +12,7 @@ def facetas(q):
     years=list(dict.fromkeys(re.findall(r'\b(?:19|20)\d{2}\b',q)))
     if re.search('compar|diferenc',n) and len(years)==2:
         out.extend((y,q.replace(other,' ')) for y,other in (years,years[::-1]))
-    return out[:3] or [('pregunta',q)]
+    return out[:4] or [('pregunta',q)]
 
 def recuperar(q,base,corpus):
     lists=[('corpus principal',base)];diag=[]

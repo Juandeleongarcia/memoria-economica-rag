@@ -1,0 +1,6 @@
+{
+  "activo": false,
+  "modelo": "qwen3.5:4b",
+  "max_llamadas_experimento": 12,
+  "motivo": "Sin mejora global demostrada; se conservan resultados y motor estable."
+}
