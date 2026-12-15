@@ -4,13 +4,13 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 11](docs/fase11/estado.md) compara generación estable, natural,
-razonamiento y un modelo local de 7B. No demuestra resolver el bloqueo histórico:
-las seis preguntas nuevas dan tres respuestas parciales y tres incorrectas.
-Los candidatos permanecen inactivos; se conserva el motor estable y se corrige
-la ampliación indebida de un año explícito en consultas mixtas.
-Véanse las [respuestas completas y fuentes](docs/fase11/respuestas_completas.md).
-El corpus complementario de la [fase 9](docs/fase9/informe.md) se conserva.
+La [fase 12](docs/fase12/estado.md) ensaya unidades explicativas padre/hijo
+sobre 16 documentos autorizados, con un índice complementario. La recuperación
+con párrafos completos o metadatos no supera consistentemente los fragmentos
+actuales de la muestra. Las 12 generaciones pareadas tampoco demuestran una
+mejora general: el candidato permanece aislado y se conserva la aplicación estable.
+Véanse las [respuestas completas y fuentes](docs/fase12/respuestas_completas.md).
+Los resultados de la [fase 11](docs/fase11/estado.md) se conservan.
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves
