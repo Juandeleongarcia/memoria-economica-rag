@@ -119,7 +119,18 @@ def ablacion():
             print('Guardado',c['id'],len(units),cost,flush=True)
     finally:r.__exit__(None,None,None)
 
+def congelar():
+    path=OUT/'seleccion_congelada.json'
+    if path.exists():print('Configuración conservada; no se vuelve a ajustar.');return
+    config=leer(RAIZ/'config/historico_simple.json')
+    files=['src/memoria_economica/llm/historico_simple.py','src/memoria_economica/rag/motor/simple.py',
+           'src/memoria_economica/rag/motor/validacion.py','config/permisos_contexto.json','indexes/e5/activo.json']
+    guardar(path,{'config':config,'huellas':{f:sha(RAIZ/f) for f in files},
+        'motivo':'Solo S1-S4: 2400 caracteres conserva diseño y cierre de Bretton Woods; 1400 pierde el cierre. Reranking aporta comparación laboral en S2 y causas/políticas en S3, pero degrada el desempleo de S4: no es una mejora universal. Diversidad suave no añade soporte claro y puede introducir otros periodos. Se fija reranking sí/diversidad no, sin excepciones por pregunta. H1/H2 no usados para seleccionar.'})
+    print('Configuración B congelada antes de sus generaciones.')
+
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('accion',choices=['C','A','B','ablacion']);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('accion',choices=['C','A','B','ablacion','congelar']);args=parser.parse_args()
     if args.accion=='ablacion':ablacion()
+    elif args.accion=='congelar':congelar()
     else:generar(args.accion)

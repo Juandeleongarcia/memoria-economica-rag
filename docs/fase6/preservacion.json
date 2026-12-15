@@ -1,0 +1,34 @@
+{
+  "indice_sha256": "01785768c3f6ad20488d8e018d6c67ca0c67933861d419a0be06dee9422b6281",
+  "vectores": 79537,
+  "dimension": 384,
+  "generaciones_reales": 12,
+  "fuentes_descargadas": 0,
+  "modelos_descargados": 0,
+  "embeddings_generados": 0,
+  "consultas_finales": 0,
+  "configuracion_B_sin_cambios_durante_generaciones": true,
+  "motor_produccion": "MotorLocal estable; MotorSimple no activado",
+  "seleccion_B": {
+    "config": {
+      "version": 1,
+      "activo": false,
+      "reranking": true,
+      "diversidad": false,
+      "presupuesto_caracteres": 2400,
+      "nota": "Candidato experimental, no consulta evidencias manuales ni banco de evaluación. Activación condicionada a resultados reales."
+    },
+    "huellas": {
+      "src/memoria_economica/llm/historico_simple.py": "12bf0d2b595263592d4af37b9b83fe2546c9bd82e93a4fd02cc556d4257ee5e4",
+      "src/memoria_economica/rag/motor/simple.py": "ae6f91fbff805ae67de6c591314193a3b0d6437ab55db57f1171b730478934d0",
+      "src/memoria_economica/rag/motor/validacion.py": "e84dbfe5934f5b222e832ecd930a59320e757e09fed88f84caa242b8b36cd2f6",
+      "config/permisos_contexto.json": "afe943b1331174c428b785eca555deab1db2f6076fbc9a8c11c23e930e66e0d5",
+      "indexes/e5/activo.json": "6762622a411d3f6e466d1b23b093921ac166fc8aff407cf749ed01472937ee6e"
+    },
+    "motivo": "Solo S1-S4: 2400 caracteres conserva diseño y cierre de Bretton Woods; 1400 pierde el cierre. Reranking aporta comparación laboral en S2 y causas/políticas en S3, pero degrada el desempleo de S4: no es una mejora universal. Diversidad suave no añade soporte claro y puede introducir otros periodos. Se fija reranking sí/diversidad no, sin excepciones por pregunta. H1/H2 no usados para seleccionar."
+  },
+  "resultados_privados": 12,
+  "regresion_python": "244 correctas; 22,132 s",
+  "frontend": "10 correctas; sin cambios",
+  "medicion_memoria": "RSS Python por inferencia, no RAM global. Instantánea separada: Ollama 3.146.734.631 bytes declarados, runner RSS 3.055.812.608; sistema libre 1.026.850.816 de 14.861.852.672. No son picos."
+}

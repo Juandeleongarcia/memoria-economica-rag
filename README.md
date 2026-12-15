@@ -4,9 +4,11 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 5C](docs/fase5c/informe.md) conserva correcciones de selección, referencias
-e interpretación. El ensayo generativo ampliado se retiró por errores y latencia;
-la calidad histórica global sigue pendiente de validación suficiente.
+La [fase 6](docs/fase6/informe.md) compara el motor estable con un RAG simplificado
+y evidencias manuales diagnósticas: doce generaciones, seis preguntas, sin usar el
+banco final. El candidato no mejora las respuestas y queda inactivo; se conserva
+el motor estable. Véanse las [respuestas completas](docs/fase6/respuestas_completas.md).
+Persisten errores de alcance, selección y fidelidad histórica; no se declaran resueltos.
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves

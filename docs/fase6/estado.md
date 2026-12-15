@@ -1,4 +1,4 @@
-# Fase 6 — experimento en curso
+# Fase 6 — cerrada sin adoptar el candidato
 
 Base: `1f93636`. Fecha: 15 de diciembre de 2026. Se conserva el motor estable;
 el candidato `MotorSimple` aún no se usa en la aplicación.
@@ -21,7 +21,19 @@ en un contador global y no reintenta intentos reservados ni resultados existente
 Los extractos manuales solo los lee el script del brazo C, nunca el motor.
 Se mantienen permisos individuales, cuotas persistentes, literalidad y validadores.
 
-Pendientes: ablación local sin generación, fijar configuración única B, ocho chats
-restantes, valoración manual contrastada, decisión de adopción, regresión y lanzador.
-No se han adquirido fuentes ni modelos ni modificado vectores, cuantitativo o frontend.
-Las cuatro eliminaciones antiguas quedan fuera del commit.
+Completado: 32 selecciones locales de contexto sin LLM, configuración única B
+congelada, doce chats guardados, revisión puntual del corpus y valoración asistida.
+B no mejora: 2 parciales, 3 incorrectas y 1 abstención injustificada. A conserva
+dos parciales en los dos casos pareados. C aporta un acierto acotado, dos parciales
+y otra abstención injustificada. No se repiten intentos ni se extrapola a todo el banco.
+
+244 pruebas Python y 10 de frontend correctas. Aplicación estable preparada en
+localhost:8000; `ServicioRAG` sigue utilizando `MotorLocal`, no `MotorSimple`.
+Sin adquisiciones, cambios de modelo, embeddings nuevos, modificaciones cuantitativas
+o del frontend. Las cuatro eliminaciones antiguas quedan fuera de los commits.
+Checkpoint inicial seguro `ead29e6` sincronizado; véanse informe y respuestas completas.
+
+Pendiente para una fase futura autorizada: fidelidad semántica y citas, selección de
+alcance/antecedentes, falsos negativos numéricos y eventual estudio de otro modelo.
+No se declara resuelta la calidad histórica. `outputs/fase6` conserva todos los
+checkpoints y prompts privados; no borrarlo si se desea reanudar sin duplicaciones.
