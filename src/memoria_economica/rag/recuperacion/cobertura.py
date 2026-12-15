@@ -117,11 +117,34 @@ def elegir(consulta, candidatos, top_k, *, texto='texto', score='score_reranker'
 
 
 def oraciones(texto):
-    """Intervalos originales; no se separan decimales ni se reescriben caracteres."""
-    for match in re.finditer(r'.+?[.!?](?=\s|$)',texto,re.S):
-        a,b=match.span()
-        while a<b and texto[a].isspace():a+=1
-        if a<b and texto[a].isupper():yield a,b
+    """Intervalos literales; conservar siglas, abreviaturas, decimales y notas.
+
+    Ante una abreviatura ambigua se conserva el contexto unido. No se convierte
+    una ausencia de mayúscula (habitual en OCR) en pérdida de texto.
+    """
+    start=0
+    abbreviations={'sr','sra','srta','dr','dra','prof','profa','mr','mrs','ms','st',
+                   'fig','figs','p','pp','pag','pág','pags','págs','núm','num','no',
+                   'vol','vs','etc','aprox','ej','al'}
+    for m in re.finditer(r'[.!?]+',texto):
+        a,b=m.span()
+        if texto[a]=='.':
+            if a and b<len(texto) and texto[a-1].isdigit() and texto[b].isdigit():continue
+            previous=re.search(r'([\w.]+)\.$',texto[:b])
+            token=previous[1] if previous else ''
+            if b<len(texto) and (token.casefold() in abbreviations
+                or re.fullmatch(r'(?:[A-Za-zÁÉÍÓÚÑ]\.)*[A-Za-zÁÉÍÓÚÑ]',token)
+                or token in ('EE','UU')):continue
+        # La referencia pertenece a la oración, no a una unidad suelta.
+        end=b
+        trailer=re.match(r'(?:[\)\]”»\"\'])*(?:\s*\[\d+(?:\s*[-,–]\s*\d+)*\])*',texto[b:])
+        if trailer:end+=trailer.end()
+        if end<len(texto) and not texto[end].isspace():continue
+        while start<end and texto[start].isspace():start+=1
+        if start<end:yield start,end
+        start=end
+    while start<len(texto) and texto[start].isspace():start+=1
+    if start<len(texto):yield start,len(texto)
 
 
 def ventana(texto,consulta,maximo=900):

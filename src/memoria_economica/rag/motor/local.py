@@ -163,7 +163,10 @@ class MotorLocal(MotorRAG):
                         # Los nuevos permisos locales no habilitan un envío remoto.
                         payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
                         metrics['numero_llamadas']=1
-                        draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
+                        question_documental=pregunta
+                        if plan.intencion=='mixta' and getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False):
+                            question_documental='La parte estadística y sus cálculos ya están resueltos por código. Responde únicamente a la explicación histórica/documental, sin pedir ni repetir las cifras calculadas. Pregunta original: '+pregunta
+                        draft=self.cliente.generar_local(question_documental,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
                         metrics['numero_llamadas']=self.cliente.ultima_metrica.get('llamadas',1)
                         validation_start=perf_counter()
                         valid,rejected=validar(draft,evidencias,por_oraciones=getattr(self.cliente,'validar_oraciones',False));metrics['rechazos_deterministas']=rejected

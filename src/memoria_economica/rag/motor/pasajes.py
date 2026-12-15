@@ -4,6 +4,29 @@ from ..recuperacion.lexico import normalizar
 from ..recuperacion.cobertura import oraciones,calidad_ventana,elegir,perfil
 
 
+def conservar(pregunta,evidencias,presupuesto=3600):
+    """No volver a compactar fragmentos ya acotados y autorizados por recuperación.
+
+    El presupuesto es un límite operativo, no un objetivo de longitud. Si falta
+    espacio, mantener unidades contiguas completas; no mezclar o reescribir texto.
+    """
+    selected={};size=0;omitted=[]
+    for e in evidencias:
+        text=e['texto'];remaining=presupuesto-size
+        if len(text)>remaining:
+            spans=list(oraciones(text))
+            ends=[b for a,b in spans if b<=remaining]
+            if not ends:omitted.append(e['id']);continue
+            text=text[:max(ends)].strip()
+        if len(text)<30:omitted.append(e['id']);continue
+        if any(text==p['texto'] for p in selected.values()):continue
+        selected['P'+str(len(selected)+1)]={'texto':text,'evidencia_id':e['id'],'titulo':e['titulo']}
+        size+=len(text)
+    return selected,{'seleccionados':len(selected),'caracteres':size,
+        'presupuesto_caracteres':presupuesto,'evidencias_omitidas':omitted,
+        'criterio':'Fragmentos literales sin segunda selección temática ni exclusión por múltiples fechas.'}
+
+
 def seleccionar(pregunta,evidencias,presupuesto=1400):
     candidates=[];seen=set()
     for rank,e in enumerate(evidencias):
