@@ -102,7 +102,7 @@ class MotorRAG:
     def __init__(self, *, cliente=None, consultas=None, recuperador=None, conversaciones=None, preparar=True):
         if cliente is None:raise ValueError('Motor remoto histórico deshabilitado: utilice MotorLocal con Ollama.')
         self.cliente=cliente
-        if self.cliente.modelo not in ('openai/gpt-oss-120b','qwen3.5:4b'):raise ValueError('Modelo no autorizado')
+        if self.cliente.modelo not in ('openai/gpt-oss-120b','qwen3.5:4b','qwen2.5:7b-instruct-q4_K_M'):raise ValueError('Modelo no autorizado')
         self.q=consultas or Consultas();self.catalogo=Catalogo(self.q)
         self.cuantitativo=Cuantitativo(self.q,self.catalogo)
         self.recuperador=recuperador or Recuperador()

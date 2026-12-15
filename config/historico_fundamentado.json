@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "activo": false,
+  "modelo": "qwen3.5:4b",
+  "presupuesto_caracteres": 3400,
+  "max_extractos": 4,
+  "num_ctx": 4096,
+  "num_predict": 640,
+  "seed": 42,
+  "num_thread": 8
+}
