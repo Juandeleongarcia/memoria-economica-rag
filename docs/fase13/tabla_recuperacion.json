@@ -1,0 +1,49 @@
+{
+  "denominador": 12,
+  "advertencia": "Soportes literales conocidos, no número de respuestas correctas. Rankings de tamaños distintos: A/B hasta100, C hasta200, D64; E contexto acotado.",
+  "filas": [
+    {
+      "metodo": "A",
+      "soportes_en_ranking": 2,
+      "soportes_top10": 2,
+      "contexto": 2,
+      "tras_compactacion": null
+    },
+    {
+      "metodo": "B",
+      "soportes_en_ranking": 10,
+      "soportes_top10": 3,
+      "contexto": 1,
+      "tras_compactacion": null
+    },
+    {
+      "metodo": "C",
+      "soportes_en_ranking": 10,
+      "soportes_top10": 3,
+      "contexto": 3,
+      "tras_compactacion": null
+    },
+    {
+      "metodo": "D",
+      "soportes_en_ranking": 6,
+      "soportes_top10": 4,
+      "contexto": 3,
+      "tras_compactacion": null
+    },
+    {
+      "metodo": "E",
+      "soportes_en_ranking": 2,
+      "soportes_top10": 2,
+      "contexto": 2,
+      "tras_compactacion": 1
+    },
+    {
+      "metodo": "I: híbrida federada sin reranker, sin ajuste",
+      "contexto": 5
+    },
+    {
+      "metodo": "I: híbrida federada sin reranker, con ajuste",
+      "contexto": 9
+    }
+  ]
+}

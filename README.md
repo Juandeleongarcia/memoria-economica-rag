@@ -4,13 +4,13 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 12](docs/fase12/estado.md) ensaya unidades explicativas padre/hijo
-sobre 16 documentos autorizados, con un índice complementario. La recuperación
-con párrafos completos o metadatos no supera consistentemente los fragmentos
-actuales de la muestra. Las 12 generaciones pareadas tampoco demuestran una
-mejora general: el candidato permanece aislado y se conserva la aplicación estable.
-Véanse las [respuestas completas y fuentes](docs/fase12/respuestas_completas.md).
-Los resultados de la [fase 11](docs/fase11/estado.md) se conservan.
+La [fase 13](docs/fase13/estado.md) identifica una recuperación híbrida federada
+sin reranker que conserva 9/12 soportes conocidos frente a 5/12 sin ajustar el cupo.
+Las doce generaciones pareadas no demuestran una combinación suficientemente fiable:
+el generador estable queda incompleto y el natural introduce errores materiales.
+El candidato no se activa. Se conservan la aplicación estable, datos y cálculos.
+Véanse las [respuestas completas y fuentes](docs/fase13/respuestas_completas.md).
+Los resultados de la [fase 12](docs/fase12/estado.md) se conservan.
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves
