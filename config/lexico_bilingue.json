@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "recurso": "FreeDict Spanish-English completo",
+  "revision": "f1df87f65074c8014814b2aa99530a1d643d1179",
+  "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/f1df87f65074c8014814b2aa99530a1d643d1179/spa-eng/spa-eng.tei",
+  "licencia": "GPL-2.0-or-later; conservar fuente y avisos si se redistribuye el recurso derivado",
+  "aviso_original": "\n                Copyright (C) 1999-2019 by various authors listed below. \n                Available under the terms of the  GNU General Public License ver. 2.0 and any later version . \n                This program is free software; you can redistribute it and/or modify it under the\n                  terms of the GNU General Public License as published by the Free Software\n                  Foundation; either version 2 of the License, or (at your option) any later\n                  version. \n                This program is distributed in the hope that it will be useful, but WITHOUT ANY\n                  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A\n                  PARTICULAR PURPOSE. See the GNU General Public License for more details. \n                You should have received a copy of the GNU General Public License along with this\n                  program; if not, write to the Free Software Foundation, Inc., 59 Temple Place -\n                  Suite 330, Boston, MA 02111-1307, USA. \n            ",
+  "ruta": "data/processed/linguistica/spa-eng.json",
+  "sha256_fuente": "d1a48cd5b1fb5111d36243a9ee4a226d2e29b70f0f8a8262b9f334b2b8f6c47c",
+  "sha256_indice": "367a474cec125d2437a2902d37199ba6e3158c1b74c6e7775f6bc874a87963bb",
+  "lemas": 4484,
+  "uso": "Solo expansión léxica de búsqueda, no fuente de hechos económicos. No se redistribuyen datos derivados en Git."
+}

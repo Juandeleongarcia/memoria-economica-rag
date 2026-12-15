@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "recurso": "FreeDict spa-eng completo + inversión completa de eng-spa",
+  "url": "https://download.freedict.org/dictionaries/eng-spa/2026.12.07/freedict-eng-spa-2026.12.07.src.tar.xz",
+  "revision": "2026.12.07",
+  "ruta": "data/processed/linguistica/bilingue_ampliado.json",
+  "licencia": "Conservar las licencias y atribuciones originales de ambos recursos; derivados no publicados en Git",
+  "aviso_original_eng_spa": "\n           Copyright (C) 2002-2026 Wiktionary contributors \n           Copyright (C) 2014-2026 Karl Bartel (WikDict) \n           Licensed under the  Creative Commons Attribution-ShareAlike 4.0 International  license \n        ",
+  "sha256_fuente": "0e532cbb0054fe0eb71fd92d56e80e06476934ee2b3f6a4929a9a6ec95eb4859",
+  "sha256_indice": "b78c118037a99a238a29dc9d0ccdbf680a809ab91233199cc64c5b4f83f98eff",
+  "entradas_eng_spa": 68800,
+  "lemas_es": 92636,
+  "uso": "Expansión general de búsqueda, no hechos económicos ni traducción de respuestas."
+}
