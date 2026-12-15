@@ -95,7 +95,7 @@ class MotorLocal(MotorRAG):
             from .periodos import ventana_abierta
             inferred=ventana_abierta(pregunta)
             if inferred:years,intervalo=inferred
-        if mixta and len(years)==1:
+        if mixta and len(years)==1 and not re.search(r'\b(?:en|durante|para)\s+(?:el\s+)?'+years[0]+r'\b',n):
             from datetime import datetime
             y=int(years[0]);years=[str(max(1900,y-1)),str(min(datetime.now().year,y+5))]
             intervalo='Ventana descriptiva: año previo al acontecimiento y cinco posteriores, limitada al año actual; no presume duración de la crisis ni causalidad.'
@@ -166,7 +166,7 @@ class MotorLocal(MotorRAG):
                         draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
                         metrics['numero_llamadas']=self.cliente.ultima_metrica.get('llamadas',1)
                         validation_start=perf_counter()
-                        valid,rejected=validar(draft,evidencias);metrics['rechazos_deterministas']=rejected
+                        valid,rejected=validar(draft,evidencias,por_oraciones=getattr(self.cliente,'validar_oraciones',False));metrics['rechazos_deterministas']=rejected
                         for i,a in valid:
                             if causalidad_categorica_sin_cita(a):rejected.append({'indice':i,'motivo':'causalidad_categorica_no_literal'})
                             if deictico_sin_anclaje(a.texto,pregunta):rejected.append({'indice':i,'motivo':'deictico_temporal_sin_anclaje'})

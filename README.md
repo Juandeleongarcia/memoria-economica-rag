@@ -4,14 +4,13 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 9](docs/fase9/informe.md) añade un corpus explicativo independiente de
-39 capítulos/artículos/lecciones (25 URL nuevas) y 1.860 unidades E5, conservando
-el índice principal. El piloto A/B/C sigue mostrando errores aun con evidencia clara.
-En ocho consultas adicionales hay dos correctas (cuantitativas), cuatro parciales
-y dos incorrectas: no se demuestra una mejora histórica ni el objetivo del 80%.
-El candidato no se activa. Se conserva el motor estable con Qwen 3.5 4B y una
-corrección general del encaminamiento cualitativo, sin cambiar cálculos ni frontend.
-Véanse las [preguntas y respuestas completas](docs/fase9/respuestas_completas.md).
+La [fase 11](docs/fase11/estado.md) compara generación estable, natural,
+razonamiento y un modelo local de 7B. No demuestra resolver el bloqueo histórico:
+las seis preguntas nuevas dan tres respuestas parciales y tres incorrectas.
+Los candidatos permanecen inactivos; se conserva el motor estable y se corrige
+la ampliación indebida de un año explícito en consultas mixtas.
+Véanse las [respuestas completas y fuentes](docs/fase11/respuestas_completas.md).
+El corpus complementario de la [fase 9](docs/fase9/informe.md) se conserva.
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves

@@ -33,7 +33,7 @@ class ClientePorPasaje(ClienteFundamentado):
         claims=[];parts=[];rejected=[];calls=0
         for e in rows:
             payload={'model':self.modelo,'stream':True,'keep_alive':-1,
-                'messages':[{'role':'system','content':INSTRUCCION},{'role':'user','content':'PREGUNTA: '+pregunta+'\n\nEXTRACTO de '+e['titulo']+':\n'+e['texto']}],
+                'messages':[{'role':'system','content':getattr(self,'instruccion',INSTRUCCION)},{'role':'user','content':'PREGUNTA: '+pregunta+'\n\nEXTRACTO de '+e['titulo']+':\n'+e['texto']}],
                 'options':{'num_ctx':4096,'num_predict':190,'num_thread':8,'seed':42,'temperature':0}}
             if self.modelo.startswith('qwen3.5'):payload['think']=False
             key=hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()

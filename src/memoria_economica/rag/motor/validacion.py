@@ -63,7 +63,28 @@ def invierte_paridad(texto,cita):
         and entidades(texto)!=entidades(cita))
 
 
-def validar(borrador, evidencias):
+def validar(borrador, evidencias, *, por_oraciones=False):
+    if por_oraciones:
+        good=[];bad=[]
+        for i,a in enumerate(borrador.afirmaciones):
+            cuts=[0]
+            for m in re.finditer(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚ])',a.texto):
+                token=a.texto[:m.start()].split()[-1].strip('.')
+                if len(token)>1 and token.lower() not in ('mr','mrs','dr','u.s','u.k'):cuts.append(m.end())
+            cuts.append(len(a.texto));kept=[];lost=False
+            for j,(start,end) in enumerate(zip(cuts,cuts[1:])):
+                s=a.texto[start:end].strip()
+                if lost and re.match(r'(?i)^(?:esto|esta|estas|estos|este|ello|ellos|ella|él|su|sus|ese|esa|esos|esas|aquel|aquella|allí|asi|así|por ello|por tanto|en consecuencia|sin embargo|el pais|el país|la economia|la economía|el gobierno|la reforma|el programa|las medidas)\b',s):
+                    bad.append({'indice':i,'oracion':j,'motivo':'antecedente_generado_descartado'});continue
+                one=borrador.model_copy(update={'afirmaciones':[a.model_copy(update={'texto':s})]})
+                accepted,rejected=validar(one,evidencias)
+                if accepted:kept.append(s)
+                else:
+                    lost=True;bad.extend(dict(x,indice=i,oracion=j) for x in rejected)
+            if lost and re.search(r'(?i)\b(?:sin embargo|aunque|no obstante|si|a menos|excepto|salvo|no)\b',a.texto):
+                bad.append({'indice':i,'motivo':'no_separar_condicion_o_negacion'});kept=[]
+            if kept:good.append((i,a.model_copy(update={'texto':' '.join(kept)})))
+        return good,bad
     mapa = {e['evidencia_id']:e for e in evidencias}
     validas=[]; rechazos=[]
     for i,a in enumerate(borrador.afirmaciones):

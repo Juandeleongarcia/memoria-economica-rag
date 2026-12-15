@@ -26,7 +26,7 @@ def interpretar_pasajes(texto,fuentes):
         block=texto[last:m.start()].strip(' .\n');last=m.end();label=m[1]
         if label not in fuentes:reasons.append('referencia_inexistente');continue
         if not block:continue
-        if len(block)>650 or re.search(r'https?://|\b(?:GROQ_API_KEY|DROP TABLE)\b',block):reasons.append('parrafo_no_verificable');continue
+        if len(block)>1400 or re.search(r'https?://|\b(?:GROQ_API_KEY|DROP TABLE)\b',block):reasons.append('parrafo_no_verificable');continue
         e=fuentes[label];claims.append({'texto':block,'evidencia_id':e['id'],'cita_literal':e['texto'],
             'causal':bool(re.search(r'(?i)caus|provoc|debido|contribu',block))})
     tail=texto[last:].strip(' .\n');missing=[]
@@ -41,6 +41,7 @@ class ClienteFundamentado(ClienteOllama):
     def __init__(self,r,politica,config=None):
         super().__init__();self.config=config or json.loads((RAIZ/'config/historico_fundamentado.json').read_text(encoding='utf-8'))
         self.modelo=self.config['modelo']
+        self.validar_oraciones=self.config.get('validar_oraciones',False)
         if self.modelo not in MODELOS:raise ValueError('Modelo local no autorizado')
         self.http.timeout=httpx.Timeout(220);self.r=r;self.politica=politica
         self.antes_llamada=None;self.despues_llamada=None;self.ultima_salida=None
