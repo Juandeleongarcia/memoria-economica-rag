@@ -2,6 +2,7 @@
 import re
 import unicodedata
 from ..recuperacion.calidad import ANCLAS,contiene
+from .cantidades import numeros_equivalentes
 
 MONEDAS=[('dolar','dolares','dollar','dollars'),('oro','gold'),
          ('peseta','pesetas'),('libra','libras','sterling','pound','pounds'),('yen','yenes'),('euro','euros')]
@@ -70,7 +71,7 @@ def validar(borrador, evidencias):
         motivo=None
         if not evidencia:motivo='cita_no_recuperada'
         elif canonico(a.cita_literal) not in canonico(evidencia['texto']):motivo='cita_literal_no_coincide'
-        elif not numeros(a.texto).issubset(numeros(a.cita_literal)):motivo='cifra_no_respaldada_por_cita'
+        elif not numeros(a.texto).issubset(numeros(a.cita_literal)) and not numeros_equivalentes(a.texto,a.cita_literal):motivo='cifra_no_respaldada_por_cita'
         elif any(contiene(a.texto,g) and not contiene(a.cita_literal,g) for g in MONEDAS):motivo='moneda_no_respaldada_por_cita'
         elif entidad_fecha_incompatible(a.texto,a.cita_literal):motivo='entidad_fuera_del_periodo_citado'
         elif invierte_paridad(a.texto,a.cita_literal):motivo='inversion_relacion_paridad'

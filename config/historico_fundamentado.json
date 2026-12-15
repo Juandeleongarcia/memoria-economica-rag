@@ -1,9 +1,10 @@
 {
-  "version": 1,
+  "version": 3,
   "activo": false,
   "modelo": "qwen3.5:4b",
   "presupuesto_caracteres": 3400,
-  "max_extractos": 4,
+  "max_extractos": 3,
+  "generacion": "por_pasaje",
   "num_ctx": 4096,
   "num_predict": 640,
   "seed": 42,

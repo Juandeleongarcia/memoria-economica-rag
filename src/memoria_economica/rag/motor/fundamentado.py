@@ -32,15 +32,17 @@ def ventanas_explicativas(texto):
         while a<len(texto) and texto[a].isspace():a+=1
         ends=[s for s in starts[i+1:]+[len(texto)] if 100<=s-a<=950]
         if not ends:continue
-        b=max(ends)
-        while b>a and texto[b-1].isspace():b-=1
-        body=texto[a:b]
-        if body[-1:] not in '.!?':continue
-        if not narrativo_propio(body) or rol_texto(body)!='contenido':continue
-        # Un anafórico sin antecedente no es un hecho autónomo.
-        if re.match(r'(?i)^(?:este pais|ese pais|esta economia|this country|it |these |this |however|moreover|por el contrario)\b',normalizar(body)):continue
-        if len(re.findall(r'(?m)^\s*[\d.,% −–-]+\s*$',body))>=2:continue
-        result.append((a,b))
+        # Conservar también finales cortos: un final largo puede cruzar una
+        # sección o incluir una cita ajena y ocultar una oración útil anterior.
+        for b in ends:
+            while b>a and texto[b-1].isspace():b-=1
+            body=texto[a:b]
+            if not body[:1].isupper() or body[-1:] not in '.!?':continue
+            if not narrativo_propio(body) or rol_texto(body)!='contenido':continue
+            # Un anafórico sin antecedente no es un hecho autónomo.
+            if re.match(r'(?i)^(?:este pais|ese pais|esta economia|this country|it |these |this |however|moreover|por el contrario)\b',normalizar(body)):continue
+            if len(re.findall(r'(?m)^\s*[\d.,% −–-]+\s*$',body))>=2:continue
+            result.append((a,b))
     return list(dict.fromkeys(result))
 
 class ContextoFundamentado(ContextoSimple):
@@ -57,6 +59,11 @@ class ContextoFundamentado(ContextoSimple):
         queries,concepts=expandir(q,self.ontology);pool={};scores=defaultdict(float);ranks={}
         translated=[v for k,v in LEXICO.items() if re.search(r'(?<!\w)'+re.escape(k)+r'(?!\w)',normalizar(q))]
         if translated:queries=list(dict.fromkeys([q,q+' — '+' '.join(translated),*queries[1:]]))[:4]
+        facets=[]
+        if re.search(r'politic|medida|combat|adopt',normalizar(q)):
+            topics=[e['terminos'][0] for e in self.ontology['conceptos'] if any(contiene(q,[a]) for a in e['alias'])]
+            facets=[' '.join(topics or [q])+' policy response measures adopted implemented']
+            queries=list(dict.fromkeys([*queries,*facets]))
         for query in queries:
             for method in ('semantica','lexica'):
                 result=self.recuperador.buscar(query,metodo=method,top_k=48,candidatos=96,filtros=Filtros(fuentes=sources),diversidad=False)
@@ -67,18 +74,31 @@ class ContextoFundamentado(ContextoSimple):
         def body_score(row):
             return sum(contiene(row['texto'],aliases) for _,aliases in temas(q))
         ordered=sorted(pool.values(),key=lambda row:(-body_score(row),-scores[row['fragmento_id']]))
+        # Dos etapas de relevancia: el filtro léxico no decide qué oraciones
+        # sobreviven. Así no se pierde el desenlace por repetir menos el tema.
+        docpool=[dict(f,score_fusion_avanzada=scores[f['fragmento_id']]) for f in ordered[:64]]
+        documents,_=self.puntuar(q,docpool)
+        selected_docs={f['fragmento_id']:f for f in documents[:24]}
+        for facet in facets:
+            for f in self.puntuar(facet,[dict(f) for f in docpool])[0][:8]:selected_docs.setdefault(f['fragmento_id'],f)
         units=[]
-        for f in ordered[:64]:
+        for f in selected_docs.values():
             candidates=[]
             for a,b in ventanas_explicativas(f['texto']):
                 text=f['texto'][a:b]
                 candidates.append({'fragmento_id':f"{f['fragmento_id']}:{a}:{b}",'original_id':f['fragmento_id'],
                     'documento_id':f['documento_id'],'texto':text,'referencia':f['referencia'],'inicio':a,'fin':b,
                     'score_fusion_avanzada':scores[f['fragmento_id']],'score_literal':calidad_ventana(q,text)})
-            units.extend(sorted(candidates,key=lambda u:-u['score_literal'])[:2])
+            units.extend(candidates)
         units,cost=self.puntuar(q,units)
         # Normalizar rangos del cross-encoder antes de sumar cobertura MMR.
         for i,u in enumerate(units):u['prioridad']=1/(1+i/8)
+        byid={u['fragmento_id']:u for u in units}
+        for facet in facets:
+            for i,u in enumerate(self.puntuar(facet,[dict(u) for u in units])[0]):
+                original=byid[u['fragmento_id']]
+                original['prioridad']=max(original['prioridad'],1/(1+i/8))
+                original['faceta_aplicada']=i<8
         selected=[];remaining=list(units);books=Counter();seen=set();size=0;covered=set();aspects=set();events=set()
         while remaining and len(selected)<self.fundamentado['max_extractos']:
             choices=[]
@@ -91,6 +111,8 @@ class ContextoFundamentado(ContextoSimple):
                 ts,es,asp=perfil(q,u['texto']);terms=set(normalizar(u['texto']).split())
                 overlap=max((len(terms&set(normalizar(s['texto']).split()))/len(terms|set(normalizar(s['texto']).split())) for s in selected),default=0)
                 score=u['prioridad']+.45*len(ts-covered)+.55*len(es-events)+.3*len(asp-aspects)-.5*overlap
+                if u.get('faceta_aplicada') and not any(s.get('faceta_aplicada') for s in selected):score+=.4
+                if re.search(r'politic|medida|combat|adopt',normalizar(q)) and re.search(r'(?i)implemented|adopted|introduced|se adopt|se aplic|implementaron',u['texto']):score+=.4
                 choices.append((score,u,ts,es,asp))
             if not choices:break
             missing={y for y,_ in episodios(q)}-events
@@ -109,9 +131,10 @@ class ContextoFundamentado(ContextoSimple):
 class MotorFundamentado(MotorLocal):
     def __init__(self,**kwargs):
         from ...llm.fundamentado import ClienteFundamentado
+        from ...llm.por_pasaje import ClientePorPasaje
         prepare=kwargs.pop('preparar',True);r=kwargs.get('recuperador') or Recuperador();kwargs['recuperador']=r
         policy=PoliticaPermisos();config=json.loads((RAIZ/'config/historico_fundamentado.json').read_text(encoding='utf-8'))
-        if 'cliente' not in kwargs:kwargs['cliente']=ClienteFundamentado(r,policy,config=config)
+        if 'cliente' not in kwargs:kwargs['cliente']=(ClientePorPasaje if config.get('generacion')=='por_pasaje' else ClienteFundamentado)(r,policy,config=config)
         super().__init__(preparar=False,**kwargs)
         self.contexto=ContextoFundamentado(r,config=config,politica=policy)
         if prepare:self.preparar()

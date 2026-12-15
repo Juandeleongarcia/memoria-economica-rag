@@ -159,6 +159,7 @@ class MotorLocal(MotorRAG):
                         payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
                         metrics['numero_llamadas']=1
                         draft=self.cliente.generar_local(pregunta,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
+                        metrics['numero_llamadas']=self.cliente.ultima_metrica.get('llamadas',1)
                         validation_start=perf_counter()
                         valid,rejected=validar(draft,evidencias);metrics['rechazos_deterministas']=rejected
                         for i,a in valid:
