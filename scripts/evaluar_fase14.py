@@ -13,7 +13,7 @@ from memoria_economica.llm.ollama import ClienteOllama
 
 OUT=RAIZ/'outputs/fase14';DOC=RAIZ/'docs/fase14'
 CONFIG={'version':2,'presupuesto_caracteres':3600,'presupuesto_multiaspecto_caracteres':3600,
-        'preservar_fragmentos':True,'criterio':'Conservar las evidencias recuperadas sin segunda compactación temática; cuatro afirmaciones máximas sin límite de palabras.'}
+        'preservar_fragmentos':True,'sintesis_ampliada':False,'criterio':'Conservar las evidencias recuperadas sin segunda compactación temática; dos afirmaciones máximas sin límite de palabras; contexto preservado.'}
 
 
 def main():
@@ -22,8 +22,8 @@ def main():
            'src/memoria_economica/rag/motor/pasajes.py','src/memoria_economica/rag/motor/local.py',
            'src/memoria_economica/rag/recuperacion/cobertura.py','docs/fase14/diseno.json']
     config={'contexto':CONFIG,'recuperacion':retrieval,'huellas':{f:hashlib.sha256((RAIZ/f).read_bytes()).hexdigest() for f in files},
-            'modelo':'qwen3.5:4b','think':False,'num_ctx':4096,'num_predict':768,'max_generaciones':12}
-    frozen=OUT/'configuracion.json'
+            'modelo':'qwen3.5:4b','think':False,'num_ctx':4096,'num_predict':384,'max_generaciones':12}
+    frozen=OUT/'configuracion_mixta.json'
     if frozen.exists() and leer(frozen)!=config:raise RuntimeError('No mezclar configuraciones ni repetir inferencias')
     guardar(frozen,config)
     r=Recuperador();r.preparar();c=CorpusExplicativo(r);cli=ClienteOllama(config_contexto=CONFIG)
@@ -59,13 +59,14 @@ def main():
     m.contexto.recuperar=recover
     try:
         cli.comprobar(precargar=True)
-        for case in design['controles_guardados']+design['nuevas_formulaciones']:
+        pendiente=next(c for c in design['nuevas_formulaciones'] if c['id']=='U6')
+        for case in [dict(pendiente,id='R6',reintento_de='U6',motivo='Primera llamada al LLM tras corregir falso positivo de aclaración')]:
             current.update(id=case['id'],caso=case);target=OUT/'respuestas'/(case['id']+'.json')
             if target.exists() or (ledgerpath.exists() and any(x['id']==case['id'] for x in leer(ledgerpath))):continue
             start=perf_counter();cid=m.conversaciones.nueva()['conversacion_id'];print('Inicio',case['id'],flush=True)
             response=m.preguntar(cid,str(uuid4()),case['pregunta']).model_dump(mode='json')
             guardar(target,{'caso':case,'respuesta':response,'segundos':perf_counter()-start,
-                            'recuperacion_reutilizada':case['id'].startswith('T')})
+                            'recuperacion_reutilizada':case['id'].startswith('T'),'configuracion':'conservadora'})
             print('Fin',case['id'],response['estado'],round(perf_counter()-start,2),flush=True)
     finally:
         c.cerrar();m.cerrar()

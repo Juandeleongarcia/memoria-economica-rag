@@ -4,13 +4,14 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 13](docs/fase13/estado.md) identifica una recuperación híbrida federada
-sin reranker que conserva 9/12 soportes conocidos frente a 5/12 sin ajustar el cupo.
-Las doce generaciones pareadas no demuestran una combinación suficientemente fiable:
-el generador estable queda incompleto y el natural introduce errores materiales.
-El candidato no se activa. Se conservan la aplicación estable, datos y cálculos.
-Véanse las [respuestas completas y fuentes](docs/fase13/respuestas_completas.md).
-Los resultados de la [fase 12](docs/fase12/estado.md) se conservan.
+La [fase 14](docs/fase14/estado.md) activa la recuperación híbrida federada
+sin reranker, la conservación de fragmentos y la segmentación corregida.
+El generador mantiene dos afirmaciones, con contexto suficiente y sin la orden
+de cuarenta palabras. La síntesis ampliada se descarta por errores materiales.
+La calidad histórica global sigue pendiente: la configuración conservadora tiene
+validación generativa limitada y aún produce respuestas parciales.
+Véanse las [respuestas completas, controles y fuentes](docs/fase14/respuestas_completas.md).
+Se conserva configuración de respaldo de fase13.
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves
@@ -19,7 +20,7 @@ ni utiliza Groq, búsqueda web o APIs económicas durante una consulta.
 La aplicación FastAPI con frontend HTML/CSS/JavaScript conserva el lanzador
 `iniciar_app.bat`, el historial, los gráficos y las fuentes. Datos y cálculos se
 resuelven en SQLite/Python Decimal; recuperación documental con E5 Small,
-FAISS, FTS5, RRF y reranker local. La ingesta se ejecuta por separado.
+FAISS, FTS5 y RRF entre índices; sin reranker en la ruta activa. La ingesta se ejecuta por separado.
 
 Cierre de fase 4: **283 documentos, 31.929 páginas —incluidas virtuales HTML/TXT—,
 79.537 fragmentos y 10.704.424 observaciones**. Se añadieron 25 documentos y

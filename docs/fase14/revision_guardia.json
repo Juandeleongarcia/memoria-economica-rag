@@ -1,0 +1,9 @@
+{
+  "caso": "T5, afirmación 0",
+  "afirmacion": "Tras la Primera Guerra Mundial, los aliados exigieron a Alemania compensación por los daños causados durante el conflicto, estableciendo una Comisión de Reparaciones en 1919 para fijar la cantidad debido a que no hubo acuerdo inicial.",
+  "cita_sha256": "d84e19ec86be5bd76cfef5ded34e5da2b14081dee2de2361ff7ef43e207c1843",
+  "rechazo_antes": true,
+  "rechazo_ahora": false,
+  "cambio": "Equivalencia léxica genérica wrought/causados; no validador semántico nuevo.",
+  "limite": "Se documenta el rechazo incorrecto; no se sustituye la respuesta original ni se aprueban las otras relaciones financieras erróneas."
+}

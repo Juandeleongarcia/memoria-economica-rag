@@ -1,0 +1,14 @@
+{
+  "generaciones": 12,
+  "resultados_con_llm": 12,
+  "intento_sin_llm": "U6",
+  "sin_truncamiento": true,
+  "max_tokens_entrada_salida": 1352,
+  "contexto_ollama": 4096,
+  "faiss_principal_sha256": "01785768c3f6ad20488d8e018d6c67ca0c67933861d419a0be06dee9422b6281",
+  "faiss_principal_conservado": true,
+  "faiss_complementario_conservado": true,
+  "codigo_calculos_consultas_y_frontend_modificado": [],
+  "python_tests": 286,
+  "frontend_tests": 10
+}

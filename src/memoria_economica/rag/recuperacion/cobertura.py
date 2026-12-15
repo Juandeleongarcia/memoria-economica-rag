@@ -133,11 +133,11 @@ def oraciones(texto):
             previous=re.search(r'([\w.]+)\.$',texto[:b])
             token=previous[1] if previous else ''
             if b<len(texto) and (token.casefold() in abbreviations
-                or re.fullmatch(r'(?:[A-Za-zÁÉÍÓÚÑ]\.)*[A-Za-zÁÉÍÓÚÑ]',token)
+                or re.fullmatch(r'(?:[A-Za-zÁÉÍÓÚÑ]{1,3}\.)+[A-Za-zÁÉÍÓÚÑ]{1,3}|[A-Za-zÁÉÍÓÚÑ]',token)
                 or token in ('EE','UU')):continue
         # La referencia pertenece a la oración, no a una unidad suelta.
         end=b
-        trailer=re.match(r'(?:[\)\]”»\"\'])*(?:\s*\[\d+(?:\s*[-,–]\s*\d+)*\])*',texto[b:])
+        trailer=re.match(r'(?:[\)\]”»\"\'])*(?:\s*(?:\[\d+(?:\s*[-,–]\s*\d+)*\]|\(\d+(?:\s*[-,–]\s*\d+)*\)|[⁰¹²³⁴⁵⁶⁷⁸⁹]+))*',texto[b:])
         if trailer:end+=trailer.end()
         if end<len(texto) and not texto[end].isspace():continue
         while start<end and texto[start].isspace():start+=1

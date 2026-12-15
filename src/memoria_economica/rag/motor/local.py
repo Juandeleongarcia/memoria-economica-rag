@@ -12,7 +12,7 @@ from ...llm.ollama import ClienteOllama,ErrorOllama
 
 
 def causalidad_categorica_sin_cita(afirmacion):
-    return bool(re.search(r'causad[oa]|caus[oó]|provoc[oó]',afirmacion.texto,re.I) and not re.search(r'caused|provoked|causad|caus[oó]|provoc[oó]',afirmacion.cita_literal,re.I))
+    return bool(re.search(r'causad[oa]|caus[oó]|provoc[oó]',afirmacion.texto,re.I) and not re.search(r'caused|provoked|wrought|causad|caus[oó]|provoc[oó]',afirmacion.cita_literal,re.I))
 
 def deictico_sin_anclaje(texto,pregunta):
     patron=r'\b(?:actual|actuales|actualmente|actualidad|hoy|ahora|presente)\b'
@@ -54,16 +54,27 @@ class MotorLocal(MotorRAG):
         from ..recuperacion.modelo import ModeloE5
         if self.recuperador.modelo is None:self.recuperador.modelo=ModeloE5(hilos=8)
         self.recuperador.modelo.consulta('economía')
+        if self.contexto.config.get('federada',False):
+            from ..recuperacion.explicativa import CorpusExplicativo
+            if not hasattr(self.contexto,'_corpus_federado'):
+                self.contexto._corpus_federado=CorpusExplicativo(self.recuperador)
+            self.contexto.politica=self.contexto._corpus_federado.policy
+            return
         from ..recuperacion.avanzada import RecuperacionAvanzada
         from ..recuperacion.reranking import Reranker
         if not hasattr(self.recuperador,'_avanzada'):
             self.recuperador._avanzada=RecuperacionAvanzada(self.recuperador)
             self.recuperador._avanzada.reranker=Reranker()
 
+    def cerrar(self):
+        corpus=getattr(getattr(self,'contexto',None),'_corpus_federado',None)
+        if corpus is not None:corpus.cerrar()
+        super().cerrar()
+
     def estado(self):
         r=super().estado();self.contexto.politica.recargar()
         autorizados=sum(self.contexto.autorizado(d) and not d.get('saldo_previo_no_certificado') for d in self.contexto.politica.documentos.values())
-        r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False,documentos_contexto_autorizado=autorizados,destino_contexto='ollama_local')
+        r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False,documentos_contexto_autorizado=autorizados,destino_contexto='ollama_local',recuperacion_federada=hasattr(self.contexto,'_corpus_federado'),contexto_preservado=getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False),sintesis_ampliada=getattr(self.cliente,'config_contexto',{}).get('sintesis_ampliada',False))
         return r
 
     def interpretar_local(self,pregunta,anterior=None):
@@ -110,7 +121,8 @@ class MotorLocal(MotorRAG):
                 if len(territories)==1 and op=='comparar':op='serie'
             else:clarification='Especifica la definición y composición de '+', '.join(regiones_inciertas)+'. Europa, Unión Europea y zona euro son agregados distintos; no se sustituyen regiones ni se promedian tasas nacionales.'
         if numeric and len(territories)>4:clarification='Selecciona como máximo cuatro territorios por consulta; no se omiten territorios silenciosamente.'
-        if numeric and re.search(r'variacion|cambio',n) and op in ('valor','serie','comparar'):clarification='Especifica variación absoluta, porcentual o en puntos porcentuales; son operaciones distintas.'
+        parte_numerica=re.split(r'\by (?:explica|contextualiza|analiza|describe)\b',n,maxsplit=1)[0]
+        if numeric and re.search(r'variacion|cambio',parte_numerica) and op in ('valor','serie','comparar'):clarification='Especifica variación absoluta, porcentual o en puntos porcentuales; son operaciones distintas.'
         if numeric and not clarification and not territories:clarification='Indica el territorio de la consulta numérica.'
         if numeric and not clarification and not years:clarification='Especifica un año o intervalo temporal concreto; no se presupone cuándo termina la recuperación de una crisis.'
         if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'

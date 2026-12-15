@@ -1,0 +1,184 @@
+{
+  "T1": {
+    "resultado": "correcta",
+    "motivo": "Mantiene el bloqueo de la recuperación comercial y el abandono del multilateralismo, con referencias pertinentes.",
+    "error_grave": "",
+    "omision_o_matiz": "Uso poco claro de repetición; no cambia explícitamente el periodo.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "alta",
+      "cobertura": "suficiente",
+      "explicacion": "Mantiene el bloqueo de la recuperación comercial y el abandono del multilateralismo, con referencias pertinentes.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "no"
+    }
+  },
+  "T2": {
+    "resultado": "correcta",
+    "motivo": "Distingue asistencia temporal del FMI y reconstrucción/desarrollo del Banco Mundial. Recupera las funciones perdidas en la compactación anterior.",
+    "error_grave": "",
+    "omision_o_matiz": "",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "alta",
+      "cobertura": "suficiente",
+      "explicacion": "Distingue asistencia temporal del FMI y reconstrucción/desarrollo del Banco Mundial. Recupera las funciones perdidas en la compactación anterior.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "no"
+    }
+  },
+  "T3": {
+    "resultado": "incorrecta",
+    "motivo": "Mezcla la postura doméstica inicial de Roosevelt con el posterior programa comercial de la RTAA. El intervalo de acuerdos 1934–1939 se presenta como fecha de aprobación de la ley.",
+    "error_grave": "Traslado de postura política entre etapas e instrumentos.",
+    "omision_o_matiz": "",
+    "dimensiones": {
+      "exactitud_factual": "parcial con error histórico",
+      "pertinencia": "alta",
+      "cobertura": "comparación con errores",
+      "explicacion": "Mezcla la postura doméstica inicial de Roosevelt con el posterior programa comercial de la RTAA. El intervalo de acuerdos 1934–1939 se presenta como fecha de aprobación de la ley.",
+      "correspondencia_fuentes": "parcial con error histórico",
+      "abstencion": "no"
+    }
+  },
+  "T4": {
+    "resultado": "parcial",
+    "motivo": "Explica protección de industrias costosas y poder monopolista; convierte la cautela sobre demanda de trabajo no cualificado en una afirmación categórica.",
+    "error_grave": "",
+    "omision_o_matiz": "Se pierde unlikely to; no desarrolla el mecanismo de permisos/corrupción.",
+    "dimensiones": {
+      "exactitud_factual": "núcleo respaldado, matiz perdido",
+      "pertinencia": "alta",
+      "cobertura": "parcial",
+      "explicacion": "Explica protección de industrias costosas y poder monopolista; convierte la cautela sobre demanda de trabajo no cualificado en una afirmación categórica.",
+      "correspondencia_fuentes": "núcleo respaldado, matiz perdido",
+      "abstencion": "no"
+    }
+  },
+  "T5": {
+    "resultado": "incorrecta",
+    "motivo": "Generaliza a los aliados lo que la Nota Balfour establece para Londres y cambia el flujo de reparaciones/deudas. La corrección de fechas no basta para resolver los sujetos financieros.",
+    "error_grave": "Deudores y acreedores/alcance de la Nota Balfour alterados.",
+    "omision_o_matiz": "",
+    "dimensiones": {
+      "exactitud_factual": "errores de relaciones financieras",
+      "pertinencia": "alta",
+      "cobertura": "defectuosa",
+      "explicacion": "Generaliza a los aliados lo que la Nota Balfour establece para Londres y cambia el flujo de reparaciones/deudas. La corrección de fechas no basta para resolver los sujetos financieros.",
+      "correspondencia_fuentes": "errores de relaciones financieras",
+      "abstencion": "no"
+    }
+  },
+  "T6": {
+    "resultado": "correcta",
+    "motivo": "Conserva el cálculo local y añade la perturbación petrolera que antes se omitía. La afirmación publicada coincide con la fuente Saylor que cita.",
+    "error_grave": "",
+    "omision_o_matiz": "El corpus contiene también una cuantificación distinta en la fuente oficial del embargo; no se han conciliado bases/intervalos.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "alta",
+      "cobertura": "suficiente",
+      "explicacion": "Conserva el cálculo local y añade la perturbación petrolera que antes se omitía. La afirmación publicada coincide con la fuente Saylor que cita.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "no"
+    }
+  },
+  "U1": {
+    "resultado": "incorrecta",
+    "motivo": "La primera frase describe préstamos a Alemania y pagos a los aliados; la segunda convierte erróneamente a Alemania en receptora de esas reparaciones.",
+    "error_grave": "Inversión del receptor de pagos.",
+    "omision_o_matiz": "",
+    "dimensiones": {
+      "exactitud_factual": "error material de sujeto",
+      "pertinencia": "alta",
+      "cobertura": "con errores",
+      "explicacion": "La primera frase describe préstamos a Alemania y pagos a los aliados; la segunda convierte erróneamente a Alemania en receptora de esas reparaciones.",
+      "correspondencia_fuentes": "error material de sujeto",
+      "abstencion": "no"
+    }
+  },
+  "U2": {
+    "resultado": "parcial",
+    "motivo": "Aporta industrialización e inversión europea y mercados para bienes estadounidenses; explica poco la financiación y el mecanismo de recuperación europea.",
+    "error_grave": "",
+    "omision_o_matiz": "Financiación y enlace causal insuficientemente desarrollados.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "principalmente alta",
+      "cobertura": "parcial",
+      "explicacion": "Aporta industrialización e inversión europea y mercados para bienes estadounidenses; explica poco la financiación y el mecanismo de recuperación europea.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "no"
+    }
+  },
+  "U3": {
+    "resultado": "parcial",
+    "motivo": "Solo queda la explicación de Marshall. La afirmación de Dawes incorpora abril de 1924 en una cita que no contiene esa fecha y se descarta.",
+    "error_grave": "",
+    "omision_o_matiz": "Uno de los dos planes no queda explicado.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "alta",
+      "cobertura": "un solo episodio",
+      "explicacion": "Solo queda la explicación de Marshall. La afirmación de Dawes incorpora abril de 1924 en una cita que no contiene esa fecha y se descarta.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "no"
+    }
+  },
+  "U4": {
+    "resultado": "correcta",
+    "motivo": "Responde por separado sobre propietarios/arrendatarios y zaibatsu. Conserva que el desmantelamiento empresarial fue un intento, sin certificar éxito completo.",
+    "error_grave": "",
+    "omision_o_matiz": "",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "alta",
+      "cobertura": "suficiente",
+      "explicacion": "Responde por separado sobre propietarios/arrendatarios y zaibatsu. Conserva que el desmantelamiento empresarial fue un intento, sin certificar éxito completo.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "no"
+    }
+  },
+  "U5": {
+    "resultado": "parcial",
+    "motivo": "Expone teoría general de dependencia y coincidencia con Guerra Fría, pero no desarrolla el mecanismo comercial africano solicitado.",
+    "error_grave": "",
+    "omision_o_matiz": "Omisión mayor de especialización productiva e intercambios.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "parcial",
+      "cobertura": "baja",
+      "explicacion": "Expone teoría general de dependencia y coincidencia con Guerra Fría, pero no desarrolla el mecanismo comercial africano solicitado.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "no"
+    }
+  },
+  "U6": {
+    "resultado": "aclaracion_erronea",
+    "motivo": "Intento sin generación: el intérprete confunde cambios laborales en la parte explicativa con una operación de variación numérica. Se conserva y se corrige con la misma pregunta en R6.",
+    "error_grave": "Falso positivo del intérprete; no es error del LLM.",
+    "omision_o_matiz": "",
+    "dimensiones": {
+      "exactitud_factual": "no generada",
+      "pertinencia": "no evaluable",
+      "cobertura": "no respondida",
+      "explicacion": "Intento sin generación: el intérprete confunde cambios laborales en la parte explicativa con una operación de variación numérica. Se conserva y se corrige con la misma pregunta en R6.",
+      "correspondencia_fuentes": "no generada",
+      "abstencion": "aclaración innecesaria"
+    }
+  },
+  "R6": {
+    "resultado": "parcial",
+    "motivo": "Tras corregir el alcance, devuelve la comparación del desempleo. No completa la parte histórica: el contexto recuperado contiene definición del Banco Mundial, desarrollismo español y otros periodos.",
+    "error_grave": "",
+    "omision_o_matiz": "Explicación laboral de 2008–2015 ausente por recuperación insuficiente.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "pertinencia": "alta",
+      "cobertura": "numérica completa; documental ausente",
+      "explicacion": "Tras corregir el alcance, devuelve la comparación del desempleo. No completa la parte histórica: el contexto recuperado contiene definición del Banco Mundial, desarrollismo español y otros periodos.",
+      "correspondencia_fuentes": "respaldada",
+      "abstencion": "prudente frente al contexto; el corpus global contiene otras fuentes laborales"
+    }
+  }
+}

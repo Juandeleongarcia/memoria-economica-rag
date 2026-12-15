@@ -7,6 +7,11 @@ from ..rag.almacenamiento.base import conectar
 
 def publicar_respuesta(respuesta):
     r=respuesta.model_copy(deep=True);p=PoliticaPermisos()
+    if any(str(e.get('referencia',{}).get('fuente_id','')).startswith('historico9_')
+           for e in [*r.referencias,*r.evidencias_locales]):
+        # Registro complementario ya verificado; no concede permisos al payload.
+        from ..rag.recuperacion.explicativa import PoliticaExplicativa
+        p=PoliticaExplicativa()
     revocada=False
     def tarjeta(e):
         nonlocal revocada

@@ -69,6 +69,10 @@ class Contexto:
             'llamadas_groq':0,'ambito':'Consulta privada local; no es una respuesta generada ni autoriza redistribuir contenido.'}
 
     def recuperar(self, plan, fuentes=()):
+        if self.destino=='local' and getattr(self,'_corpus_federado',None) is not None:
+            from ..recuperacion.federada import recuperar
+            self.locales=[]
+            return recuperar(plan.pregunta_resuelta,self.recuperador,self._corpus_federado,self.config)
         self.politica.recargar()
         self.permisos={k:v for k,v in self.politica.documentos.items() if self.autorizado(v)}
         self.locales=[];locales_vistos=set()

@@ -3,11 +3,15 @@
   "activo": true,
   "candidatos": 160,
   "max_rerank": 64,
-  "reranker": true,
+  "reranker": false,
   "cobertura": true,
   "rerank_enriquecido": false,
   "metadatos": false,
   "vecinos": true,
   "top_k_contexto": 3,
-  "max_caracteres_extracto": 900
+  "max_caracteres_extracto": 900,
+  "federada": true,
+  "federada_fragmentos": 4,
+  "federada_tokens_proxy_e5": 900,
+  "federada_criterio": "Mismo RRF k60 y ajuste de cupo de fase13; sin reranker, sin reconstrucción."
 }

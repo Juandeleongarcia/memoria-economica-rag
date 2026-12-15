@@ -1,6 +1,8 @@
 {
-  "version": 1,
-  "presupuesto_caracteres": 1600,
-  "presupuesto_multiaspecto_caracteres": 2200,
-  "criterio": "Unidades literales de una o dos oraciones, cobertura temática y de episodios. Hasta seis pasajes compactos de tres evidencias, cuatro si hay dos episodios. No equivale a tokens de Qwen ni garantiza completitud."
+  "version": 2,
+  "presupuesto_caracteres": 3600,
+  "presupuesto_multiaspecto_caracteres": 3600,
+  "preservar_fragmentos": true,
+  "sintesis_ampliada": false,
+  "criterio": "Conservar las evidencias recuperadas sin segunda compactación temática; dos afirmaciones máximas sin límite de palabras; contexto preservado."
 }
