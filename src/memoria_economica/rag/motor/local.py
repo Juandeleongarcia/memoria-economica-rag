@@ -85,6 +85,11 @@ class MotorLocal(MotorRAG):
         evento=bool(re.search(r'crisis|guerra|recesion|pandemia|reformas|industrializacion',n))
         mixta=bool(indicators and evento and re.search(r'consecuenc|efecto|impact|relacion|explica|por que|debio',n))
         numeric=bool(indicators and (mixta or years or re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor',n)))
+        # Un alias sectorial no convierte una explicación histórica en un cálculo.
+        # Conservar la ruta numérica cuando se solicitan magnitudes explícitas.
+        explicativa=bool(evento and re.search(r'por que|que papel|que relacion|como influy|que reformas|que cambios',n))
+        magnitud=bool(re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor|porcent|cagr|\bpib\b|inflacion|desempleo|deuda publica',n))
+        if explicativa and not magnitud:mixta=False;numeric=False
         intervalo=None
         if numeric and not years:
             from .periodos import ventana_abierta

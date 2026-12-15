@@ -1,0 +1,9 @@
+{
+  "activo": false,
+  "modelo_generativo": "qwen3.5:4b",
+  "thinking": false,
+  "modelo_embeddings": "multilingual-e5-small",
+  "indice_complementario": "indexes/historico_fase9",
+  "corpus_complementario": "data/processed/historico_fase9",
+  "decision": "No promover el recuperador experimental: no demuestra mejora suficiente en respuestas históricas. Producción conserva el motor estable y la corrección general de encaminamiento cualitativo."
+}

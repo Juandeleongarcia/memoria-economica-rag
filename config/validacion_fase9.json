@@ -1,0 +1,14 @@
+{
+  "fecha_diseno": "2026-12-15",
+  "limite": "Consultas de desarrollo adicionales, no utilizadas para ajustar la recuperación; no son las 60 reservadas ni una prueba ciega independiente.",
+  "preguntas": [
+    {"id":"V1","tipo":"historica","pregunta":"¿Por qué los aranceles y las devaluaciones competitivas dificultaron la cooperación económica durante la Gran Depresión?"},
+    {"id":"V2","tipo":"historica","pregunta":"¿Qué reformas económicas se impulsaron en Japón durante la ocupación posterior a la Segunda Guerra Mundial?"},
+    {"id":"V3","tipo":"historica","pregunta":"¿Qué relación hubo entre los cambios en la agricultura y la apertura a la inversión extranjera en las reformas económicas de China?"},
+    {"id":"V4","tipo":"historica","pregunta":"¿Cómo afectaron el endeudamiento externo y las políticas de ajuste a las economías latinoamericanas durante los años ochenta?"},
+    {"id":"V5","tipo":"comparativa","pregunta":"Compara los mecanismos de reconstrucción económica de Alemania y Japón después de 1945."},
+    {"id":"V6","tipo":"cuantitativa","pregunta":"Según el Banco Mundial, calcula la variación en puntos porcentuales de la tasa de desempleo de España entre 2008 y 2015."},
+    {"id":"V7","tipo":"mixta","pregunta":"Según el Banco Mundial, muestra el crecimiento del PIB real de España entre 2019 y 2023 y explica el impacto de la pandemia."},
+    {"id":"V8","tipo":"cuantitativa","pregunta":"Según el Banco Mundial, compara el crecimiento del PIB real de España, Francia y Alemania en 2020."}
+  ]
+}

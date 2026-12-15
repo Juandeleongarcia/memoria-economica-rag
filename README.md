@@ -4,12 +4,14 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 8](docs/fase8/informe.md) mejora el recall de pasajes conocidos @20
-del 32,99% al 39,24% sobre 24 consultas de desarrollo mediante recuperación bilingüe
-y jerárquica. Las ocho respuestas reales siguen siendo cuatro parciales y cuatro
-incorrectas en la revisión completa: el candidato permanece experimental y se conserva
-el motor estable con Qwen 3.5 4B. No se incorpora un revisor semántico adicional.
-Véanse las [preguntas, respuestas completas y antes/después](docs/fase8/respuestas_completas.md).
+La [fase 9](docs/fase9/informe.md) añade un corpus explicativo independiente de
+39 capítulos/artículos/lecciones (25 URL nuevas) y 1.860 unidades E5, conservando
+el índice principal. El piloto A/B/C sigue mostrando errores aun con evidencia clara.
+En ocho consultas adicionales hay dos correctas (cuantitativas), cuatro parciales
+y dos incorrectas: no se demuestra una mejora histórica ni el objetivo del 80%.
+El candidato no se activa. Se conserva el motor estable con Qwen 3.5 4B y una
+corrección general del encaminamiento cualitativo, sin cambiar cálculos ni frontend.
+Véanse las [preguntas y respuestas completas](docs/fase9/respuestas_completas.md).
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves

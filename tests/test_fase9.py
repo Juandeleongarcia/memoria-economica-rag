@@ -30,4 +30,15 @@ class TestUnidadesExplicativas(unittest.TestCase):
         self.assertNotEqual(ident('url1\0original'),ident('url2\0original'))
         self.assertLess(ident('url1\0original'),2**63)
 
+    def test_alias_sectorial_no_convierte_explicacion_en_calculo(self):
+        from types import SimpleNamespace
+        from memoria_economica.rag.motor.local import MotorLocal
+        m=MotorLocal.__new__(MotorLocal)
+        m.catalogo=SimpleNamespace(alias={'sector agricola':{'produccion_agricola'}},fuentes_solicitadas=lambda *a:[])
+        m.q=SimpleNamespace(_db=SimpleNamespace(execute=lambda *a:[{'territorio_id':'ESP','nombre':'Spain'}]))
+        p=m.interpretar_local('¿Qué relación hubo entre las reformas del sector agrícola y la apertura comercial?')
+        self.assertEqual(p.intencion,'historica');self.assertIsNone(p.aclaracion)
+        p=m.interpretar_local('Calcula la variación porcentual del sector agrícola en España entre 1990 y 2000')
+        self.assertEqual(p.intencion,'cuantitativa');self.assertEqual(p.operacion,'porcentual')
+
 if __name__=='__main__':unittest.main()

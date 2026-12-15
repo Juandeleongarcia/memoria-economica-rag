@@ -1,0 +1,75 @@
+{
+  "documentos_principales": 283,
+  "documentos_contexto_local": 145,
+  "porcentaje_documentos_locales": 51.236749116607776,
+  "familias_fuentes_autorizadas": {
+    "ec": 1,
+    "ecb": 22,
+    "bis": 22,
+    "fraser": 10,
+    "state": 19,
+    "imf": 1,
+    "bernanke": 2,
+    "owid": 8,
+    "ilo": 1,
+    "draghi": 1,
+    "boj": 1,
+    "wb": 3,
+    "hfs": 1,
+    "unctad": 1,
+    "adb": 5,
+    "bde": 36,
+    "ice": 11
+  },
+  "informes_recurrentes_por_titulo": 77,
+  "clasificacion_limite": "Regla descriptiva sobre títulos; no auditoría semántica exhaustiva de todas las páginas.",
+  "documentos_complementarios": 39,
+  "urls_ya_en_corpus": 14,
+  "urls_nuevas": 25,
+  "urls_reutilizadas": [
+    "https://history.state.gov/milestones/1921-1936/dawes",
+    "https://history.state.gov/milestones/1921-1936/great-depression",
+    "https://history.state.gov/milestones/1921-1936/protectionism",
+    "https://history.state.gov/milestones/1921-1936/export-import-bank",
+    "https://history.state.gov/milestones/1937-1945/mexican-oil",
+    "https://history.state.gov/milestones/1937-1945/bretton-woods",
+    "https://history.state.gov/milestones/1945-1952/japan-reconstruction",
+    "https://history.state.gov/milestones/1945-1952/marshall-plan",
+    "https://history.state.gov/milestones/1969-1976/nixon-shock",
+    "https://history.state.gov/milestones/1969-1976/oil-embargo",
+    "https://history.state.gov/milestones/1969-1976/allende",
+    "https://history.state.gov/milestones/1977-1980/north-south-dialogue",
+    "https://history.state.gov/milestones/1989-1992/apec",
+    "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+  ],
+  "idiomas": {
+    "en": 38,
+    "es": 1
+  },
+  "indice_complementario": {
+    "modelo": "027c905d0d8630133e39479cd54420aaf15b202d1c7558e0f9bbcf4e15dda05c",
+    "unidades": 1860,
+    "documentos": 39,
+    "embeddings_nuevos": 309,
+    "indice_sha256": "4f56749cadc23c4641bcd672b0b9c9de53fe648d15ab6d0d63760f4fac45fa58",
+    "fuentes_config_sha256": "7c91c1f18eb08e3b5002f8ccfa007f52dadb5e27d565b90fd3e653197451aa24",
+    "tokens_min": 33,
+    "tokens_max": 264
+  },
+  "unidades_literales_verificadas": 1860,
+  "cuarentena": [
+    {
+      "documento_id": 111500505343406125,
+      "bloque": 6,
+      "motivo": "Cronología editorial incompatible: conflicto Irán-Irak en 1980. No corregir el texto; excluir.",
+      "contraste": "https://cdn.un.org/unyearbook/yun/pdf/1980/1980_322.pdf"
+    }
+  ],
+  "limitaciones": [
+    "Manuales de 2012: no proporcionan cobertura actual ni de pandemia.",
+    "Milestones: perspectiva diplomática estadounidense, no manual mundial neutral.",
+    "Solo una nueva lección española; historia española depende además de las fuentes anteriores.",
+    "La retirada de versiones UMN se debió a antigüedad, lenguaje desactualizado, mantenimiento y antecedentes editoriales; edición Saylor tiene licencia propia verificada. https://sites.google.com/umn.edu/unpublishing-textbooks/",
+    "El volumen de páginas no demuestra calidad explicativa."
+  ]
+}
