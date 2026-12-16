@@ -6,6 +6,25 @@ from ..ingesta.adquisicion import RAIZ
 from ..recuperacion.cobertura import contiene
 
 
+def intervalo_explicito(pregunta):
+    """Prioridad del intervalo escrito frente a fechas sueltas de sucesos."""
+    year=r'((?:19|20)\d{2})'
+    patterns=[r'\bentre\s+(?:el\s+)?'+year+r'\s+y\s+(?:el\s+)?'+year,
+              r'\bdesde\s+(?:el\s+)?'+year+r'\s+(?:hasta|a)\s+(?:el\s+)?'+year,
+              r'\bde(?:l)?\s+'+year+r'\s+a(?:l)?\s+'+year,
+              r'\b'+year+r'\s*[–—-]\s*'+year+r'\b']
+    matches=[m for p in patterns for m in re.finditer(p,pregunta,re.I)]
+    return list(max(matches,key=lambda m:m.start()).groups()) if matches else None
+
+
+def consulta_documental(pregunta):
+    """Separar cláusulas estadísticas, sin introducir información externa."""
+    parts=re.split(r'\by\s+(?:analiza|calcula|muestra|representa|compara)\s+(?:la\s+)?(?:evoluci[oó]n|tasa|serie|variaci[oó]n|crecimiento)\b',pregunta,maxsplit=1,flags=re.I)
+    if len(parts)>1 and parts[0].strip():return parts[0].strip(' .?¿')
+    parts=re.split(r'\by\s+(?:explica|contextualiza|analiza)\b',pregunta,maxsplit=1,flags=re.I)
+    return parts[1].strip() if len(parts)>1 else pregunta
+
+
 def ventana_abierta(pregunta):
     if not re.search(r'durante|posterior|recuperaci[oó]n|evoluci[oó]n|evolucion',pregunta,re.I):return None
     ontology=json.loads((RAIZ/'config/ontologia_economica.json').read_text(encoding='utf-8'))

@@ -39,7 +39,8 @@ def rol_texto(texto,seccion='',normalizado=None):
     bibliografia=titulo in {'references','bibliografia','bibliography','further reading','referencias bibliograficas'}
     completo=normalizado if normalizado is not None else normalizar(texto)
     navegacion=sum(m in completo for m in ('download pdf','share','facebook','related essays','related people','essays in this time period'))
-    probable=bibliografia or bibliograficas>=3 or (navegacion>=3 and len(lineas)>=10)
+    catalogo=sum(bool(re.match(r'^\d{4}\s+[A-ZÁÉÍÓÚÑ][^:]{4,110}:',s)) for s in lineas)
+    probable=bibliografia or bibliograficas>=3 or catalogo>=3 or (navegacion>=3 and len(lineas)>=10)
     return 'referencias_o_navegacion_probables' if probable else 'contenido'
 
 

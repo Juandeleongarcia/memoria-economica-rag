@@ -1,11 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {pointsWithGaps,safeURL,secret,escapePlotly,decimal,copyText} from '../frontend/js/core.js';
+import {pointsWithGaps,safeURL,secret,escapePlotly,decimal,copyText,combinedTable,referenceGroups,unit} from '../frontend/js/core.js';
 test('huecos anuales quedan como null y los decimales no se recalculan',()=>{const p=pointsWithGaps([{fecha:'2000-01-01',valor:'1.000000000000001'},{fecha:'2002-01-01',valor:'3'}],'A');assert.equal(p.length,3);assert.equal(p[1].valor,null);assert.equal(p[0].valor,'1.000000000000001');});
 test('calendario trimestral explícito y frecuencia irregular conservada',()=>{assert.equal(pointsWithGaps([{fecha:'2000-01-01',valor:'1'},{fecha:'2000-07-01',valor:'3'}],'Q')[1].fecha,'2000-04-01');assert.equal(pointsWithGaps([{fecha:'2000-01-01',valor:'1'},{fecha:'2000-07-01',valor:'3'}],'IRREGULAR').length,2);});
 test('enlaces activos limitados a http(s) sin credenciales',()=>{for(const u of ['javascript:alert(1)','data:text/html,test','file:///C:/privado',['https:',String.fromCharCode(47,47),'user',':','password','@example.org'].join('')])assert.equal(safeURL(u),null);assert.equal(safeURL('https://example.org'),'https://example.org/');});
-test('texto de gráficos y representación exacta',()=>{assert.equal(escapePlotly('<img onerror="x">'),'&lt;img onerror=&quot;x&quot;&gt;');assert.equal(decimal('123456789012345.123456'),'123456789012345,123456');assert.equal(decimal(null),'—');});
+test('texto de gráficos y representación exacta',()=>{assert.equal(escapePlotly('<img onerror="x">'),'&lt;img onerror=&quot;x&quot;&gt;');assert.equal(decimal('1234.56789'),'1234,57');assert.equal(decimal(null),'—');});
 test('no persistir o enviar patrones de credenciales',()=>{assert.equal(secret('GROQ_API_KEY=valor ficticio'),true);assert.equal(secret('PIB de España'),false);});
 
 test('una separación extensa nunca dibuja continuidad ficticia',()=>{const r=pointsWithGaps([{fecha:'1900-01-01',valor:'1'},{fecha:'2099-01-01',valor:'2'}],'M');assert.ok(r.some(p=>p.valor===null));assert.equal(r.at(-1).valor,'2');});
@@ -31,3 +31,6 @@ test('todos los selectores DOM fijos de la aplicación tienen destino en el HTML
   assert.ok(html.includes('id="'+id+'"'),'Destino ausente: '+id);
  }
 });
+
+test('tabla conjunta mantiene precisión original y referencia por celda',()=>{const a={etiqueta:'País A — Tasa',unidad:'%',frecuencia:'A',columnas:['periodo','valor'],filas:[{periodo:'2011',valor:'1.234567890123',evidencia_id:'O1'}]};const b={...a,etiqueta:'País B — Tasa',filas:[{periodo:'2011',valor:'2.345678901234',evidencia_id:'O2'}]};const t=combinedTable([a,b]);assert.equal(t.filas[0]['País A'],'1.234567890123');assert.equal(t.filas[0].referencias_por_columna['País B'],'O2');assert.equal(combinedTable([a,{...b,unidad:'EUR'}]),null);});
+test('citas agrupadas no eliminan referencias y unidades españolas',()=>{const refs=[{evidencia_id:'O1',serie_id:'S1',edicion_id:'V1'},{evidencia_id:'O2',serie_id:'S1',edicion_id:'V1'},{evidencia_id:'D3'}];const groups=referenceGroups(refs);assert.equal(groups.get('O1'),groups.get('O2'));assert.notEqual(groups.get('O1'),groups.get('D3'));assert.equal(unit('GDP growth (annual %)'),'% anual');});

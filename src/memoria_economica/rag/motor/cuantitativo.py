@@ -127,7 +127,8 @@ class Cuantitativo:
                     tabla = {'etiqueta':etiqueta, 'serie_id':seleccion['serie_id'], 'columnas':['periodo','valor','unidad','estado','fuente_id'], 'filas':filas,
                              'unidad':seleccion['unidad'], 'frecuencia':seleccion['frecuencia'], 'seleccion':_opcion(seleccion)}
                     salida['tablas'].append(tabla)
-                    salida['graficos'].append({'tipo':'barras' if plan.desde==plan.hasta else 'linea', 'etiqueta':etiqueta, 'unidad':seleccion['unidad'], 'puntos':filas, 'conectar_huecos':False, 'interpolacion':False})
+                    if len(filas)>1 or (plan.grafico and plan.desde==plan.hasta):
+                        salida['graficos'].append({'tipo':'barras' if len(filas)==1 else 'linea', 'etiqueta':etiqueta, 'unidad':seleccion['unidad'], 'frecuencia':seleccion['frecuencia'],'puntos':filas, 'conectar_huecos':False, 'interpolacion':False})
                     actuales.append(presentes)
                     if plan.operacion in FORMULAS:
                         if plan.operacion=='acumulado' and presentes[0]['indicador_id'] in ('pib_crecimiento','inflacion'):
@@ -149,25 +150,26 @@ class Cuantitativo:
                                        formula='suma(x) / n' if plan.operacion=='media' else plan.operacion+'(x)')
                         calculo['resultado_decimal'] = calculo['media_decimal'] if plan.operacion=='media' else calculo[plan.operacion]['valor_decimal']
                         salida['calculos'].append(calculo)
-                    if plan.grafico and salida['calculos'] and salida['calculos'][-1]['etiqueta']==etiqueta:
-                        c=salida['calculos'][-1]
-                        salida['graficos'].append({'tipo':'barras','etiqueta':etiqueta+' — '+plan.operacion,
-                            'unidad':c['unidad'],'puntos':[{'evidencia_id':c['evidencia_id'],'periodo':plan.desde+'–'+plan.hasta,
-                            'valor':c['resultado_decimal'],'unidad':c['unidad'],'fuente_id':seleccion['fuente_id'],
-                            'observaciones_utilizadas':[x['observacion_id'] for x in c['referencias']]}],
-                            'conectar_huecos':False,'interpolacion':False})
                     from .descriptivo import analizar,NOMBRES
                     nombre=NOMBRES.get(territorio,territorio)
+                    if territorio not in NOMBRES:
+                        import sqlite3
+                        try:
+                            native=self.q._db.execute('SELECT nombre FROM territorios WHERE territorio_id=?',(territorio,)).fetchone()
+                            if native:nombre=native[0]
+                        except sqlite3.Error:pass  # Fixtures sin catálogo geográfico.
                     concepto=getattr(self.catalogo,'conceptos',{}).get(indicador,{})
                     etiqueta=f"{nombre} — {concepto.get('nombre',indicador)}"
-                    tabla['etiqueta']=etiqueta;salida['graficos'][-1]['etiqueta']=etiqueta
+                    tabla['etiqueta']=etiqueta
+                    for graph in salida['graficos']:
+                        if graph.get('puntos') is filas:graph['etiqueta']=etiqueta
                     if len(presentes)>1 and plan.operacion in ('serie','comparar'):
                         descripcion,derivados=analizar(presentes,nombre,concepto.get('nombre',indicador))
                         salida['texto'].extend(descripcion)
                         for c in derivados:c.update(evidencia_id='C'+str(len(salida['calculos'])+1),etiqueta=etiqueta);salida['calculos'].append(c)
                     else:
-                        from .descriptivo import mostrar
-                        salida['texto'].extend(f'{nombre}, {concepto.get("nombre",indicador)}, {r["periodo"]}: {mostrar(r["valor"])} {r["unidad"]} [{r["evidencia_id"]}].' for r in filas[:4])
+                        from .descriptivo import mostrar,unidad_legible
+                        salida['texto'].extend(f'{nombre}, {concepto.get("nombre",indicador)}, {r["periodo"]}: {mostrar(r["valor"])} {unidad_legible(presentes[0])} [{r["evidencia_id"]}].' for r in filas[:4])
                 except EvidenciaInsuficiente as e:
                     salida['faltantes'].append(f'{territorio}, {indicador}: {e.detalle}')
             grupos.append(actuales)
@@ -193,6 +195,25 @@ class Cuantitativo:
             salida['texto'].append(f'{c["etiqueta"]}: {c["operacion"]} = {c["resultado_decimal"]} {c["unidad"]} [{c["evidencia_id"]}]. Fórmula: {c["formula"]}.')
         if not salida['observaciones']:
             raise EvidenciaInsuficiente('; '.join(salida['faltantes']))
+        if plan.operacion in ('serie','comparar'):
+            from .descriptivo import sintetizar
+            names={t['seleccion']['territorio_id']:t['etiqueta'].split(' — ')[0] for t in salida['tablas']}
+            salida['texto']=sintetizar(grupos,self.catalogo,plan,names)
+            import re
+            if re.search(r'm[aá]xim',plan.pregunta_resuelta,re.I) and re.search(r'puntos porcentuales',plan.pregunta_resuelta,re.I):
+                from decimal import Decimal
+                for grupo in grupos:
+                    for datos in grupo:
+                        peak=max(datos,key=lambda o:Decimal(o['valor_decimal']))
+                        if len(datos)<2 or peak['periodo_inicio']==datos[0]['periodo_inicio']:continue
+                        c=variacion(datos[0],peak,'puntos_porcentuales');c.update(evidencia_id='C'+str(len(salida['calculos'])+1),etiqueta='Cambio desde el inicio hasta el máximo',formula=FORMULAS['puntos_porcentuales']);salida['calculos'].append(c)
+                        from .descriptivo import mostrar,unidad_legible
+                        salida['texto'].append(f'Desde {datos[0]["periodo_original"]} hasta el máximo de {peak["periodo_original"]}, el aumento fue {mostrar(c["resultado_decimal"])} puntos porcentuales [{c["evidencia_id"]}].')
+            if plan.desde==plan.hasta and plan.operacion=='comparar':
+                gaps=[c for c in salida['calculos'] if c['operacion']=='diferencia_entre_territorios']
+                for c in gaps:salida['texto'].append(f'Diferencia entre los valores comparados: [{c["evidencia_id"]}].')
+            used=set(re.findall(r'\[(C\d+)\]','\n'.join(salida['texto'])))
+            salida['calculos']=[c for c in salida['calculos'] if c['evidencia_id'] in used]
         return salida
 
     def disponibilidad(self,plan):

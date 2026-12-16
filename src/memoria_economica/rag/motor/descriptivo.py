@@ -1,5 +1,6 @@
 """Descripción estadística con Decimal y referencias; no interpreta causalidad."""
 from decimal import Decimal,localcontext
+import re
 from ..almacenamiento.calculos import compatibles,referencia,periodos_ausentes
 
 NOMBRES={'ESP':'España','DEU':'Alemania','FRA':'Francia','ITA':'Italia','GBR':'Reino Unido','USA':'Estados Unidos','CHN':'China','JPN':'Japón','IND':'India','BRA':'Brasil','MEX':'México','ARG':'Argentina','WLD':'Mundo','EUROSTAT:EA':'Zona euro (composición variable)'}
@@ -16,6 +17,30 @@ def unidad_legible(o):
     if o['magnitud']=='porcentaje':
         return '% (estimación modelizada de la OIT)' if 'modeled ilo estimate' in o['unidad'].lower() else '%'
     return o['unidad']
+
+
+def sintetizar(grupos,catalogo,plan,nombres=None):
+    """Presentación conjunta; solo valores y relaciones calculados, sin causas."""
+    texto=[]
+    for indicador,grupo in zip(plan.indicadores,grupos):
+        if not grupo:continue
+        nombre=getattr(catalogo,'conceptos',{}).get(indicador,{}).get('nombre',indicador)
+        nombre=re.sub(r'(?i)(?:tasa de\s+){2,}','Tasa de ',nombre)
+        if len(grupo)>1 and all(len(xs)==1 for xs in grupo):
+            names={xs[0]['territorio_id']:(nombres or NOMBRES).get(xs[0]['territorio_id'],xs[0]['territorio_id']) for xs in grupo}
+            descripcion,_=comparar(grupo,names,nombre);texto.extend(descripcion[:1]);continue
+        if len(grupo)>1:texto.append(f'{nombre}: comparación de las trayectorias disponibles entre {plan.desde} y {plan.hasta}.'+(' Las diferencias de tasas se expresan en puntos porcentuales.' if grupo[0][0]['magnitud']=='porcentaje' else ''))
+        for datos in grupo:
+            xs=sorted(datos,key=lambda o:o['periodo_inicio']);a,b=xs[0],xs[-1];pais=(nombres or NOMBRES).get(a['territorio_id'],a['territorio_id']);unit=unidad_legible(a)
+            ref=lambda o:'[O'+str(o['observacion_id'])+']'
+            if len(xs)==1:
+                texto.append(f'{pais}: {mostrar(a["valor_decimal"])} {unit} en {a["periodo_original"]} {ref(a)}.');continue
+            lo=min(xs,key=lambda o:Decimal(o['valor_decimal']));hi=max(xs,key=lambda o:Decimal(o['valor_decimal']))
+            line=f'{pais}: pasó de {mostrar(a["valor_decimal"])} {unit} en {a["periodo_original"]} {ref(a)} a {mostrar(b["valor_decimal"])} en {b["periodo_original"]} {ref(b)}.'
+            label='Mayor contracción anual' if indicador=='pib_crecimiento' and Decimal(lo['valor_decimal'])<0 else 'Mínimo'
+            line+=f' {label}: {mostrar(lo["valor_decimal"])} {unit}, en {lo["periodo_original"]} {ref(lo)}. Máximo: {mostrar(hi["valor_decimal"])} {unit}, en {hi["periodo_original"]} {ref(hi)}.'
+            texto.append(line)
+    return texto
 
 def analizar(datos,pais,indicador):
     xs=sorted((o for o in datos if o['valor_decimal'] is not None),key=lambda o:o['periodo_inicio'])

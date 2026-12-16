@@ -1,0 +1,15 @@
+{
+  "base": "b82d6f5",
+  "estado": "cierre_con_generador_estable_en_curso",
+  "completado": [
+    "fechas explícitas independientes del suceso",
+    "cálculo determinista hasta máximo",
+    "tablas y referencias conjuntas",
+    "recuperación por aspectos con reranker local existente",
+    "308 pruebas Python y 12 frontend"
+  ],
+  "rechazado": "Síntesis ampliada y por apartados: errores geográficos y confusión flujo/stock. No se activan.",
+  "pendiente": "Seis consultas finales del generador estable con recuperación mejorada; no repetir resultados en outputs/fase17/respuestas. Informe, verificación visual y sincronización.",
+  "resultados_privados": "outputs/fase17",
+  "restricciones": "60 finales intactas; índices sin reconstruir; cuatro eliminaciones antiguas fuera de los commits."
+}

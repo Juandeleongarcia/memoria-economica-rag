@@ -16,7 +16,9 @@ def causalidad_categorica_sin_cita(afirmacion):
 
 def deictico_sin_anclaje(texto,pregunta):
     patron=r'\b(?:actual|actuales|actualmente|actualidad|hoy|ahora|presente)\b'
-    return bool(re.search(patron,normalizar_nombre(texto)) and not re.search(patron,normalizar_nombre(pregunta)))
+    n=normalizar_nombre(texto)
+    n=re.sub(r'\b(?:hoy|ahora|actualmente)\b(?=\s+(?:se\s+)?(?:conoce|conocid[oa]|denomina|llama)\s+como\b)','',n)
+    return bool(re.search(patron,n) and not re.search(patron,normalizar_nombre(pregunta)))
 
 def objetivo_como_resultado(afirmacion):
     t=normalizar_nombre(afirmacion.texto);c=normalizar_nombre(afirmacion.cita_literal)
@@ -88,6 +90,9 @@ class MotorLocal(MotorRAG):
 
     def interpretar_local(self,pregunta,anterior=None):
         n=normalizar_nombre(pregunta);years=re.findall(r'\b(?:19|20)\d{2}\b',n)
+        from .periodos import intervalo_explicito
+        explicit=intervalo_explicito(pregunta)
+        if explicit:years=explicit
         found=[]
         for alias,ids in self.catalogo.alias.items():
             if re.search(r'(?<!\w)'+re.escape(alias)+r'(?!\w)',n):found.append((len(alias),ids))
@@ -110,6 +115,8 @@ class MotorLocal(MotorRAG):
         explicativa=bool(evento and re.search(r'por que|que papel|que relacion|como influy|que reformas|que cambios',n))
         magnitud=bool(re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor|porcent|cagr|\bpib\b|inflacion|desempleo|deuda publica',n))
         if explicativa and not magnitud:mixta=False;numeric=False
+        if (not years or not mixta) and re.search(r'causas|consecuencias|por que|como afect|que efectos|que diferencias|que politicas',n) and not re.search(r'tasa|evoluc|calcula|cuanto|serie|datos|valor|puntos porcentuales|crecimiento del pib',n):
+            mixta=False;numeric=False
         intervalo=None
         if numeric and not years:
             from .periodos import ventana_abierta
@@ -123,6 +130,8 @@ class MotorLocal(MotorRAG):
         op='valor' if len(years)<=1 else 'serie'
         for pattern,value in [('compar|frente|versus|\\bvs\\b','comparar'),('variacion porcentual|cambio porcentual|variacion relativa','porcentual'),('variacion absoluta|cambio absoluto|diferencia absoluta','absoluta'),('crecimiento acumulado|variacion acumulada','acumulado'),('puntos porcentuales','puntos_porcentuales'),('cagr|compuesto anual|crecimiento medio anual','cagr'),('media|promedio','media'),('maximo','maximo'),('minimo','minimo')]:
             if re.search(pattern,n):op=value
+        if explicit and re.search(r'evoluci[oó]n|evolucion|trayectoria',n) and re.search(r'maxim|minim|mayor caida',n):
+            op='comparar' if len(territories)>1 else 'serie'
         clarification=None;nota_ambito=None
         if numeric and regiones_inciertas:
             if territories:
@@ -149,6 +158,7 @@ class MotorLocal(MotorRAG):
                     p.fuentes=['Eurostat']
                     intervalo+=' Criterio de fuente explícito: única serie anual Eurostat de volumen encadenado con referencia 2020, en euros; no se empalma con otras definiciones.'
             except (SeleccionAmbigua,EvidenciaInsuficiente):pass
+        self._mixta_solicitada=mixta
         self._intervalo_interpretado=intervalo
         self._nota_ambito=nota_ambito
         return p
@@ -163,9 +173,17 @@ class MotorLocal(MotorRAG):
             if blocked:r.pregunta='[entrada restringida]';r.estado='fuera_ambito';r.respuesta=blocked
             else:
                 plan=self.interpretar_local(pregunta,self.conversaciones.anterior(cid));metrics['parametros']=plan.model_dump();metrics['intervalo_inferido']=getattr(self,'_intervalo_interpretado',None)
+                mixta=plan.intencion=='mixta' or bool(plan.aclaracion and getattr(self,'_mixta_solicitada',False))
+                if re.search(r'(?i)tiempo real|preciso momento|ahora mismo',pregunta):
+                    r.estado='fuera_ambito';r.respuesta='No dispongo de información en tiempo real. Solo puedo responder con los datos y documentos locales disponibles, identificando sus fechas.'
+                    plan=plan.model_copy(update={'intencion':'fuera_ambito','aclaracion':None});mixta=False;metrics['parametros']=plan.model_dump()
                 if plan.aclaracion:r.estado='ambigua';r.respuesta=plan.aclaracion
                 elif plan.intencion in ('cuantitativa','mixta'):
-                    result=self.cuantitativo.ejecutar(plan);r.respuesta='\n\n'.join(result['texto']);r.estado='parcial' if result['faltantes'] else 'suficiente'
+                    try:result=self.cuantitativo.ejecutar(plan)
+                    except (EvidenciaInsuficiente,SeleccionAmbigua,SeriesIncompatibles) as e:
+                        if plan.intencion!='mixta':raise
+                        result={'texto':['Parte cuantitativa no resuelta: '+str(e)],'faltantes':[str(e)],'observaciones':[],'calculos':[],'tablas':[],'graficos':[],'limitaciones':[]}
+                    r.respuesta='\n\n'.join(result['texto']);r.estado='parcial' if result['faltantes'] else 'suficiente'
                     if metrics.get('intervalo_inferido'):r.respuesta=f'Intervalo utilizado: {plan.desde}–{plan.hasta}. '+metrics['intervalo_inferido']+'\n\n'+r.respuesta
                     if getattr(self,'_nota_ambito',None):
                         r.respuesta+='\n\n'+self._nota_ambito;r.estado='parcial'
@@ -173,10 +191,14 @@ class MotorLocal(MotorRAG):
                     r.referencias=[{'evidencia_id':o['evidencia_id'],**o} for o in result['observaciones']];r.limitaciones=result['limitaciones']+result['faltantes']
                     if getattr(self,'_nota_ambito',None):r.limitaciones.append(self._nota_ambito)
                     r.referencias.extend({'evidencia_id':c['evidencia_id'],'tipo':'calculo_determinista','formula':c['formula'],'resultado_decimal':c['resultado_decimal'],'unidad':c['unidad'],'observaciones_utilizadas':c['referencias']} for c in result['calculos'])
-                if plan.intencion in ('historica','mixta') and not plan.aclaracion:
+                if (plan.intencion=='historica' and not plan.aclaracion) or mixta:
                     documental_validado=False
-                    if plan.intencion=='mixta':r.estado='parcial'
-                    t=perf_counter();evidencias,diag=self.contexto.recuperar(plan);metrics['recuperacion_segundos']=round(perf_counter()-t,4)
+                    if mixta:r.estado='parcial'
+                    from .periodos import consulta_documental
+                    documental=consulta_documental(pregunta) if mixta else pregunta
+                    docplan=plan.model_copy(update={'pregunta_resuelta':documental})
+                    t=perf_counter();evidencias,diag=self.contexto.recuperar(docplan);metrics['recuperacion_segundos']=round(perf_counter()-t,4)
+                    metrics['consulta_documental']=documental
                     metrics['recuperacion_detalle']=diag
                     r.evidencias_locales=self.contexto.locales
                     if evidencias:
@@ -185,8 +207,8 @@ class MotorLocal(MotorRAG):
                         payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
                         metrics['numero_llamadas']=1
                         question_documental=pregunta
-                        if plan.intencion=='mixta' and getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False):
-                            question_documental='La parte estadística y sus cálculos ya están resueltos por código. Responde únicamente a la explicación histórica/documental, sin pedir ni repetir las cifras calculadas. Pregunta original: '+pregunta
+                        if mixta and getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False):
+                            question_documental='Los cálculos están resueltos por código. Responde solo a esta cuestión documental, sin pedir ni repetir cifras: '+documental
                         draft=self.cliente.generar_local(question_documental,payload,Borrador);metrics.update(generacion=self.cliente.ultima_metrica,tokens_total=self.cliente.ultima_metrica['tokens_entrada']+self.cliente.ultima_metrica['tokens_salida'])
                         metrics['numero_llamadas']=self.cliente.ultima_metrica.get('llamadas',1)
                         validation_start=perf_counter()
@@ -209,15 +231,24 @@ class MotorLocal(MotorRAG):
                         if valid:
                             documental_validado=True
                             text='\n\n'.join(a.texto+' ['+a.evidencia_id+']' for _,a in valid)
-                            r.respuesta=r.respuesta+'\n\n'+text if plan.intencion=='mixta' and r.respuesta!=ABSTENCION else text
+                            r.respuesta=r.respuesta+'\n\n'+text if mixta and r.respuesta!=ABSTENCION else text
                             used={a.evidencia_id for _,a in valid};r.referencias.extend(e for e in evidencias if e['evidencia_id'] in used)
                             # No certificar completitud semántica con una mera cita literal.
                             r.estado='parcial'
                             if faltan_periodos:r.respuesta+='\n\nLa evidencia validada es parcial y no permite completar la comparación solicitada.'
+                        counts=self.cliente.ultima_metrica.get('afirmaciones_por_aspecto',{})
+                        if counts and sum(counts.values())==len(draft.afirmaciones):
+                            cursor=0;kept={i for i,_ in valid};labels={'causas':'las causas y sus mecanismos','consecuencias':'las consecuencias económicas'}
+                            for key,n in counts.items():
+                                if key in labels and not kept.intersection(range(cursor,cursor+n)):
+                                    note='No se ha podido validar una explicación suficiente de '+labels[key]+'.'
+                                    r.limitaciones.append(note)
+                                    if r.respuesta!=ABSTENCION:r.respuesta+='\n\n'+note
+                                cursor+=n
                         r.limitaciones.extend(draft.aspectos_sin_evidencia)
                         r.limitaciones.append('Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.')
                         for e in r.referencias:r.limitaciones.extend(e.get('permiso',{}).get('avisos_respuesta',[]))
-                    if plan.intencion=='mixta' and not documental_validado:
+                    if mixta and not documental_validado:
                         r.respuesta+='\n\nExplicación documental: '+ABSTENCION+'.'
                         r.limitaciones.append('Los datos estadísticos anteriores sí están disponibles; no se ha validado una explicación histórica y no se deduce causalidad de la serie.')
         except SeleccionAmbigua as e:r.estado='ambigua';r.respuesta=str(e)
