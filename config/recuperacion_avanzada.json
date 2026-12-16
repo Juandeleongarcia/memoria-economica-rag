@@ -13,5 +13,6 @@
   "federada": true,
   "federada_fragmentos": 4,
   "federada_tokens_proxy_e5": 900,
-  "federada_criterio": "Mismo RRF k60 y ajuste de cupo de fase13; sin reranker, sin reconstrucción."
+  "federada_criterio": "RRF federado existente con pases de cobertura sobre candidatos viables y cuotas documentales intactas; sin reranker ni reconstrucción. Calidad pendiente de evaluación manual.",
+  "cobertura_aspectos": true
 }

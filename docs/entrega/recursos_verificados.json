@@ -1,0 +1,142 @@
+{
+  "fecha_utc": "2026-12-16T16:17:20.375247+00:00",
+  "python": "3.13.7",
+  "sqlite": "3.50.4",
+  "generaciones": 0,
+  "documentos_registrados_sqlite": 283,
+  "documentos_activos_sqlite": 283,
+  "paginas_registradas": 31929,
+  "paginas_documentos_activos": 31929,
+  "fragmentos_vigentes": 79537,
+  "documentos_con_fragmentos": 283,
+  "observaciones_almacenadas": 10789102,
+  "observaciones_vigentes": 10704424,
+  "series_activas": 150264,
+  "indicadores_series_activas": 9275,
+  "territorios_series_activas": 527,
+  "fuentes_series_activas": 171,
+  "bytes_sqlite": 5912801280,
+  "permisos_versiones_registradas": 322,
+  "versiones_autorizadas_registro": 184,
+  "principal_documentos_autorizados_disponibles": 145,
+  "principal_fragmentos_autorizados": 56065,
+  "complementario_documentos": 39,
+  "complementario_unidades": 1860,
+  "complementario_documentos_autorizados": 39,
+  "complementario_unidades_autorizadas": 1860,
+  "versiones_autorizadas_disponibles": 184,
+  "indices": [
+    {
+      "ruta": "indexes/e5/generaciones/eb3956a30cb5b7f7-4cf77b6e74594022982e442488abb54f/indice.faiss",
+      "vectores": 79537,
+      "sha256": "01785768c3f6ad20488d8e018d6c67ca0c67933861d419a0be06dee9422b6281",
+      "coincide_manifiesto": true
+    },
+    {
+      "ruta": "indexes/historico_fase9/indice.faiss",
+      "vectores": 1860,
+      "sha256": "4f56749cadc23c4641bcd672b0b9c9de53fe648d15ab6d0d63760f4fac45fa58",
+      "coincide_manifiesto": true
+    }
+  ],
+  "vectores_totales": 81397,
+  "pruebas_sql_sin_llm": [
+    {
+      "pregunta": "Muestra la evolución del PIB de China desde 1978 hasta la actualidad",
+      "plan": {
+        "intencion": "cuantitativa",
+        "pregunta_resuelta": "Muestra la evolución del PIB de China desde 1978 hasta la actualidad",
+        "territorios": [
+          "CHN"
+        ],
+        "indicadores": [
+          "pib_real"
+        ],
+        "desde": "1978",
+        "hasta": "2025",
+        "acontecimientos": [],
+        "fuentes": [],
+        "operacion": "serie",
+        "frecuencia": null,
+        "incluir_previsiones": false,
+        "documentos": [],
+        "tabla": false,
+        "grafico": true,
+        "aclaracion": null,
+        "idioma": "es"
+      },
+      "nota": "Hasta la actualidad significa último dato no previsto disponible en SQLite: 2025. Las series pueden terminar en años distintos; se muestran sus extremos reales. PIB sin calificador: se interpreta como nivel de PIB real, no como tasa de crecimiento ni PIB nominal; la fuente y el año base se indican en las referencias. Puede solicitar otra definición.",
+      "llamadas_llm": 0,
+      "observaciones": 48,
+      "tablas": 1,
+      "graficos": 1,
+      "faltantes": []
+    },
+    {
+      "pregunta": "Compara la inflación y la tasa de desempleo en Francia e Italia entre 2010 y 2015",
+      "plan": {
+        "intencion": "cuantitativa",
+        "pregunta_resuelta": "Compara la inflación y la tasa de desempleo en Francia e Italia entre 2010 y 2015",
+        "territorios": [
+          "FRA",
+          "ITA"
+        ],
+        "indicadores": [
+          "desempleo",
+          "inflacion"
+        ],
+        "desde": "2010",
+        "hasta": "2015",
+        "acontecimientos": [],
+        "fuentes": [],
+        "operacion": "comparar",
+        "frecuencia": null,
+        "incluir_previsiones": false,
+        "documentos": [],
+        "tabla": false,
+        "grafico": true,
+        "aclaracion": null,
+        "idioma": "es"
+      },
+      "nota": null,
+      "llamadas_llm": 0,
+      "observaciones": 24,
+      "tablas": 4,
+      "graficos": 4,
+      "faltantes": []
+    },
+    {
+      "pregunta": "Compara las consecuencias de la crisis de 2008 en España y Alemania",
+      "plan": {
+        "intencion": "mixta",
+        "pregunta_resuelta": "Compara las consecuencias de la crisis de 2008 en España y Alemania",
+        "territorios": [
+          "DEU",
+          "ESP"
+        ],
+        "indicadores": [
+          "pib_crecimiento",
+          "desempleo"
+        ],
+        "desde": "2007",
+        "hasta": "2013",
+        "acontecimientos": [],
+        "fuentes": [],
+        "operacion": "comparar",
+        "frecuencia": null,
+        "incluir_previsiones": false,
+        "documentos": [],
+        "tabla": false,
+        "grafico": true,
+        "aclaracion": null,
+        "idioma": "es"
+      },
+      "nota": "Ventana descriptiva: año previo al acontecimiento y cinco posteriores, limitada al año actual; no presume duración de la crisis ni causalidad. Comparación económica sin indicadores explícitos: se utilizan crecimiento anual del PIB real y tasa de desempleo, sin deducir causalidad de las series.",
+      "llamadas_llm": 0,
+      "observaciones": 28,
+      "tablas": 4,
+      "graficos": 4,
+      "faltantes": []
+    }
+  ]
+}

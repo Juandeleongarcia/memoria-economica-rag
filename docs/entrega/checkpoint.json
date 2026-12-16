@@ -1,0 +1,15 @@
+{
+  "base": "02ee0b2",
+  "estado": "piloto_embeddings_en_curso",
+  "generaciones_qwen35": 0,
+  "muestra": "outputs/fase18/embeddings/muestra.json",
+  "cache": "indexes/qwen3_embedding4b/experimental_fase18/cache.sqlite3",
+  "soportes_congelados": "outputs/fase18/embeddings/soportes_conocidos.json",
+  "pendiente": [
+    "terminar embeddings guardados sin duplicar",
+    "medir consultas de embeddings, no generación",
+    "consolidar resultados y decidir viabilidad",
+    "arranque técnico y sincronización final"
+  ],
+  "indices_activos": "E5 principal y complementario conservados; no se ha cambiado el modelo del asistente"
+}

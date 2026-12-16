@@ -54,10 +54,10 @@ def comprobar_recursos():
         for _ in range(30):
             try:client.comprobar();break
             except Exception:time.sleep(1)
-    try:client.comprobar(precargar=True)
+    try:client.comprobar()
     finally:client.cerrar()
     PoliticaPermisos()
-    return {'correcto':True,'python':sys.version.split()[0],'plotly':manifest['version'],'descargas':False,'reconstrucciones':False}
+    return {'correcto':True,'python':sys.version.split()[0],'plotly':manifest['version'],'descargas':False,'reconstrucciones':False,'generaciones':0}
 
 
 def main():

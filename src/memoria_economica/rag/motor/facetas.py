@@ -1,9 +1,26 @@
-"""Ensayo de descomposición: no activado en producción tras la evaluación 5A.
-
-El checkpoint 529f896 conserva su integración experimental. Sin respuestas fijas.
-"""
+"""Consultas complementarias derivadas del texto del usuario, sin hechos añadidos."""
 import re
 from ..almacenamiento.tipos import normalizar_nombre
+
+
+def aspectos(pregunta):
+    """Reutiliza vocabulario de cobertura; las marcas no certifican respaldo."""
+    from ..recuperacion.cobertura import ASPECTOS
+    n=normalizar_nombre(pregunta);out=[]
+    if re.search(r'compar|diferenc|contrasta',n):
+        years=list(dict.fromkeys(re.findall(r'\b(?:19|20)\d{2}\b',n)))
+        if len(years)==2:
+            separated=historicas(pregunta)
+            for i,y in enumerate(years):
+                query=separated[i] if len(separated)==2 else re.sub(r'\b(?:19|20)\d{2}\b',lambda m:y,n)
+                out.append({'id':'periodo:'+y,'consulta':query,'alias':[y]})
+    base=re.sub(r'\b(?:causas|consecuencias|politicas|medidas|efectos)\b',' ',n)
+    for key,(trigger,aliases) in ASPECTOS.items():
+        if re.search(trigger,n):out.append({'id':key,'consulta':base+' '+key+' '+' '.join(aliases[:3]),'alias':aliases})
+    if re.search(r'transform|creacion|objetiv|funciones|sistema monetario',n):
+        out.append({'id':'instituciones','consulta':pregunta+' objectives functions established monetary system',
+                    'alias':['objectives','functions','established','created','monetary system','objetivo','objetivos','funciones','creacion','sistema monetario']})
+    return out[:4]
 
 def historicas(pregunta):
     n=normalizar_nombre(pregunta)

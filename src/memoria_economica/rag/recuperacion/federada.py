@@ -6,7 +6,7 @@ from collections import Counter,defaultdict
 from time import perf_counter
 from .lexico import normalizar
 from .bilingue import expresion_or
-from .cobertura import ventana,elegir,calidad_ventana
+from .cobertura import ventana,elegir,calidad_ventana,contiene
 from ..motor.permisos import narrativo_propio
 from ..motor.contexto import decada_incompatible
 
@@ -23,15 +23,15 @@ def permiso(c, row):
     return p if p and p.get('llm_local_extractos', p['groq_extractos']) and p['recuperacion_textual'] and not p.get('saldo_previo_no_certificado') else None
 
 
-def contexto(q, rows, c, tokenizer, count=4, budget=900, current=False, ajustar_cupo=False):
+def contexto(q, rows, c, tokenizer, count=4, budget=900, current=False, ajustar_cupo=False, prioridades=()):
     """Presupuestos en tokens E5 como proxy explícito; Qwen se medirá al inferir."""
     if current:
         rows = elegir(q, rows, 16)
     def prepared():
         for row in rows:
             text = row['texto']
-            if current or not narrativo_propio(text):
-                text, a, b = ventana(text, q, 900)
+            if current or len(text)>1000 or not narrativo_propio(text):
+                text, a, b = ventana(text, row.get("_consulta_contexto",q), 900)
             else:
                 a, b = 0, len(text)
             yield row | {'_texto_contexto': text, '_extracto': (a, b),
@@ -39,36 +39,45 @@ def contexto(q, rows, c, tokenizer, count=4, budget=900, current=False, ajustar_
     candidates = prepared()
     if current:
         candidates = elegir(q, list(candidates), len(rows), texto='_texto_contexto', score='_valor_contexto')
-    used = Counter(); selected = []
-    for row in candidates:
-        p = permiso(c, row); text = row['_texto_contexto']; ref = row['referencia']; key = ref['archivo_sha256']
-        if not p or not narrativo_propio(text) or (current and decada_incompatible(q,text)):
-            continue
-        if any(normalizar(text) in normalizar(e['texto']) or normalizar(e['texto']) in normalizar(text) for e in selected):
-            continue
-        if used[key] + len(text) > p['max_caracteres_por_consulta']:
-            remaining = p['max_caracteres_por_consulta'] - used[key]
-            if not ajustar_cupo or remaining < 100:
+    used = Counter(); selected = []; candidates=list(candidates)
+    from .calidad import rol_texto
+    from .cobertura import contiene
+    for aspecto in [*(prioridades or []),None]:
+        if len(selected)>=count:break
+        if aspecto and any(contiene(e['texto'],aspecto['alias']) for e in selected):continue
+        for row in candidates:
+            if aspecto and (aspecto['id'] not in row.get('_aspectos',[]) or not contiene(row['_texto_contexto'],aspecto['alias'])):continue
+            if rol_texto(row['_texto_contexto'],row.get('seccion',''))!='contenido':continue
+            p = permiso(c, row); text = row['_texto_contexto']; ref = row['referencia']; key = ref['archivo_sha256']
+            if not p or not narrativo_propio(text) or (current and decada_incompatible(q,text)):
                 continue
-            fitted, a2, b2 = ventana(text, q, remaining)
-            if not narrativo_propio(fitted):
+            if any(normalizar(text) in normalizar(e['texto']) or normalizar(e['texto']) in normalizar(text) for e in selected):
                 continue
-            a0, _ = row['_extracto']
-            row = row | {'_extracto': (a0 + a2, a0 + b2)}
-            text = fitted
-        previous = [e['texto'] for e in selected if e['referencia']['archivo_sha256'] == key]
-        if not c.policy.disponible(p, previous + [text]):
-            continue
-        cost = len(tokenizer.encode('\n'.join(e['texto'] for e in selected) + '\n' + text, verbose=False))
-        if cost > budget:
-            continue
-        a, b = row['_extracto']
-        selected.append({'evidencia_id': 'D' + str(row['fragmento_id']), 'fragmento_id': row['fragmento_id'],
-                         'texto': text, 'referencia': ref, 'permiso': p,
-                         'offset_extracto_inicio': a, 'offset_extracto_fin': b})
-        used[key] += len(text)
-        if len(selected) == count:
-            break
+            if used[key] + len(text) > p['max_caracteres_por_consulta']:
+                remaining = p['max_caracteres_por_consulta'] - used[key]
+                if not ajustar_cupo or remaining < 100:
+                    continue
+                fitted, a2, b2 = ventana(text, q, remaining)
+                if not narrativo_propio(fitted):
+                    continue
+                a0, _ = row['_extracto']
+                row = row | {'_extracto': (a0 + a2, a0 + b2)}
+                text = fitted
+            previous = [e['texto'] for e in selected if e['referencia']['archivo_sha256'] == key]
+            if aspecto and not contiene(text,aspecto['alias']):continue
+            if not c.policy.disponible(p, previous + [text]):
+                continue
+            cost = len(tokenizer.encode('\n'.join(e['texto'] for e in selected) + '\n' + text, verbose=False))
+            if cost > budget:
+                continue
+            a, b = row['_extracto']
+            selected.append({'evidencia_id': 'D' + str(row['fragmento_id']), 'fragmento_id': row['fragmento_id'],
+                             'texto': text, 'referencia': ref, 'permiso': p,
+                             'offset_extracto_inicio': a, 'offset_extracto_fin': b})
+            used[key] += len(text)
+            if aspecto:break
+            if len(selected) == count:
+                break
     return selected
 
 
@@ -85,6 +94,7 @@ def recuperar(q,r,c,config=None):
         _,ids=index.search(v,index.ntotal)
         lists.append([int(i) for i in ids[0] if int(i) in eligible][:100])
     semantic=fusion(lists);lex=[]
+    dids=sorted(allowed & set(r.documentos));marks=','.join('?'*len(dids))
     expr=expresion_or(c.plan.plan(q)['grupos'])
     if expr:
         dids=sorted(allowed & set(r.documentos));marks=','.join('?'*len(dids))
@@ -92,11 +102,41 @@ def recuperar(q,r,c,config=None):
             lex.append([u[0] for u in r.db.execute('SELECT f.fragmento_id FROM fragmentos_fts JOIN fragmentos_vigentes f ON f.fragmento_id=fragmentos_fts.rowid WHERE fragmentos_fts MATCH ? AND f.documento_id IN ('+marks+') ORDER BY bm25(fragmentos_fts) LIMIT 100',(expr,*dids))])
         lex.append([u[0] for u in c.db.execute('SELECT rowid FROM lexical WHERE lexical MATCH ? ORDER BY bm25(lexical) LIMIT 150',(expr,)) if u[0] in extra][:100])
     ranking=fusion([semantic,fusion(lex)])
-    rows=r._filas(ranking[:100])
-    ev=contexto(q,[rows[i] for i in ranking[:100]],c,r.modelo.tokenizador,count=config.get('federada_fragmentos',4),budget=config.get('federada_tokens_proxy_e5',900),ajustar_cupo=True)
+    prioridades=[];labels={};all_ids=list(ranking[:100])
+    if config.get('cobertura_aspectos',False):
+        from ..motor.facetas import aspectos
+        prioridades=aspectos(q)
+        import re
+        if re.search(r'compar|diferenc|contrasta',normalizar(q)):
+            from ..motor.geografia import resolver,ALIAS,GENTILICIOS
+            territories,_=resolver(q,list(r.db.execute('SELECT territorio_id,nombre FROM territorios')))
+            if len(territories)>1:
+                for iso in territories:
+                    native=r.db.execute('SELECT nombre FROM territorios WHERE territorio_id=?',(iso,)).fetchone()[0]
+                    aliases=[a for a,i in ALIAS.items() if i==iso]+GENTILICIOS.get(iso,[])+[native]
+                    prioridades.append({'id':'territorio:'+iso,'consulta':q+' '+native,'alias':aliases})
+        prioridades=prioridades[:4]
+        for aspecto in prioridades:
+            query=aspecto['consulta'];vec=r.modelo.consulta(query);parts=[]
+            for index,eligible in [(r.indice,primary),(c.index,extra)]:
+                _,ids=index.search(vec,index.ntotal)
+                parts.append([int(i) for i in ids[0] if int(i) in eligible][:60])
+            expression=expresion_or(c.plan.plan(query)['grupos'])
+            if expression:
+                if dids:parts.append([x[0] for x in r.db.execute('SELECT f.fragmento_id FROM fragmentos_fts JOIN fragmentos_vigentes f ON f.fragmento_id=fragmentos_fts.rowid WHERE fragmentos_fts MATCH ? AND f.documento_id IN ('+marks+') ORDER BY bm25(fragmentos_fts) LIMIT 60',(expression,*dids))])
+                parts.append([x[0] for x in c.db.execute('SELECT rowid FROM lexical WHERE lexical MATCH ? ORDER BY bm25(lexical) LIMIT 100',(expression,)) if x[0] in extra][:60])
+            ids=fusion(parts)[:60]
+            for i in ids:labels.setdefault(i,[]).append(aspecto['id'])
+            all_ids.extend(ids)
+    all_ids=list(dict.fromkeys(all_ids));rows=r._filas(all_ids)
+    for i in all_ids:
+        rows[i]['_aspectos']=labels.get(i,[])
+        focus=next((a for a in prioridades if a['id'] in labels.get(i,[])),None)
+        if focus:rows[i]['_consulta_contexto']=focus['consulta']
+    ev=contexto(q,[rows[i] for i in all_ids],c,r.modelo.tokenizador,count=config.get('federada_fragmentos',4),budget=config.get('federada_tokens_proxy_e5',900),ajustar_cupo=True,prioridades=prioridades)
     # Guardia documental existente: identidad, texto, permisos y reserva atómica.
     if ev:
         from ..motor.simple import validar_contexto_local
         validar_contexto_local([{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in ev],r,c.policy,reservar=True)
     return ev,{'metodo':'hibrida_federada_sin_reranker','segundos':perf_counter()-start,
-               'fragmentos':len(ev),'tokens_proxy_e5':len(r.modelo.tokenizador.encode('\n'.join(e['texto'] for e in ev),verbose=False))}
+               'fragmentos':len(ev),'aspectos_solicitados':[a['id'] for a in prioridades],'aspectos_sin_mencion_literal':[a['id'] for a in prioridades if not any(contiene(e['texto'],a['alias']) for e in ev)],'tokens_proxy_e5':len(r.modelo.tokenizador.encode('\n'.join(e['texto'] for e in ev),verbose=False))}

@@ -60,7 +60,8 @@ class MotorLocal(MotorRAG):
         self.contexto.destino='local'
 
     def preparar(self):
-        self.cliente.comprobar(precargar=True)
+        # Comprobar disponibilidad no requiere generar ni siquiera un prompt vacío.
+        self.cliente.comprobar()
         super().preparar()
         from ..recuperacion.modelo import ModeloE5
         if self.recuperador.modelo is None:self.recuperador.modelo=ModeloE5(hilos=8)
@@ -90,13 +91,14 @@ class MotorLocal(MotorRAG):
 
     def interpretar_local(self,pregunta,anterior=None):
         n=normalizar_nombre(pregunta);years=re.findall(r'\b(?:19|20)\d{2}\b',n)
-        from .periodos import intervalo_explicito
+        from .periodos import intervalo_explicito,intervalo_hasta_disponible
         explicit=intervalo_explicito(pregunta)
         if explicit:years=explicit
         found=[]
         for alias,ids in self.catalogo.alias.items():
-            if re.search(r'(?<!\w)'+re.escape(alias)+r'(?!\w)',n):found.append((len(alias),ids))
-        indicators=sorted(max(found,key=lambda x:x[0])[1]) if found else []
+            for match in re.finditer(r'(?<!\w)'+re.escape(alias)+r'(?!\w)',n):found.append((match.start(),match.end(),ids))
+        # Desambiguar alias anidados en su propio tramo, sin perder otro indicador.
+        indicators=sorted(set().union(*(ids for a,b,ids in found if not any(c<=a and b<=d and (c<a or b<d) for c,d,_ in found)))) if found else []
         from .geografia import resolver
         territories,regiones_inciertas=resolver(pregunta,list(self.q._db.execute('SELECT territorio_id,nombre FROM territorios')))
         previous=(anterior or {}).get('parametros_anteriores',{})
@@ -108,7 +110,15 @@ class MotorLocal(MotorRAG):
             elif len(years)==1 and 'hasta' in n and previous.get('desde'):years=[previous['desde'],years[0]]
         if not territories and len(previous.get('territorios',[]))==1 and re.search(r'ese pais|dicho pais|su economia',n):territories=previous['territorios']
         evento=bool(re.search(r'crisis|guerra|recesion|pandemia|reformas|industrializacion',n))
-        mixta=bool(indicators and evento and re.search(r'consecuenc|efecto|impact|relacion|explica|por que|debio',n))
+        notas=[]
+        evolucion=bool(re.search(r'evoluc|trayectoria|desde|posterior|despues|recuperacion',n))
+        if not indicators and re.search(r'\bpib\b|producto (?:interior|interno) bruto',n) and evolucion:
+            indicators=['pib_real']
+            notas.append('PIB sin calificador: se interpreta como nivel de PIB real, no como tasa de crecimiento ni PIB nominal; la fuente y el año base se indican en las referencias. Puede solicitar otra definición.')
+        if not indicators and evento and len(territories)>1 and re.search(r'compar|diferenc|contrasta',n):
+            indicators=['pib_crecimiento','desempleo']
+            notas.append('Comparación económica sin indicadores explícitos: se utilizan crecimiento anual del PIB real y tasa de desempleo, sin deducir causalidad de las series.')
+        mixta=bool(indicators and ((evento and re.search(r'consecuenc|efecto|impact|relacion|explica|por que|debio|reformas|compar|diferenc',n)) or re.search(r'\by (?:explica|contextualiza)\b',n)))
         numeric=bool(indicators and (mixta or years or re.search(r'cuanto|tasa|evoluc|compara|calcula|grafico|tabla|valor',n)))
         # Un alias sectorial no convierte una explicación histórica en un cálculo.
         # Conservar la ruta numérica cuando se solicitan magnitudes explícitas.
@@ -118,11 +128,23 @@ class MotorLocal(MotorRAG):
         if (not years or not mixta) and re.search(r'causas|consecuencias|por que|como afect|que efectos|que diferencias|que politicas',n) and not re.search(r'tasa|evoluc|calcula|cuanto|serie|datos|valor|puntos porcentuales|crecimiento del pib',n):
             mixta=False;numeric=False
         intervalo=None
+        abierto=intervalo_hasta_disponible(pregunta) if numeric else None
+        if abierto:
+            from datetime import datetime
+            years=[abierto,str(datetime.now().year)]
         if numeric and not years:
             from .periodos import ventana_abierta
             inferred=ventana_abierta(pregunta)
             if inferred:years,intervalo=inferred
-        if mixta and len(years)==1 and not re.search(r'\b(?:en|durante|para)\s+(?:el\s+)?'+years[0]+r'\b',n):
+        anio_estadistico=False
+        if years:
+            for date_match in re.finditer(r'\b(?:en|durante|para)\s+(?:el\s+)?'+years[0]+r'\b',n):
+                prefix=n[:date_match.start()]
+                names=[b for a,b,_ in found if b<=len(prefix)]
+                names.extend(m.end() for m in re.finditer(r'\bpib\b|producto (?:interior|interno) bruto',prefix))
+                events=[m.end() for m in re.finditer(r'crisis|guerra|recesion|pandemia|reformas',prefix)]
+                if names and max(names)>max(events,default=-1):anio_estadistico=True
+        if mixta and len(years)==1 and not anio_estadistico:
             from datetime import datetime
             y=int(years[0]);years=[str(max(1900,y-1)),str(min(datetime.now().year,y+5))]
             intervalo='Ventana descriptiva: año previo al acontecimiento y cinco posteriores, limitada al año actual; no presume duración de la crisis ni causalidad.'
@@ -139,16 +161,25 @@ class MotorLocal(MotorRAG):
                 if len(territories)==1 and op=='comparar':op='serie'
             else:clarification='Especifica la definición y composición de '+', '.join(regiones_inciertas)+'. Europa, Unión Europea y zona euro son agregados distintos; no se sustituyen regiones ni se promedian tasas nacionales.'
         if numeric and len(territories)>4:clarification='Selecciona como máximo cuatro territorios por consulta; no se omiten territorios silenciosamente.'
+        if numeric and len(indicators)>3:clarification='Solicita como máximo tres indicadores por consulta; no se omiten indicadores silenciosamente.'
         parte_numerica=re.split(r'\by (?:explica|contextualiza|analiza|describe)\b',n,maxsplit=1)[0]
         if numeric and re.search(r'variacion|cambio',parte_numerica) and op in ('valor','serie','comparar'):clarification='Especifica variación absoluta, porcentual o en puntos porcentuales; son operaciones distintas.'
         if numeric and not clarification and not territories:clarification='Indica el territorio de la consulta numérica.'
         if numeric and not clarification and not years:clarification='Especifica un año o intervalo temporal concreto; no se presupone cuándo termina la recuperación de una crisis.'
         if not indicators and re.search(r'\bpib\b',n) and re.search(r'cuanto|valor|calcula',n):clarification='Especifica PIB nominal, real o por habitante, territorio y periodo.'
-        p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories[:4],indicadores=indicators,desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n or bool(numeric and len(years)>1),aclaracion=clarification,idioma='es')
+        p=Plan(intencion='ambigua' if clarification else 'cuantitativa' if numeric else 'historica',pregunta_resuelta=pregunta,territorios=territories[:4],indicadores=indicators[:3],desde=years[0] if years else None,hasta=years[-1] if years else None,acontecimientos=[],fuentes=self.catalogo.fuentes_solicitadas(pregunta,[]),operacion=op if numeric else 'ninguna',frecuencia=None,incluir_previsiones=False,documentos=[],tabla='tabla' in n,grafico='grafico' in n or bool(numeric and len(years)>1),aclaracion=clarification,idioma='es')
         if p.intencion=='cuantitativa' and (mixta or re.search(r'\by (?:explica|contextualiza|analiza)\b',n)):p.intencion='mixta'
+        if abierto and not p.aclaracion:
+            try:
+                ultimo=self.cuantitativo.ultimo_anio(p)
+                p.hasta=ultimo;p.operacion='comparar' if len(p.territorios)>1 else 'serie';p.grafico=True
+                intervalo='Hasta la actualidad significa último dato no previsto disponible en SQLite: '+ultimo+'. Las series pueden terminar en años distintos; se muestran sus extremos reales.'
+            except (SeleccionAmbigua,EvidenciaInsuficiente) as e:
+                p.aclaracion=getattr(e,'detalle',str(e));p.intencion='ambigua'
+        if notas:intervalo=' '.join(filter(None,[intervalo,*notas]))
         # Una ventana inferida puede resolverse sin pedir códigos si hay una
         # definición oficial única y verificable. No empalmar fuentes/unidades.
-        if intervalo and not p.fuentes and len(p.territorios)==1 and len(p.indicadores)==1 and p.indicadores[0] in ('pib_real','pib_pc_real') and hasattr(self,'cuantitativo'):
+        if intervalo and not abierto and not notas and not p.fuentes and len(p.territorios)==1 and len(p.indicadores)==1 and p.indicadores[0] in ('pib_real','pib_pc_real') and hasattr(self,'cuantitativo'):
             trial=p.model_copy(update={'fuentes':['Eurostat']})
             try:
                 candidate,_=self.cuantitativo.seleccionar(p.territorios[0],p.indicadores[0],trial)

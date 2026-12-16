@@ -1,0 +1,502 @@
+{
+  "generaciones": 0,
+  "universo": {
+    "fragmentos": 79537,
+    "tokens_min": 122,
+    "tokens_max": 443,
+    "tokens_excesivos": 0,
+    "con_seccion": 78565,
+    "textos_distintos": 79515,
+    "entradas_e5_ausentes": 0
+  },
+  "muestra": {
+    "pasajes": 64,
+    "documentos": 38,
+    "errores_tokens": 0,
+    "entradas_excesivas": 0,
+    "bibliografias_o_navegacion_probables": 5,
+    "norma_e5_min": 0.9999998807907104,
+    "norma_e5_max": 1.0000001192092896,
+    "secciones_no_contenidas_enteras": 0
+  },
+  "pdf": [
+    {
+      "documento_id": 6385697442735308435,
+      "pagina": 14,
+      "metodo_guardado": "pypdf 7.1.1",
+      "caracteres_original_guardado": 4537,
+      "caracteres_default": 4537,
+      "caracteres_layout": 5370,
+      "default_igual_guardado_normalizado": true,
+      "limpio_no_vacio": true
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "pagina": 53,
+      "metodo_guardado": "pypdf 7.1.1",
+      "caracteres_original_guardado": 4100,
+      "caracteres_default": 4100,
+      "caracteres_layout": 4224,
+      "default_igual_guardado_normalizado": true,
+      "limpio_no_vacio": true
+    },
+    {
+      "documento_id": 483520286632016438,
+      "pagina": 32,
+      "metodo_guardado": "pypdf 7.1.1",
+      "caracteres_original_guardado": 3301,
+      "caracteres_default": 3301,
+      "caracteres_layout": 7897,
+      "default_igual_guardado_normalizado": true,
+      "limpio_no_vacio": true
+    }
+  ],
+  "html_xml": [
+    {
+      "documento_id": 528623768059806241,
+      "titulo": "Exchange Rate Systems",
+      "bloques": 38,
+      "hash_canonico_coincide": true,
+      "limite": "Se excluyen deliberadamente navegación, tablas, imágenes, citas de terceros y ejercicios; esta igualdad no prueba exhaustividad semántica del original."
+    },
+    {
+      "documento_id": 964301932808601401,
+      "titulo": "Economies in Transition: China and Russia",
+      "bloques": 53,
+      "hash_canonico_coincide": true,
+      "limite": "Se excluyen deliberadamente navegación, tablas, imágenes, citas de terceros y ejercicios; esta igualdad no prueba exhaustividad semántica del original."
+    },
+    {
+      "documento_id": 539524160798029422,
+      "titulo": "The Great Depression and U.S. Foreign Policy",
+      "bloques": 10,
+      "hash_canonico_coincide": true,
+      "limite": "Se excluyen deliberadamente navegación, tablas, imágenes, citas de terceros y ejercicios; esta igualdad no prueba exhaustividad semántica del original."
+    }
+  ],
+  "offsets": [
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 0,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 179
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 1,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 219
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 2,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 214
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 3,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 222
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 4,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 166
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 5,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 241
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 6,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 209
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 7,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 204
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 8,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 228
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 9,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 240
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 10,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 244
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 11,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 200
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 12,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 203
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 13,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 240
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 14,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 217
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 15,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 247
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 16,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 220
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 17,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 231
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 18,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 255
+    },
+    {
+      "documento_id": 6385697442735308435,
+      "ordinal": 19,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 0,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 224
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 1,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 148
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 2,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 148
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 3,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 48
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 4,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 48
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 5,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 267
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 6,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 237
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 7,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 291
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 8,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 232
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 9,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 269
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 10,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 209
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 11,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 198
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 12,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 201
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 13,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 148
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 14,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 206
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 15,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 216
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 16,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 237
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 17,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 269
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 18,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 239
+    },
+    {
+      "documento_id": 3672081432899157188,
+      "ordinal": 19,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 0,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 217
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 1,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 248
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 2,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 192
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 3,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 174
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 4,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": true,
+      "solapamiento_caracteres": 187
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 5,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 48
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 6,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 48
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 7,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 77
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 8,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 86
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 9,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 62
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 10,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 48
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 11,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 73
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 12,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 48
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 13,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 69
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 14,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 79
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 15,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 92
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 16,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 136
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 17,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 61
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 18,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false,
+      "solapamiento_caracteres": 48
+    },
+    {
+      "documento_id": 483520286632016438,
+      "ordinal": 19,
+      "intervalo_canonico_coincide": true,
+      "inicio_dentro_palabra": false
+    }
+  ],
+  "cuba_misiles_coincidencias_literal": {
+    "principal": [],
+    "complemento": []
+  },
+  "representacion": "Principal: passage + título/sección hasta 64 tokens + texto; complemento: título + sección + párrafo. Países y años almacenados aparte no se concatenan automáticamente. No se infiere periodo de la fecha editorial.",
+  "limite": "Muestra diagnóstica, no auditoría manual de 31.929 páginas. Ruido o coincidencia literal no equivalen a pérdida o pertinencia demostrada."
+}

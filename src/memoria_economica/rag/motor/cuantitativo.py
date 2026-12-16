@@ -45,6 +45,15 @@ class Cuantitativo:
         if not opciones:
             raise EvidenciaInsuficiente('No hay serie para el territorio, concepto y filtros solicitados')
         politica = justificacion
+        if not fuentes and indicador=='pib_real':
+            import re
+            # Definición internacional comparable, nunca empalme de monedas.
+            # Una unidad solicitada expresamente conserva la desambiguación.
+            if not re.search(r'moneda local|yuan|euros?|libras?|pesetas?',plan.pregunta_resuelta,re.I):
+                internacional=[s for s in opciones if s['fuente_id'].startswith('wb_') and s['codigo_original']=='NY.GDP.MKTP.KD']
+                if len(internacional)==1:
+                    opciones=internacional
+                    politica+=' Nivel de PIB real: se prioriza la serie internacional del Banco Mundial NY.GDP.MKTP.KD en dólares constantes, con el año base publicado; no representa dólares corrientes ni moneda local y no se empalma con otra fuente.'
         # Comparaciones de niveles reales con agregados Eurostat: misma fuente,
         # unidad, año base y frecuencia para TODOS los territorios del turno.
         if not fuentes and indicador in ('pib_real','pib_pc_real') and any(t.startswith('EUROSTAT:') for t in plan.territorios):
@@ -80,6 +89,19 @@ class Cuantitativo:
         self.q._db.execute('BEGIN')
         try:return self._ejecutar(plan)
         finally:self.q._db.rollback()
+
+    def ultimo_anio(self,plan):
+        """Extremo real de las mismas series seleccionadas, sin red ni empalmes."""
+        from datetime import date
+        finales=[]
+        for indicador in plan.indicadores:
+            for territorio in plan.territorios:
+                try:s,_=self.seleccionar(territorio,indicador,plan)
+                except EvidenciaInsuficiente:continue
+                row=self.q._db.execute("SELECT max(periodo_inicio) FROM observaciones_vigentes WHERE serie_id=? AND valor_decimal IS NOT NULL AND estado<>'prevision' AND periodo_inicio<=?",(s['serie_id'],date.today().isoformat())).fetchone()
+                if row and row[0]:finales.append(row[0][:4])
+        if not finales:raise EvidenciaInsuficiente('No hay observaciones no previstas para resolver el extremo abierto.')
+        return max(finales)
 
     def _ejecutar(self, plan):
         if not plan.territorios or not plan.indicadores:
@@ -125,10 +147,10 @@ class Cuantitativo:
                         filas.append({'evidencia_id':public['evidencia_id'], 'fecha':o['periodo_inicio'], 'periodo':o['periodo_original'], 'valor':o['valor_decimal'], 'valor_original':o['valor_original'], 'unidad':o['unidad'], 'estado':o['estado'], 'fuente_id':o['fuente_id']})
                     etiqueta = f'{territorio} — {indicador} — {seleccion["fuente_id"]}'
                     tabla = {'etiqueta':etiqueta, 'serie_id':seleccion['serie_id'], 'columnas':['periodo','valor','unidad','estado','fuente_id'], 'filas':filas,
-                             'unidad':seleccion['unidad'], 'frecuencia':seleccion['frecuencia'], 'seleccion':_opcion(seleccion)}
+                             'indicador_id':indicador,'unidad':seleccion['unidad'], 'frecuencia':seleccion['frecuencia'], 'seleccion':_opcion(seleccion)}
                     salida['tablas'].append(tabla)
                     if len(filas)>1 or (plan.grafico and plan.desde==plan.hasta):
-                        salida['graficos'].append({'tipo':'barras' if len(filas)==1 else 'linea', 'etiqueta':etiqueta, 'unidad':seleccion['unidad'], 'frecuencia':seleccion['frecuencia'],'puntos':filas, 'conectar_huecos':False, 'interpolacion':False})
+                        salida['graficos'].append({'tipo':'barras' if len(filas)==1 else 'linea', 'etiqueta':etiqueta,'indicador_id':indicador,'codigo_original':seleccion['codigo_original'], 'unidad':seleccion['unidad'], 'frecuencia':seleccion['frecuencia'],'puntos':filas, 'conectar_huecos':False, 'interpolacion':False})
                     actuales.append(presentes)
                     if plan.operacion in FORMULAS:
                         if plan.operacion=='acumulado' and presentes[0]['indicador_id'] in ('pib_crecimiento','inflacion'):

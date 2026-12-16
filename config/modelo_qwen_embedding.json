@@ -1,0 +1,16 @@
+{
+  "modelo": "qwen3-embedding:4b",
+  "digest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+  "dimension": 2560,
+  "num_ctx": 4096,
+  "normalizacion": "L2",
+  "truncate": false,
+  "protocolo": "qwen3-embedding-local-instruct-v1",
+  "generativo": false,
+  "estado": "experimental; no activo en el motor",
+  "licencia": "Apache-2.0",
+  "fuente": "https://huggingface.co/Qwen/Qwen3-Embedding-4B",
+  "api": "https://docs.ollama.com/api/embed",
+  "nota_contexto": "Runner observado con contexto 4096. Se usa configuración nativa y keep_alive=-1; opciones personalizadas provocaban recargas según el registro. truncate=false rechaza textos que excedan su contexto.",
+  "opciones_runtime": "Valores nativos de Ollama, sin opciones personalizadas; keep_alive=-1. El runner observado usa 4096 tokens; truncate=false impide recortes."
+}

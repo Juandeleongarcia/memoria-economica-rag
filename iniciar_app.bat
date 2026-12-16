@@ -3,7 +3,7 @@ chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
 title La Memoria Economica - Ollama local
-rem El iniciador comprueba Ollama y precarga qwen3.5:4b sin descargar recursos.
+rem Comprueba Ollama y qwen3.5:4b sin descargar ni generar respuestas.
 if not exist ".venv\Scripts\python.exe" (
   echo No se encuentra el entorno virtual del proyecto.
   echo Consulta las instrucciones de README.md. No se instalara nada automaticamente.

@@ -17,6 +17,13 @@ def intervalo_explicito(pregunta):
     return list(max(matches,key=lambda m:m.start()).groups()) if matches else None
 
 
+def intervalo_hasta_disponible(pregunta):
+    """Detecta un extremo abierto; la fecha final se resolverá en SQLite."""
+    n=pregunta.lower()
+    m=re.search(r'\bdesde\s+(?:el\s+)?((?:19|20)\d{2})\b.*?\b(?:actualidad|presente|hoy|[uú]ltimo dato(?: disponible)?)\b',n)
+    return m[1] if m else None
+
+
 def consulta_documental(pregunta):
     """Separar cláusulas estadísticas, sin introducir información externa."""
     parts=re.split(r'\by\s+(?:analiza|calcula|muestra|representa|compara)\s+(?:la\s+)?(?:evoluci[oó]n|tasa|serie|variaci[oó]n|crecimiento)\b',pregunta,maxsplit=1,flags=re.I)
