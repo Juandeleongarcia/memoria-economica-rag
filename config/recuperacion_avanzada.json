@@ -12,8 +12,6 @@
   "max_caracteres_extracto": 900,
   "federada": true,
   "federada_fragmentos": 4,
-  "federada_tokens_proxy_e5": 1200,
-  "federada_criterio": "Mismo RRF k60 y ajuste de cupo de fase13; sin reranker, sin reconstrucción.",
-  "federada_facetas": true,
-  "federada_reranker": true
+  "federada_tokens_proxy_e5": 900,
+  "federada_criterio": "Mismo RRF k60 y ajuste de cupo de fase13; sin reranker, sin reconstrucción."
 }

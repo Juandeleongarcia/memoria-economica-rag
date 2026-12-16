@@ -1,16 +1,11 @@
 """Regresiones funcionales con otros años/países, sin modelo real."""
 import unittest
-import json
-import httpx
 from types import SimpleNamespace
 from memoria_economica.rag.motor.local import MotorLocal,deictico_sin_anclaje
 from memoria_economica.rag.motor.periodos import intervalo_explicito,consulta_documental
 from memoria_economica.rag.motor.descriptivo import sintetizar
 from test_fase5a import punto
 from test_motor import plan
-from memoria_economica.llm.ollama import ClienteOllama,aspectos_generales
-from memoria_economica.rag.motor.esquemas import Borrador
-from memoria_economica.rag.recuperacion.federada import ventana_periodo,menciona_territorio
 from memoria_economica.rag.recuperacion.calidad import rol_texto
 
 
@@ -18,30 +13,12 @@ class TestInterpretacionYPresentacion(unittest.TestCase):
     def test_denominacion_historica_no_es_un_dato_actual(self):
         self.assertFalse(deictico_sin_anclaje('Comenzó lo que hoy se conoce como la crisis.','Explica el acontecimiento'))
         self.assertTrue(deictico_sin_anclaje('Hoy la producción aumenta.','Explica el acontecimiento'))
-    def test_ventana_no_pierde_periodo_por_mejor_coincidencia_tematica(self):
-        text='In 1994 the credit market expanded under a new framework. '+('The framework changed production and employment. '*7)+'In 2002 credit conditions tightened and output declined.'
-        body,a,b=ventana_periodo(text,'credit framework production employment 2002','2002',180)
-        self.assertIn('2002',body);self.assertEqual(text[a:b],body)
 
     def test_catalogo_de_publicaciones_no_es_narracion(self):
         text='1101 ALFA BETA: A research paper.\n1102 GAMMA DELTA: Another paper.\n1103 EPSILON ZETA: A report.'
         self.assertEqual(rol_texto(text),'referencias_o_navegacion_probables')
 
-    def test_presupuesto_por_aspecto_no_obliga_inventar_consecuencias(self):
-        def responder(request):
-            data=json.loads(request.content);schema=data['format'];self.assertIn('causas',schema['properties']);self.assertIn('consecuencias',schema['properties'])
-            return httpx.Response(200,json={'message':{'content':json.dumps({'causas':[{'texto':'El documento identifica una causa.','pasaje_id':'P1'}],'consecuencias':[],'faltantes':['No se describen efectos en la evidencia sintética.']})},'done_reason':'stop'})
-        c=ClienteOllama({'presupuesto_caracteres':3600,'presupuesto_multiaspecto_caracteres':3600,'preservar_fragmentos':True,'sintesis_ampliada':True,'sintesis_por_aspectos':True},transporte=httpx.MockTransport(responder));self.addCleanup(c.cerrar)
-        d=c.generar_local('Explica causas y consecuencias',[{'id':'D1','titulo':'Documento sintético','texto':'El documento identifica una causa, pero no describe ningún resultado.'}],Borrador)
-        self.assertEqual(len(d.afirmaciones),1);self.assertTrue(d.aspectos_sin_evidencia);self.assertEqual(c.ultima_metrica['afirmaciones_por_aspecto']['consecuencias'],0)
-        self.assertEqual(aspectos_generales('Compara 1994 y 2002'),{})
 
-    def test_territorio_en_cuerpo_no_se_deduce_de_institucion(self):
-        self.assertFalse(menciona_territorio('Banco de España: la economía de otro país cambió.',['España','Spanish']))
-        self.assertTrue(menciona_territorio('The Spanish economy contracted.',['España','Spanish']))
-        text='The Spanish economy contracted and unemployment increased. The German economy expanded and employment rose.'
-        body,a,b=ventana_periodo(text,'German employment',None,110,['German'])
-        self.assertIn('German',body);self.assertEqual(text[a:b],body)
     def motor(self):
         m=MotorLocal.__new__(MotorLocal)
         m.catalogo=SimpleNamespace(alias={'desempleo':{'desempleo'}},fuentes_solicitadas=lambda *a:[])

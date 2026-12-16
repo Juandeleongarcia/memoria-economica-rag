@@ -236,15 +236,6 @@ class MotorLocal(MotorRAG):
                             # No certificar completitud semántica con una mera cita literal.
                             r.estado='parcial'
                             if faltan_periodos:r.respuesta+='\n\nLa evidencia validada es parcial y no permite completar la comparación solicitada.'
-                        counts=self.cliente.ultima_metrica.get('afirmaciones_por_aspecto',{})
-                        if counts and sum(counts.values())==len(draft.afirmaciones):
-                            cursor=0;kept={i for i,_ in valid};labels={'causas':'las causas y sus mecanismos','consecuencias':'las consecuencias económicas'}
-                            for key,n in counts.items():
-                                if key in labels and not kept.intersection(range(cursor,cursor+n)):
-                                    note='No se ha podido validar una explicación suficiente de '+labels[key]+'.'
-                                    r.limitaciones.append(note)
-                                    if r.respuesta!=ABSTENCION:r.respuesta+='\n\n'+note
-                                cursor+=n
                         r.limitaciones.extend(draft.aspectos_sin_evidencia)
                         r.limitaciones.append('Validación determinista de literalidad, cifras y anclas; no certifica por sí sola el respaldo semántico completo. Síntesis/traducción local, sin aval institucional.')
                         for e in r.referencias:r.limitaciones.extend(e.get('permiso',{}).get('avisos_respuesta',[]))

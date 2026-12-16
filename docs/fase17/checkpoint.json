@@ -1,15 +1,14 @@
 {
   "base": "b82d6f5",
-  "estado": "cierre_con_generador_estable_en_curso",
-  "completado": [
-    "fechas explícitas independientes del suceso",
-    "cálculo determinista hasta máximo",
-    "tablas y referencias conjuntas",
-    "recuperación por aspectos con reranker local existente",
-    "308 pruebas Python y 12 frontend"
-  ],
-  "rechazado": "Síntesis ampliada y por apartados: errores geográficos y confusión flujo/stock. No se activan.",
-  "pendiente": "Seis consultas finales del generador estable con recuperación mejorada; no repetir resultados en outputs/fase17/respuestas. Informe, verificación visual y sincronización.",
-  "resultados_privados": "outputs/fase17",
-  "restricciones": "60 finales intactas; índices sin reconstruir; cuatro eliminaciones antiguas fuera de los commits."
+  "estado": "cerrada",
+  "decision": "Correcciones numéricas y visuales activas; recuperación y generación históricas candidatas rechazadas. Histórica estable restaurada.",
+  "preguntas_distintas": 12,
+  "generaciones_totales": 27,
+  "generaciones_terminadas": 27,
+  "pruebas_python": 305,
+  "pruebas_frontend": 12,
+  "respuestas_completas": "docs/fase17/respuestas_completas.md",
+  "ensayos_descartados": "docs/fase17/ensayos_descartados.md",
+  "privado": "outputs/fase17",
+  "pendiente_funcional": "Explicaciones históricas completas y comparación petrolera. No se abre otra fase ni se utilizan las 60 reservadas."
 }

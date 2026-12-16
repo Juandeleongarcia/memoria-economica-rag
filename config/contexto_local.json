@@ -1,12 +1,10 @@
 {
   "version": 2,
-  "presupuesto_caracteres": 6000,
-  "presupuesto_multiaspecto_caracteres": 6000,
+  "presupuesto_caracteres": 3600,
+  "presupuesto_multiaspecto_caracteres": 3600,
   "preservar_fragmentos": true,
   "sintesis_ampliada": false,
-  "criterio": "Generador conservador estable de dos afirmaciones, con contexto federado por facetas y reranking. Las variantes ampliadas se conservan desactivadas por errores de ámbito y de interpretación.",
+  "criterio": "Síntesis conservadora con explicaciones completas: sin maxLength de cadena en decodificación, validación local de 1400 caracteres, hasta dos afirmaciones, salida máxima 1024 tokens y plazo nominal 90 s. Contexto conservado y controles de fidelidad vigentes.",
   "max_generacion_segundos": 90,
-  "sintesis_adaptativa": false,
-  "directorio_trazas": "outputs/fase17/trazas",
-  "sintesis_por_aspectos": false
+  "sintesis_adaptativa": false
 }

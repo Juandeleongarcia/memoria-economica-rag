@@ -416,3 +416,11 @@ La [fase 5B](docs/fase5b/informe.md) compara preprocesamiento y E5 Small/Base.
 Se conserva el índice estable: el prototipo contextualizado no acredita una mejora
 global suficiente. Experimentos reanudables en `scripts/ejecutar_experimento_fase5b.ps1`;
 pesos, JSONL y resultados con extractos permanecen privados e ignorados por Git.
+
+## Correcciones funcionales de fase 17
+
+La [fase 17](docs/fase17/informe.md) corrige intervalos explícitos, cálculos hasta
+el máximo, presentación conjunta y referencias. El perfil histórico conservador
+se mantiene: las variantes probadas no demostraron una mejora segura. Consultar
+las respuestas completas y limitaciones antes de atribuir al sistema fiabilidad
+histórica general.
