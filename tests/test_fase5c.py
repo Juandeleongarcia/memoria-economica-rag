@@ -116,8 +116,7 @@ class TestFase5C(unittest.TestCase):
                 'done_reason':'stop','prompt_eval_count':10,'eval_count':20})
         # Este contrato estable no debe depender de la variante activa del experimento.
         c=ClienteOllama({'presupuesto_caracteres':3600,'presupuesto_multiaspecto_caracteres':3600,
-                        'preservar_fragmentos':True,'sintesis_ampliada':False,'sintesis_adaptativa':False})
-        c.http.close();c.http=httpx.Client(base_url='http://127.0.0.1:11434',transport=httpx.MockTransport(responder),trust_env=False)
+                        'preservar_fragmentos':True,'sintesis_ampliada':False,'sintesis_adaptativa':False},transporte=httpx.MockTransport(responder))
         self.addCleanup(c.cerrar)
         result=c.generar_local('Explica el comercio',[{'id':'D1','titulo':'Informe sintético','texto':'El comercio aumentó durante el periodo descrito en este informe.'}],Borrador)
         self.assertEqual(len(result.afirmaciones),1);self.assertEqual(result.afirmaciones[0].evidencia_id,'D1')

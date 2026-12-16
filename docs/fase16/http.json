@@ -1,0 +1,40 @@
+{
+  "/": 200,
+  "/api/salud": 200,
+  "/api/openapi.json": 200,
+  "preparar_status": 200,
+  "recursos": {
+    "preparado": true,
+    "modelo": "qwen3.5:4b",
+    "recuperacion": "FAISS + FTS5 + RRF local",
+    "catalogo": {
+      "conceptos": 55,
+      "alias": 200,
+      "identidades_mapeadas": 85,
+      "identidades_buscables": 9374,
+      "codigos_buscables": 20230,
+      "identidades_activas": 9275
+    },
+    "documentos_contexto_autorizado": 184,
+    "documentos_saldo_previo_no_certificado": 2,
+    "herramientas_externas": false,
+    "actualizacion": "Reiniciar el backend después de procesar corpus y actualizar índice; no se reconstruye al iniciar.",
+    "proveedor": "ollama_local",
+    "destino_contexto": "ollama_local",
+    "recuperacion_federada": true,
+    "contexto_preservado": true,
+    "sintesis_ampliada": false,
+    "sintesis_adaptativa": false,
+    "registro_evaluacion": false
+  },
+  "configuracion": {
+    "version": 2,
+    "presupuesto_caracteres": 3600,
+    "presupuesto_multiaspecto_caracteres": 3600,
+    "preservar_fragmentos": true,
+    "sintesis_ampliada": false,
+    "criterio": "Síntesis conservadora con explicaciones completas: sin maxLength de cadena en decodificación, validación local de 1400 caracteres, hasta dos afirmaciones, salida máxima 1024 tokens y plazo nominal 90 s. Contexto conservado y controles de fidelidad vigentes.",
+    "max_generacion_segundos": 90,
+    "sintesis_adaptativa": false
+  }
+}

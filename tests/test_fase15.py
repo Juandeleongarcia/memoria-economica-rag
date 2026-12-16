@@ -25,14 +25,13 @@ class TestSintesisAdaptativa(unittest.TestCase):
             self.assertEqual(data['format']['properties']['afirmaciones']['maxItems'],6)
             self.assertIs(data['think'],False);self.assertNotIn('tools',data)
             definition=data['format']['$defs']['SeleccionAdaptativa']['properties']
-            self.assertEqual(definition['texto']['maxLength'],1400)
+            self.assertNotIn('maxLength',definition['texto'])
             labels=definition['pasaje_id']['enum']
             body={'afirmaciones':[{'texto':('Explicación sintética completa sin cortar palabras. '*9 if i==0 else 'Idea sintética '+str(i)),
                                   'pasaje_id':label} for i,label in enumerate(labels[:3])],'faltantes':[]}
             return httpx.Response(200,json={'message':{'content':json.dumps(body)},'done_reason':'stop','prompt_eval_count':100,'eval_count':50})
         c=ClienteOllama({'presupuesto_caracteres':3600,'presupuesto_multiaspecto_caracteres':3600,
-                        'preservar_fragmentos':True,'sintesis_ampliada':False,'sintesis_adaptativa':True})
-        c.http.close();c.http=httpx.Client(base_url='http://127.0.0.1:11434',transport=httpx.MockTransport(responder),trust_env=False)
+                        'preservar_fragmentos':True,'sintesis_ampliada':False,'sintesis_adaptativa':True},transporte=httpx.MockTransport(responder))
         self.addCleanup(c.cerrar)
         text='The institute offered credit. The agency financed infrastructure. The board oversaw repayments.'
         result=c.generar_local('Describe the institutions',[{'id':'D1','titulo':'Fixture','texto':text}],Borrador)

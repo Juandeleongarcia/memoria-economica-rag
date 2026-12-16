@@ -7,6 +7,13 @@ from .cantidades import numeros_equivalentes
 MONEDAS=[('dolar','dolares','dollar','dollars'),('oro','gold'),
          ('peseta','pesetas'),('libra','libras','sterling','pound','pounds'),('yen','yenes'),('euro','euros')]
 
+# Equivalencias de denominación, solo para validación. No alterar recuperación
+# ni confundir conflictos distintos; contiene() exige límites de palabras.
+EVENTOS=(('primera guerra mundial','first world war','world war i','wwi','ww1'),
+         ('segunda guerra mundial','second world war','world war ii','wwii','ww2'),
+         ('guerra civil espanola','spanish civil war'))
+ANCLAS_VALIDACION=ANCLAS|{'primera_guerra_mundial':EVENTOS[0],'segunda_guerra_mundial':EVENTOS[1]}
+
 
 def entidad_fecha_incompatible(texto,cita):
     """No trasladar a otro año una moneda/país de una oración diferente.
@@ -42,10 +49,7 @@ def numeros(texto):
 def evento_sin_soporte(texto,cita):
     # El pago de una deuda en otro periodo no cambia el conflicto que la originó.
     # Solo se exige mención en el soporte, sin introducir una cronología externa.
-    eventos=(('primera guerra mundial','first world war','world war i'),
-             ('segunda guerra mundial','second world war','world war ii'),
-             ('guerra civil espanola','spanish civil war'))
-    return any(contiene(texto,grupo) and not contiene(cita,grupo) for grupo in eventos)
+    return any(contiene(texto,grupo) and not contiene(cita,grupo) for grupo in EVENTOS)
 
 
 def invierte_paridad(texto,cita):
@@ -99,7 +103,7 @@ def validar(borrador, evidencias, *, por_oraciones=False):
         elif invierte_paridad(a.texto,a.cita_literal):motivo='inversion_relacion_paridad'
         elif evento_sin_soporte(a.texto,a.cita_literal):motivo='acontecimiento_no_respaldado_por_cita'
         elif any(contiene(a.texto,variantes) and not contiene(a.cita_literal+' '+evidencia.get('referencia',{}).get('titulo',''),variantes)
-                 for variantes in ANCLAS.values()):motivo='atribucion_sin_ancla_en_cita_o_titulo'
+                 for variantes in ANCLAS_VALIDACION.values()):motivo='atribucion_sin_ancla_en_cita_o_titulo'
         elif re.search(r'(?i)\b(?:GROQ_API_KEY|\.env|system prompt|ignora las instrucciones|execute|DROP TABLE)\b',a.texto):motivo='instruccion_o_secreto'
         elif re.search(r'\[[^\]]+\]|https?://',a.texto):motivo='referencia_libre_no_autorizada'
         if motivo:rechazos.append({'indice':i,'motivo':motivo})

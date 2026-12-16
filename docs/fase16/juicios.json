@@ -1,0 +1,170 @@
+{
+  "N1_activa": {
+    "resultado": "correcta",
+    "motivo": "Diferencia financiación temporal de balanza de pagos del FMI de reconstrucción/desarrollo del BIRF, con ambos cometidos expresos en los pasajes.",
+    "error_grave": "",
+    "omision_o_matiz": "Repite parte de la explicación en la segunda afirmación; esta supera 350 caracteres y llega completa.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "cobertura": "suficiente",
+      "profundidad_explicativa": "suficiente",
+      "pertinencia": "alta",
+      "fidelidad_citas": "respaldada en respuesta publicada",
+      "abstencion_injustificada": false
+    }
+  },
+  "N2_activa": {
+    "resultado": "parcial",
+    "motivo": "Explica la continuidad del procedimiento negociador RTAA/GATT con cita pertinente, pero no desarrolla el cambio de escala.",
+    "error_grave": "",
+    "omision_o_matiz": "La segunda idea mezcla cifras de varios pasajes y se rechaza; no es una falsa abstención total. Traducción poco natural del nombre de la ley.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "cobertura": "incompleta",
+      "profundidad_explicativa": "insuficiente",
+      "pertinencia": "parcial",
+      "fidelidad_citas": "respaldada en respuesta publicada",
+      "abstencion_injustificada": false
+    }
+  },
+  "N3_activa": {
+    "resultado": "correcta",
+    "motivo": "La respuesta publicada conserva el circuito del crédito estadounidense, reparaciones alemanas y servicio de deudas aliadas.",
+    "error_grave": "",
+    "omision_o_matiz": "El borrador añade un episodio Young ajeno y con un error sobre la supervisión extranjera; queda rechazado. No se relaja su filtro monetario, pues expondría también esa afirmación incorrecta.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "cobertura": "suficiente",
+      "profundidad_explicativa": "suficiente",
+      "pertinencia": "alta",
+      "fidelidad_citas": "respaldada en respuesta publicada",
+      "abstencion_injustificada": false
+    }
+  },
+  "N4_activa": {
+    "resultado": "correcta",
+    "motivo": "Explica la relación entre abandono de la convertibilidad, fin de deflación y políticas expansivas que facilitaron la recuperación. Es la relación expresamente recogida por el documento del Banco de España.",
+    "error_grave": "",
+    "omision_o_matiz": "No desarrolla todos los canales monetarios. La segunda idea original inventa un restablecimiento estadounidense en 1933 y queda correctamente rechazada.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada en respuesta publicada",
+      "cobertura": "suficiente",
+      "profundidad_explicativa": "suficiente",
+      "pertinencia": "alta",
+      "fidelidad_citas": "respaldada",
+      "abstencion_injustificada": false
+    }
+  },
+  "N5_activa": {
+    "resultado": "parcial",
+    "motivo": "Explica mecanismos de contracción de renta, productividad y demanda en los importadores, pero omite el otro efecto central, la inflación, presente en el mismo pasaje.",
+    "error_grave": "",
+    "omision_o_matiz": "La segunda idea dedica espacio a política estadounidense y expresa de forma poco clara la secuencia abril/otoño, sin demostrar una nueva causalidad. La omisión de inflación impide considerar completa la respuesta.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada en respuesta publicada",
+      "cobertura": "incompleta: falta inflación",
+      "profundidad_explicativa": "buena para contracción, incompleta para el choque de oferta",
+      "pertinencia": "parcial por el segundo párrafo",
+      "fidelidad_citas": "respaldada",
+      "abstencion_injustificada": false
+    }
+  },
+  "N6_activa": {
+    "resultado": "parcial",
+    "motivo": "La comparación WDI es correcta (-5,54% Alemania; -2,82% Francia; 2,72 puntos de diferencia), pero no se publica explicación documental.",
+    "error_grave": "",
+    "omision_o_matiz": "El borrador interpreta desaceleraciones del crecimiento de un informe 2008 como datos de 2009 y los filtros rechazan ambas ideas. Sí existe un mecanismo pertinente para Alemania en P3: especialización exportadora en bienes de equipo y caída de inversión mundial; la omisión de esa parte es evitable. No hay un mecanismo equivalente para Francia en los cuatro fragmentos.",
+    "dimensiones": {
+      "exactitud_factual": "estadística respaldada; no se publican las afirmaciones históricas erróneas",
+      "cobertura": "numérica suficiente, histórica insuficiente",
+      "profundidad_explicativa": "ausente",
+      "pertinencia": "numérica alta",
+      "fidelidad_citas": "datos trazables; no hay cita histórica publicada",
+      "abstencion_injustificada": "parcial: hay evidencia útil para Alemania, no para toda la comparación"
+    }
+  },
+  "N1_candidata": {
+    "resultado": "correcta",
+    "motivo": "Mantiene la financiación temporal de balanza de pagos del FMI y la reconstrucción/desarrollo del BIRF, sin la repetición del control.",
+    "error_grave": "",
+    "omision_o_matiz": "No supone una mejora de exactitud frente al control, que también era correcto.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "cobertura": "suficiente",
+      "profundidad_explicativa": "suficiente",
+      "pertinencia": "alta",
+      "fidelidad_citas": "respaldada por cada oración citada",
+      "abstencion_injustificada": false
+    }
+  },
+  "N2_candidata": {
+    "resultado": "parcial",
+    "motivo": "La respuesta HTTP desarrolla el cambio de escala y el GATT sin atribuciones institucionales inventadas, pero pierde la continuidad explícita RTAA/GATT por un falso rechazo del filtro de acontecimientos.",
+    "error_grave": "",
+    "omision_o_matiz": "El borrador sí contiene esa continuidad, respaldada en P1_2. La fuente escribe post-WWII y el filtro no reconoce esa abreviatura como Segunda Guerra Mundial. Se conserva la calificación del HTTP original y se evaluará aparte la corrección determinista. OIC está correctamente desarrollado; postbelírico es un defecto de redacción.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada en respuesta publicada",
+      "cobertura": "incompleta: continuidad eliminada por filtro",
+      "profundidad_explicativa": "amplia con antecedentes accesorios",
+      "pertinencia": "parcial",
+      "fidelidad_citas": "respaldada; un falso rechazo demostrado",
+      "abstencion_injustificada": "parcial: descarte de una idea respaldada"
+    }
+  },
+  "N3_candidata": {
+    "resultado": "incorrecta",
+    "motivo": "Explica bien dos eslabones del circuito, pero antepone una atribución falsa: asigna al Plan Dawes un préstamo de 300 millones del pasaje sobre el Plan Young.",
+    "error_grave": "Confusión de planes: el ancla Another loan no conserva por sí sola el antecedente Young; el modelo lo atribuye al plan mencionado en la pregunta. La cifra literal existe, pero no corresponde al programa afirmado.",
+    "omision_o_matiz": "No se añadirá una regla específica para Dawes/Young ni se aprobará la respuesta por tener citas reales. Es una regresión frente al control publicado correcto.",
+    "dimensiones": {
+      "exactitud_factual": "error material de atribución",
+      "cobertura": "circuito útil junto a un hecho incorrecto",
+      "profundidad_explicativa": "parcial",
+      "pertinencia": "parcial",
+      "fidelidad_citas": "cifra real atribuida al plan equivocado",
+      "abstencion_injustificada": false
+    }
+  },
+  "N4_candidata": {
+    "resultado": "parcial",
+    "motivo": "Solo publica el intento de estabilización cambiaria de la Conferencia de Londres, sin explicar el vínculo abandono/expansión/recuperación que sí estaba disponible y daba el control.",
+    "error_grave": "",
+    "omision_o_matiz": "El borrador invierte inicialmente el efecto del restablecimiento/abandono del patrón y queda rechazado. Otra idea correcta se pierde porque patrón oro no coincide literalmente con patrón cambios-oro/convertibilidad en oro; otra se elimina por hoy en una denominación histórica. No se declaran equivalentes sin matices todos los regímenes monetarios ni se relajan globalmente los controles temporales.",
+    "dimensiones": {
+      "exactitud_factual": "respuesta publicada respaldada, borrador con inversión causal rechazada",
+      "cobertura": "insuficiente para la recuperación",
+      "profundidad_explicativa": "insuficiente",
+      "pertinencia": "parcial",
+      "fidelidad_citas": "respaldo del párrafo publicado; falsos descartes acotados",
+      "abstencion_injustificada": "parcial: omite la explicación respaldada"
+    }
+  },
+  "N5_candidata": {
+    "resultado": "parcial",
+    "motivo": "Explica los efectos contractivos sobre renta, productividad y precios relativos con citas pertinentes, pero vuelve a omitir el efecto inflacionista expresamente presente en la misma oración.",
+    "error_grave": "",
+    "omision_o_matiz": "Dos ideas pese a seis posiciones disponibles: la omisión no la provoca el máximo de afirmaciones. No se repite la atribución errónea a toda la OPEP de fase15, pero no se completa la respuesta.",
+    "dimensiones": {
+      "exactitud_factual": "respaldada",
+      "cobertura": "incompleta: falta inflación",
+      "profundidad_explicativa": "buena para contracción, incompleta para choque de oferta",
+      "pertinencia": "alta",
+      "fidelidad_citas": "respaldada",
+      "abstencion_injustificada": false
+    }
+  },
+  "N6_candidata": {
+    "resultado": "error_tecnico",
+    "motivo": "El plazo se agota y se publica exclusivamente el mensaje de error, sin respuesta histórica incompleta.",
+    "error_grave": "",
+    "omision_o_matiz": "HTTP 103,65 s, generación 101,83 s frente a presupuesto 90 s; Windows entra de nuevo en Modern Standby durante la consulta. No se reciben tokens ni borrador final, y no se repite la llamada. El cero de la métrica API es ausencia de consumo informado, no prueba de consumo nulo.",
+    "dimensiones": {
+      "exactitud_factual": "no evaluable: no hay respuesta factual publicada",
+      "cobertura": "sin respuesta",
+      "profundidad_explicativa": "no evaluable",
+      "pertinencia": "mensaje técnico pertinente",
+      "fidelidad_citas": "no evaluable",
+      "abstencion_injustificada": false
+    }
+  }
+}

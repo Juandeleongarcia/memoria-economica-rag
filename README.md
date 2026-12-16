@@ -4,22 +4,16 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 15](docs/fase15/estado.md) compara doce respuestas reales por HTTP:
-la candidata obtiene tres correctas, dos parciales y una incorrecta; el control,
-dos correctas, dos parciales y dos incorrectas. **La candidata no se activa**:
-introduce una atribución institucional materialmente excesiva y no resuelve
-la explicación mixta. Esta muestra no acredita fiabilidad global ni el 80 %.
-Se conservan las [preguntas, respuestas completas, fuentes y tiempos](docs/fase15/respuestas_completas.md).
-
-La configuración activa sigue siendo la de [fase 14](docs/fase14/estado.md): recuperación híbrida federada
-sin reranker, la conservación de fragmentos y la segmentación corregida.
-El generador mantiene dos afirmaciones, con contexto suficiente y sin la orden
-de cuarenta palabras. La síntesis ampliada se descarta por errores materiales.
-La calidad histórica global sigue pendiente: la configuración conservadora tiene
-validación generativa limitada y aún produce respuestas parciales.
-Véanse las [respuestas completas, controles y fuentes](docs/fase14/respuestas_completas.md).
-Se conservan las configuraciones de respaldo de fases 13 y 14. Las trazas
-literales y borradores de fase 15 permanecen privados en `outputs/fase15`.
+La [fase 16](docs/fase16/estado.md) activa la corrección de cortes de palabras,
+el plazo nominal de 90 segundos, la solicitud energética temporal y la reparación
+de falsos rechazos por siglas WWI/WWII. Se mantiene síntesis conservadora con hasta
+dos afirmaciones desarrolladas; la candidata de seis no se activa por regresiones.
+El control obtiene 3/6 respuestas correctas y 3/6 parciales, sin errores graves
+publicados; la muestra no acredita fiabilidad global ni el 80 %. El objetivo de
+10–20 segundos no se alcanza. Windows aún puede imponer suspensión en batería.
+Véanse las [doce respuestas completas, fuentes y tiempos](docs/fase16/respuestas_completas.md).
+Se conserva la recuperación federada aprobada, los índices y la segmentación de fase14.
+Configuraciones de respaldo de fases 13, 14 y 15; trazas literales privadas e ignoradas.
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves

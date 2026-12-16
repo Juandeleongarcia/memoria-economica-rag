@@ -1,5 +1,8 @@
 """Único modelo generativo local; sin claves, proxies, herramientas ni fallback."""
 import json
+import asyncio
+import sys
+from contextlib import contextmanager
 from time import perf_counter
 import httpx
 import re
@@ -9,7 +12,7 @@ from pydantic import BaseModel,Field,ConfigDict
 
 class Seleccion(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    texto:str=Field(max_length=350)
+    texto:str=Field(max_length=1400)
     pasaje_id:str
 
 
@@ -40,15 +43,34 @@ MODELO='qwen3.5:4b'
 class ErrorOllama(RuntimeError):pass
 
 
+@contextmanager
+def mantener_equipo_activo():
+    """Evitar solo el reposo por inactividad durante esta inferencia en Windows."""
+    restore=None;previous=0
+    if sys.platform=='win32':
+        import ctypes
+        restore=ctypes.WinDLL('kernel32',use_last_error=True).SetThreadExecutionState
+        restore.argtypes=[ctypes.c_uint];restore.restype=ctypes.c_uint
+        # Mantener sistema y pantalla activos mientras se responde: en este
+        # portátil el requisito de sistema solo no evitó Modern Standby.
+        previous=restore(0x80000003)  # ES_CONTINUOUS | SYSTEM_REQUIRED | DISPLAY_REQUIRED.
+    try:yield bool(previous)
+    finally:
+        if restore and previous:restore(previous)
+
+
 class ClienteOllama:
     modelo=MODELO
 
-    def __init__(self,config_contexto=None):
-        self.http=httpx.Client(base_url='http://127.0.0.1:11434',trust_env=False,timeout=120)
+    def __init__(self,config_contexto=None,*,transporte=None):
+        self.transporte=transporte
+        self.http=httpx.Client(base_url='http://127.0.0.1:11434',trust_env=False,timeout=120,transport=transporte)
         self.ultima_metrica={}
         from ..rag.ingesta.adquisicion import RAIZ
         self.config_contexto=config_contexto or json.loads((RAIZ/'config/contexto_local.json').read_text(encoding='utf-8'))
         self.presupuesto_contexto=self.config_contexto['presupuesto_caracteres']
+        self.max_segundos=float(self.config_contexto.get('max_generacion_segundos',90))
+        if not 0<self.max_segundos<=120:raise ValueError('Tiempo máximo de generación fuera de límites.')
         self.directorio_trazas=None
         if self.config_contexto.get('directorio_trazas'):
             folder=(RAIZ/self.config_contexto['directorio_trazas']).resolve()
@@ -64,9 +86,18 @@ class ClienteOllama:
             return {'modelo':MODELO,'local':True,'think':False,'num_ctx':4096}
         except httpx.HTTPError:raise ErrorOllama('Ollama no responde en localhost:11434. Inicia Ollama y vuelve a preparar el motor.') from None
 
+    async def _solicitar(self,payload,segundos):
+        # Un plazo total, no un timeout por lectura de socket. La cancelación
+        # cierra la conexión; no queda un hilo nuestro generando en segundo plano.
+        async with asyncio.timeout(segundos):
+            async with httpx.AsyncClient(base_url='http://127.0.0.1:11434',trust_env=False,
+                    timeout=httpx.Timeout(segundos,connect=min(3,segundos)),transport=self.transporte) as http:
+                response=await http.post('/api/chat',json=payload)
+                response.raise_for_status()
+                return response.json()
+
     def generar_local(self,pregunta,evidencias,esquema):
         inicio=perf_counter()
-        self.ultima_metrica={};self.ultimos_pasajes={}
         self.ultima_metrica={}
         self.ultimos_pasajes={}
         from ..rag.motor.pasajes import seleccionar,conservar,anclar_oraciones
@@ -103,15 +134,24 @@ class ClienteOllama:
                 'Decide cuántas ideas hacen falta: no hay longitud mínima y no debes agotar las seis posiciones. Omite lo que no responda a la pregunta. '
                 'Para causas explica la causa y su mecanismo; para consecuencias, sus efectos; en comparaciones cubre ambos casos; para instituciones distingue funciones y objetivos. '
                 'Cada afirmación reformula fielmente el enunciado identificado por su pasaje_id. Puedes usar su contexto para resolver pronombres, sin mezclar sujetos ni episodios. '
+                'Sintetiza las relaciones necesarias para contestar; no recorras ni traduzcas todos los enunciados. Prioriza la explicación pedida frente a antecedentes accesorios. '
+                'Conserva los calificativos que delimitan al sujeto: no atribuyas a una organización entera lo que hicieron algunos de sus miembros. '
+                'No traduzcas siglas creando otras: conserva la sigla de la fuente y desarrolla el nombre cuando haga falta distinguir instituciones. '
                 'Conserva quién presta, paga, recibe y debe, así como fechas, indicadores, condiciones y negaciones. '
+                'No repitas fechas o cantidades prescindibles en una idea cuya oración citada no las contiene. '
                 'No conviertas intervalos de actividad en fechas de creación o aprobación, ni objetivos o propuestas en resultados logrados. '
+                'Las previsiones del documento son previsiones de su época: atribúyelas al texto, no las presentes como expectativas actuales ni como hechos realizados. '
                 'No añadas causas ausentes de la fuente. No hacen falta cifras que no ayuden a responder. No calcules. '
                 'Si los cálculos ya están resueltos, responde solo la parte histórica sin pedirlos otra vez. '
                 'Si falta evidencia para una parte, conserva las ideas respaldadas e indica exactamente qué falta. '
                 'No escribas etiquetas o referencias dentro del texto; usa pasaje_id. Mantén el JSON sencillo de afirmaciones y faltantes.')
         contract=SintesisAdaptativa if adaptive else SintesisContextual if expanded else SintesisLocal
         schema=contract.model_json_schema()
-        schema['$defs']['SeleccionAdaptativa' if adaptive else 'Seleccion']['properties']['pasaje_id']['enum']=list(passages)
+        properties=schema['$defs']['SeleccionAdaptativa' if adaptive else 'Seleccion']['properties']
+        properties['pasaje_id']['enum']=list(passages)
+        # No forzar al decodificador a cerrar una cadena a mitad de palabra.
+        # El contrato local sigue rechazando >1400 caracteres, sin recortarlos.
+        properties['texto'].pop('maxLength',None)
         self.ultimos_pasajes=passages
         trace_id=str(uuid4()) if self.directorio_trazas else None
         registro={}
@@ -122,13 +162,19 @@ class ClienteOllama:
         try:
             payload={'model':MODELO,'stream':False,'think':False,'keep_alive':-1,
                 'messages':[{'role':'system','content':system},{'role':'user','content':json.dumps({'pregunta':pregunta,'documentos':[{'titulo':title,'pasajes':ps} for title,ps in groups.items()]},ensure_ascii=False,separators=(',',':'))}],
-                'format':schema,'options':{'num_ctx':4096,'num_predict':1024 if adaptive else 768 if expanded else 384 if preserved else 256,'temperature':0,'num_thread':8}}
+                'format':schema,'options':{'num_ctx':4096,'num_predict':1024,'temperature':0,'num_thread':8}}
             registro.update(solicitud=payload,pasajes=passages,estado='antes_http');trace()
-            r=self.http.post('/api/chat',json=payload,timeout=180 if adaptive else 120)
-            r.raise_for_status();body=r.json()
+            self.ultima_metrica={'modelo':MODELO,'llamadas':1,'max_generacion_segundos':self.max_segundos}
+            if trace_id:self.ultima_metrica['traza_evaluacion']=trace_id
+            with mantener_equipo_activo() as awake:
+                self.ultima_metrica['proteccion_reposo']=awake
+                remaining=self.max_segundos-(perf_counter()-inicio)
+                if remaining<=0:raise TimeoutError
+                body=asyncio.run(self._solicitar(payload,remaining))
+            if perf_counter()-inicio>self.max_segundos:raise TimeoutError
             registro.update(texto_json=body.get('message',{}).get('content'),estado='recibida',
                             metricas={k:body.get(k) for k in ('prompt_eval_count','eval_count','done_reason','total_duration')});trace()
-            self.ultima_metrica={'modelo':MODELO,'llamadas':1,'segundos':round(perf_counter()-inicio,4),'tokens_entrada':body.get('prompt_eval_count',0),'tokens_salida':body.get('eval_count',0),'carga_segundos':body.get('load_duration',0)/1e9,'think':False}
+            self.ultima_metrica.update(segundos=round(perf_counter()-inicio,4),tokens_entrada=body.get('prompt_eval_count',0),tokens_salida=body.get('eval_count',0),carga_segundos=body.get('load_duration',0)/1e9,think=False)
             self.ultima_metrica.update(contexto_segundos=round(context_seconds,4),seleccion_contexto=selection,
                 prompt_segundos=body.get('prompt_eval_duration',0)/1e9,decodificacion_segundos=body.get('eval_duration',0)/1e9)
             if trace_id:self.ultima_metrica['traza_evaluacion']=trace_id
@@ -146,6 +192,10 @@ class ClienteOllama:
             draft=esquema.model_validate({'afirmaciones':claims,'aspectos_sin_evidencia':missing[:4]})
             registro.update(borrador=draft.model_dump(),estado='interpretada');trace()
             return draft
+        except (TimeoutError,httpx.TimeoutException):
+            self.ultima_metrica.update(segundos=round(perf_counter()-inicio,4),tiempo_agotado=True)
+            registro.update(estado='tiempo_agotado',metricas=self.ultima_metrica);trace()
+            raise ErrorOllama('La generación local superó el tiempo máximo. No se publica una respuesta incompleta ni se reintenta automáticamente.') from None
         except httpx.HTTPError:raise ErrorOllama('No se pudo completar la inferencia local de Ollama.') from None
         except (ValueError,KeyError):raise ErrorOllama('La salida local no cumple el contrato de referencias; no se publica.') from None
 

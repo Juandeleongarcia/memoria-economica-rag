@@ -1,0 +1,8 @@
+{
+  "base": "de0cf4f",
+  "estado": "evaluacion_terminada_correcciones_tecnicas_activas",
+  "generaciones_reservadas": 12,
+  "presupuesto_restante": 0,
+  "registro": "outputs/fase16/reservas_http.json",
+  "no_repetir": "No repetir reservas ni iniciar otra fase."
+}

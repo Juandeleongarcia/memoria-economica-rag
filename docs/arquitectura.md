@@ -1,10 +1,10 @@
 # Arquitectura vigente
 
-La fase 15 conserva la configuración estable de fase 14. La síntesis adaptativa
-con anclas oracionales se compara por HTTP, pero no se activa por una regresión
-factual. Véanse [decisión y límites](fase15/estado.md) y
-[respuestas completas](fase15/respuestas_completas.md). La configuración activa
-mantiene hasta dos afirmaciones, permisos y comprobaciones anteriores.
+La fase 16 mantiene la recuperación federada y síntesis conservadora, con corrección
+de cortes del decodificador, plazo nominal de inferencia, solicitud energética temporal
+y reconocimiento de siglas en el validador existente. No se activa la candidata
+adaptativa. Véanse [decisión y limitaciones](fase16/estado.md) y
+[respuestas completas](fase16/respuestas_completas.md).
 
 ```mermaid
 flowchart TD

@@ -42,6 +42,15 @@ def comparacion_sin_periodos(pregunta,afirmaciones):
     return sorted(y for y in years if not contiene(cited,groups.get(y,[y])))
 
 
+def informar_error_documental(respuesta,mensaje):
+    """No perder cálculos válidos si falla la explicación de una consulta mixta."""
+    respuesta.estado='error_tecnico'
+    if respuesta.evidencias_cuantitativas and respuesta.respuesta!=ABSTENCION:
+        respuesta.respuesta+='\n\nExplicación documental no completada: '+mensaje
+        respuesta.limitaciones.append('Los resultados numéricos anteriores se conservan; no se ha completado la explicación histórica y no se deduce causalidad de los datos.')
+    else:respuesta.respuesta=mensaje
+
+
 class MotorLocal(MotorRAG):
     def __init__(self,**kwargs):
         kwargs.setdefault('cliente',ClienteOllama())
@@ -214,7 +223,7 @@ class MotorLocal(MotorRAG):
         except SeleccionAmbigua as e:r.estado='ambigua';r.respuesta=str(e)
         except (EvidenciaInsuficiente,SeriesIncompatibles) as e:r.limitaciones.append(str(e))
         except ErrorOllama as e:
-            r.estado='error_tecnico';r.respuesta=str(e)
+            informar_error_documental(r,str(e))
             last=getattr(self.cliente,'ultima_metrica',{})
             if metrics['numero_llamadas'] and last:
                 metrics['generacion']=last;metrics['tokens_total']=last.get('tokens_entrada',0)+last.get('tokens_salida',0)
