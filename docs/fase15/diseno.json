@@ -1,0 +1,40 @@
+{
+  "base": "4bf4749",
+  "preguntas": [
+    {
+      "id": "Q1",
+      "pregunta": "¿Cómo se repartían las funciones del FMI y del Banco Mundial cuando se creó el sistema de Bretton Woods?",
+      "categoria": "institucional"
+    },
+    {
+      "id": "Q2",
+      "pregunta": "¿Qué diferencias y vínculos hubo entre el New Deal comercial estadounidense y el GATT de posguerra?",
+      "categoria": "comparativa"
+    },
+    {
+      "id": "Q3",
+      "pregunta": "¿Cómo se relacionaban los préstamos de Estados Unidos a Alemania, las reparaciones y las deudas de los aliados en los años veinte?",
+      "categoria": "causal financiera"
+    },
+    {
+      "id": "Q4",
+      "pregunta": "¿Qué cambios económicos buscaban las reformas agrarias y empresariales de la ocupación de Japón?",
+      "categoria": "medidas y objetivos"
+    },
+    {
+      "id": "Q5",
+      "pregunta": "¿Qué efectos tuvo el embargo petrolero de 1973 sobre las economías occidentales?",
+      "categoria": "consecuencias"
+    },
+    {
+      "id": "Q6",
+      "pregunta": "Compara el crecimiento del PIB real de España y Francia en 2020 según el Banco Mundial y explica la perturbación económica asociada a la pandemia.",
+      "categoria": "mixta"
+    }
+  ],
+  "max_generaciones": 12,
+  "recorrido": "HTTP real localhost:8000, conversación nueva, API/preguntas, motor, recuperación autorizada, LLM y publicación de respuesta.",
+  "comparacion": "Mismas seis preguntas en activa y candidata. Sin contextos manuales. No modificar configuración durante cada lote.",
+  "criterio_activacion": "Mejora verificable de cobertura/utilidad sin introducir errores materiales nuevos en preguntas donde activa no los tenía; no basta más afirmaciones o citas. No exigir 80%.",
+  "limite": "Muestra exploratoria y temas de desarrollo; no se usan las sesenta finales ni se estima rendimiento poblacional."
+}

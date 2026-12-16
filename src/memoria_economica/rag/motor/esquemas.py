@@ -63,7 +63,7 @@ class Afirmacion(Estricto):
 
 
 class Borrador(Estricto):
-    afirmaciones: list[Afirmacion] = Field(max_length=4)
+    afirmaciones: list[Afirmacion] = Field(max_length=6)
     aspectos_sin_evidencia: list[str] = Field(max_length=4)
 
 

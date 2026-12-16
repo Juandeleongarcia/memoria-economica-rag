@@ -74,7 +74,7 @@ class MotorLocal(MotorRAG):
     def estado(self):
         r=super().estado();self.contexto.politica.recargar()
         autorizados=sum(self.contexto.autorizado(d) and not d.get('saldo_previo_no_certificado') for d in self.contexto.politica.documentos.values())
-        r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False,documentos_contexto_autorizado=autorizados,destino_contexto='ollama_local',recuperacion_federada=hasattr(self.contexto,'_corpus_federado'),contexto_preservado=getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False),sintesis_ampliada=getattr(self.cliente,'config_contexto',{}).get('sintesis_ampliada',False))
+        r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False,documentos_contexto_autorizado=autorizados,destino_contexto='ollama_local',recuperacion_federada=hasattr(self.contexto,'_corpus_federado'),contexto_preservado=getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False),sintesis_ampliada=getattr(self.cliente,'config_contexto',{}).get('sintesis_ampliada',False),sintesis_adaptativa=getattr(self.cliente,'config_contexto',{}).get('sintesis_adaptativa',False),registro_evaluacion=bool(getattr(self.cliente,'directorio_trazas',None)))
         return r
 
     def interpretar_local(self,pregunta,anterior=None):

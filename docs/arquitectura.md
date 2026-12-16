@@ -1,4 +1,10 @@
-# Arquitectura vigente, fase 4
+# Arquitectura vigente
+
+La fase 15 conserva la configuración estable de fase 14. La síntesis adaptativa
+con anclas oracionales se compara por HTTP, pero no se activa por una regresión
+factual. Véanse [decisión y límites](fase15/estado.md) y
+[respuestas completas](fase15/respuestas_completas.md). La configuración activa
+mantiene hasta dos afirmaciones, permisos y comprobaciones anteriores.
 
 ```mermaid
 flowchart TD
@@ -14,8 +20,9 @@ flowchart TD
   I --> K[Embedding query y recuperación híbrida local]
   F --> K
   H --> K
-  K --> L[Facetas, rama temporal suave y reranker]
-  L --> M[Permisos individuales y oraciones con presupuesto]
+  H2[Índice complementario existente] --> K
+  K --> L[Federación RRF k60 sin reranker]
+  L --> M[Permisos individuales y fragmentos conservados]
   M --> N[Único Qwen 3.5 4B en Ollama local]
   N --> O[Literalidad, cifras, causalidad y controles temporales]
   J --> P[Respuesta, tablas, gráficos y referencias]

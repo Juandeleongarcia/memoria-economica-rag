@@ -1,0 +1,32 @@
+{
+  "/": 200,
+  "/api/salud": 200,
+  "/openapi.json": 404,
+  "preparar_status": 200,
+  "recursos": {
+    "preparado": true,
+    "modelo": "qwen3.5:4b",
+    "recuperacion": "FAISS + FTS5 + RRF local",
+    "catalogo": {
+      "conceptos": 55,
+      "alias": 200,
+      "identidades_mapeadas": 85,
+      "identidades_buscables": 9374,
+      "codigos_buscables": 20230,
+      "identidades_activas": 9275
+    },
+    "documentos_contexto_autorizado": 184,
+    "documentos_saldo_previo_no_certificado": 2,
+    "herramientas_externas": false,
+    "actualizacion": "Reiniciar el backend después de procesar corpus y actualizar índice; no se reconstruye al iniciar.",
+    "proveedor": "ollama_local",
+    "destino_contexto": "ollama_local",
+    "recuperacion_federada": true,
+    "contexto_preservado": true,
+    "sintesis_ampliada": false,
+    "sintesis_adaptativa": false,
+    "registro_evaluacion": false
+  },
+  "/api/openapi.json": 200,
+  "nota_openapi": "La ruta configurada es /api/openapi.json. /openapi.json devuelve 404 sin ser un fallo."
+}

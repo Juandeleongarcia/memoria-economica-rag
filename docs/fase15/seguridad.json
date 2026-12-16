@@ -1,0 +1,16 @@
+{
+  "fecha_utc": "2026-12-16T00:29:57.500798+00:00",
+  "candidatos": 577,
+  "bytes_totales": 21008340,
+  "credenciales_conocidas_comparadas": 1,
+  "problemas": [],
+  "limite": "Comprobación de credenciales conocidas y patrones habituales; no garantiza detectar cualquier secreto desconocido.",
+  "env_excluido": true,
+  "trazas_y_extractos_excluidos": true,
+  "eliminaciones_antiguas_no_incluidas": [
+    ".python-version",
+    "data/processed/.gitkeep",
+    "indexes/.gitkeep",
+    "outputs/.gitkeep"
+  ]
+}

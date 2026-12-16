@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "presupuesto_caracteres": 3600,
+  "presupuesto_multiaspecto_caracteres": 3600,
+  "preservar_fragmentos": true,
+  "sintesis_ampliada": false,
+  "criterio": "Conservar las evidencias recuperadas sin segunda compactación temática; dos afirmaciones máximas sin límite de palabras; contexto preservado."
+}

@@ -1,0 +1,54 @@
+{
+  "generaciones": 12,
+  "preguntas_finales_utilizadas": 0,
+  "todas_salidas_stop": true,
+  "max_tokens_entrada_salida": 1602,
+  "contexto_ollama": 4096,
+  "comparabilidad": [
+    {
+      "pregunta": "Q1",
+      "mismos_fragmentos": true,
+      "anclas_literales": true
+    },
+    {
+      "pregunta": "Q2",
+      "mismos_fragmentos": true,
+      "anclas_literales": true
+    },
+    {
+      "pregunta": "Q3",
+      "mismos_fragmentos": true,
+      "anclas_literales": true
+    },
+    {
+      "pregunta": "Q4",
+      "mismos_fragmentos": true,
+      "anclas_literales": true
+    },
+    {
+      "pregunta": "Q5",
+      "mismos_fragmentos": true,
+      "anclas_literales": true
+    },
+    {
+      "pregunta": "Q6",
+      "mismos_fragmentos": true,
+      "anclas_literales": true
+    }
+  ],
+  "configuracion_estable_restaurada_byte_a_byte": true,
+  "configuracion_recuperacion_sin_cambios": true,
+  "codigo_candidato_congelado_sin_cambios_durante_lote": true,
+  "traza_sintetica_separada": "Una llamada de unittest con MockTransport, conservada en outputs/fase15/trazas_pruebas; no fue inferencia real.",
+  "faiss_principal_sha256": "01785768c3f6ad20488d8e018d6c67ca0c67933861d419a0be06dee9422b6281",
+  "faiss_complementario_sha256": "4f56749cadc23c4641bcd672b0b9c9de53fe648d15ab6d0d63760f4fac45fa58",
+  "faiss_principal_conservado": true,
+  "faiss_complementario_conservado": true,
+  "codigo_protegido_modificado": [],
+  "python_tests": 289,
+  "python_tests_resultado": "OK",
+  "primer_intento_pruebas": "Interrumpido por falta de progreso; el test Mock de fase5c dependía de la configuración candidata. Se fija su contrato explícitamente y la ejecución completa posterior pasa 289/289.",
+  "frontend_pruebas": "No repetidas: frontend intacto; cubierto por pruebas Python de publicación y estáticos.",
+  "corpus_sin_ampliacion": true,
+  "sin_reconstruccion_embeddings": true
+}

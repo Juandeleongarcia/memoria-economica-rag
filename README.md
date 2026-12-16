@@ -4,14 +4,22 @@ Caso 3 de Aprendizaje Automático, cuarto curso de Ingeniería Matemática, UAX.
 
 ## Estado actual
 
-La [fase 14](docs/fase14/estado.md) activa la recuperación híbrida federada
+La [fase 15](docs/fase15/estado.md) compara doce respuestas reales por HTTP:
+la candidata obtiene tres correctas, dos parciales y una incorrecta; el control,
+dos correctas, dos parciales y dos incorrectas. **La candidata no se activa**:
+introduce una atribución institucional materialmente excesiva y no resuelve
+la explicación mixta. Esta muestra no acredita fiabilidad global ni el 80 %.
+Se conservan las [preguntas, respuestas completas, fuentes y tiempos](docs/fase15/respuestas_completas.md).
+
+La configuración activa sigue siendo la de [fase 14](docs/fase14/estado.md): recuperación híbrida federada
 sin reranker, la conservación de fragmentos y la segmentación corregida.
 El generador mantiene dos afirmaciones, con contexto suficiente y sin la orden
 de cuarenta palabras. La síntesis ampliada se descarta por errores materiales.
 La calidad histórica global sigue pendiente: la configuración conservadora tiene
 validación generativa limitada y aún produce respuestas parciales.
 Véanse las [respuestas completas, controles y fuentes](docs/fase14/respuestas_completas.md).
-Se conserva configuración de respaldo de fase13.
+Se conservan las configuraciones de respaldo de fases 13 y 14. Las trazas
+literales y borradores de fase 15 permanecen privados en `outputs/fase15`.
 
 Único LLM generativo activo: **qwen3.5:4b mediante Ollama local**, CPU,
 razonamiento extendido desactivado y contexto de 4096 tokens. No necesita claves

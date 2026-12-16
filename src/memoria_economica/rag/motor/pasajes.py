@@ -27,6 +27,30 @@ def conservar(pregunta,evidencias,presupuesto=3600):
         'criterio':'Fragmentos literales sin segunda selección temática ni exclusión por múltiples fechas.'}
 
 
+def anclar_oraciones(pasajes):
+    """Anclas más precisas sin quitar oraciones del contexto recuperado.
+
+    Un pronombre inicial conserva la oración anterior como antecedente. Una
+    unidad demasiado breve conserva una vecina. Las citas siguen siendo
+    intervalos contiguos del mismo fragmento, no reconstrucciones generadas.
+    """
+    anchors={}
+    for pid,p in pasajes.items():
+        text=p['texto'];spans=list(oraciones(text))
+        for i,(a,b) in enumerate(spans):
+            start,end=a,b
+            if i and re.match(r'(?i)^(?:it|its|they|their|these|this|those|that|such|nothing|esto|estos|estas|ello|ellos|ellas|su|sus|dicho|dicha)\b',text[a:b]):
+                if b-spans[i-1][0]<=1000:start=spans[i-1][0]
+            if end-start<12:
+                if i+1<len(spans) and spans[i+1][1]-start<=1000:end=spans[i+1][1]
+                elif i and end-spans[i-1][0]<=1000:start=spans[i-1][0]
+            quote=text[start:end]
+            if not 12<=len(quote)<=1000:continue
+            anchors[pid+'_'+str(i+1)]=p|{'texto':quote,'inicio_local':start,'fin_local':end,
+                                       'oracion_foco_inicio':a,'oracion_foco_fin':b}
+    return anchors
+
+
 def seleccionar(pregunta,evidencias,presupuesto=1400):
     candidates=[];seen=set()
     for rank,e in enumerate(evidencias):
