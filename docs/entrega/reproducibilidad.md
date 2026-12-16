@@ -55,3 +55,12 @@ Los comandos del piloto guardan checkpoints y no repiten entradas cacheadas:
 ```
 
 `medir` requiere los soportes mínimos revisados en `outputs/fase18/embeddings/soportes_conocidos.json`; esas anotaciones son evaluación, no conocimiento para el corpus. No son un gold exhaustivo. El índice de muestra no acredita cobertura de los 184 documentos/versiones autorizados. No activar un índice incompleto ni vectorizar las observaciones económicas como sustituto del motor SQL.
+
+
+La cola autorizada completa ya está preparada en `outputs/fase18/embeddings/corpus_autorizado.jsonl`. Incluye solo los 57.925 fragmentos de 184 versiones autorizadas, nunca observaciones económicas. El comando siguiente consume tiempo de embeddings local y puede tardar varios días para la cola entera; **no se ejecutó en este cierre**:
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts\comparar_embeddings_fase18.py vectorizar --corpus --max-lotes 10
+```
+
+Repetirlo reutiliza los vectores confirmados y procesa como máximo diez lotes nuevos. Omitir el límite solicita toda la cola. Antes de reanudar, verificar permisos y que la cola corresponda a la versión vigente del corpus. `corpus.faiss` solo se publica en el directorio experimental al terminar; no se modifica el puntero de producción. No borrar la caché ni las cuotas para forzar una carga.

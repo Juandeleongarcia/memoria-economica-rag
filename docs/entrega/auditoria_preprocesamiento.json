@@ -7,7 +7,15 @@
     "tokens_excesivos": 0,
     "con_seccion": 78565,
     "textos_distintos": 79515,
-    "entradas_e5_ausentes": 0
+    "entradas_e5_ausentes": 0,
+    "estados_paginas": {
+      "error": 1,
+      "excluida": 1,
+      "ruido": 341,
+      "util": 31006,
+      "vacia": 580
+    },
+    "documentos_ocr_senalado": 7
   },
   "muestra": {
     "pasajes": 64,
@@ -498,5 +506,27 @@
     "complemento": []
   },
   "representacion": "Principal: passage + título/sección hasta 64 tokens + texto; complemento: título + sección + párrafo. Países y años almacenados aparte no se concatenan automáticamente. No se infiere periodo de la fecha editorial.",
-  "limite": "Muestra diagnóstica, no auditoría manual de 31.929 páginas. Ruido o coincidencia literal no equivalen a pérdida o pertinencia demostrada."
+  "limite": "Muestra diagnóstica, no auditoría manual de 31.929 páginas. Ruido o coincidencia literal no equivalen a pérdida o pertinencia demostrada.",
+  "paginas_incidencias_explicitas": [
+    {
+      "documento_id": 8057164543992120504,
+      "titulo": "World Development Report 2020: Trading for Development in the Age of Global Value Chains",
+      "fuente_id": "wb_wdr_2020",
+      "numero": 77,
+      "estado": "error",
+      "metodo_extraccion": "pypdf 7.1.1",
+      "caracteres_originales": 0,
+      "metadatos_json": "{\"error_tipo\":\"LimitReachedError\",\"numeros_no_validados\":true,\"tabla_posible\":false}"
+    },
+    {
+      "documento_id": 7747834143102937178,
+      "titulo": "Estudio Económico de América Latina y el Caribe 1990 = Economic Survey of Latin America and the Caribbean 1990",
+      "fuente_id": "cepal_014d8619",
+      "numero": 592,
+      "estado": "excluida",
+      "metodo_extraccion": "Windows.Media.Ocr, es-ES ya instalado",
+      "caracteres_originales": 4101,
+      "metadatos_json": "{\"error_tipo\":null,\"numeros_no_validados\":true,\"tabla_posible\":false}"
+    }
+  ]
 }

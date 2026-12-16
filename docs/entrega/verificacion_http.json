@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "ruta": "/api/salud",
+      "codigo": 200,
+      "bytes": 68
+    },
+    {
+      "ruta": "/api/estado",
+      "codigo": 200,
+      "bytes": 144
+    },
+    {
+      "ruta": "/",
+      "codigo": 200,
+      "bytes": 11077
+    },
+    {
+      "ruta": "/static/app.js",
+      "codigo": 200,
+      "bytes": 26188
+    },
+    {
+      "ruta": "/static/core.js",
+      "codigo": 200,
+      "bytes": 15487
+    },
+    {
+      "ruta": "/static/plotly.min.js",
+      "codigo": 200,
+      "bytes": 1193750
+    },
+    {
+      "ruta": "/static/plotly-es.js",
+      "codigo": 200,
+      "bytes": 3298
+    },
+    {
+      "ruta": "/api/openapi.json",
+      "codigo": 200,
+      "bytes": 16006
+    }
+  ],
+  "estado": {
+    "preparado": true,
+    "error": false,
+    "ambito": "solo equipo local",
+    "preparacion": "POST /api/preparar o crear conversación; carga única por proceso"
+  },
+  "generaciones_realizadas": 0
+}

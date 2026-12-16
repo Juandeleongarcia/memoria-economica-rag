@@ -132,3 +132,13 @@ node --test tests/frontend.test.mjs
 Las pruebas técnicas utilizan fixtures y transportes simulados; no evalúan respuestas nuevas con Qwen. El censo es de solo lectura y puede tardar por el tamaño de SQLite. `--solo-sql` reutiliza el censo previo y comprueba la interpretación/consulta cuantitativa, sin inferencias generativas. Las 60 preguntas finales siguen reservadas.
 
 Véanse [cierre de fase 18](docs/entrega/fase18.md), [mapa de documentación](docs/README.md), [reproducción y exclusiones](docs/entrega/reproducibilidad.md) y [resultados previos honestos](docs/fase17/informe.md). Los documentos de fases antiguas describen sus versiones históricas, no la configuración actual. No se han preparado la presentación ni el guion.
+
+## Alternativa Qwen3 Embedding auditada
+
+Se ha comparado `qwen3-embedding:4b` de Ollama con E5 sobre 64 pasajes de 38 documentos, sin generar respuestas. En cinco diagnósticos con soportes mínimos, el recall macro de esos soportes en top5 pasa de 33,33 % a 100 %; MRR de 0,449 a 0,767. **No es un 100 % de respuestas correctas**: los soportes son parciales, la muestra es pequeña y Cuba carece de soporte demostrado.
+
+La mediana de embedding de consulta es 0,65 s con Qwen frente a 0,047 s con E5. La indexación local del corpus completo se proyecta en aproximadamente 85–125 horas con el modelo caliente, según el tramo utilizado; no es una carga completa medida. El FAISS experimental de 64 vectores de 2560 dimensiones está separado. Se ha preparado una cola de 57.925 fragmentos de 184 versiones, **sin vectorizar de nuevo las observaciones económicas**. No se ha iniciado ni activado el índice completo por su coste y el plazo de entrega. E5 y ambos índices anteriores siguen activos y recuperables.
+
+Ver [comparación y decisión](docs/entrega/embeddings.md). El modelo generativo continúa siendo exclusivamente Qwen 3.5 4B. El adaptador Qwen3 Embedding utiliza solo `/api/embed`, con instrucción de consulta y sin el prefijo E5 en los documentos, conforme a la [ficha oficial](https://huggingface.co/Qwen/Qwen3-Embedding-4B) y la [API de Ollama](https://docs.ollama.com/api/embed).
+
+La auditoría distingue 31.006 páginas útiles de las 31.929 registradas: 580 vacías, 341 con ruido, una excluida y una con error de extracción (WDR 2020, página 77). Los originales se conservan; no se certifica ausencia de pérdida puntual. Ver el informe y el contraste de formatos antes de atribuir todo el bloqueo a los embeddings.

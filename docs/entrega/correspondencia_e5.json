@@ -1,0 +1,22 @@
+{
+  "generaciones": 0,
+  "vectores_auditados": 2,
+  "carga_e5_segundos": 15.006985499989241,
+  "inferencia_e5_segundos": 0.25886479998007417,
+  "memoria": {
+    "rss_bytes": 1301385216,
+    "pico_rss_bytes": 1322606592
+  },
+  "comparaciones": [
+    {
+      "fragmento_id": 5202679283194314772,
+      "coseno_recalculado_almacenado": 1.0000001192092896,
+      "max_error_absoluto": 0.0
+    },
+    {
+      "fragmento_id": 659279256924263925,
+      "coseno_recalculado_almacenado": 1.0000001192092896,
+      "max_error_absoluto": 4.470348358154297e-08
+    }
+  ]
+}
