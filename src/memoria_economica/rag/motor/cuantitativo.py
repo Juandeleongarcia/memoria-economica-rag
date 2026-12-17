@@ -45,6 +45,14 @@ class Cuantitativo:
         if not opciones:
             raise EvidenciaInsuficiente('No hay serie para el territorio, concepto y filtros solicitados')
         politica = justificacion
+        if not fuentes and indicador in ('pib_nominal','pib_pc_nominal'):
+            import re
+            if not re.search(r'moneda local|yuan|euros?|libras?|pesetas?',plan.pregunta_resuelta,re.I):
+                codigo='NY.GDP.MKTP.CD' if indicador=='pib_nominal' else 'NY.GDP.PCAP.CD'
+                internacional=[s for s in opciones if s['fuente_id'].startswith('wb_') and s['codigo_original']==codigo and s['frecuencia']=='A']
+                if len(internacional)==1:
+                    opciones=internacional
+                    politica+=' Nivel nominal: serie anual del Banco Mundial en dólares estadounidenses corrientes; no es una tasa ni un nivel real y no se empalma con otras fuentes.'
         if not fuentes and indicador=='pib_real':
             import re
             # Definición internacional comparable, nunca empalme de monedas.
@@ -190,8 +198,8 @@ class Cuantitativo:
                         salida['texto'].extend(descripcion)
                         for c in derivados:c.update(evidencia_id='C'+str(len(salida['calculos'])+1),etiqueta=etiqueta);salida['calculos'].append(c)
                     else:
-                        from .descriptivo import mostrar,unidad_legible
-                        salida['texto'].extend(f'{nombre}, {concepto.get("nombre",indicador)}, {r["periodo"]}: {mostrar(r["valor"])} {unidad_legible(presentes[0])} [{r["evidencia_id"]}].' for r in filas[:4])
+                        from .descriptivo import frase_valor
+                        salida['texto'].extend(frase_valor(o,nombre,concepto.get('nombre',indicador)) for o in presentes[:4])
                 except EvidenciaInsuficiente as e:
                     salida['faltantes'].append(f'{territorio}, {indicador}: {e.detalle}')
             grupos.append(actuales)

@@ -1,6 +1,8 @@
 """Resolución de nombres y composición explícita; nunca suma países ni inventa regiones."""
 import re
+import json
 from ..almacenamiento.tipos import normalizar_nombre
+from ..ingesta.adquisicion import RAIZ
 
 ALIAS = {'espana':'ESP','alemania':'DEU','italia':'ITA','japon':'JPN','rusia':'RUS',
     'egipto':'EGY','reino unido':'GBR','estados unidos':'USA','francia':'FRA','china':'CHN',
@@ -10,6 +12,7 @@ ALIAS = {'espana':'ESP','alemania':'DEU','italia':'ITA','japon':'JPN','rusia':'R
     'asia oriental y pacifico':'EAS','asia meridional':'SAS','europa y asia central':'ECS',
     'zona euro de 20 paises':'EUROSTAT:EA20','zona euro de 21 paises':'EUROSTAT:EA21'}
 INDEFINIDAS=('europa','asia','africa','america del norte','america latina','oceania')
+ALIAS.update({normalizar_nombre(k):v for k,v in json.loads((RAIZ/'config/alias_paises_es.json').read_text(encoding='utf-8'))['alias'].items()})
 GENTILICIOS={'ESP':['espanol','espanola','espanoles','espanolas','spanish'],
  'DEU':['aleman','alemana','alemanes','alemanas','german'], 'FRA':['frances','francesa','franceses','francesas','french'],
  'ITA':['italiano','italiana','italianos','italianas','italian'], 'GBR':['britanico','britanica','britanicos','britanicas','british'],

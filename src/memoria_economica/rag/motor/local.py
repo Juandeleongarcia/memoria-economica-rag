@@ -34,8 +34,13 @@ def recomendacion_como_hecho(afirmacion):
         and not re.search(r'\b(?:podria|deberia|recomienda|propone|sugiere|potencial|puede|posible|segun el informe)\b',t)
         and not re.search(r'\b(?:increased|rose|grew|resulted|aumento|crecio|mejoro|se observo)\b',c))
 
-def comparacion_sin_periodos(pregunta,afirmaciones):
+def comparacion_sin_periodos(pregunta,afirmaciones,evidencias=None):
     if not re.search(r'compar|diferenc|contrasta',normalizar_nombre(pregunta)):return []
+    expected={a for e in evidencias or [] for a in e.get('partes_solicitadas',[])}
+    if len(expected)>1:
+        used={a.evidencia_id for _,a in afirmaciones}
+        supported={a for e in evidencias if e['evidencia_id'] in used for a in e.get('aspectos_recuperacion',[])}
+        return sorted(a.split(':',1)[1] for a in expected-supported)
     years=set(re.findall(r'\b(?:19|20)\d{2}\b',pregunta))
     if len(years)<2:return []
     from ..recuperacion.cobertura import episodios,contiene
@@ -71,6 +76,26 @@ class MotorLocal(MotorRAG):
             if not hasattr(self.contexto,'_corpus_federado'):
                 self.contexto._corpus_federado=CorpusExplicativo(self.recuperador)
             self.contexto.politica=self.contexto._corpus_federado.policy
+            corpus=self.contexto._corpus_federado
+            cfg=self.contexto.config.get('refuerzo_qwen06',{})
+            if cfg.get('activo') and not hasattr(corpus,'refuerzo_qwen'):
+                from ..recuperacion.refuerzo_qwen import RefuerzoQwen
+                try:corpus.refuerzo_qwen=RefuerzoQwen(cfg,self.recuperador,corpus)
+                except Exception as error:
+                    corpus.refuerzo_qwen=None
+                    corpus.estado_refuerzo={'activo':False,'estado':'respaldo_e5','error_tipo':type(error).__name__}
+            wiki=cfg.get('wikipedia',{})
+            if wiki.get('activo') and not hasattr(corpus,'wikipedia'):
+                from ..recuperacion.wikipedia import CorpusWikipedia
+                try:
+                    wikipedia=CorpusWikipedia(wiki,self.recuperador,corpus,getattr(corpus,'refuerzo_qwen',None))
+                    corpus.rows.update(wikipedia.rows)
+                    corpus.policy.permisos_wikipedia=wikipedia.permisos
+                    corpus.policy.recargar()
+                    corpus.wikipedia=wikipedia
+                except Exception as error:
+                    corpus.wikipedia=None
+                    corpus.estado_wikipedia={'activo':False,'estado':'respaldo_corpus_original','error_tipo':type(error).__name__}
             return
         from ..recuperacion.avanzada import RecuperacionAvanzada
         from ..recuperacion.reranking import Reranker
@@ -80,11 +105,20 @@ class MotorLocal(MotorRAG):
 
     def cerrar(self):
         corpus=getattr(getattr(self,'contexto',None),'_corpus_federado',None)
-        if corpus is not None:corpus.cerrar()
+        if corpus is not None:
+            wikipedia=getattr(corpus,'wikipedia',None)
+            if wikipedia is not None:wikipedia.cerrar()
+            refuerzo=getattr(corpus,'refuerzo_qwen',None)
+            if refuerzo is not None:refuerzo.cerrar()
+            corpus.cerrar()
         super().cerrar()
 
     def estado(self):
         r=super().estado();self.contexto.politica.recargar()
+        corpus=getattr(self.contexto,'_corpus_federado',None);refuerzo=getattr(corpus,'refuerzo_qwen',None)
+        r['refuerzo_historico_qwen06']=refuerzo.estado() if refuerzo is not None else getattr(corpus,'estado_refuerzo',{'activo':False,'estado':'desactivado'})
+        wikipedia=getattr(corpus,'wikipedia',None)
+        r['wikipedia_qwen06']=wikipedia.estado() if wikipedia is not None else getattr(corpus,'estado_wikipedia',{'activo':False,'estado':'desactivado'})
         autorizados=sum(self.contexto.autorizado(d) and not d.get('saldo_previo_no_certificado') for d in self.contexto.politica.documentos.values())
         r.update(modelo=self.cliente.modelo,proveedor='ollama_local',herramientas_externas=False,documentos_contexto_autorizado=autorizados,destino_contexto='ollama_local',recuperacion_federada=hasattr(self.contexto,'_corpus_federado'),contexto_preservado=getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False),sintesis_ampliada=getattr(self.cliente,'config_contexto',{}).get('sintesis_ampliada',False),sintesis_adaptativa=getattr(self.cliente,'config_contexto',{}).get('sintesis_adaptativa',False),registro_evaluacion=bool(getattr(self.cliente,'directorio_trazas',None)))
         return r
@@ -115,6 +149,9 @@ class MotorLocal(MotorRAG):
         if not indicators and re.search(r'\bpib\b|producto (?:interior|interno) bruto',n) and evolucion:
             indicators=['pib_real']
             notas.append('PIB sin calificador: se interpreta como nivel de PIB real, no como tasa de crecimiento ni PIB nominal; la fuente y el año base se indican en las referencias. Puede solicitar otra definición.')
+        elif not indicators and years and re.search(r'\bpib\b|producto (?:interior|interno) bruto',n) and not re.search(r'por que|causas|consecuencias|impacto|explica|como afect|que papel|relacion',n):
+            indicators=['pib_nominal']
+            notas.append('PIB sin calificador en una consulta de nivel: se interpreta como PIB nominal total, no real ni por habitante. Se indican moneda y unidad; puede solicitar otra definición.')
         if not indicators and evento and len(territories)>1 and re.search(r'compar|diferenc|contrasta',n):
             indicators=['pib_crecimiento','desempleo']
             notas.append('Comparación económica sin indicadores explícitos: se utilizan crecimiento anual del PIB real y tasa de desempleo, sin deducir causalidad de las series.')
@@ -235,7 +272,7 @@ class MotorLocal(MotorRAG):
                     if evidencias:
                         # Solo versiones individualmente autorizadas para este destino.
                         # Los nuevos permisos locales no habilitan un envío remoto.
-                        payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo']} for e in evidencias]
+                        payload=[{'id':e['evidencia_id'],'texto':e['texto'],'titulo':e['referencia']['titulo'],'aspectos':e.get('aspectos_recuperacion',[])} for e in evidencias]
                         metrics['numero_llamadas']=1
                         question_documental=pregunta
                         if mixta and getattr(self.cliente,'config_contexto',{}).get('preservar_fragmentos',False):
@@ -250,13 +287,13 @@ class MotorLocal(MotorRAG):
                             if objetivo_como_resultado(a):rejected.append({'indice':i,'motivo':'objetivo_no_acredita_resultado'})
                             if recomendacion_como_hecho(a):rejected.append({'indice':i,'motivo':'recomendacion_no_acredita_hecho'})
                         valid=[(i,a) for i,a in valid if not causalidad_categorica_sin_cita(a) and not deictico_sin_anclaje(a.texto,pregunta) and not objetivo_como_resultado(a) and not recomendacion_como_hecho(a)]
-                        faltan_periodos=comparacion_sin_periodos(pregunta,valid) if plan.intencion=='historica' else []
+                        faltan_periodos=comparacion_sin_periodos(pregunta,valid,evidencias) if plan.intencion=='historica' or any(e.get('partes_solicitadas') for e in evidencias) else []
                         if faltan_periodos:
                             rejected.append({'motivo':'comparacion_sin_cobertura_temporal','periodos_sin_validar':faltan_periodos})
                             # Conservar información individual válida, pero no una
                             # afirmación comparativa que solo dispone de un episodio.
                             relational=r'\b(?:ambas|ambos|las dos|a diferencia|mientras que|en cambio|similares|diferencias)\b'
-                            valid=[(i,a) for i,a in valid if not re.search(relational,normalizar_nombre(a.texto)) or not comparacion_sin_periodos(pregunta,[(i,a)])]
+                            valid=[(i,a) for i,a in valid if not re.search(relational,normalizar_nombre(a.texto)) or not comparacion_sin_periodos(pregunta,[(i,a)],evidencias)]
                             r.limitaciones.append('Evidencia parcial: no se ha validado una comparación completa de los episodios '+', '.join(faltan_periodos)+'. Se conserva únicamente la información individual respaldada.')
                         metrics['validacion_segundos']=round(perf_counter()-validation_start,6)
                         if valid:

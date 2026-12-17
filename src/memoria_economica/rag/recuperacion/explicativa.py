@@ -103,6 +103,8 @@ class PoliticaExplicativa(PoliticaPermisos):
             if any(d['groq_extractos'] for d in extra.documentos.values()):raise ValueError('Corpus solo local')
             if set(extra.documentos)&set(self.documentos):raise ValueError('No sobrescribir decisiones existentes')
             self.documentos.update(extra.documentos)
+        # Registro local construido solo tras verificar corpus, revisiones y licencias.
+        self.documentos.update(getattr(self,'permisos_wikipedia',{}))
 
 def construir(modelo):
     DIR.mkdir(parents=True,exist_ok=True);IDX.mkdir(parents=True,exist_ok=True)

@@ -8,7 +8,6 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 from memoria_economica.rag.recuperacion.buscador import Filtros
-from .publicacion import publicar_respuesta
 from .explorador import publico
 from .web import registrar_web
 from memoria_economica.rag.motor.esquemas import PreguntaAPI, Respuesta
@@ -79,8 +78,8 @@ def crear_app(servicio=None) -> FastAPI:
     @aplicacion.exception_handler(ServicioNoDisponible)
     async def no_disponible(request,error):return JSONResponse({'detail':'Motor no disponible. Compruebe los recursos locales y la configuración sin compartir secretos.'},status_code=503)
 
-    def ejecutar(metodo,*args):
-        try:return servicio.ejecutar(metodo,*args)
+    def ejecutar(metodo,*args,publicar=False):
+        try:return servicio.ejecutar(metodo,*args,publicar=True) if publicar else servicio.ejecutar(metodo,*args)
         except KeyError:raise HTTPException(404,'Recurso inexistente en esta conversación') from None
         except ValueError:raise HTTPException(409,'Solicitud incompatible con el estado o identificador reutilizado') from None
 
@@ -107,7 +106,7 @@ def crear_app(servicio=None) -> FastAPI:
         ejecutar('conversaciones.borrar',str(cid));return {'eliminada':True}
 
     @aplicacion.post('/api/preguntas',response_model=Respuesta,tags=['consultas'])
-    def preguntar(entrada:PreguntaAPI):return publicar_respuesta(ejecutar('preguntar',str(entrada.conversacion_id),str(entrada.solicitud_id),entrada.pregunta))
+    def preguntar(entrada:PreguntaAPI):return ejecutar('preguntar',str(entrada.conversacion_id),str(entrada.solicitud_id),entrada.pregunta,publicar=True)
 
     @aplicacion.post('/api/busqueda-local',tags=['consultas'])
     def busqueda_local(entrada:BusquedaLocal):
@@ -116,7 +115,7 @@ def crear_app(servicio=None) -> FastAPI:
         filtros=Filtros(idiomas=(entrada.idioma,) if entrada.idioma else (),territorios=(entrada.territorio,) if entrada.territorio else (),fuentes=(entrada.fuente,) if entrada.fuente else (),desde=entrada.desde,hasta=entrada.hasta)
         return publico(ejecutar('buscar_local',entrada.pregunta,filtros))
 
-    def consulta(cid,qid):return publicar_respuesta(ejecutar('conversaciones.recuperar',str(cid),str(qid)))
+    def consulta(cid,qid):return ejecutar('conversaciones.recuperar',str(cid),str(qid),publicar=True)
 
     @aplicacion.get('/api/conversaciones/{cid}/consultas/{qid}',response_model=Respuesta,tags=['consultas'])
     def resultado(cid:UUID,qid:UUID):return consulta(cid,qid)

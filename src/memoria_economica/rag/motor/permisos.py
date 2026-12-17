@@ -75,6 +75,9 @@ class PoliticaPermisos:
             raise PermisoDenegado('Registro de permisos ausente o inválido; salida documental bloqueada.') from None
 
     def documento(self,sha,did,fuente):
+        # JSON conserva los int64 como cadenas para evitar pérdida en JavaScript.
+        if isinstance(did,str) and re.fullmatch(r'[1-9][0-9]{0,18}',did):did=int(did)
+        if type(did) is not int or not 0<did<2**63:return None
         d=self.documentos.get(sha)
         return d if d and d['documento_id']==did and d['fuente_id']==fuente else None
 

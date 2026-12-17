@@ -13,6 +13,24 @@
   "federada": true,
   "federada_fragmentos": 4,
   "federada_tokens_proxy_e5": 900,
-  "federada_criterio": "RRF federado existente con pases de cobertura sobre candidatos viables y cuotas documentales intactas; sin reranker ni reconstrucción. Calidad pendiente de evaluación manual.",
-  "cobertura_aspectos": true
+  "federada_criterio": "RRF equilibrado entre corpus previo y Wikipedia; pool sin pérdida de primeros candidatos de rama, prioridad léxica suave y evidencia central antes de aspectos. Permisos intactos; sin reranker neuronal ni reconstrucción.",
+  "cobertura_aspectos": true,
+  "refuerzo_qwen06": {
+    "activo": true,
+    "config_modelo": "config/modelo_qwen_embedding_06b.json",
+    "indice": "indexes/qwen3_embedding06b/experimental_fase18/corpus.faiss",
+    "metadatos": "indexes/qwen3_embedding06b/experimental_fase18/corpus.json",
+    "trabajos": "outputs/fase18/embeddings_06b/corpus_autorizado.jsonl",
+    "plan": "outputs/fase18/embeddings_06b/plan_corpus.json",
+    "timeout_segundos": 15,
+    "wikipedia": {
+      "activo": true,
+      "indice": "indexes/qwen3_embedding06b/wikipedia_fase21/corpus.faiss",
+      "metadatos": "indexes/qwen3_embedding06b/wikipedia_fase21/corpus.json",
+      "corpus": "outputs/fase21/preprocesado/corpus_wikipedia.jsonl",
+      "originales": "data/raw/wikipedia",
+      "timeout_segundos": 15
+    }
+  },
+  "prioridad_consulta": true
 }

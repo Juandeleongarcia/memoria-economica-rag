@@ -1,0 +1,24 @@
+{
+  "documentos_principales": 283,
+  "documentos_complementarios": 39,
+  "articulos_wikipedia": 331,
+  "documentos_versiones_totales": 653,
+  "paginas_principales": 31929,
+  "palabras_originales_wikipedia": 1562595,
+  "idiomas_articulos": {
+    "en": 93,
+    "es": 238
+  },
+  "fragmentos_e5": 81397,
+  "fragmentos_wikipedia": 8919,
+  "vectores_qwen_original": 4355,
+  "vectores_totales": 94671,
+  "fragmentos_unicos_indexados": 90316,
+  "dimensiones_e5": 384,
+  "dimensiones_qwen": 1024,
+  "observaciones_vigentes": 10704424,
+  "series_activas": 150264,
+  "territorios_series": 527,
+  "fecha_censo_economico": "2026-12-16T16:17:20.375247+00:00",
+  "bytes_sqlite": 5912801280
+}

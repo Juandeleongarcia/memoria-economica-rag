@@ -37,6 +37,20 @@ def historicas(pregunta):
         return [pregunta,pregunta+' producción, deuda, comercio y empleo; output debt trade employment']
     return [pregunta]
 
+
+def entidades_comparadas(pregunta):
+    """Separar dos entidades escritas por el usuario; no añadir hechos ni alias."""
+    if not re.search(r'compar|diferenc|contrasta',normalizar_nombre(pregunta)):return []
+    m=re.search(r'\bentre\s+(.+?)\s+y\s+(.+?)[?¿.]*$',pregunta,re.I)
+    if not m:m=re.search(r'\bcompara\s+(.+?)\s+(?:con|frente a|versus)\s+(.+?)[?¿.]*$',pregunta,re.I)
+    if not m:return []
+    out=[]
+    for i,part in enumerate(m.groups()):
+        part=re.sub(r'^(?:el|la|los|las)\s+','',part.strip(),flags=re.I).rstrip('?.')
+        if len(part)<2:return []
+        out.append({'id':'entidad:'+str(i+1),'consulta':part+' '+pregunta,'alias':[part]})
+    return out
+
 def temas(texto):
     n=normalizar_nombre(texto)
     patrones={'monetario':r'inflacion|monetar|money|currency|exchange|precios',

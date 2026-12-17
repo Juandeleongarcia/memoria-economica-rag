@@ -139,24 +139,35 @@ def oraciones(texto):
         end=b
         trailer=re.match(r'(?:[\)\]”»\"\'])*(?:\s*(?:\[\d+(?:\s*[-,–]\s*\d+)*\]|\(\d+(?:\s*[-,–]\s*\d+)*\)|[⁰¹²³⁴⁵⁶⁷⁸⁹]+))*',texto[b:])
         if trailer:end+=trailer.end()
-        if end<len(texto) and not texto[end].isspace():continue
-        while start<end and texto[start].isspace():start+=1
+        before=end
+        # Wikipedia conserva separadores de ancho cero tras notas/puntos.
+        # Tratarlos como límites sin alterar el texto ni sus offsets.
+        while end<len(texto) and texto[end] in '\u200b\u200e\u200f\ufeff':end+=1
+        if end<len(texto) and not texto[end].isspace() and end==before:continue
+        while start<end and (texto[start].isspace() or texto[start] in '\u200b\u200e\u200f\ufeff'):start+=1
         if start<end:yield start,end
         start=end
     while start<len(texto) and texto[start].isspace():start+=1
     if start<len(texto):yield start,len(texto)
 
 
-def ventana(texto,consulta,maximo=900):
+def ventana(texto,consulta,maximo=900,*,solo_narrativo=False):
     sentences=list(oraciones(texto))
     choices=[]
     for i,(a,_) in enumerate(sentences):
         ends=[b for _,b in sentences[i:] if b-a<=maximo]
         if not ends:continue
-        b=max(ends)
-        body=texto[a:b]
-        if len(body)<100:continue
-        choices.append((calidad_ventana(consulta,body),-a,body,a,b))
+        for b in sorted(ends,reverse=True):
+            body=texto[a:b]
+            if len(body)<100:continue
+            if solo_narrativo:
+                from ..motor.permisos import narrativo_propio
+                # El JSONL por palabras puede terminar a mitad de oración.
+                # No presentar esa cola como una explicación completa.
+                if b==len(texto) and not re.search(r'[.!?][\s\u200b\u200e\u200f\ufeff\]\)"”»⁰¹²³⁴⁵⁶⁷⁸⁹]*$',body):continue
+                if not narrativo_propio(body):continue
+            choices.append((calidad_ventana(consulta,body),-a,body,a,b))
+            break
     if not choices:return '',0,0
     _,_,body,a,b=max(choices)
     return body,a,b

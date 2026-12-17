@@ -19,6 +19,21 @@ def unidad_legible(o):
     return o['unidad']
 
 
+def frase_valor(o,pais,indicador):
+    """Redacción determinista; denominador y procedencia solo si constan en la serie."""
+    nombre=re.sub(r'(?i)\b(?:tasa de\s+){2,}','tasa de ',indicador).strip()
+    if not nombre.split()[0].isupper():nombre=nombre[:1].lower()+nombre[1:]
+    unit=unidad_legible(o);raw=o.get('unidad','').lower()
+    if 'labor force' in raw and '%' in raw:unit='% de la población activa'
+    elif 'of gdp' in raw and '%' in raw:unit='% del PIB'
+    if 'modeled ilo estimate' in raw:
+        fuente='las estimaciones modelizadas de la Organización Internacional del Trabajo'
+    else:fuente=o.get('fuente_nombre') or o.get('fuente_id') or 'la fuente indicada en las referencias'
+    articulo='la' if nombre.startswith(('tasa','inflación','inflacion','población','poblacion','deuda','productividad','pobreza','cuenta','balanza','inversión','inversion')) else 'el'
+    preposicion='del' if unit.startswith('%') else 'de'
+    return f'En {o["periodo_original"]}, {articulo} {nombre} en {pais} fue {preposicion} {mostrar(o["valor_decimal"])} {unit}, según {fuente} [O{o["observacion_id"]}].'
+
+
 def sintetizar(grupos,catalogo,plan,nombres=None):
     """Presentación conjunta; solo valores y relaciones calculados, sin causas."""
     texto=[]
@@ -34,7 +49,7 @@ def sintetizar(grupos,catalogo,plan,nombres=None):
             xs=sorted(datos,key=lambda o:o['periodo_inicio']);a,b=xs[0],xs[-1];pais=(nombres or NOMBRES).get(a['territorio_id'],a['territorio_id']);unit=unidad_legible(a)
             ref=lambda o:'[O'+str(o['observacion_id'])+']'
             if len(xs)==1:
-                texto.append(f'{pais}: {mostrar(a["valor_decimal"])} {unit} en {a["periodo_original"]} {ref(a)}.');continue
+                texto.append(frase_valor(a,pais,nombre));continue
             lo=min(xs,key=lambda o:Decimal(o['valor_decimal']));hi=max(xs,key=lambda o:Decimal(o['valor_decimal']))
             line=f'{pais}: pasó de {mostrar(a["valor_decimal"])} {unit} en {a["periodo_original"]} {ref(a)} a {mostrar(b["valor_decimal"])} en {b["periodo_original"]} {ref(b)}.'
             label='Mayor contracción anual' if indicador=='pib_crecimiento' and Decimal(lo['valor_decimal'])<0 else 'Mínimo'

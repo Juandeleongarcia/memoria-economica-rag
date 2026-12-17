@@ -1,0 +1,16 @@
+﻿{
+    "modelo":  "qwen3-embedding:0.6b",
+    "digest":  "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "dimension":  1024,
+    "num_ctx":  4096,
+    "normalizacion":  "L2",
+    "truncate":  false,
+    "protocolo":  "qwen3-embedding-local-instruct-v1",
+    "generativo":  false,
+    "estado":  "Experimental 0.6B; no activo en el motor",
+    "licencia":  "Apache-2.0",
+    "fuente":  "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+    "api":  "https://docs.ollama.com/api/embed",
+    "nota_contexto":  "Contexto pendiente de verificar",
+    "opciones_runtime":  "Configuracion nativa de Ollama"
+}

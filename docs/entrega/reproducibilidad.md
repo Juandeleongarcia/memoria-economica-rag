@@ -1,66 +1,52 @@
-# Recursos locales y reproducción
+# Reproducción y recursos no distribuidos
 
-El repositorio contiene código, configuraciones, catálogos y evidencias técnicas publicables. No contiene el entorno, pesos, SQLite, documentos completos, extractos privados ni FAISS. Clonar Git no basta para una ejecución sin conexión.
+## Arranque del equipo preparado
 
-## Conservar en el equipo de entrega
+Desde la raíz: `iniciar_app.bat` o `.\.venv\Scripts\python.exe -B scripts\iniciar_app.py`. Abrir `http://localhost:8000`. Conservar el servidor abierto y Ollama disponible. No hace falta configurar una API ni tener Groq. `--comprobar` valida los recursos básicos; `/api/recursos` confirma la carga real de las ramas adicionales.
 
-1. `data/raw/` y `data/manifests/`: originales y versiones verificadas.
-2. `data/processed/memoria_economica.sqlite3`: datos y textos canónicos.
-3. `data/processed/historico_fase9/`: documentos, unidades JSONL/SQLite, permisos y cuarentena del complemento.
-4. `data/processed/linguistica/`: recursos bilingües fijados.
-5. `data/processed/cuotas_extractos.sqlite3`: registro de cuotas; no se reinicia para eludir restricciones.
-6. `indexes/e5/`, incluidos puntero, generación, manifiesto, snapshot y caché; `indexes/historico_fase9/`.
-7. Pesos/tokenizador en `models/` y los modelos de Ollama, mantenidos por Ollama fuera del proyecto.
-8. `frontend/assets/vendor/` y sus licencias/manifiesto, que sí están versionados.
+## Después de clonar
 
-El historial `conversaciones.sqlite3`, `.env` y los resultados de `outputs/` son privados; no se redistribuyen como corpus. Ninguna clave es necesaria para el flujo local. Los recursos experimentales Qwen3 Embedding están separados en `indexes/qwen3_embedding4b/`; no sustituyen los dos índices activos.
+Instalar Python 3.13 x64, crear `.venv`, instalar `requirements.lock` y el paquete editable como indica el README. Instalar Ollama y recuperar **las versiones fijadas** de `qwen3.5:4b` y `qwen3-embedding:0.6b`. La aplicación comprueba el digest: una etiqueta con pesos actualizados no es intercambiable con la revisión de los índices.
 
-## Reproducir desde fuentes autorizadas
+El repositorio no incluye los siguientes recursos necesarios:
 
-Estos comandos son instrucciones para otro entorno, **no se ejecutaron para regenerar el corpus durante el cierre**. Revisar catálogos, licencias y permisos antes de descargar o publicar. Las URLs pueden cambiar y las versiones actuales no garantizan los mismos bytes; los manifiestos fijan hashes y ediciones. Si una versión no puede recuperarse legalmente, debe declararse ausente, no sustituirse silenciosamente.
+| Ruta | Contenido que debe restaurarse |
+|---|---|
+| `data/processed/memoria_economica.sqlite3` | Base económica/documental preparada |
+| `data/processed/historico_fase9/` | Documentos, unidades, permisos y SQLite complementarios |
+| `data/raw/` | Originales y procedencia; en particular, los 331 JSON originales de Wikipedia |
+| `indexes/e5/` | Puntero activo, generación, manifiesto y snapshot correspondiente |
+| `indexes/historico_fase9/` | Índice complementario y manifiesto |
+| `indexes/qwen3_embedding06b/experimental_fase18/` | FAISS de 4.355 vectores y su manifiesto |
+| `outputs/fase18/embeddings_06b/` | `corpus_autorizado.jsonl` y `plan_corpus.json`, necesarios para verificar el mapa original |
+| `outputs/fase21/preprocesado/` | `corpus_wikipedia.jsonl` y resumen del corpus |
+| `indexes/qwen3_embedding06b/wikipedia_fase21/` | FAISS de 8.919 vectores y manifiesto; la caché permite reanudar preparación |
+| `models/` | E5 y su revisión, con los archivos de `config/modelo_e5.json` |
+| Instalación local de Ollama | Pesos generativos y de embeddings compatibles con configuración |
 
-```powershell
-# Adquisición previa y explícita, con red; no forma parte del asistente.
-.\.venv\Scripts\python.exe -B scripts\adquirir_fuentes.py --descargar
-.\.venv\Scripts\python.exe -B scripts\adquirir_fase9.py
-# Preparación E5 fijada, con red solo para los pesos si faltan.
-.\.venv\Scripts\python.exe -B scripts\preparar_tokenizador.py
-.\.venv\Scripts\python.exe -B scripts\preparar_modelo_e5.py --descargar
-# Procesamiento local incremental, sin --reconstruir.
-.\.venv\Scripts\python.exe -B scripts\procesar_corpus.py --fase todo
-.\.venv\Scripts\python.exe -B scripts\actualizar_indice.py
-.\.venv\Scripts\python.exe -B scripts\preparar_fase9.py
-```
+Al restaurar **el mismo equipo/proyecto**, conservar también `data/processed/cuotas_extractos.sqlite3`: reiniciarlo no debe servir para eludir límites de una obra. No es necesario distribuir `conversaciones.sqlite3`, que contiene historial privado. La aplicación puede crear un historial vacío. No copiar `.env` ni claves.
 
-El recurso bilingüe se prepara explícitamente con `preparar_lexico_fase8.py` y `ampliar_lexico_fase8.py`, que pueden descargar vocabularios si faltan. Para exactitud histórica, restaurar las versiones fijadas y sus avisos de licencia. La recuperación no ejecuta esos scripts.
+No se ofrece un paquete público con originales restringidos. El autor conserva el conjunto local para la defensa. Un tercero debe obtener legítimamente cada fuente o un paquete autorizado, respetar la misma estructura y verificar hashes. **No se promete ejecución completa tras un simple clon ni reproducción bit a bit desde fuentes web que hayan cambiado.**
 
-La exportación JSONL es opcional, privada y filtrada por permisos:
+## Preparación independiente desde originales
 
-```powershell
-.\.venv\Scripts\python.exe -B scripts\exportar_jsonl_documental.py --fuente ID_DEL_CATALOGO
-```
+Las herramientas se ejecutan desde la raíz; requieren revisión de sus parámetros y de las licencias. No forman parte del arranque automático:
 
-La reconstrucción documental puede depender de extracciones alternativas y OCR registrados en el manifiesto. Consultar `construccion_sqlite.md`, `recuperacion_ocr.json` y los registros de fase 4; no se promete reproducir esas páginas con un extractor diferente. No se instalan herramientas ni se copian originales restringidos de manera automática.
+1. `adquirir_fuentes.py` / `adquirir_fase9.py`: catálogos y adquisición previa.
+2. `procesar_corpus.py --fase todo`: carga incremental de datos y documentos. `--reconstruir` es una operación distinta, potencialmente costosa; no debe ejecutarse sobre el equipo preparado para una demostración.
+3. `actualizar_indice.py` y `preparar_fase9.py`: construcción de recursos E5 con cachés y versiones compatibles.
+4. `comparar_embeddings_06b.py preparar-corpus` / `vectorizar --corpus`: herramientas de preparación del refuerzo Qwen. La selección de la cola puede variar con permisos/corpus; generar hoy otro conjunto no garantiza reproducir exactamente los 4.355 vectores de la entrega.
+5. `preprocesar_wikipedia_fase21.py` y `vectorizar_wikipedia_fase21.py`: preparación de Wikipedia a partir de sus originales, con controles de hash y reanudación. Los catálogos de selección usados por los descargadores son recursos privados de `outputs/fase21/`; el catálogo bibliográfico público conserva URLs y revisiones para recuperar los artículos legítimamente.
 
-## Piloto alternativo de embeddings
+Estas herramientas pueden descargar o producir recursos si el usuario las ejecuta expresamente. **No se ejecutaron descargas, preprocesamientos ni vectorizaciones en el cierre.** No usar los experimentos históricos como instalador.
 
-El usuario instaló `qwen3-embedding:4b` en Ollama. `config/modelo_qwen_embedding.json` fija el digest y el protocolo. `/api/embed` es el único endpoint de inferencia del adaptador; no usa `/api/chat` ni `/api/generate`. Las consultas llevan instrucción y `Query:`; los documentos no llevan `passage:`. Se valida dimensión 2560, normalización, ausencia de truncamiento y correspondencia de IDs. No se mezclan esos vectores con los 384 componentes de E5.
-
-Los comandos del piloto guardan checkpoints y no repiten entradas cacheadas:
+## Verificación técnica sin generar respuestas
 
 ```powershell
-.\.venv\Scripts\python.exe -B scripts\comparar_embeddings_fase18.py preparar
-.\.venv\Scripts\python.exe -B scripts\comparar_embeddings_fase18.py vectorizar
-.\.venv\Scripts\python.exe -B scripts\comparar_embeddings_fase18.py medir
+New-Item -ItemType Directory -Force .cache | Out-Null
+.\.venv\Scripts\python.exe -B scripts\iniciar_app.py --comprobar
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -p test_publicacion_permisos_locales.py
+node --test tests/frontend.test.mjs
 ```
 
-`medir` requiere los soportes mínimos revisados en `outputs/fase18/embeddings/soportes_conocidos.json`; esas anotaciones son evaluación, no conocimiento para el corpus. No son un gold exhaustivo. El índice de muestra no acredita cobertura de los 184 documentos/versiones autorizados. No activar un índice incompleto ni vectorizar las observaciones económicas como sustituto del motor SQL.
-
-
-La cola autorizada completa ya está preparada en `outputs/fase18/embeddings/corpus_autorizado.jsonl`. Incluye solo los 57.925 fragmentos de 184 versiones autorizadas, nunca observaciones económicas. El comando siguiente consume tiempo de embeddings local y puede tardar varios días para la cola entera; **no se ejecutó en este cierre**:
-
-```powershell
-.\.venv\Scripts\python.exe -B scripts\comparar_embeddings_fase18.py vectorizar --corpus --max-lotes 10
-```
-
-Repetirlo reutiliza los vectores confirmados y procesa como máximo diez lotes nuevos. Omitir el límite solicita toda la cola. Antes de reanudar, verificar permisos y que la cola corresponda a la versión vigente del corpus. `corpus.faiss` solo se publica en el directorio experimental al terminar; no se modifica el puntero de producción. No borrar la caché ni las cuotas para forzar una carga.
+La primera comprobación necesita los recursos locales. Las regresiones aisladas usan fixtures y transportes simulados; otras pruebas generales requieren recursos del proyecto. Node se usa para comprobar el frontend, no para servir la aplicación. No se ejecutan automáticamente preguntas reservadas ni inferencias generativas reales.

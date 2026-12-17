@@ -1,8 +1,0 @@
-{
-  "motivo": "Un solo párrafo largo consume el cupo de la obra y excluye párrafos explicativos complementarios.",
-  "cambio": "Selección por rondas entre párrafos, sin alterar textos, modelos, índices ni permisos.",
-  "previo_sha256": "92f21c3e796adaebd4ccd2727b48707385b48ce552011867781a08f9768ee154",
-  "nuevo_sha256": "7b2c5c47a3736866e3abcda50f43e4c60b2473ea613a931acbb3c9f566884515",
-  "trazas_iniciales": "outputs/fase12/recuperacion_inicial",
-  "generaciones_hasta_ajuste": 0
-}

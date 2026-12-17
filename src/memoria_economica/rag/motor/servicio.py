@@ -14,22 +14,28 @@ class ServicioRAG:
         self._executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix='motor-rag')
         self._huecos=BoundedSemaphore(2)
 
-    def _ejecutar(self,metodo,args):
+    def _ejecutar(self,metodo,args,publicar=False):
         try:
             if self.motor is None:self.motor=self.fabrica()
             self.preparado=True;self.error=False
             if metodo=='preparar':return self.motor.estado()
             if metodo.startswith('conversaciones.'):
-                return getattr(self.motor.conversaciones,metodo.split('.')[1])(*args)
-            return getattr(self.motor,metodo)(*args)
+                resultado=getattr(self.motor.conversaciones,metodo.split('.')[1])(*args)
+            else:resultado=getattr(self.motor,metodo)(*args)
+            if publicar:
+                # Misma operación/hilo propietario: SQLite y política no cruzan hilos.
+                from ...backend.publicacion import publicar_respuesta
+                resultado=publicar_respuesta(resultado,politica=getattr(getattr(self.motor,'contexto',None),'politica',None),
+                                             recuperador=getattr(self.motor,'recuperador',None))
+            return resultado
         except (KeyError,ValueError):raise
         except Exception:
             self.error=True
             raise ServicioNoDisponible('El motor no pudo completar la operación. Compruebe los recursos locales.') from None
 
-    def ejecutar(self,metodo,*args):
+    def ejecutar(self,metodo,*args,publicar=False):
         if not self._huecos.acquire(blocking=False):raise ServicioOcupado('El motor está ocupado; reintente más tarde.')
-        futuro=self._executor.submit(self._ejecutar,metodo,args)
+        futuro=self._executor.submit(self._ejecutar,metodo,args,publicar)
         futuro.add_done_callback(lambda _:self._huecos.release())
         try:return futuro.result(timeout=240)
         except TimeoutError:

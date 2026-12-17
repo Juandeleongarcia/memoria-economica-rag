@@ -9,9 +9,9 @@ INSTRUCCION='Given a question about economic history, retrieve passages containi
 
 
 class ModeloQwenEmbedding:
-    def __init__(self,config=None,*,transporte=None):
+    def __init__(self,config=None,*,transporte=None,timeout=240):
         self.config=config or json.loads((RAIZ/'config/modelo_qwen_embedding.json').read_text(encoding='utf-8'))
-        self.http=httpx.Client(base_url='http://127.0.0.1:11434',trust_env=False,timeout=240,transport=transporte)
+        self.http=httpx.Client(base_url='http://127.0.0.1:11434',trust_env=False,timeout=timeout,transport=transporte)
         self.ultima_metrica={}
 
     def comprobar(self):

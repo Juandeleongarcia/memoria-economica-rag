@@ -20,7 +20,7 @@ def conservar(pregunta,evidencias,presupuesto=3600):
             text=text[:max(ends)].strip()
         if len(text)<30:omitted.append(e['id']);continue
         if any(text==p['texto'] for p in selected.values()):continue
-        selected['P'+str(len(selected)+1)]={'texto':text,'evidencia_id':e['id'],'titulo':e['titulo']}
+        selected['P'+str(len(selected)+1)]={'texto':text,'evidencia_id':e['id'],'titulo':e['titulo'],'aspectos':e.get('aspectos',[])}
         size+=len(text)
     return selected,{'seleccionados':len(selected),'caracteres':size,
         'presupuesto_caracteres':presupuesto,'evidencias_omitidas':omitted,

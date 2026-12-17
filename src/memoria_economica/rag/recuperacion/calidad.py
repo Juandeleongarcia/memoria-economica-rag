@@ -36,11 +36,14 @@ def rol_texto(texto,seccion='',normalizado=None):
     marcas=('university press','unpublished','available on fraser','journal of','working paper','economic review')
     bibliograficas=sum(any(m in ns for m in marcas) or bool(re.match(r'^[A-ZÁÉÍÓÚ][\wÀ-ÿ-]+,\s+.{2,90}\b(?:18|19|20)\d{2}\b',s)) for s,ns in zip(lineas,normalizadas))
     titulo=normalizar(seccion)
-    bibliografia=titulo in {'references','bibliografia','bibliography','further reading','referencias bibliograficas'}
+    bibliografia=titulo in {'references','bibliografia','bibliography','further reading','referencias bibliograficas','indice','indices','table of contents','contents'}
     completo=normalizado if normalizado is not None else normalizar(texto)
     navegacion=sum(m in completo for m in ('download pdf','share','facebook','related essays','related people','essays in this time period'))
     catalogo=sum(bool(re.match(r'^\d{4}\s+[A-ZÁÉÍÓÚÑ][^:]{4,110}:',s)) for s in lineas)
-    probable=bibliografia or bibliograficas>=3 or catalogo>=3 or (navegacion>=3 and len(lineas)>=10)
+    # Índices con localizadores de página: no son párrafos económicos.
+    localizadores=sum(bool(re.search(r'\S.{12,}\s+\d{1,4}\s*$',s)) for s in lineas)
+    indice_paginas=localizadores>=3 and localizadores>=len(lineas)*.6
+    probable=bibliografia or indice_paginas or bibliograficas>=3 or catalogo>=3 or (navegacion>=3 and len(lineas)>=10)
     return 'referencias_o_navegacion_probables' if probable else 'contenido'
 
 

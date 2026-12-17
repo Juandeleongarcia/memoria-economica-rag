@@ -1,8 +1,0 @@
-{
-  "fecha_utc": "2026-12-05T21:25:18.704713+00:00",
-  "recursos_cache_verificada": 443,
-  "solicitudes_http": 0,
-  "segundos": 3.683,
-  "correcto": true,
-  "alcance": "Todas las descargas activas verificadas por SHA-256 y contrato; transporte MockTransport que falla ante cualquier petición. No reintenta fallos ni usa LLM."
-}
