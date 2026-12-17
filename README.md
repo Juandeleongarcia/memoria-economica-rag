@@ -11,6 +11,7 @@ Asistente conversacional para explorar la economía mundial y española desde **
 - Responde preguntas históricas, causales, institucionales, comparativas y mixtas con referencias verificables.
 - Consulta cifras en SQLite y calcula variaciones, puntos porcentuales, crecimiento acumulado, CAGR, medias y extremos con aritmética decimal.
 - Presenta una interfaz propia con conversación, historial, evidencias, tablas, gráficos y copia de respuestas.
+- Atiende saludos, agradecimientos y despedidas mediante un control inicial sin recuperación ni generación; pide precisión en mensajes genéricos y reconoce peticiones claramente ajenas al ámbito. Las preguntas no identificadas por este filtro conservador siguen la ruta habitual.
 - Consulta exclusivamente recursos económicos locales durante el uso. **No utiliza Groq, búsquedas web, APIs económicas ni un segundo LLM generativo.**
 
 ## Corpus y cifras de la entrega

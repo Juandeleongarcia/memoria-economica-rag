@@ -238,7 +238,12 @@ class MotorLocal(MotorRAG):
         metrics={'modelo':self.cliente.modelo,'numero_llamadas':0,'tokens_total':0,'red_externa':False};plan=None
         try:
             blocked=entrada_prohibida(pregunta)
+            from .entrada import control_inicial
+            control=control_inicial(pregunta) if not blocked else None
             if blocked:r.pregunta='[entrada restringida]';r.estado='fuera_ambito';r.respuesta=blocked
+            elif control:
+                tipo,r.estado,r.respuesta=control
+                metrics['control_inicial']=tipo
             else:
                 plan=self.interpretar_local(pregunta,self.conversaciones.anterior(cid));metrics['parametros']=plan.model_dump();metrics['intervalo_inferido']=getattr(self,'_intervalo_interpretado',None)
                 mixta=plan.intencion=='mixta' or bool(plan.aclaracion and getattr(self,'_mixta_solicitada',False))
